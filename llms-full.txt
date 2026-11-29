@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with four themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), elfwood (light, green on white) and darkelf (monochrome, shadcn-style: white on pure black, rounded).
 
-Version 0.5.6. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
+Version 0.5.7. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
 ## Rules for AI assistants
 

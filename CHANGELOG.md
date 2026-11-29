@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.7
 
 - Theme: new `darkelf` theme, a monochrome shadcn-style dark theme. Pure black background, neutral grey surfaces and borders, a white primary with near-black text, `0.625rem` radius. Select it with `data-theme="darkelf"` or `elfui: { theme: 'darkelf' }`; it is part of `elfThemes`, `useElfTheme()`, `ElfThemeSwitcher`, the `elf-theme` registry item and `elfui init --theme darkelf`.
 
