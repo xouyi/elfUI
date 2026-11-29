@@ -1,6 +1,6 @@
 # ElfUI (full reference)
 
-> ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), elfwood (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
+> ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
 Version 0.5.7. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
@@ -11,7 +11,7 @@ Version 0.5.7. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com
 - Style with theme tokens (bg-primary, text-muted-foreground, border-border), never hard-coded colors (no #hex, no bg-violet-500).
 - Use text-destructive-text for error messages and required markers; bg-destructive is a fill and is too dark for text.
 - Use text-success-text and text-warning-text for status text and icons; bg-success and bg-warning are fills.
-- Themes decide light or dark (elfwood, seaelf, sunelf and snowelf are light, the rest are dark): never add dark: variants or hard-coded colors.
+- Themes decide light or dark (woodelf, seaelf, sunelf and snowelf are light, the rest are dark): never add dark: variants or hard-coded colors.
 - To let users switch themes, configure it once (Nuxt module options `themes` and `persist`, or `app.use(createElfTheme({ themes }))` in Vue) and call `useElfTheme()` with no arguments; never write data-theme or cookies by hand.
 - Do not override border radius with arbitrary values; radii derive from the theme (nova is sharp, 0px).
 - Components are auto-imported in Nuxt with the Elf prefix; outside Nuxt import them from "@xouyi/elfui".
@@ -96,7 +96,7 @@ The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/
 
 ## Theming
 
-Themes: `darkelf`, `elf`, `elfwood`, `highelf`, `moonelf`, `nova`, `seaelf`, `snowelf`, `sunelf`, `vampirelf`. Select with `data-theme` on html or any element.
+Themes: `darkelf`, `elf`, `highelf`, `moonelf`, `nova`, `seaelf`, `snowelf`, `sunelf`, `vampirelf`, `woodelf`. Select with `data-theme` on html or any element.
 
 ```ts
 document.documentElement.dataset.theme = 'nova'
@@ -105,48 +105,48 @@ document.documentElement.dataset.theme = 'nova'
 Switch themes from code in one line, SSR-safe, persisted and without a flash. Nuxt: list the themes in the module options (`persist` is `cookie` by default), then call `useElfTheme()` with no arguments (auto-imported). Vite + Vue: `app.use(createElfTheme({ themes, defaultTheme, persist }))`, then `import { useElfTheme } from "@xouyi/elfui"`:
 
 ```ts
-// nuxt.config.ts: elfui: { theme: 'elf', themes: ['nova', 'elfwood'], persist: 'cookie' } // persist: 'cookie' | 'localStorage' | false
+// nuxt.config.ts: elfui: { theme: 'elf', themes: ['nova', 'woodelf'], persist: 'cookie' } // persist: 'cookie' | 'localStorage' | false
 const { theme, themes, setTheme, cycle, toggle } = useElfTheme()
 setTheme('nova')
 ```
 
 Tokens (CSS variables `--elf-<name>`, Tailwind utilities `bg-<name>`, `text-<name>-foreground`, `border-border`, `ring-ring`):
 
-| Token | darkelf | elf | elfwood | highelf | moonelf | nova | seaelf | snowelf | sunelf | vampirelf |
+| Token | darkelf | elf | highelf | moonelf | nova | seaelf | snowelf | sunelf | vampirelf | woodelf |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| background | `#000000` | `#000000` | `#fbfdfb` | `#0d0820` | `#03060d` | `#050505` | `#f8fbff` | `#fbfdff` | `#fffcf5` | `#060102` |
-| foreground | `#fafafa` | `#fafafa` | `#0b1a10` | `#f5f3ff` | `#e8eefb` | `#fafafa` | `#0a1a2f` | `#0b1b26` | `#261405` | `#f5eded` |
-| card | `#0a0a0a` | `#0a0a0a` | `#ffffff` | `#150d2e` | `#070c18` | `#09090b` | `#ffffff` | `#ffffff` | `#ffffff` | `#080203` |
-| card-foreground | `#fafafa` | `#fafafa` | `#0b1a10` | `#f5f3ff` | `#e8eefb` | `#fafafa` | `#0a1a2f` | `#0b1b26` | `#261405` | `#f5eded` |
-| popover | `#0a0a0a` | `#0f0f0f` | `#ffffff` | `#1a1036` | `#0a1020` | `#09090b` | `#ffffff` | `#ffffff` | `#ffffff` | `#0a0304` |
-| popover-foreground | `#fafafa` | `#fafafa` | `#0b1a10` | `#f5f3ff` | `#e8eefb` | `#fafafa` | `#0a1a2f` | `#0b1b26` | `#261405` | `#f5eded` |
-| primary | `#fafafa` | `oklch(0.7 0.16 293)` | `#15803d` | `#2dd4bf` | `#60a5fa` | `#ffcc00` | `#1d4ed8` | `#0369a1` | `#c2410c` | `#e22c2c` |
-| primary-foreground | `#0a0a0a` | `oklch(0.15 0.03 295)` | `#ffffff` | `#0d0820` | `#020617` | `#050505` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
-| primary-hover | `#d4d4d4` | `oklch(0.63 0.144 293)` | `#166534` | `#14b8a6` | `#3b82f6` | `#e6b800` | `#1e40af` | `#075985` | `#9a3412` | `#b91c1c` |
-| secondary | `#1f1f1f` | `#1c1c1c` | `#e6f1e8` | `#2a1650` | `#0f1a33` | `#18181b` | `#e6effc` | `#e3f2fb` | `#fef3c7` | `#1c090b` |
-| secondary-foreground | `#fafafa` | `#fafafa` | `#0f2417` | `#fdf4ff` | `#e8eefb` | `#fafafa` | `#0c1f3d` | `#0b2433` | `#3b1d06` | `#f5eded` |
-| muted | `#171717` | `#171717` | `#eef5ef` | `#1c1240` | `#0c1428` | `#18181b` | `#eef4fc` | `#eef7fc` | `#fdf6e3` | `#170709` |
-| muted-foreground | `#a1a1a1` | `#a3a3a3` | `#4b6252` | `#c4b5fd` | `#94a3c0` | `#a1a1aa` | `#4a5d78` | `#47606f` | `#6b4f2e` | `#b09597` |
-| accent | `#262626` | `oklch(0.27 0.06 293)` | `#d9eddd` | `#4a1d5c` | `#13213f` | `#27272a` | `#dbe8fb` | `#d6eefa` | `#fde68a` | `#3a0d12` |
-| accent-foreground | `#fafafa` | `#fafafa` | `#0b1a10` | `#fdf4ff` | `#e8eefb` | `#fafafa` | `#0a1a2f` | `#0b1b26` | `#261405` | `#f5eded` |
-| destructive | `#dc2626` | `oklch(0.55 0.21 25)` | `#dc2626` | `#f43f5e` | `#dc2626` | `#dc2626` | `#dc2626` | `#dc2626` | `#dc2626` | `#e11d48` |
-| destructive-foreground | `#ffffff` | `oklch(0.99 0 0)` | `#ffffff` | `#0d0820` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
-| destructive-text | `#f87171` | `oklch(0.72 0.17 22)` | `#b91c1c` | `#fb7185` | `#f87171` | `#f87171` | `#b91c1c` | `#b91c1c` | `#b91c1c` | `#fb7185` |
-| success | `#22c55e` | `oklch(0.72 0.17 150)` | `#15803d` | `#a3e635` | `#22c55e` | `#22c55e` | `#15803d` | `#15803d` | `#15803d` | `#22c55e` |
-| success-foreground | `#0a0a0a` | `oklch(0.15 0.03 150)` | `#ffffff` | `#0d0820` | `#050505` | `#050505` | `#ffffff` | `#ffffff` | `#ffffff` | `#050505` |
-| success-text | `#22c55e` | `oklch(0.72 0.17 150)` | `#166534` | `#a3e635` | `#22c55e` | `#22c55e` | `#166534` | `#166534` | `#166534` | `#22c55e` |
-| warning | `#f59e0b` | `oklch(0.82 0.15 85)` | `#f59e0b` | `#fbbf24` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` |
-| warning-foreground | `#0a0a0a` | `oklch(0.2 0.04 85)` | `#1c1200` | `#0d0820` | `#050505` | `#050505` | `#1c1200` | `#1c1200` | `#1c1200` | `#050505` |
-| warning-text | `#f59e0b` | `oklch(0.82 0.15 85)` | `#92400e` | `#fbbf24` | `#f59e0b` | `#f59e0b` | `#92400e` | `#92400e` | `#92400e` | `#f59e0b` |
-| border | `#262626` | `#262626` | `#c8dbcc` | `#3b2566` | `#1a2540` | `#27272a` | `#cddcf0` | `#d3e6f1` | `#f1dcb0` | `#2d1013` |
-| input | `#5c5c5c` | `oklch(0.47 0.04 293)` | `#6f8a77` | `#8b6fd6` | `#4a5f8a` | `#5c5c66` | `#6b84a6` | `#6d8a9b` | `#a07a45` | `#94464d` |
-| field | `#363636` | `#363636` | `#6f8a77` | `#4c2f80` | `#263352` | `#363636` | `#a9bdd8` | `#aecbdc` | `#e2c38c` | `#3a1a1d` |
-| field-bg | `rgb(255 255 255 / 0.045)` | `rgb(255 255 255 / 0.045)` | `` | `rgb(196 181 253 / 0.06)` | `rgb(120 160 255 / 0.05)` | `rgb(255 255 255 / 0.045)` | `` | `` | `` | `rgb(255 80 80 / 0.04)` |
-| ring | `#a1a1a1` | `oklch(0.7 0.16 293)` | `#15803d` | `#f472b6` | `#60a5fa` | `#ffcc00` | `#1d4ed8` | `#0284c7` | `#ea580c` | `#ef4444` |
-| radius | `0.625rem` | `0.625rem` | `0.5rem` | `1rem` | `0.625rem` | `0px` | `0.75rem` | `1rem` | `0.5rem` | `0.375rem` |
-| radius-pill | `9999px` | `9999px` | `9999px` | `9999px` | `9999px` | `0px` | `9999px` | `9999px` | `9999px` | `9999px` |
-| glow | `25%` | `40%` | `22%` | `60%` | `40%` | `45%` | `22%` | `22%` | `25%` | `50%` |
-| overlay | `rgb(0 0 0 / 0.8)` | `rgb(0 0 0 / 0.8)` | `rgb(11 26 16 / 0.38)` | `rgb(13 8 32 / 0.8)` | `rgb(0 0 0 / 0.8)` | `rgb(0 0 0 / 0.8)` | `rgb(10 26 47 / 0.38)` | `rgb(11 27 38 / 0.32)` | `rgb(38 20 5 / 0.38)` | `rgb(6 1 2 / 0.82)` |
+| background | `#000000` | `#000000` | `#0d0820` | `#03060d` | `#050505` | `#f8fbff` | `#fbfdff` | `#fffcf5` | `#060102` | `#fbfdfb` |
+| foreground | `#fafafa` | `#fafafa` | `#f5f3ff` | `#e8eefb` | `#fafafa` | `#0a1a2f` | `#0b1b26` | `#261405` | `#f5eded` | `#0b1a10` |
+| card | `#0a0a0a` | `#0a0a0a` | `#150d2e` | `#070c18` | `#09090b` | `#ffffff` | `#ffffff` | `#ffffff` | `#080203` | `#ffffff` |
+| card-foreground | `#fafafa` | `#fafafa` | `#f5f3ff` | `#e8eefb` | `#fafafa` | `#0a1a2f` | `#0b1b26` | `#261405` | `#f5eded` | `#0b1a10` |
+| popover | `#0a0a0a` | `#0f0f0f` | `#1a1036` | `#0a1020` | `#09090b` | `#ffffff` | `#ffffff` | `#ffffff` | `#0a0304` | `#ffffff` |
+| popover-foreground | `#fafafa` | `#fafafa` | `#f5f3ff` | `#e8eefb` | `#fafafa` | `#0a1a2f` | `#0b1b26` | `#261405` | `#f5eded` | `#0b1a10` |
+| primary | `#fafafa` | `oklch(0.7 0.16 293)` | `#2dd4bf` | `#60a5fa` | `#ffcc00` | `#1d4ed8` | `#0369a1` | `#c2410c` | `#e22c2c` | `#15803d` |
+| primary-foreground | `#0a0a0a` | `oklch(0.15 0.03 295)` | `#0d0820` | `#020617` | `#050505` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
+| primary-hover | `#d4d4d4` | `oklch(0.63 0.144 293)` | `#14b8a6` | `#3b82f6` | `#e6b800` | `#1e40af` | `#075985` | `#9a3412` | `#b91c1c` | `#166534` |
+| secondary | `#1f1f1f` | `#1c1c1c` | `#2a1650` | `#0f1a33` | `#18181b` | `#e6effc` | `#e3f2fb` | `#fef3c7` | `#1c090b` | `#e6f1e8` |
+| secondary-foreground | `#fafafa` | `#fafafa` | `#fdf4ff` | `#e8eefb` | `#fafafa` | `#0c1f3d` | `#0b2433` | `#3b1d06` | `#f5eded` | `#0f2417` |
+| muted | `#171717` | `#171717` | `#1c1240` | `#0c1428` | `#18181b` | `#eef4fc` | `#eef7fc` | `#fdf6e3` | `#170709` | `#eef5ef` |
+| muted-foreground | `#a1a1a1` | `#a3a3a3` | `#c4b5fd` | `#94a3c0` | `#a1a1aa` | `#4a5d78` | `#47606f` | `#6b4f2e` | `#b09597` | `#4b6252` |
+| accent | `#262626` | `oklch(0.27 0.06 293)` | `#4a1d5c` | `#13213f` | `#27272a` | `#dbe8fb` | `#d6eefa` | `#fde68a` | `#3a0d12` | `#d9eddd` |
+| accent-foreground | `#fafafa` | `#fafafa` | `#fdf4ff` | `#e8eefb` | `#fafafa` | `#0a1a2f` | `#0b1b26` | `#261405` | `#f5eded` | `#0b1a10` |
+| destructive | `#dc2626` | `oklch(0.55 0.21 25)` | `#f43f5e` | `#dc2626` | `#dc2626` | `#dc2626` | `#dc2626` | `#dc2626` | `#e11d48` | `#dc2626` |
+| destructive-foreground | `#ffffff` | `oklch(0.99 0 0)` | `#0d0820` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
+| destructive-text | `#f87171` | `oklch(0.72 0.17 22)` | `#fb7185` | `#f87171` | `#f87171` | `#b91c1c` | `#b91c1c` | `#b91c1c` | `#fb7185` | `#b91c1c` |
+| success | `#22c55e` | `oklch(0.72 0.17 150)` | `#a3e635` | `#22c55e` | `#22c55e` | `#15803d` | `#15803d` | `#15803d` | `#22c55e` | `#15803d` |
+| success-foreground | `#0a0a0a` | `oklch(0.15 0.03 150)` | `#0d0820` | `#050505` | `#050505` | `#ffffff` | `#ffffff` | `#ffffff` | `#050505` | `#ffffff` |
+| success-text | `#22c55e` | `oklch(0.72 0.17 150)` | `#a3e635` | `#22c55e` | `#22c55e` | `#166534` | `#166534` | `#166534` | `#22c55e` | `#166534` |
+| warning | `#f59e0b` | `oklch(0.82 0.15 85)` | `#fbbf24` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` |
+| warning-foreground | `#0a0a0a` | `oklch(0.2 0.04 85)` | `#0d0820` | `#050505` | `#050505` | `#1c1200` | `#1c1200` | `#1c1200` | `#050505` | `#1c1200` |
+| warning-text | `#f59e0b` | `oklch(0.82 0.15 85)` | `#fbbf24` | `#f59e0b` | `#f59e0b` | `#92400e` | `#92400e` | `#92400e` | `#f59e0b` | `#92400e` |
+| border | `#262626` | `#262626` | `#3b2566` | `#1a2540` | `#27272a` | `#cddcf0` | `#d3e6f1` | `#f1dcb0` | `#2d1013` | `#c8dbcc` |
+| input | `#5c5c5c` | `oklch(0.47 0.04 293)` | `#8b6fd6` | `#4a5f8a` | `#5c5c66` | `#6b84a6` | `#6d8a9b` | `#a07a45` | `#94464d` | `#6f8a77` |
+| field | `#363636` | `#363636` | `#4c2f80` | `#263352` | `#363636` | `#a9bdd8` | `#aecbdc` | `#e2c38c` | `#3a1a1d` | `#6f8a77` |
+| field-bg | `rgb(255 255 255 / 0.045)` | `rgb(255 255 255 / 0.045)` | `rgb(196 181 253 / 0.06)` | `rgb(120 160 255 / 0.05)` | `rgb(255 255 255 / 0.045)` | `` | `` | `` | `rgb(255 80 80 / 0.04)` | `` |
+| ring | `#a1a1a1` | `oklch(0.7 0.16 293)` | `#f472b6` | `#60a5fa` | `#ffcc00` | `#1d4ed8` | `#0284c7` | `#ea580c` | `#ef4444` | `#15803d` |
+| radius | `0.625rem` | `0.625rem` | `1rem` | `0.625rem` | `0px` | `0.75rem` | `1rem` | `0.5rem` | `0.375rem` | `0.5rem` |
+| radius-pill | `9999px` | `9999px` | `9999px` | `9999px` | `0px` | `9999px` | `9999px` | `9999px` | `9999px` | `9999px` |
+| glow | `25%` | `40%` | `60%` | `40%` | `45%` | `22%` | `22%` | `25%` | `50%` | `22%` |
+| overlay | `rgb(0 0 0 / 0.8)` | `rgb(0 0 0 / 0.8)` | `rgb(13 8 32 / 0.8)` | `rgb(0 0 0 / 0.8)` | `rgb(0 0 0 / 0.8)` | `rgb(10 26 47 / 0.38)` | `rgb(11 27 38 / 0.32)` | `rgb(38 20 5 / 0.38)` | `rgb(6 1 2 / 0.82)` | `rgb(11 26 16 / 0.38)` |
 
 Create a theme: add a CSS file declaring every token under `[data-theme='name']`, import it after styles.css, then run `bun run contrast` (WCAG AA).
 
@@ -2496,7 +2496,7 @@ import { ElfThemeSwitcher } from '@xouyi/elfui'
   <ElfThemeSwitcher
     variant="buttons"
     label="Color scheme"
-    :labels="{ elf: 'Violet', nova: 'Gold', elfwood: 'Light', darkelf: 'Mono' }"
+    :labels="{ elf: 'Violet', nova: 'Gold', woodelf: 'Light', darkelf: 'Mono' }"
   />
 </template>
 ```
@@ -2521,7 +2521,7 @@ import { ElfThemeSwitcher } from '@xouyi/elfui'
 </script>
 
 <template>
-  <ElfThemeSwitcher variant="buttons" :themes="['elf', 'elfwood']" :labels="{ elf: 'Dark', elfwood: 'Light' }" />
+  <ElfThemeSwitcher variant="buttons" :themes="['elf', 'woodelf']" :labels="{ elf: 'Dark', woodelf: 'Light' }" />
 </template>
 ```
 

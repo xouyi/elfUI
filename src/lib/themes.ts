@@ -1,5 +1,5 @@
 /** Names of the themes that ship with ElfUI, in the order `useElfTheme().cycle()` visits them. */
-export const elfThemes = ['elf', 'nova', 'elfwood', 'darkelf', 'seaelf', 'moonelf', 'sunelf', 'snowelf', 'vampirelf', 'highelf'] as const
+export const elfThemes = ['elf', 'nova', 'woodelf', 'darkelf', 'seaelf', 'moonelf', 'sunelf', 'snowelf', 'vampirelf', 'highelf'] as const
 
 /** A theme that ships with ElfUI. */
 export type ElfTheme = (typeof elfThemes)[number]

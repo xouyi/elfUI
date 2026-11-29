@@ -5,7 +5,7 @@
  * default theme shows for every theme: themes differ in tokens, not in layout. Accessibility in every theme is still
  * covered by the browser tests (axe on every example in every theme).
  *
- * Override for one run: `VISUAL_THEMES=elf,elfwood VISUAL_WIDTHS=1280 bun run test:visual`.
+ * Override for one run: `VISUAL_THEMES=elf,woodelf VISUAL_WIDTHS=1280 bun run test:visual`.
  * Baselines must be regenerated (`bun run baselines`) after changing the defaults below.
  */
 export const DEFAULT_VISUAL_THEMES = ['elf']

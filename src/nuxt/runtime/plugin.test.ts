@@ -25,7 +25,7 @@ vi.mock('#imports', () => ({
 const { default: plugin } = await import('./plugin')
 
 async function request(config: Record<string, unknown>, cookie?: string) {
-  state.config = { themes: ['elf', 'nova', 'elfwood'], defaultTheme: 'elf', persist: 'cookie', storageKey: 'elfui-theme', ...config }
+  state.config = { themes: ['elf', 'nova', 'woodelf'], defaultTheme: 'elf', persist: 'cookie', storageKey: 'elfui-theme', ...config }
   state.cookie = cookie
   const App = defineComponent({ setup: () => { const api = useElfTheme(); return () => h('main', { 'data-theme': api.theme.value }, api.themes.join(',')) } })
   const app = createSSRApp(App)
@@ -42,7 +42,7 @@ beforeEach(() => {
 
 describe('Nuxt runtime plugin', () => {
   it('renders the cookie theme into the HTML and into <html data-theme>', async () => {
-    expect(await request({}, 'nova')).toBe('<main data-theme="nova">elf,nova,elfwood</main>')
+    expect(await request({}, 'nova')).toBe('<main data-theme="nova">elf,nova,woodelf</main>')
     expect(htmlTheme()).toBe('nova')
     expect(state.cookieReads).toEqual(['elfui-theme'])
   })
@@ -60,6 +60,6 @@ describe('Nuxt runtime plugin', () => {
   })
 
   it('uses the themes of the module options', async () => {
-    expect(await request({ themes: ['nova', 'elf'], defaultTheme: 'nova' }, 'elfwood')).toBe('<main data-theme="nova">nova,elf</main>')
+    expect(await request({ themes: ['nova', 'elf'], defaultTheme: 'nova' }, 'woodelf')).toBe('<main data-theme="nova">nova,elf</main>')
   })
 })

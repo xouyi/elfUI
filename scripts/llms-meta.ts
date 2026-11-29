@@ -770,7 +770,7 @@ export const rules = [
   'Style with theme tokens (bg-primary, text-muted-foreground, border-border), never hard-coded colors (no #hex, no bg-violet-500).',
   'Use text-destructive-text for error messages and required markers; bg-destructive is a fill and is too dark for text.',
   'Use text-success-text and text-warning-text for status text and icons; bg-success and bg-warning are fills.',
-  'Themes decide light or dark (elfwood, seaelf, sunelf and snowelf are light, the rest are dark): never add dark: variants or hard-coded colors.',
+  'Themes decide light or dark (woodelf, seaelf, sunelf and snowelf are light, the rest are dark): never add dark: variants or hard-coded colors.',
   'To let users switch themes, configure it once (Nuxt module options `themes` and `persist`, or `app.use(createElfTheme({ themes }))` in Vue) and call `useElfTheme()` with no arguments; never write data-theme or cookies by hand.',
   'Do not override border radius with arbitrary values; radii derive from the theme (nova is sharp, 0px).',
   'Components are auto-imported in Nuxt with the Elf prefix; outside Nuxt import them from "@xouyi/elfui".',

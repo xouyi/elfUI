@@ -64,9 +64,9 @@ describe('shared theme defaults on the server', () => {
   })
 
   it('keeps requests apart', async () => {
-    const [a, b] = await Promise.all([renderWith({ initial: 'nova' }), renderWith({ initial: 'elfwood' })])
+    const [a, b] = await Promise.all([renderWith({ initial: 'nova' }), renderWith({ initial: 'woodelf' })])
     expect(a).toContain('data-theme="nova"')
-    expect(b).toContain('data-theme="elfwood"')
+    expect(b).toContain('data-theme="woodelf"')
   })
 
   it('works through the createElfTheme() plugin on the server (no document)', async () => {

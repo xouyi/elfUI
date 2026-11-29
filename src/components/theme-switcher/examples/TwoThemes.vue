@@ -3,5 +3,5 @@ import { ElfThemeSwitcher } from '@xouyi/elfui'
 </script>
 
 <template>
-  <ElfThemeSwitcher variant="buttons" :themes="['elf', 'elfwood']" :labels="{ elf: 'Dark', elfwood: 'Light' }" />
+  <ElfThemeSwitcher variant="buttons" :themes="['elf', 'woodelf']" :labels="{ elf: 'Dark', woodelf: 'Light' }" />
 </template>

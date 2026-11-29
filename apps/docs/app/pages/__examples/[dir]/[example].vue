@@ -24,7 +24,7 @@ useHead({
   title: `${dir}/${example}`,
   meta: [{ name: 'robots', content: 'noindex, nofollow' }],
   // Applies ?theme= before first paint, after the site's own boot script (which restores the stored preference).
-  script: [{ innerHTML: 'try{var t=new URLSearchParams(location.search).get("theme");if(["elf","nova","elfwood","darkelf","seaelf","moonelf","sunelf","snowelf","vampirelf","highelf"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}', tagPosition: 'head' }],
+  script: [{ innerHTML: 'try{var t=new URLSearchParams(location.search).get("theme");if(["elf","nova","woodelf","darkelf","seaelf","moonelf","sunelf","snowelf","vampirelf","highelf"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}', tagPosition: 'head' }],
 })
 
 const ready = ref(false)
