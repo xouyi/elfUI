@@ -6,6 +6,6 @@ import { ElfThemeSwitcher } from '@xouyi/elfui'
   <ElfThemeSwitcher
     variant="buttons"
     label="Color scheme"
-    :labels="{ elf: 'Violet', nova: 'Gold', elfwood: 'Light' }"
+    :labels="{ elf: 'Violet', nova: 'Gold', elfwood: 'Light', darkelf: 'Mono' }"
   />
 </template>
