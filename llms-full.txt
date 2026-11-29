@@ -1,6 +1,6 @@
 # ElfUI (full reference)
 
-> ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with three themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners) and elfwood (light, green on white).
+> ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with four themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), elfwood (light, green on white) and darkelf (monochrome, shadcn-style: white on pure black, rounded).
 
 Version 0.5.6. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
@@ -11,7 +11,7 @@ Version 0.5.6. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com
 - Style with theme tokens (bg-primary, text-muted-foreground, border-border), never hard-coded colors (no #hex, no bg-violet-500).
 - Use text-destructive-text for error messages and required markers; bg-destructive is a fill and is too dark for text.
 - Use text-success-text and text-warning-text for status text and icons; bg-success and bg-warning are fills.
-- Themes decide light or dark (elf and nova are dark, elfwood is light): never add dark: variants or hard-coded colors.
+- Themes decide light or dark (elf, nova and darkelf are dark, elfwood is light): never add dark: variants or hard-coded colors.
 - To let users switch themes, configure it once (Nuxt module options `themes` and `persist`, or `app.use(createElfTheme({ themes }))` in Vue) and call `useElfTheme()` with no arguments; never write data-theme or cookies by hand.
 - Do not override border radius with arbitrary values; radii derive from the theme (nova is sharp, 0px).
 - Components are auto-imported in Nuxt with the Elf prefix; outside Nuxt import them from "@xouyi/elfui".
@@ -48,7 +48,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   modules: ['@xouyi/elfui/nuxt'],
   css: ['~/assets/css/main.css'],
-  elfui: { theme: 'nova', themes: ['elf'] }, // config key stays elfui; theme: 'elf' | 'nova' | 'elfwood'
+  elfui: { theme: 'nova', themes: ['elf'] }, // config key stays elfui; theme: 'elf' | 'nova' | 'elfwood' | 'darkelf'
   vite: { plugins: [tailwindcss()] },
 })
 ```
@@ -59,7 +59,7 @@ export default defineNuxtConfig({
 @import '@xouyi/elfui/styles.css';
 ```
 
-Components are auto-imported with the Elf prefix. Module options: `theme` ('elf' | 'nova' | 'elfwood', default 'elf'), `themes` (extra theme CSS to bundle), `prefix` (default 'Elf').
+Components are auto-imported with the Elf prefix. Module options: `theme` ('elf' | 'nova' | 'elfwood' | 'darkelf', default 'elf'), `themes` (extra theme CSS to bundle), `prefix` (default 'Elf').
 
 Upgrade: `bun update @xouyi/elfui`. Advanced: an unreleased commit can be installed with `bun add github:xouyi/elfUI#<tag-or-sha>`.
 
@@ -80,7 +80,7 @@ bunx @xouyi/elfui@latest init --yes   # or: bun add @xouyi/elfui tailwindcss @ta
 import { ElfButton } from '@xouyi/elfui'
 ```
 
-Set `<html data-theme="elf">` (`nova` or `elfwood`).
+Set `<html data-theme="elf">` (`nova`, `elfwood` or `darkelf`).
 
 ## CLI and registry (copy components)
 
@@ -96,7 +96,7 @@ The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/
 
 ## Theming
 
-Themes: `elf`, `elfwood`, `nova`. Select with `data-theme` on html or any element.
+Themes: `darkelf`, `elf`, `elfwood`, `nova`. Select with `data-theme` on html or any element.
 
 ```ts
 document.documentElement.dataset.theme = 'nova'
@@ -112,41 +112,41 @@ setTheme('nova')
 
 Tokens (CSS variables `--elf-<name>`, Tailwind utilities `bg-<name>`, `text-<name>-foreground`, `border-border`, `ring-ring`):
 
-| Token | elf | elfwood | nova |
-| :-- | :-- | :-- | :-- |
-| background | `#000000` | `#fbfdfb` | `#050505` |
-| foreground | `#fafafa` | `#0b1a10` | `#fafafa` |
-| card | `#0a0a0a` | `#ffffff` | `#09090b` |
-| card-foreground | `#fafafa` | `#0b1a10` | `#fafafa` |
-| popover | `#0f0f0f` | `#ffffff` | `#09090b` |
-| popover-foreground | `#fafafa` | `#0b1a10` | `#fafafa` |
-| primary | `oklch(0.7 0.16 293)` | `#15803d` | `#ffcc00` |
-| primary-foreground | `oklch(0.15 0.03 295)` | `#ffffff` | `#050505` |
-| primary-hover | `oklch(0.63 0.144 293)` | `#166534` | `#e6b800` |
-| secondary | `#1c1c1c` | `#e6f1e8` | `#18181b` |
-| secondary-foreground | `#fafafa` | `#0f2417` | `#fafafa` |
-| muted | `#171717` | `#eef5ef` | `#18181b` |
-| muted-foreground | `#a3a3a3` | `#4b6252` | `#a1a1aa` |
-| accent | `oklch(0.27 0.06 293)` | `#d9eddd` | `#27272a` |
-| accent-foreground | `#fafafa` | `#0b1a10` | `#fafafa` |
-| destructive | `oklch(0.55 0.21 25)` | `#dc2626` | `#dc2626` |
-| destructive-foreground | `oklch(0.99 0 0)` | `#ffffff` | `#ffffff` |
-| destructive-text | `oklch(0.72 0.17 22)` | `#b91c1c` | `#f87171` |
-| success | `oklch(0.72 0.17 150)` | `#15803d` | `#22c55e` |
-| success-foreground | `oklch(0.15 0.03 150)` | `#ffffff` | `#050505` |
-| success-text | `oklch(0.72 0.17 150)` | `#166534` | `#22c55e` |
-| warning | `oklch(0.82 0.15 85)` | `#f59e0b` | `#f59e0b` |
-| warning-foreground | `oklch(0.2 0.04 85)` | `#1c1200` | `#050505` |
-| warning-text | `oklch(0.82 0.15 85)` | `#92400e` | `#f59e0b` |
-| border | `#262626` | `#c8dbcc` | `#27272a` |
-| input | `oklch(0.47 0.04 293)` | `#6f8a77` | `#5c5c66` |
-| field | `#363636` | `#6f8a77` | `#363636` |
-| field-bg | `rgb(255 255 255 / 0.045)` | `` | `rgb(255 255 255 / 0.045)` |
-| ring | `oklch(0.7 0.16 293)` | `#15803d` | `#ffcc00` |
-| radius | `0.625rem` | `0.5rem` | `0px` |
-| radius-pill | `9999px` | `9999px` | `0px` |
-| glow | `40%` | `22%` | `45%` |
-| overlay | `rgb(0 0 0 / 0.8)` | `rgb(11 26 16 / 0.38)` | `rgb(0 0 0 / 0.8)` |
+| Token | darkelf | elf | elfwood | nova |
+| :-- | :-- | :-- | :-- | :-- |
+| background | `#000000` | `#000000` | `#fbfdfb` | `#050505` |
+| foreground | `#fafafa` | `#fafafa` | `#0b1a10` | `#fafafa` |
+| card | `#0a0a0a` | `#0a0a0a` | `#ffffff` | `#09090b` |
+| card-foreground | `#fafafa` | `#fafafa` | `#0b1a10` | `#fafafa` |
+| popover | `#0a0a0a` | `#0f0f0f` | `#ffffff` | `#09090b` |
+| popover-foreground | `#fafafa` | `#fafafa` | `#0b1a10` | `#fafafa` |
+| primary | `#fafafa` | `oklch(0.7 0.16 293)` | `#15803d` | `#ffcc00` |
+| primary-foreground | `#0a0a0a` | `oklch(0.15 0.03 295)` | `#ffffff` | `#050505` |
+| primary-hover | `#d4d4d4` | `oklch(0.63 0.144 293)` | `#166534` | `#e6b800` |
+| secondary | `#1f1f1f` | `#1c1c1c` | `#e6f1e8` | `#18181b` |
+| secondary-foreground | `#fafafa` | `#fafafa` | `#0f2417` | `#fafafa` |
+| muted | `#171717` | `#171717` | `#eef5ef` | `#18181b` |
+| muted-foreground | `#a1a1a1` | `#a3a3a3` | `#4b6252` | `#a1a1aa` |
+| accent | `#262626` | `oklch(0.27 0.06 293)` | `#d9eddd` | `#27272a` |
+| accent-foreground | `#fafafa` | `#fafafa` | `#0b1a10` | `#fafafa` |
+| destructive | `#dc2626` | `oklch(0.55 0.21 25)` | `#dc2626` | `#dc2626` |
+| destructive-foreground | `#ffffff` | `oklch(0.99 0 0)` | `#ffffff` | `#ffffff` |
+| destructive-text | `#f87171` | `oklch(0.72 0.17 22)` | `#b91c1c` | `#f87171` |
+| success | `#22c55e` | `oklch(0.72 0.17 150)` | `#15803d` | `#22c55e` |
+| success-foreground | `#0a0a0a` | `oklch(0.15 0.03 150)` | `#ffffff` | `#050505` |
+| success-text | `#22c55e` | `oklch(0.72 0.17 150)` | `#166534` | `#22c55e` |
+| warning | `#f59e0b` | `oklch(0.82 0.15 85)` | `#f59e0b` | `#f59e0b` |
+| warning-foreground | `#0a0a0a` | `oklch(0.2 0.04 85)` | `#1c1200` | `#050505` |
+| warning-text | `#f59e0b` | `oklch(0.82 0.15 85)` | `#92400e` | `#f59e0b` |
+| border | `#262626` | `#262626` | `#c8dbcc` | `#27272a` |
+| input | `#5c5c5c` | `oklch(0.47 0.04 293)` | `#6f8a77` | `#5c5c66` |
+| field | `#363636` | `#363636` | `#6f8a77` | `#363636` |
+| field-bg | `rgb(255 255 255 / 0.045)` | `rgb(255 255 255 / 0.045)` | `` | `rgb(255 255 255 / 0.045)` |
+| ring | `#a1a1a1` | `oklch(0.7 0.16 293)` | `#15803d` | `#ffcc00` |
+| radius | `0.625rem` | `0.625rem` | `0.5rem` | `0px` |
+| radius-pill | `9999px` | `9999px` | `9999px` | `0px` |
+| glow | `25%` | `40%` | `22%` | `45%` |
+| overlay | `rgb(0 0 0 / 0.8)` | `rgb(0 0 0 / 0.8)` | `rgb(11 26 16 / 0.38)` | `rgb(0 0 0 / 0.8)` |
 
 Create a theme: add a CSS file declaring every token under `[data-theme='name']`, import it after styles.css, then run `bun run contrast` (WCAG AA).
 

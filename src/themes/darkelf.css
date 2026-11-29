@@ -1,0 +1,37 @@
+/* Darkelf theme: shadcn-style monochrome. Pure black surfaces, white primary, neutral greys, 0.625rem radius. */
+[data-theme='darkelf'] {
+  --elf-background: #000000;
+  --elf-foreground: #fafafa;
+  --elf-card: #0a0a0a;
+  --elf-card-foreground: #fafafa;
+  --elf-popover: #0a0a0a;
+  --elf-popover-foreground: #fafafa;
+  --elf-primary: #fafafa;
+  --elf-primary-foreground: #0a0a0a;
+  --elf-primary-hover: #d4d4d4;
+  --elf-secondary: #1f1f1f;
+  --elf-secondary-foreground: #fafafa;
+  --elf-muted: #171717;
+  --elf-muted-foreground: #a1a1a1;
+  --elf-accent: #262626;
+  --elf-accent-foreground: #fafafa;
+  --elf-destructive: #dc2626;
+  --elf-destructive-foreground: #ffffff;
+  --elf-destructive-text: #f87171;
+  --elf-success: #22c55e;
+  --elf-success-foreground: #0a0a0a;
+  --elf-success-text: #22c55e;
+  --elf-warning: #f59e0b;
+  --elf-warning-foreground: #0a0a0a;
+  --elf-warning-text: #f59e0b;
+  --elf-border: #262626;
+  --elf-input: #5c5c5c;
+  --elf-outline: #363636;
+  --elf-field: #363636;
+  --elf-field-bg: rgb(255 255 255 / 0.045);
+  --elf-ring: #a1a1a1;
+  --elf-radius: 0.625rem;
+  --elf-radius-pill: 9999px;
+  --elf-glow: 25%;
+  --elf-overlay: rgb(0 0 0 / 0.8);
+}

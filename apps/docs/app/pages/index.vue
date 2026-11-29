@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown, Copy, Pencil, Trash2 } from '@lucide/vue'
 const site = useSite()
 useSeoMeta({
   title: 'ElfUI - accessible Vue and Nuxt components on Reka UI and Tailwind v4',
-  description: 'Accessible, themeable Vue 3 and Nuxt 4 components on Reka UI and Tailwind CSS v4. Install the package or copy the source, with three themes, a shadcn-vue registry and llms.txt.',
+  description: 'Accessible, themeable Vue 3 and Nuxt 4 components on Reka UI and Tailwind CSS v4. Install the package or copy the source, with four themes, a shadcn-vue registry and llms.txt.',
 })
 useHead({ titleTemplate: '%s' })
 
@@ -25,6 +25,7 @@ const themeNotes: Record<string, string> = {
   elf: 'Violet on pure black, rounded.',
   nova: 'Gold on obsidian, square corners.',
   elfwood: 'Light: green on white.',
+  darkelf: 'Monochrome: white on pure black.',
 }
 </script>
 
@@ -38,7 +39,7 @@ const themeNotes: Record<string, string> = {
         Accessible components for <ElfGradientText variant="brand">Vue and Nuxt</ElfGradientText>
       </h1>
       <p class="max-w-2xl text-lg text-muted-foreground">
-        ElfUI is a set of accessible components built on Reka UI and styled with Tailwind CSS v4. Pick one of three themes, then install the package or copy the source into your project.
+        ElfUI is a set of accessible components built on Reka UI and styled with Tailwind CSS v4. Pick one of four themes, then install the package or copy the source into your project.
       </p>
       <div class="flex flex-wrap items-center gap-3">
         <ElfButton as-child size="lg" glow>
@@ -57,7 +58,7 @@ const themeNotes: Record<string, string> = {
       <div class="mx-auto flex w-full max-w-[90rem] flex-col gap-4 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 id="themes-heading" class="text-lg font-semibold">
-            Three themes, one switch
+            Four themes, one switch
           </h2>
           <p class="text-sm text-muted-foreground">
             Choose a theme and watch every component below change: {{ themeNotes[theme] }}

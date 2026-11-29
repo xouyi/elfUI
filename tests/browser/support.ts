@@ -4,8 +4,8 @@ import { expect } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { createApp } from 'vue'
 
-export type ThemeName = 'elf' | 'nova' | 'elfwood'
-export const themes: ThemeName[] = ['elf', 'nova', 'elfwood']
+export type ThemeName = 'elf' | 'nova' | 'elfwood' | 'darkelf'
+export const themes: ThemeName[] = ['elf', 'nova', 'elfwood', 'darkelf']
 
 export interface Example { id: string, dir: string, file: string, load: () => Promise<Component> }
 

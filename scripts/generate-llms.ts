@@ -103,7 +103,7 @@ const installNuxt = [
   'export default defineNuxtConfig({',
   '  modules: [\'@xouyi/elfui/nuxt\'],',
   '  css: [\'~/assets/css/main.css\'],',
-  '  elfui: { theme: \'nova\', themes: [\'elf\'] }, // config key stays elfui; theme: \'elf\' | \'nova\' | \'elfwood\'',
+  '  elfui: { theme: \'nova\', themes: [\'elf\'] }, // config key stays elfui; theme: \'elf\' | \'nova\' | \'elfwood\' | \'darkelf\'',
   '  vite: { plugins: [tailwindcss()] },',
   '})',
   '```',
@@ -131,10 +131,10 @@ const installPlain = [
   'import { ElfButton } from \'@xouyi/elfui\'',
   '```',
   '',
-  'Set `<html data-theme="elf">` (`nova` or `elfwood`).',
+  'Set `<html data-theme="elf">` (`nova`, `elfwood` or `darkelf`).',
 ]
 
-const intro = 'ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with three themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners) and elfwood (light, green on white).'
+const intro = 'ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with four themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), elfwood (light, green on white) and darkelf (monochrome, shadcn-style: white on pure black, rounded).'
 
 const links = [
   `- [Documentation site](${SITE}/): guides and a page per component with live previews, API tables and accessibility notes`,
@@ -200,7 +200,7 @@ const full = [
   '',
   ...installNuxt,
   '',
-  'Components are auto-imported with the Elf prefix. Module options: `theme` (\'elf\' | \'nova\' | \'elfwood\', default \'elf\'), `themes` (extra theme CSS to bundle), `prefix` (default \'Elf\').',
+  'Components are auto-imported with the Elf prefix. Module options: `theme` (\'elf\' | \'nova\' | \'elfwood\' | \'darkelf\', default \'elf\'), `themes` (extra theme CSS to bundle), `prefix` (default \'Elf\').',
   '',
   'Upgrade: `bun update @xouyi/elfui`. Advanced: an unreleased commit can be installed with `bun add github:xouyi/elfUI#<tag-or-sha>`.',
   '',
