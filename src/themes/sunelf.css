@@ -1,0 +1,36 @@
+/* Sunelf theme (light): warm cream surfaces with sun-orange and golden-yellow accents, 0.5rem radius. */
+[data-theme='sunelf'] {
+  color-scheme: light;
+  --elf-background: #fffcf5;
+  --elf-foreground: #261405;
+  --elf-card: #ffffff;
+  --elf-card-foreground: #261405;
+  --elf-popover: #ffffff;
+  --elf-popover-foreground: #261405;
+  --elf-primary: #c2410c;
+  --elf-primary-foreground: #ffffff;
+  --elf-primary-hover: #9a3412;
+  --elf-secondary: #fef3c7;
+  --elf-secondary-foreground: #3b1d06;
+  --elf-muted: #fdf6e3;
+  --elf-muted-foreground: #6b4f2e;
+  --elf-accent: #fde68a;
+  --elf-accent-foreground: #261405;
+  --elf-destructive: #dc2626;
+  --elf-destructive-foreground: #ffffff;
+  --elf-destructive-text: #b91c1c;
+  --elf-success: #15803d;
+  --elf-success-foreground: #ffffff;
+  --elf-success-text: #166534;
+  --elf-warning: #f59e0b;
+  --elf-warning-foreground: #1c1200;
+  --elf-warning-text: #92400e;
+  --elf-border: #f1dcb0;
+  --elf-input: #a07a45;
+  --elf-field: #e2c38c;
+  --elf-ring: #ea580c;
+  --elf-radius: 0.5rem;
+  --elf-radius-pill: 9999px;
+  --elf-glow: 25%;
+  --elf-overlay: rgb(38 20 5 / 0.38);
+}

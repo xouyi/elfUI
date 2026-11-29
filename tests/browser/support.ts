@@ -3,9 +3,18 @@ import axe from 'axe-core'
 import { expect } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { createApp } from 'vue'
+import { elfThemes } from '../../src/lib/themes'
+import type { ElfTheme } from '../../src/lib/themes'
 
-export type ThemeName = 'elf' | 'nova' | 'elfwood' | 'darkelf'
-export const themes: ThemeName[] = ['elf', 'nova', 'elfwood', 'darkelf']
+export type ThemeName = ElfTheme
+/** Every shipped theme: each example is checked with axe in all of them (tests/browser/examples/). */
+export const themes: ThemeName[] = [...elfThemes]
+/**
+ * The themes the interaction tests run in. Behaviour does not depend on colours, so three themes cover what can differ:
+ * `elf` (rounded, dark), `nova` (square corners) and `elfwood` (light). Colour contrast for every theme is checked by axe
+ * in the example tests and by `bun run contrast`.
+ */
+export const behaviorThemes: ThemeName[] = ['elf', 'nova', 'elfwood']
 
 export interface Example { id: string, dir: string, file: string, load: () => Promise<Component> }
 

@@ -1,0 +1,37 @@
+/* Vampire elf theme (vampirelf): pitch-black surfaces with blood-red accents, sharper 0.375rem radius. */
+[data-theme='vampirelf'] {
+  --elf-background: #060102;
+  --elf-foreground: #f5eded;
+  --elf-card: #080203;
+  --elf-card-foreground: #f5eded;
+  --elf-popover: #0a0304;
+  --elf-popover-foreground: #f5eded;
+  --elf-primary: #e22c2c;
+  --elf-primary-foreground: #ffffff;
+  --elf-primary-hover: #b91c1c;
+  --elf-secondary: #1c090b;
+  --elf-secondary-foreground: #f5eded;
+  --elf-muted: #170709;
+  --elf-muted-foreground: #b09597;
+  --elf-accent: #3a0d12;
+  --elf-accent-foreground: #f5eded;
+  --elf-destructive: #e11d48;
+  --elf-destructive-foreground: #ffffff;
+  --elf-destructive-text: #fb7185;
+  --elf-success: #22c55e;
+  --elf-success-foreground: #050505;
+  --elf-success-text: #22c55e;
+  --elf-warning: #f59e0b;
+  --elf-warning-foreground: #050505;
+  --elf-warning-text: #f59e0b;
+  --elf-border: #2d1013;
+  --elf-input: #94464d;
+  --elf-outline: #3a1a1d;
+  --elf-field: #3a1a1d;
+  --elf-field-bg: rgb(255 80 80 / 0.04);
+  --elf-ring: #ef4444;
+  --elf-radius: 0.375rem;
+  --elf-radius-pill: 9999px;
+  --elf-glow: 50%;
+  --elf-overlay: rgb(6 1 2 / 0.82);
+}

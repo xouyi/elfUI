@@ -1866,7 +1866,7 @@
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",
-      "description": "Tailwind v4 token mappings and the elf, nova, elfwood and darkelf theme files. Import elf.css after tailwindcss.",
+      "description": "Tailwind v4 token mappings and the theme files (elf, nova, elfwood, darkelf, seaelf, moonelf, sunelf, snowelf, vampirelf, highelf). Import elf.css after tailwindcss.",
       "files": [
         {
           "path": "registry/_generated/css/elf.css",
@@ -1892,6 +1892,36 @@
           "path": "registry/_generated/css/themes/darkelf.css",
           "type": "registry:file",
           "target": "assets/css/elf/themes/darkelf.css"
+        },
+        {
+          "path": "registry/_generated/css/themes/seaelf.css",
+          "type": "registry:file",
+          "target": "assets/css/elf/themes/seaelf.css"
+        },
+        {
+          "path": "registry/_generated/css/themes/moonelf.css",
+          "type": "registry:file",
+          "target": "assets/css/elf/themes/moonelf.css"
+        },
+        {
+          "path": "registry/_generated/css/themes/sunelf.css",
+          "type": "registry:file",
+          "target": "assets/css/elf/themes/sunelf.css"
+        },
+        {
+          "path": "registry/_generated/css/themes/snowelf.css",
+          "type": "registry:file",
+          "target": "assets/css/elf/themes/snowelf.css"
+        },
+        {
+          "path": "registry/_generated/css/themes/vampirelf.css",
+          "type": "registry:file",
+          "target": "assets/css/elf/themes/vampirelf.css"
+        },
+        {
+          "path": "registry/_generated/css/themes/highelf.css",
+          "type": "registry:file",
+          "target": "assets/css/elf/themes/highelf.css"
         }
       ]
     }

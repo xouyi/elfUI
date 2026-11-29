@@ -2,7 +2,7 @@
   "$schema": "https://shadcn-vue.com/schema/registry-item.json",
   "name": "elf-theme",
   "title": "Elf theme",
-  "description": "Tailwind v4 token mappings and the elf, nova, elfwood and darkelf theme files. Import elf.css after tailwindcss.",
+  "description": "Tailwind v4 token mappings and the theme files (elf, nova, elfwood, darkelf, seaelf, moonelf, sunelf, snowelf, vampirelf, highelf). Import elf.css after tailwindcss.",
   "files": [
     {
       "path": "registry/_generated/css/elf.css",
@@ -33,6 +33,42 @@
       "content": "/* Darkelf theme: shadcn-style monochrome. Pure black surfaces, white primary, neutral greys, 0.625rem radius. */\n[data-theme='darkelf'] {\n  --elf-background: #000000;\n  --elf-foreground: #fafafa;\n  --elf-card: #0a0a0a;\n  --elf-card-foreground: #fafafa;\n  --elf-popover: #0a0a0a;\n  --elf-popover-foreground: #fafafa;\n  --elf-primary: #fafafa;\n  --elf-primary-foreground: #0a0a0a;\n  --elf-primary-hover: #d4d4d4;\n  --elf-secondary: #1f1f1f;\n  --elf-secondary-foreground: #fafafa;\n  --elf-muted: #171717;\n  --elf-muted-foreground: #a1a1a1;\n  --elf-accent: #262626;\n  --elf-accent-foreground: #fafafa;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #f87171;\n  --elf-success: #22c55e;\n  --elf-success-foreground: #0a0a0a;\n  --elf-success-text: #22c55e;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #0a0a0a;\n  --elf-warning-text: #f59e0b;\n  --elf-border: #262626;\n  --elf-input: #5c5c5c;\n  --elf-outline: #363636;\n  --elf-field: #363636;\n  --elf-field-bg: rgb(255 255 255 / 0.045);\n  --elf-ring: #a1a1a1;\n  --elf-radius: 0.625rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 25%;\n  --elf-overlay: rgb(0 0 0 / 0.8);\n}\n",
       "type": "registry:file",
       "target": "assets/css/elf/themes/darkelf.css"
+    },
+    {
+      "path": "registry/_generated/css/themes/seaelf.css",
+      "content": "/* Seaelf theme (light): white surfaces with deep sea-blue accents, 0.75rem radius. */\n[data-theme='seaelf'] {\n  color-scheme: light;\n  --elf-background: #f8fbff;\n  --elf-foreground: #0a1a2f;\n  --elf-card: #ffffff;\n  --elf-card-foreground: #0a1a2f;\n  --elf-popover: #ffffff;\n  --elf-popover-foreground: #0a1a2f;\n  --elf-primary: #1d4ed8;\n  --elf-primary-foreground: #ffffff;\n  --elf-primary-hover: #1e40af;\n  --elf-secondary: #e6effc;\n  --elf-secondary-foreground: #0c1f3d;\n  --elf-muted: #eef4fc;\n  --elf-muted-foreground: #4a5d78;\n  --elf-accent: #dbe8fb;\n  --elf-accent-foreground: #0a1a2f;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #b91c1c;\n  --elf-success: #15803d;\n  --elf-success-foreground: #ffffff;\n  --elf-success-text: #166534;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #1c1200;\n  --elf-warning-text: #92400e;\n  --elf-border: #cddcf0;\n  --elf-input: #6b84a6;\n  --elf-field: #a9bdd8;\n  --elf-ring: #1d4ed8;\n  --elf-radius: 0.75rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 22%;\n  --elf-overlay: rgb(10 26 47 / 0.38);\n}\n",
+      "type": "registry:file",
+      "target": "assets/css/elf/themes/seaelf.css"
+    },
+    {
+      "path": "registry/_generated/css/themes/moonelf.css",
+      "content": "/* Moonelf theme: near-black night surfaces with deep moonlit-blue accents, 0.625rem radius. */\n[data-theme='moonelf'] {\n  --elf-background: #03060d;\n  --elf-foreground: #e8eefb;\n  --elf-card: #070c18;\n  --elf-card-foreground: #e8eefb;\n  --elf-popover: #0a1020;\n  --elf-popover-foreground: #e8eefb;\n  --elf-primary: #60a5fa;\n  --elf-primary-foreground: #020617;\n  --elf-primary-hover: #3b82f6;\n  --elf-secondary: #0f1a33;\n  --elf-secondary-foreground: #e8eefb;\n  --elf-muted: #0c1428;\n  --elf-muted-foreground: #94a3c0;\n  --elf-accent: #13213f;\n  --elf-accent-foreground: #e8eefb;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #f87171;\n  --elf-success: #22c55e;\n  --elf-success-foreground: #050505;\n  --elf-success-text: #22c55e;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #050505;\n  --elf-warning-text: #f59e0b;\n  --elf-border: #1a2540;\n  --elf-input: #4a5f8a;\n  --elf-outline: #263352;\n  --elf-field: #263352;\n  --elf-field-bg: rgb(120 160 255 / 0.05);\n  --elf-ring: #60a5fa;\n  --elf-radius: 0.625rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 40%;\n  --elf-overlay: rgb(0 0 0 / 0.8);\n}\n",
+      "type": "registry:file",
+      "target": "assets/css/elf/themes/moonelf.css"
+    },
+    {
+      "path": "registry/_generated/css/themes/sunelf.css",
+      "content": "/* Sunelf theme (light): warm cream surfaces with sun-orange and golden-yellow accents, 0.5rem radius. */\n[data-theme='sunelf'] {\n  color-scheme: light;\n  --elf-background: #fffcf5;\n  --elf-foreground: #261405;\n  --elf-card: #ffffff;\n  --elf-card-foreground: #261405;\n  --elf-popover: #ffffff;\n  --elf-popover-foreground: #261405;\n  --elf-primary: #c2410c;\n  --elf-primary-foreground: #ffffff;\n  --elf-primary-hover: #9a3412;\n  --elf-secondary: #fef3c7;\n  --elf-secondary-foreground: #3b1d06;\n  --elf-muted: #fdf6e3;\n  --elf-muted-foreground: #6b4f2e;\n  --elf-accent: #fde68a;\n  --elf-accent-foreground: #261405;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #b91c1c;\n  --elf-success: #15803d;\n  --elf-success-foreground: #ffffff;\n  --elf-success-text: #166534;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #1c1200;\n  --elf-warning-text: #92400e;\n  --elf-border: #f1dcb0;\n  --elf-input: #a07a45;\n  --elf-field: #e2c38c;\n  --elf-ring: #ea580c;\n  --elf-radius: 0.5rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 25%;\n  --elf-overlay: rgb(38 20 5 / 0.38);\n}\n",
+      "type": "registry:file",
+      "target": "assets/css/elf/themes/sunelf.css"
+    },
+    {
+      "path": "registry/_generated/css/themes/snowelf.css",
+      "content": "/* Snowelf theme (light): snow-white surfaces with icy sky-blue accents, soft 1rem radius. */\n[data-theme='snowelf'] {\n  color-scheme: light;\n  --elf-background: #fbfdff;\n  --elf-foreground: #0b1b26;\n  --elf-card: #ffffff;\n  --elf-card-foreground: #0b1b26;\n  --elf-popover: #ffffff;\n  --elf-popover-foreground: #0b1b26;\n  --elf-primary: #0369a1;\n  --elf-primary-foreground: #ffffff;\n  --elf-primary-hover: #075985;\n  --elf-secondary: #e3f2fb;\n  --elf-secondary-foreground: #0b2433;\n  --elf-muted: #eef7fc;\n  --elf-muted-foreground: #47606f;\n  --elf-accent: #d6eefa;\n  --elf-accent-foreground: #0b1b26;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #b91c1c;\n  --elf-success: #15803d;\n  --elf-success-foreground: #ffffff;\n  --elf-success-text: #166534;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #1c1200;\n  --elf-warning-text: #92400e;\n  --elf-border: #d3e6f1;\n  --elf-input: #6d8a9b;\n  --elf-field: #aecbdc;\n  --elf-ring: #0284c7;\n  --elf-radius: 1rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 22%;\n  --elf-overlay: rgb(11 27 38 / 0.32);\n}\n",
+      "type": "registry:file",
+      "target": "assets/css/elf/themes/snowelf.css"
+    },
+    {
+      "path": "registry/_generated/css/themes/vampirelf.css",
+      "content": "/* Vampire elf theme (vampirelf): pitch-black surfaces with blood-red accents, sharper 0.375rem radius. */\n[data-theme='vampirelf'] {\n  --elf-background: #060102;\n  --elf-foreground: #f5eded;\n  --elf-card: #080203;\n  --elf-card-foreground: #f5eded;\n  --elf-popover: #0a0304;\n  --elf-popover-foreground: #f5eded;\n  --elf-primary: #e22c2c;\n  --elf-primary-foreground: #ffffff;\n  --elf-primary-hover: #b91c1c;\n  --elf-secondary: #1c090b;\n  --elf-secondary-foreground: #f5eded;\n  --elf-muted: #170709;\n  --elf-muted-foreground: #b09597;\n  --elf-accent: #3a0d12;\n  --elf-accent-foreground: #f5eded;\n  --elf-destructive: #e11d48;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #fb7185;\n  --elf-success: #22c55e;\n  --elf-success-foreground: #050505;\n  --elf-success-text: #22c55e;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #050505;\n  --elf-warning-text: #f59e0b;\n  --elf-border: #2d1013;\n  --elf-input: #94464d;\n  --elf-outline: #3a1a1d;\n  --elf-field: #3a1a1d;\n  --elf-field-bg: rgb(255 80 80 / 0.04);\n  --elf-ring: #ef4444;\n  --elf-radius: 0.375rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 50%;\n  --elf-overlay: rgb(6 1 2 / 0.82);\n}\n",
+      "type": "registry:file",
+      "target": "assets/css/elf/themes/vampirelf.css"
+    },
+    {
+      "path": "registry/_generated/css/themes/highelf.css",
+      "content": "/* Highelf theme: a playful mix on a deep indigo night. Teal primary, purple surfaces, magenta accents, pink focus ring,\n   lime and gold status colours, extra-round 1rem corners and a strong glow. */\n[data-theme='highelf'] {\n  --elf-background: #0d0820;\n  --elf-foreground: #f5f3ff;\n  --elf-card: #150d2e;\n  --elf-card-foreground: #f5f3ff;\n  --elf-popover: #1a1036;\n  --elf-popover-foreground: #f5f3ff;\n  --elf-primary: #2dd4bf;\n  --elf-primary-foreground: #0d0820;\n  --elf-primary-hover: #14b8a6;\n  --elf-secondary: #2a1650;\n  --elf-secondary-foreground: #fdf4ff;\n  --elf-muted: #1c1240;\n  --elf-muted-foreground: #c4b5fd;\n  --elf-accent: #4a1d5c;\n  --elf-accent-foreground: #fdf4ff;\n  --elf-destructive: #f43f5e;\n  --elf-destructive-foreground: #0d0820;\n  --elf-destructive-text: #fb7185;\n  --elf-success: #a3e635;\n  --elf-success-foreground: #0d0820;\n  --elf-success-text: #a3e635;\n  --elf-warning: #fbbf24;\n  --elf-warning-foreground: #0d0820;\n  --elf-warning-text: #fbbf24;\n  --elf-border: #3b2566;\n  --elf-input: #8b6fd6;\n  --elf-outline: #4c2f80;\n  --elf-field: #4c2f80;\n  --elf-field-bg: rgb(196 181 253 / 0.06);\n  --elf-ring: #f472b6;\n  --elf-radius: 1rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 60%;\n  --elf-overlay: rgb(13 8 32 / 0.8);\n}\n",
+      "type": "registry:file",
+      "target": "assets/css/elf/themes/highelf.css"
     }
   ],
   "type": "registry:file"

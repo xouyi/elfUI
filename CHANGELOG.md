@@ -3,6 +3,14 @@
 ## 0.5.7
 
 - Theme: new `darkelf` theme, a monochrome shadcn-style dark theme. Pure black background, neutral grey surfaces and borders, a white primary with near-black text, `0.625rem` radius. Select it with `data-theme="darkelf"` or `elfui: { theme: 'darkelf' }`; it is part of `elfThemes`, `useElfTheme()`, `ElfThemeSwitcher`, the `elf-theme` registry item and `elfui init --theme darkelf`.
+- Theme: six more themes, for ten in total.
+  - `seaelf` (light): white surfaces with deep sea blue.
+  - `moonelf`: near-black night surfaces with moonlit blue.
+  - `sunelf` (light): warm cream with sun orange and golden yellow.
+  - `snowelf` (light): snow white with icy sky blue and extra-round corners.
+  - `vampirelf`: pitch black with blood red. `ElfThemeSwitcher` shows it as "Vampire elf".
+  - `highelf`: a playful mix on deep indigo (teal primary, purple surfaces, magenta accents, pink focus ring, lime and gold status colours).
+- The `elf-theme` registry item now lists every theme file. Every example is still checked with axe in every theme (one test file per theme, six CI shards); the interaction tests run in `elf`, `nova` and `elfwood`.
 
 ## 0.5.6
 

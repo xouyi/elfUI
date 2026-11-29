@@ -2,7 +2,7 @@
 import type { Component } from 'vue'
 
 // Isolated render of one example for the visual regression tests (tests/visual). Not linked from the site, not in the
-// sitemap or the search index, and marked noindex. `?theme=elf|nova|elfwood|darkelf` selects the theme. The page sets
+// sitemap or the search index, and marked noindex. `?theme=<name>` selects any shipped theme. The page sets
 // `data-ready="true"` on <html> once the example is mounted, fonts are loaded and the theme is applied.
 definePageMeta({ layout: false })
 
@@ -24,7 +24,7 @@ useHead({
   title: `${dir}/${example}`,
   meta: [{ name: 'robots', content: 'noindex, nofollow' }],
   // Applies ?theme= before first paint, after the site's own boot script (which restores the stored preference).
-  script: [{ innerHTML: 'try{var t=new URLSearchParams(location.search).get("theme");if(t==="elf"||t==="nova"||t==="elfwood"||t==="darkelf")document.documentElement.dataset.theme=t}catch(e){}', tagPosition: 'head' }],
+  script: [{ innerHTML: 'try{var t=new URLSearchParams(location.search).get("theme");if(["elf","nova","elfwood","darkelf","seaelf","moonelf","sunelf","snowelf","vampirelf","highelf"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}', tagPosition: 'head' }],
 })
 
 const ready = ref(false)
@@ -33,7 +33,7 @@ onMounted(async () => {
   // The reactive theme state owns <html data-theme> (Unhead re-applies it after hydration), so the query parameter has to
   // go through it; the inline script above only avoids a flash of the wrong theme before that.
   const wanted = new URLSearchParams(location.search).get('theme')
-  if (wanted === 'elf' || wanted === 'nova' || wanted === 'elfwood' || wanted === 'darkelf') setTheme(wanted)
+  if (isElfTheme(wanted)) setTheme(wanted)
   await nextTick()
   await document.fonts.ready
   // Two frames: lets Reka UI finish its mount-time layout work and the async example paint.

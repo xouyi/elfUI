@@ -1,0 +1,36 @@
+/* Snowelf theme (light): snow-white surfaces with icy sky-blue accents, soft 1rem radius. */
+[data-theme='snowelf'] {
+  color-scheme: light;
+  --elf-background: #fbfdff;
+  --elf-foreground: #0b1b26;
+  --elf-card: #ffffff;
+  --elf-card-foreground: #0b1b26;
+  --elf-popover: #ffffff;
+  --elf-popover-foreground: #0b1b26;
+  --elf-primary: #0369a1;
+  --elf-primary-foreground: #ffffff;
+  --elf-primary-hover: #075985;
+  --elf-secondary: #e3f2fb;
+  --elf-secondary-foreground: #0b2433;
+  --elf-muted: #eef7fc;
+  --elf-muted-foreground: #47606f;
+  --elf-accent: #d6eefa;
+  --elf-accent-foreground: #0b1b26;
+  --elf-destructive: #dc2626;
+  --elf-destructive-foreground: #ffffff;
+  --elf-destructive-text: #b91c1c;
+  --elf-success: #15803d;
+  --elf-success-foreground: #ffffff;
+  --elf-success-text: #166534;
+  --elf-warning: #f59e0b;
+  --elf-warning-foreground: #1c1200;
+  --elf-warning-text: #92400e;
+  --elf-border: #d3e6f1;
+  --elf-input: #6d8a9b;
+  --elf-field: #aecbdc;
+  --elf-ring: #0284c7;
+  --elf-radius: 1rem;
+  --elf-radius-pill: 9999px;
+  --elf-glow: 22%;
+  --elf-overlay: rgb(11 27 38 / 0.32);
+}
