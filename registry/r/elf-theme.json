@@ -2,7 +2,7 @@
   "$schema": "https://shadcn-vue.com/schema/registry-item.json",
   "name": "elf-theme",
   "title": "Elf theme",
-  "description": "Tailwind v4 token mappings and the elf, nova and elfwood theme files. Import elf.css after tailwindcss.",
+  "description": "Tailwind v4 token mappings and the elf, nova, elfwood and darkelf theme files. Import elf.css after tailwindcss.",
   "files": [
     {
       "path": "registry/_generated/css/elf.css",
@@ -27,6 +27,12 @@
       "content": "/* Elfwood theme (light): white surfaces, deep forest-green primary, 0.5rem radius. The only light theme. */\n[data-theme='elfwood'] {\n  color-scheme: light;\n  --elf-background: #fbfdfb;\n  --elf-foreground: #0b1a10;\n  --elf-card: #ffffff;\n  --elf-card-foreground: #0b1a10;\n  --elf-popover: #ffffff;\n  --elf-popover-foreground: #0b1a10;\n  --elf-primary: #15803d;\n  --elf-primary-foreground: #ffffff;\n  --elf-primary-hover: #166534;\n  --elf-secondary: #e6f1e8;\n  --elf-secondary-foreground: #0f2417;\n  --elf-muted: #eef5ef;\n  --elf-muted-foreground: #4b6252;\n  --elf-accent: #d9eddd;\n  --elf-accent-foreground: #0b1a10;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #b91c1c;\n  --elf-success: #15803d;\n  --elf-success-foreground: #ffffff;\n  --elf-success-text: #166534;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #1c1200;\n  --elf-warning-text: #92400e;\n  --elf-border: #c8dbcc;\n  --elf-input: #6f8a77;\n  --elf-field: #6f8a77;\n  --elf-ring: #15803d;\n  --elf-radius: 0.5rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 22%;\n  --elf-overlay: rgb(11 26 16 / 0.38);\n}\n",
       "type": "registry:file",
       "target": "assets/css/elf/themes/elfwood.css"
+    },
+    {
+      "path": "registry/_generated/css/themes/darkelf.css",
+      "content": "/* Darkelf theme: shadcn-style monochrome. Pure black surfaces, white primary, neutral greys, 0.625rem radius. */\n[data-theme='darkelf'] {\n  --elf-background: #000000;\n  --elf-foreground: #fafafa;\n  --elf-card: #0a0a0a;\n  --elf-card-foreground: #fafafa;\n  --elf-popover: #0a0a0a;\n  --elf-popover-foreground: #fafafa;\n  --elf-primary: #fafafa;\n  --elf-primary-foreground: #0a0a0a;\n  --elf-primary-hover: #d4d4d4;\n  --elf-secondary: #1f1f1f;\n  --elf-secondary-foreground: #fafafa;\n  --elf-muted: #171717;\n  --elf-muted-foreground: #a1a1a1;\n  --elf-accent: #262626;\n  --elf-accent-foreground: #fafafa;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #f87171;\n  --elf-success: #22c55e;\n  --elf-success-foreground: #0a0a0a;\n  --elf-success-text: #22c55e;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #0a0a0a;\n  --elf-warning-text: #f59e0b;\n  --elf-border: #262626;\n  --elf-input: #5c5c5c;\n  --elf-outline: #363636;\n  --elf-field: #363636;\n  --elf-field-bg: rgb(255 255 255 / 0.045);\n  --elf-ring: #a1a1a1;\n  --elf-radius: 0.625rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 25%;\n  --elf-overlay: rgb(0 0 0 / 0.8);\n}\n",
+      "type": "registry:file",
+      "target": "assets/css/elf/themes/darkelf.css"
     }
   ],
   "type": "registry:file"

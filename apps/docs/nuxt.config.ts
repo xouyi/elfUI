@@ -23,7 +23,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   // The docs dogfood ElfUI: every theme are bundled so the switcher and the per-example previews can use either.
   // The site is prerendered, so the choice is kept in localStorage and applied by the module's inline script before first paint.
-  elfui: { theme: 'elf', themes: ['elf', 'nova', 'elfwood'], persist: 'localStorage' },
+  elfui: { theme: 'elf', themes: ['elf', 'nova', 'elfwood', 'darkelf'], persist: 'localStorage' },
   vite: {
     plugins: [tailwindcss()],
     resolve: {

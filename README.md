@@ -10,7 +10,7 @@ ElfUI is a themeable design system for Vue 3 and Nuxt 4. Components are built on
 CSS-variable theming) and styled with Tailwind CSS v4.
 
 - Components: Button, Input, Textarea, Label, Field, Checkbox, Radio Group, Switch, Select, Badge, Alert, Progress, Avatar, Card, Skeleton, Spinner, Separator, Kbd, Visually Hidden, Tabs, Dialog, Alert Dialog, Sheet, Tooltip, Popover, Hover Card, Dropdown Menu, Context Menu, Scroll Area, Toaster (`useToast`), Collapsible, Accordion, Breadcrumb, Pagination, Toggle, Toggle Group, Aspect Ratio, Table, Empty, Stat Card, Sidebar, Navigation Menu, Menubar, Stepper, Data Table, Theme Switcher and Gradient Text (all prefixed `Elf` in Vue, for example `<ElfButton>`)
-- Themes: `elf` (pure black with violet accents, rounded, default), `nova` (gold on obsidian, sharp corners) and `elfwood` (light: green on white)
+- Themes: `elf` (pure black with violet accents, rounded, default), `nova` (gold on obsidian, sharp corners) `elfwood` (light: green on white) and `darkelf` (monochrome: white on pure black, shadcn-style)
 - Distribution: the npm package [`@xouyi/elfui`](https://www.npmjs.com/package/@xouyi/elfui) (with its own CLI), plus a registry for copying components into your project
 - Docs: a Nuxt Content site built with ElfUI itself, published at https://xouyi.github.io/elfUI/ (`bun run docs:dev` locally)
 - AI assistants: `llms.txt` and `llms-full.txt`, generated from the sources (`bun run llms`)
@@ -44,7 +44,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
   modules: ['@xouyi/elfui/nuxt'],
   css: ['~/assets/css/main.css'],
-  elfui: { theme: 'nova' }, // the config key stays `elfui`; 'elf' | 'nova' | 'elfwood'; optional: themes: ['elf'] to bundle extra themes
+  elfui: { theme: 'nova' }, // the config key stays `elfui`; 'elf' | 'nova' | 'elfwood' | 'darkelf'; optional: themes: ['elf'] to bundle extra themes
   vite: { plugins: [tailwindcss()] },
 })
 ```
@@ -80,7 +80,7 @@ import { ElfButton } from '@xouyi/elfui'
 @import '@xouyi/elfui/themes/elf.css';
 ```
 
-Set `<html data-theme="elf">` (`nova` or `elfwood`).
+Set `<html data-theme="elf">` (`nova`, `elfwood` or `darkelf`).
 
 ### Install from GitHub (advanced)
 

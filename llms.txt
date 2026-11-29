@@ -1,6 +1,6 @@
 # ElfUI
 
-> ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with three themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners) and elfwood (light, green on white).
+> ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with four themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), elfwood (light, green on white) and darkelf (monochrome, shadcn-style: white on pure black, rounded).
 
 ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 0.5.6). Install with `bun add @xouyi/elfui` or `bunx @xouyi/elfui@latest init`. All Vue components use the `Elf` prefix. Use Bun for every command.
 
@@ -75,7 +75,7 @@ ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 0.
 - Style with theme tokens (bg-primary, text-muted-foreground, border-border), never hard-coded colors (no #hex, no bg-violet-500).
 - Use text-destructive-text for error messages and required markers; bg-destructive is a fill and is too dark for text.
 - Use text-success-text and text-warning-text for status text and icons; bg-success and bg-warning are fills.
-- Themes decide light or dark (elf and nova are dark, elfwood is light): never add dark: variants or hard-coded colors.
+- Themes decide light or dark (elf, nova and darkelf are dark, elfwood is light): never add dark: variants or hard-coded colors.
 - To let users switch themes, configure it once (Nuxt module options `themes` and `persist`, or `app.use(createElfTheme({ themes }))` in Vue) and call `useElfTheme()` with no arguments; never write data-theme or cookies by hand.
 - Do not override border radius with arbitrary values; radii derive from the theme (nova is sharp, 0px).
 - Components are auto-imported in Nuxt with the Elf prefix; outside Nuxt import them from "@xouyi/elfui".

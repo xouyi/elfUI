@@ -1,8 +1,9 @@
-export type SiteTheme = 'elf' | 'nova' | 'elfwood'
+export type SiteTheme = 'elf' | 'nova' | 'elfwood' | 'darkelf'
 export const siteThemes: { value: SiteTheme, label: string, swatch: string }[] = [
   { value: 'elf', label: 'Elf', swatch: '#a78bfa' },
   { value: 'nova', label: 'Nova', swatch: '#ffcc00' },
   { value: 'elfwood', label: 'Elfwood', swatch: '#15803d' },
+  { value: 'darkelf', label: 'Darkelf', swatch: '#fafafa' },
 ]
 
 /** Site-wide theme (data-theme on <html>). The `elfui` module options in nuxt.config.ts supply the themes, the default and the persistence. */
