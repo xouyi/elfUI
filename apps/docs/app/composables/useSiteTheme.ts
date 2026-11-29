@@ -1,9 +1,17 @@
-export type SiteTheme = 'elf' | 'nova' | 'elfwood' | 'darkelf'
+import type { ElfTheme } from '@xouyi/elfui'
+
+export type SiteTheme = ElfTheme
 export const siteThemes: { value: SiteTheme, label: string, swatch: string }[] = [
   { value: 'elf', label: 'Elf', swatch: '#a78bfa' },
   { value: 'nova', label: 'Nova', swatch: '#ffcc00' },
   { value: 'elfwood', label: 'Elfwood', swatch: '#15803d' },
   { value: 'darkelf', label: 'Darkelf', swatch: '#fafafa' },
+  { value: 'seaelf', label: 'Seaelf', swatch: '#1d4ed8' },
+  { value: 'moonelf', label: 'Moonelf', swatch: '#60a5fa' },
+  { value: 'sunelf', label: 'Sunelf', swatch: '#f59e0b' },
+  { value: 'snowelf', label: 'Snowelf', swatch: '#7dd3fc' },
+  { value: 'vampirelf', label: 'Vampire elf', swatch: '#e22c2c' },
+  { value: 'highelf', label: 'Highelf', swatch: 'linear-gradient(135deg, #2dd4bf, #a855f7, #f472b6)' },
 ]
 
 /** Site-wide theme (data-theme on <html>). The `elfui` module options in nuxt.config.ts supply the themes, the default and the persistence. */

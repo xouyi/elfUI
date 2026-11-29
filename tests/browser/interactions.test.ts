@@ -126,7 +126,7 @@ import DataTableDefault from '../../src/components/data-table/examples/Default.v
 import DataTableFiltering from '../../src/components/data-table/examples/FilteringAndColumns.vue'
 import DataTableSelection from '../../src/components/data-table/examples/Selection.vue'
 import DataTableServerSide from '../../src/components/data-table/examples/ServerSide.vue'
-import { axeViolations, mountComponent, settle, setTheme, themes } from './support'
+import { axeViolations, behaviorThemes, mountComponent, settle, setTheme, themes } from './support'
 import NavigationMenuDefault from '../../src/components/navigation-menu/examples/Default.vue'
 import NavigationMenuLinksOnly from '../../src/components/navigation-menu/examples/LinksOnly.vue'
 import NavigationMenuWithoutViewport from '../../src/components/navigation-menu/examples/WithoutViewport.vue'
@@ -146,7 +146,7 @@ async function show(component: Parameters<typeof mountComponent>[0]) {
   return mounted
 }
 
-describe.each(themes)('behavior in the %s theme', (theme) => {
+describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
   describe('Dialog', () => {
     it('moves focus into the dialog, traps Tab, closes on Escape and returns focus to the trigger', async () => {
       setTheme(theme)
@@ -2146,8 +2146,8 @@ describe.each(themes)('behavior in the %s theme', (theme) => {
 
   describe('ThemeSwitcher', () => {
     // The switcher starts on the theme the page already has (here: `theme`) and changes data-theme on <html> like a visitor would.
-    const order = ['elf', 'nova', 'elfwood', 'darkelf']
-    const names = ['Elf', 'Nova', 'Elfwood', 'Darkelf']
+    const order: string[] = themes
+    const names = order.map(name => (name === 'vampirelf' ? 'Vampire elf' : `${name.charAt(0).toUpperCase()}${name.slice(1)}`))
     const start = order.indexOf(theme)
     const at = (offset: number) => (start + offset + order.length) % order.length
     const active = () => document.documentElement.dataset.theme
@@ -2248,7 +2248,7 @@ describe.each(themes)('behavior in the %s theme', (theme) => {
       setTheme(theme)
       const labelled = await show(ThemeSwitcherLabels)
       await expect.element(page.getByRole('radiogroup', { name: 'Color scheme' })).toBeInTheDocument()
-      expect([...labelled.el.querySelectorAll('[role="radio"]')].map(r => r.textContent?.trim())).toEqual(['Violet', 'Gold', 'Light', 'Mono'])
+      expect([...labelled.el.querySelectorAll('[role="radio"]')].map(r => r.textContent?.trim())).toEqual(['Violet', 'Gold', 'Light', 'Mono', ...names.slice(4)])
       labelled.unmount()
       const subset = await show(ThemeSwitcherTwoThemes)
       expect([...subset.el.querySelectorAll('[role="radio"]')].map(r => r.textContent?.trim())).toEqual(['Dark', 'Light'])

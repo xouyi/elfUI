@@ -21,7 +21,9 @@ const own = props.themes?.some(name => !shared.themes.includes(name)) ? useElfTh
 const { theme, setTheme } = own ?? shared
 
 const names = computed(() => (props.themes ?? shared.themes) as readonly string[])
-const nameOf = (value: string) => props.labels?.[value] ?? `${value.charAt(0).toUpperCase()}${value.slice(1)}`
+// Shipped themes whose display name is not just the capitalised theme name.
+const builtInLabels: Record<string, string> = { vampirelf: 'Vampire elf' }
+const nameOf = (value: string) => props.labels?.[value] ?? builtInLabels[value] ?? `${value.charAt(0).toUpperCase()}${value.slice(1)}`
 const current = computed(() => nameOf(theme.value))
 const next = computed(() => nameOf(names.value[(names.value.indexOf(theme.value) + 1) % names.value.length] ?? theme.value))
 

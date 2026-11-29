@@ -4,6 +4,12 @@
 @import '../../src/themes/nova.css';
 @import '../../src/themes/elfwood.css';
 @import '../../src/themes/darkelf.css';
+@import '../../src/themes/seaelf.css';
+@import '../../src/themes/moonelf.css';
+@import '../../src/themes/sunelf.css';
+@import '../../src/themes/snowelf.css';
+@import '../../src/themes/vampirelf.css';
+@import '../../src/themes/highelf.css';
 
 body {
   margin: 0;

@@ -7,6 +7,7 @@
  */
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { elfThemes } from '../src/lib/themes'
 
 const root = join(import.meta.dirname, '..')
 const out = join(root, 'registry', '_generated')
@@ -135,13 +136,10 @@ items.push({
   name: 'elf-theme',
   type: 'registry:file',
   title: 'Elf theme',
-  description: 'Tailwind v4 token mappings and the elf, nova, elfwood and darkelf theme files. Import elf.css after tailwindcss.',
+  description: `Tailwind v4 token mappings and the theme files (${elfThemes.join(', ')}). Import elf.css after tailwindcss.`,
   files: [
     { path: 'registry/_generated/css/elf.css', type: 'registry:file', target: 'assets/css/elf/elf.css' },
-    { path: 'registry/_generated/css/themes/elf.css', type: 'registry:file', target: 'assets/css/elf/themes/elf.css' },
-    { path: 'registry/_generated/css/themes/nova.css', type: 'registry:file', target: 'assets/css/elf/themes/nova.css' },
-    { path: 'registry/_generated/css/themes/elfwood.css', type: 'registry:file', target: 'assets/css/elf/themes/elfwood.css' },
-    { path: 'registry/_generated/css/themes/darkelf.css', type: 'registry:file', target: 'assets/css/elf/themes/darkelf.css' },
+    ...elfThemes.map(theme => ({ path: `registry/_generated/css/themes/${theme}.css`, type: 'registry:file', target: `assets/css/elf/themes/${theme}.css` })),
   ],
 })
 

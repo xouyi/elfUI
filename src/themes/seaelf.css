@@ -1,0 +1,36 @@
+/* Seaelf theme (light): white surfaces with deep sea-blue accents, 0.75rem radius. */
+[data-theme='seaelf'] {
+  color-scheme: light;
+  --elf-background: #f8fbff;
+  --elf-foreground: #0a1a2f;
+  --elf-card: #ffffff;
+  --elf-card-foreground: #0a1a2f;
+  --elf-popover: #ffffff;
+  --elf-popover-foreground: #0a1a2f;
+  --elf-primary: #1d4ed8;
+  --elf-primary-foreground: #ffffff;
+  --elf-primary-hover: #1e40af;
+  --elf-secondary: #e6effc;
+  --elf-secondary-foreground: #0c1f3d;
+  --elf-muted: #eef4fc;
+  --elf-muted-foreground: #4a5d78;
+  --elf-accent: #dbe8fb;
+  --elf-accent-foreground: #0a1a2f;
+  --elf-destructive: #dc2626;
+  --elf-destructive-foreground: #ffffff;
+  --elf-destructive-text: #b91c1c;
+  --elf-success: #15803d;
+  --elf-success-foreground: #ffffff;
+  --elf-success-text: #166534;
+  --elf-warning: #f59e0b;
+  --elf-warning-foreground: #1c1200;
+  --elf-warning-text: #92400e;
+  --elf-border: #cddcf0;
+  --elf-input: #6b84a6;
+  --elf-field: #a9bdd8;
+  --elf-ring: #1d4ed8;
+  --elf-radius: 0.75rem;
+  --elf-radius-pill: 9999px;
+  --elf-glow: 22%;
+  --elf-overlay: rgb(10 26 47 / 0.38);
+}

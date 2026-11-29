@@ -103,7 +103,7 @@ const installNuxt = [
   'export default defineNuxtConfig({',
   '  modules: [\'@xouyi/elfui/nuxt\'],',
   '  css: [\'~/assets/css/main.css\'],',
-  '  elfui: { theme: \'nova\', themes: [\'elf\'] }, // config key stays elfui; theme: \'elf\' | \'nova\' | \'elfwood\' | \'darkelf\'',
+  '  elfui: { theme: \'nova\', themes: [\'elf\'] }, // config key stays elfui; theme: any shipped theme name, e.g. \'darkelf\'',
   '  vite: { plugins: [tailwindcss()] },',
   '})',
   '```',
@@ -131,10 +131,10 @@ const installPlain = [
   'import { ElfButton } from \'@xouyi/elfui\'',
   '```',
   '',
-  'Set `<html data-theme="elf">` (`nova`, `elfwood` or `darkelf`).',
+  'Set `<html data-theme="elf">` (or any other shipped theme name).',
 ]
 
-const intro = 'ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with four themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), elfwood (light, green on white) and darkelf (monochrome, shadcn-style: white on pure black, rounded).'
+const intro = 'ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), elfwood (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).'
 
 const links = [
   `- [Documentation site](${SITE}/): guides and a page per component with live previews, API tables and accessibility notes`,
@@ -200,7 +200,7 @@ const full = [
   '',
   ...installNuxt,
   '',
-  'Components are auto-imported with the Elf prefix. Module options: `theme` (\'elf\' | \'nova\' | \'elfwood\' | \'darkelf\', default \'elf\'), `themes` (extra theme CSS to bundle), `prefix` (default \'Elf\').',
+  'Components are auto-imported with the Elf prefix. Module options: `theme` (any shipped theme name, default \'elf\'), `themes` (extra theme CSS to bundle), `prefix` (default \'Elf\').',
   '',
   'Upgrade: `bun update @xouyi/elfui`. Advanced: an unreleased commit can be installed with `bun add github:xouyi/elfUI#<tag-or-sha>`.',
   '',

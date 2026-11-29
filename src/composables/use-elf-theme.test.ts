@@ -3,6 +3,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 import { createElfTheme, elfThemeBootScript, provideElfTheme, useElfTheme } from './use-elf-theme'
+import { elfThemes } from '../lib/themes'
 
 function setup<T extends string = 'elf' | 'nova'>(options: UseElfThemeOptions<T> = {}) {
   let result!: UseElfThemeReturn<T>
@@ -34,7 +35,7 @@ describe('useElfTheme', () => {
   it('starts with the first shipped theme and lists the accepted names', () => {
     const t = setup()
     expect(t.theme.value).toBe('elf')
-    expect(t.themes).toEqual(['elf', 'nova', 'elfwood', 'darkelf'])
+    expect(t.themes).toEqual([...elfThemes])
     expect(t.wrapper.text()).toBe('elf')
   })
 
@@ -58,14 +59,10 @@ describe('useElfTheme', () => {
 
   it('cycle visits every theme and wraps around', () => {
     const t = setup()
-    t.cycle()
-    expect(t.theme.value).toBe('nova')
-    t.cycle()
-    expect(t.theme.value).toBe('elfwood')
-    t.cycle()
-    expect(t.theme.value).toBe('darkelf')
-    t.cycle()
-    expect(t.theme.value).toBe('elf')
+    for (const next of [...elfThemes.slice(1), 'elf']) {
+      t.cycle()
+      expect(t.theme.value).toBe(next)
+    }
   })
 
   it('shares one state between components of the same app', async () => {
@@ -207,13 +204,10 @@ describe('toggle', () => {
     expect(two.theme.value).toBe('elf')
     two.wrapper.unmount()
     const all = setup()
-    all.toggle()
-    all.toggle()
-    expect(all.theme.value).toBe('elfwood')
-    all.toggle()
-    expect(all.theme.value).toBe('darkelf')
-    all.toggle()
-    expect(all.theme.value).toBe('elf')
+    for (const next of [...elfThemes.slice(1), 'elf']) {
+      all.toggle()
+      expect(all.theme.value).toBe(next)
+    }
     all.wrapper.unmount()
   })
 })
