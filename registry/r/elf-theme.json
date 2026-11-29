@@ -2,7 +2,7 @@
   "$schema": "https://shadcn-vue.com/schema/registry-item.json",
   "name": "elf-theme",
   "title": "Elf theme",
-  "description": "Tailwind v4 token mappings and the theme files (elf, nova, elfwood, darkelf, seaelf, moonelf, sunelf, snowelf, vampirelf, highelf). Import elf.css after tailwindcss.",
+  "description": "Tailwind v4 token mappings and the theme files (elf, nova, woodelf, darkelf, seaelf, moonelf, sunelf, snowelf, vampirelf, highelf). Import elf.css after tailwindcss.",
   "files": [
     {
       "path": "registry/_generated/css/elf.css",
@@ -23,10 +23,10 @@
       "target": "assets/css/elf/themes/nova.css"
     },
     {
-      "path": "registry/_generated/css/themes/elfwood.css",
-      "content": "/* Elfwood theme (light): white surfaces, deep forest-green primary, 0.5rem radius. The only light theme. */\n[data-theme='elfwood'] {\n  color-scheme: light;\n  --elf-background: #fbfdfb;\n  --elf-foreground: #0b1a10;\n  --elf-card: #ffffff;\n  --elf-card-foreground: #0b1a10;\n  --elf-popover: #ffffff;\n  --elf-popover-foreground: #0b1a10;\n  --elf-primary: #15803d;\n  --elf-primary-foreground: #ffffff;\n  --elf-primary-hover: #166534;\n  --elf-secondary: #e6f1e8;\n  --elf-secondary-foreground: #0f2417;\n  --elf-muted: #eef5ef;\n  --elf-muted-foreground: #4b6252;\n  --elf-accent: #d9eddd;\n  --elf-accent-foreground: #0b1a10;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #b91c1c;\n  --elf-success: #15803d;\n  --elf-success-foreground: #ffffff;\n  --elf-success-text: #166534;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #1c1200;\n  --elf-warning-text: #92400e;\n  --elf-border: #c8dbcc;\n  --elf-input: #6f8a77;\n  --elf-field: #6f8a77;\n  --elf-ring: #15803d;\n  --elf-radius: 0.5rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 22%;\n  --elf-overlay: rgb(11 26 16 / 0.38);\n}\n",
+      "path": "registry/_generated/css/themes/woodelf.css",
+      "content": "/* Woodelf theme (light): white surfaces, deep forest-green primary, 0.5rem radius. */\n[data-theme='woodelf'] {\n  color-scheme: light;\n  --elf-background: #fbfdfb;\n  --elf-foreground: #0b1a10;\n  --elf-card: #ffffff;\n  --elf-card-foreground: #0b1a10;\n  --elf-popover: #ffffff;\n  --elf-popover-foreground: #0b1a10;\n  --elf-primary: #15803d;\n  --elf-primary-foreground: #ffffff;\n  --elf-primary-hover: #166534;\n  --elf-secondary: #e6f1e8;\n  --elf-secondary-foreground: #0f2417;\n  --elf-muted: #eef5ef;\n  --elf-muted-foreground: #4b6252;\n  --elf-accent: #d9eddd;\n  --elf-accent-foreground: #0b1a10;\n  --elf-destructive: #dc2626;\n  --elf-destructive-foreground: #ffffff;\n  --elf-destructive-text: #b91c1c;\n  --elf-success: #15803d;\n  --elf-success-foreground: #ffffff;\n  --elf-success-text: #166534;\n  --elf-warning: #f59e0b;\n  --elf-warning-foreground: #1c1200;\n  --elf-warning-text: #92400e;\n  --elf-border: #c8dbcc;\n  --elf-input: #6f8a77;\n  --elf-field: #6f8a77;\n  --elf-ring: #15803d;\n  --elf-radius: 0.5rem;\n  --elf-radius-pill: 9999px;\n  --elf-glow: 22%;\n  --elf-overlay: rgb(11 26 16 / 0.38);\n}\n",
       "type": "registry:file",
-      "target": "assets/css/elf/themes/elfwood.css"
+      "target": "assets/css/elf/themes/woodelf.css"
     },
     {
       "path": "registry/_generated/css/themes/darkelf.css",

@@ -29,7 +29,7 @@ describe('ThemeSwitcher', () => {
     const group = w.get('[role="radiogroup"]')
     expect(group.attributes('aria-label')).toBe('Theme')
     const radios = w.findAll('[role="radio"]')
-    expect(radios.map(r => r.text())).toEqual(['Elf', 'Nova', 'Elfwood', 'Darkelf', 'Seaelf', 'Moonelf', 'Sunelf', 'Snowelf', 'Vampire elf', 'Highelf'])
+    expect(radios.map(r => r.text())).toEqual(['Elf', 'Nova', 'Woodelf', 'Darkelf', 'Seaelf', 'Moonelf', 'Sunelf', 'Snowelf', 'Vampire elf', 'Highelf'])
     expect(radios.map(r => r.attributes('aria-checked'))).toEqual(['true', ...Array.from({ length: 9 }).fill('false')])
     w.unmount()
   })
@@ -45,7 +45,7 @@ describe('ThemeSwitcher', () => {
   it('uses labels and a custom accessible name', () => {
     const w = render({ variant: 'buttons', label: 'Color scheme', labels: { elf: 'Violet' } })
     expect(w.get('[role="radiogroup"]').attributes('aria-label')).toBe('Color scheme')
-    expect(w.findAll('[role="radio"]').map(r => r.text())).toEqual(['Violet', 'Nova', 'Elfwood', 'Darkelf', 'Seaelf', 'Moonelf', 'Sunelf', 'Snowelf', 'Vampire elf', 'Highelf'])
+    expect(w.findAll('[role="radio"]').map(r => r.text())).toEqual(['Violet', 'Nova', 'Woodelf', 'Darkelf', 'Seaelf', 'Moonelf', 'Sunelf', 'Snowelf', 'Vampire elf', 'Highelf'])
     w.unmount()
   })
 
@@ -69,8 +69,8 @@ describe('ThemeSwitcher', () => {
   })
 
   it('offers only the themes of the themes prop', () => {
-    const w = render({ variant: 'buttons', themes: ['elf', 'elfwood'] })
-    expect(w.findAll('[role="radio"]').map(r => r.text())).toEqual(['Elf', 'Elfwood'])
+    const w = render({ variant: 'buttons', themes: ['elf', 'woodelf'] })
+    expect(w.findAll('[role="radio"]').map(r => r.text())).toEqual(['Elf', 'Woodelf'])
     w.unmount()
   })
 

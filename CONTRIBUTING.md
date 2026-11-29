@@ -54,7 +54,7 @@ Then wire it into the rest of the repository:
    tests to `tests/browser/interactions.test.ts` for keyboard, focus and state behavior. Then create the baselines (see
    "Visual regression").
 
-Design rules: tokens only (never hard-coded colors, no `dark:` variants), works in every theme, dark and light (`elfwood`, `seaelf`, `sunelf` and `snowelf` are light),
+Design rules: tokens only (never hard-coded colors, no `dark:` variants), works in every theme, dark and light (`woodelf`, `seaelf`, `sunelf` and `snowelf` are light),
 keyboard accessible, no `class*='size-'` selectors with escaped quotes (use `[class*=size-]`).
 
 ### Writing the docs page
@@ -99,7 +99,7 @@ Generated data lives in `apps/docs/app/generated/` and the changelog, roadmap an
 repository root; both are produced by `bun run docs:prepare` (run automatically by `docs:dev` and `docs:build`) and are not
 committed. A missing example name or component directory fails the docs build, so broken pages cannot ship.
 
-Design rules: tokens only (never hard-coded colors, no `dark:` variants), works in every theme, dark and light (`elfwood`, `seaelf`, `sunelf` and `snowelf` are light),
+Design rules: tokens only (never hard-coded colors, no `dark:` variants), works in every theme, dark and light (`woodelf`, `seaelf`, `sunelf` and `snowelf` are light),
 keyboard accessible, no `class*='size-'` selectors with escaped quotes (use `[class*=size-]`).
 
 ## The quality gate
@@ -139,7 +139,7 @@ The docs site renders each example alone at `/__examples/<component>/<example>?t
 sitemap or search). `tests/visual/examples.spec.ts` screenshots every example in the themes and widths set in
 `tests/visual/settings.ts` (default: only the `elf` theme, at 1280 and 360 px; themes differ in tokens, not layout, and axe still
 covers every theme) and compares them with `tests/visual/__screenshots__/<component>/<example>-<theme>-<width>.png`.
-Override for one run with `VISUAL_THEMES=elf,elfwood VISUAL_WIDTHS=1280`; after changing the defaults, regenerate the baselines.
+Override for one run with `VISUAL_THEMES=elf,woodelf VISUAL_WIDTHS=1280`; after changing the defaults, regenerate the baselines.
 
 **Opt-in.** Screenshots do not run on every pull request. They run only when the pull request has the `visual` label
 (`gh pr create --label visual`, or add it later) and on manual runs of the CI workflow. Use the label for major or

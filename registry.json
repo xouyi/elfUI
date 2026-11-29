@@ -1866,7 +1866,7 @@
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",
-      "description": "Tailwind v4 token mappings and the theme files (elf, nova, elfwood, darkelf, seaelf, moonelf, sunelf, snowelf, vampirelf, highelf). Import elf.css after tailwindcss.",
+      "description": "Tailwind v4 token mappings and the theme files (elf, nova, woodelf, darkelf, seaelf, moonelf, sunelf, snowelf, vampirelf, highelf). Import elf.css after tailwindcss.",
       "files": [
         {
           "path": "registry/_generated/css/elf.css",
@@ -1884,9 +1884,9 @@
           "target": "assets/css/elf/themes/nova.css"
         },
         {
-          "path": "registry/_generated/css/themes/elfwood.css",
+          "path": "registry/_generated/css/themes/woodelf.css",
           "type": "registry:file",
-          "target": "assets/css/elf/themes/elfwood.css"
+          "target": "assets/css/elf/themes/woodelf.css"
         },
         {
           "path": "registry/_generated/css/themes/darkelf.css",

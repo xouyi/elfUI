@@ -23,7 +23,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   // The docs dogfood ElfUI: every theme are bundled so the switcher and the per-example previews can use either.
   // The site is prerendered, so the choice is kept in localStorage and applied by the module's inline script before first paint.
-  elfui: { theme: 'elf', themes: ['elf', 'nova', 'elfwood', 'darkelf', 'seaelf', 'moonelf', 'sunelf', 'snowelf', 'vampirelf', 'highelf'], persist: 'localStorage' },
+  elfui: { theme: 'elf', themes: ['elf', 'nova', 'woodelf', 'darkelf', 'seaelf', 'moonelf', 'sunelf', 'snowelf', 'vampirelf', 'highelf'], persist: 'localStorage' },
   vite: {
     plugins: [tailwindcss()],
     resolve: {
@@ -39,7 +39,7 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         toc: { depth: 3, searchDepth: 3 },
-        highlight: { theme: { default: 'github-dark-default', elfwood: 'github-light-default' }, langs: ['vue', 'ts', 'css', 'bash', 'json', 'html', 'md', 'yaml', 'diff'] },
+        highlight: { theme: { default: 'github-dark-default', woodelf: 'github-light-default' }, langs: ['vue', 'ts', 'css', 'bash', 'json', 'html', 'md', 'yaml', 'diff'] },
       },
     },
   },

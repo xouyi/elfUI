@@ -11,10 +11,10 @@ export type ThemeName = ElfTheme
 export const themes: ThemeName[] = [...elfThemes]
 /**
  * The themes the interaction tests run in. Behaviour does not depend on colours, so three themes cover what can differ:
- * `elf` (rounded, dark), `nova` (square corners) and `elfwood` (light). Colour contrast for every theme is checked by axe
+ * `elf` (rounded, dark), `nova` (square corners) and `woodelf` (light). Colour contrast for every theme is checked by axe
  * in the example tests and by `bun run contrast`.
  */
-export const behaviorThemes: ThemeName[] = ['elf', 'nova', 'elfwood']
+export const behaviorThemes: ThemeName[] = ['elf', 'nova', 'woodelf']
 
 export interface Example { id: string, dir: string, file: string, load: () => Promise<Component> }
 

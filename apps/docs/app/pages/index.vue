@@ -24,7 +24,7 @@ const members = ['Ayşe Demir', 'Mehmet Kaya', 'Zeynep Arslan', 'Can Yıldız']
 const themeNotes: Record<string, string> = {
   elf: 'Violet on pure black, rounded.',
   nova: 'Gold on obsidian, square corners.',
-  elfwood: 'Light: green on white.',
+  woodelf: 'Light: green on white.',
   darkelf: 'Monochrome: white on pure black.',
   seaelf: 'Light: sea blue on white.',
   moonelf: 'Moonlit blue on black.',

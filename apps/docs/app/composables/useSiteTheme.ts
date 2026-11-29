@@ -4,7 +4,7 @@ export type SiteTheme = ElfTheme
 export const siteThemes: { value: SiteTheme, label: string, swatch: string }[] = [
   { value: 'elf', label: 'Elf', swatch: '#a78bfa' },
   { value: 'nova', label: 'Nova', swatch: '#ffcc00' },
-  { value: 'elfwood', label: 'Elfwood', swatch: '#15803d' },
+  { value: 'woodelf', label: 'Woodelf', swatch: '#15803d' },
   { value: 'darkelf', label: 'Darkelf', swatch: '#fafafa' },
   { value: 'seaelf', label: 'Seaelf', swatch: '#1d4ed8' },
   { value: 'moonelf', label: 'Moonelf', swatch: '#60a5fa' },

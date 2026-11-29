@@ -1,5 +1,5 @@
-/* Elfwood theme (light): white surfaces, deep forest-green primary, 0.5rem radius. The only light theme. */
-[data-theme='elfwood'] {
+/* Woodelf theme (light): white surfaces, deep forest-green primary, 0.5rem radius. */
+[data-theme='woodelf'] {
   color-scheme: light;
   --elf-background: #fbfdfb;
   --elf-foreground: #0b1a10;

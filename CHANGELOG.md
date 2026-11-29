@@ -2,6 +2,7 @@
 
 ## 0.5.7
 
+- Theme: **`elfwood` is renamed to `woodelf`**, so every theme name ends in `elf`. Replace `elfwood` with `woodelf` in `data-theme`, the `elfui.theme` / `elfui.themes` module options, `createElfTheme({ themes })` and `ElfThemeSwitcher` `labels`; the CSS file is now `themes/woodelf.css`. A visitor whose stored choice is `elfwood` falls back to the default theme.
 - Theme: new `darkelf` theme, a monochrome shadcn-style dark theme. Pure black background, neutral grey surfaces and borders, a white primary with near-black text, `0.625rem` radius. Select it with `data-theme="darkelf"` or `elfui: { theme: 'darkelf' }`; it is part of `elfThemes`, `useElfTheme()`, `ElfThemeSwitcher`, the `elf-theme` registry item and `elfui init --theme darkelf`.
 - Theme: six more themes, for ten in total.
   - `seaelf` (light): white surfaces with deep sea blue.
@@ -10,7 +11,7 @@
   - `snowelf` (light): snow white with icy sky blue and extra-round corners.
   - `vampirelf`: pitch black with blood red. `ElfThemeSwitcher` shows it as "Vampire elf".
   - `highelf`: a playful mix on deep indigo (teal primary, purple surfaces, magenta accents, pink focus ring, lime and gold status colours).
-- The `elf-theme` registry item now lists every theme file. Every example is still checked with axe in every theme (one test file per theme, six CI shards); the interaction tests run in `elf`, `nova` and `elfwood`.
+- The `elf-theme` registry item now lists every theme file. Every example is still checked with axe in every theme (one test file per theme, six CI shards); the interaction tests run in `elf`, `nova` and `woodelf`.
 
 ## 0.5.6
 

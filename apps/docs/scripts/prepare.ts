@@ -125,7 +125,7 @@ for (const dir of componentDirs) {
       title: file.replace('.vue', '').replace(/([a-z0-9])([A-Z])/g, '$1 $2'),
       file: `src/components/${dir}/examples/${file}`,
       code,
-      html: await codeToHtml(code, { lang: 'vue', themes: { dark: 'github-dark-default', elfwood: 'github-light-default' }, defaultColor: 'dark' }),
+      html: await codeToHtml(code, { lang: 'vue', themes: { dark: 'github-dark-default', woodelf: 'github-light-default' }, defaultColor: 'dark' }),
     }
   }
 }
