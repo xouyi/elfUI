@@ -57,3 +57,32 @@ describe('Popover', () => {
     expect(updates).toEqual([true])
   })
 })
+
+describe('Popover glass', () => {
+  async function open(props: Record<string, unknown> = {}) {
+    wrapper = mount({
+      render: () => h(Popover, { defaultOpen: true }, () => [
+        h(PopoverTrigger, null, () => 'Open'),
+        h(PopoverContent, props, () => [h('p', 'Body')]),
+      ]),
+    }, { attachTo: document.body })
+    await nextTick()
+    return document.body.querySelector('[data-slot="popover-content"]')!
+  }
+
+  it('is opaque by default', async () => {
+    const el = await open()
+    expect(el.hasAttribute('data-glass')).toBe(false)
+    expect(el.className).toContain('bg-popover')
+  })
+
+  it('glass renders data-glass, replaces the opaque surface and does not leak an attribute', async () => {
+    const el = await open({ glass: true })
+    expect(el.getAttribute('data-glass')).toBe('')
+    expect(el.hasAttribute('glass')).toBe(false)
+    const classes = el.className.split(/\s+/)
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)', 'text-foreground'])
+      expect(classes, cls).toContain(cls)
+    expect(classes.filter(c => /^bg-(?!\()/.test(c))).toEqual([])
+  })
+})
