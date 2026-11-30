@@ -83,8 +83,27 @@ export const uiPairs: Array<[string, string]> = [
   ['ring', 'background'],
 ]
 
-/** Tokens whose value is not a color: geometry and the glow strength (a percentage used by `color-mix`). */
-export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg'])
+/** Tokens whose value is not a plain color: geometry, the glow strength and the glass tokens (percentage, blur, translucent values). */
+export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg', 'glass', 'glass-bg', 'glass-border', 'glass-blur', 'glass-highlight'])
+
+/** Text tokens that must stay readable on the glass surface (`--elf-glass-bg`). */
+export const glassTextTokens = ['foreground', 'card-foreground', 'muted-foreground']
+
+/** Worst-case backdrops behind a glass surface: pure black and pure white. */
+export const glassBackdrops: Array<[string, RGB]> = [['black', [0, 0, 0]], ['white', [1, 1, 1]]]
+
+/**
+ * Resolves the glass surface of a theme composited over an opaque backdrop. `--elf-glass-bg` must be
+ * `color-mix(in oklab, var(--elf-<base>) var(--elf-glass), transparent)`: the base color at the `--elf-glass` percentage
+ * as alpha. Compositing is a plain sRGB alpha blend, which is what browsers do for a translucent background.
+ */
+export function glassSurface(theme: ThemeTokens, backdrop: RGB): RGB {
+  const m = theme.raw['glass-bg']?.match(/^color-mix\(in oklab,\s*var\(--elf-([a-z-]+)\)\s+var\(--elf-glass\),\s*transparent\)$/)
+  const alpha = Number.parseFloat(theme.raw.glass ?? '') / 100
+  const base = m && theme.colors[m[1]!]
+  if (!base || !(alpha > 0 && alpha <= 1)) throw new Error(`${theme.name}: --elf-glass-bg must be color-mix(in oklab, var(--elf-<token>) var(--elf-glass), transparent) with --elf-glass a percentage`)
+  return base.map((c, i) => c * alpha + backdrop[i]! * (1 - alpha)) as RGB
+}
 
 export interface ThemeTokens {
   /** Theme name (file name without extension). */

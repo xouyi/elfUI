@@ -32,5 +32,10 @@
   --elf-radius: 1rem;
   --elf-radius-pill: 9999px;
   --elf-glow: 22%;
+  --elf-glass: 90%;
+  --elf-glass-bg: color-mix(in oklab, var(--elf-card) var(--elf-glass), transparent);
+  --elf-glass-border: rgb(11 27 38 / 0.12);
+  --elf-glass-blur: 20px;
+  --elf-glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.8);
   --elf-overlay: rgb(11 27 38 / 0.32);
 }

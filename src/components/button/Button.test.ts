@@ -79,4 +79,34 @@ describe('Button', () => {
     const w = mount(Button, { attrs: { disabled: '' } })
     expect(w.attributes('disabled')).toBeDefined()
   })
+
+  it('is opaque by default and exposes no glass marker', () => {
+    const w = mount(Button)
+    expect(w.attributes('data-glass')).toBeUndefined()
+    expect(w.classes().some(c => c.includes('elf-glass'))).toBe(false)
+  })
+
+  it.each(['default', 'secondary', 'outline', 'ghost', 'destructive'] as const)('glass replaces the opaque surface of the %s variant', (variant) => {
+    const w = mount(Button, { props: { variant, glass: true } })
+    expect(w.attributes('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(w.classes(), cls).toContain(cls)
+    expect(w.classes()).toContain('text-foreground')
+    expect(w.classes().filter(c => /^bg-(?!\()/.test(c))).toEqual([])
+  })
+
+  it('uses the glass edge on the outline variant', () => {
+    expect(mount(Button, { props: { variant: 'outline', glass: true } }).classes()).toContain('border-(color:--elf-glass-border)')
+  })
+
+  it('keeps the link variant free of a glass surface', () => {
+    const w = mount(Button, { props: { variant: 'link', glass: true } })
+    expect(w.classes()).not.toContain('bg-(color:--elf-glass-bg)')
+  })
+
+  it('lets consumer classes override the glass surface', () => {
+    const w = mount(Button, { props: { glass: true, class: 'bg-red-500' } })
+    expect(w.classes()).toContain('bg-red-500')
+    expect(w.classes()).not.toContain('bg-(color:--elf-glass-bg)')
+  })
 })

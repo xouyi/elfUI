@@ -1,4 +1,5 @@
 export { cn } from './lib/utils'
+export { glassClasses } from './lib/glass'
 
 export { Button as ElfButton, buttonVariants } from './components/button'
 export type { ButtonProps, ButtonVariants } from './components/button'

@@ -2,6 +2,7 @@ import type { PrimitiveProps } from 'reka-ui'
 import type { VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes } from 'vue'
 import { cva } from 'class-variance-authority'
+import { glassClasses } from '../../lib/glass'
 
 export { default as Button } from './Button.vue'
 
@@ -22,6 +23,11 @@ export const buttonVariants = cva(
         true: 'shadow-(--elf-glow-rest) hover:shadow-(--elf-glow-lift) focus-visible:shadow-(--elf-glow-lift) motion-reduce:transition-none forced-colors:shadow-none',
         false: '',
       },
+      // The glass surface itself is added per variant in compoundVariants (the link variant has no surface).
+      glass: {
+        true: 'motion-reduce:transition-none',
+        false: '',
+      },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',
         sm: 'h-8 gap-1.5 px-3 has-[>svg]:px-2.5',
@@ -36,11 +42,18 @@ export const buttonVariants = cva(
       { variant: 'ghost', glow: true, class: '[--elf-glow-color:var(--elf-primary)]' },
       { variant: 'destructive', glow: true, class: '[--elf-glow-color:var(--elf-destructive)]' },
       { variant: 'link', glow: true, class: '[--elf-glow-color:var(--elf-primary)]' },
+      // Glass buttons are translucent outline-like buttons: the glass surface, readable foreground text and a tinted edge or hover.
+      { variant: 'default', glass: true, class: [glassClasses, 'border-primary/50 text-foreground hover:bg-primary/20 hover:text-foreground'] },
+      { variant: 'secondary', glass: true, class: [glassClasses, 'border-secondary-foreground/25 text-foreground hover:bg-secondary/60 hover:text-foreground'] },
+      { variant: 'outline', glass: true, class: [glassClasses, 'text-foreground hover:bg-foreground/10 hover:text-foreground'] },
+      { variant: 'ghost', glass: true, class: [glassClasses, 'border-transparent text-foreground hover:bg-foreground/10 hover:text-foreground'] },
+      { variant: 'destructive', glass: true, class: [glassClasses, 'border-destructive/60 text-foreground hover:bg-destructive/25 hover:text-foreground'] },
     ],
     defaultVariants: {
       variant: 'default',
       size: 'default',
       glow: false,
+      glass: false,
     },
   },
 )
@@ -56,6 +69,13 @@ export interface ButtonProps extends PrimitiveProps {
    * forced-colors mode.
    */
   glow?: boolean
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
+   * opaque card surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors
+   * mode. The element renders `data-glass`.
+   */
+  glass?: boolean
   /** Height and padding. Use `icon` for square icon-only buttons. */
   size?: ButtonVariants['size']
   /** Extra classes, merged with the base classes through `cn()`. */

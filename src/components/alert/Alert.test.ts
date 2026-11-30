@@ -49,4 +49,23 @@ describe('Alert', () => {
     expect(w.classes()).toContain('max-w-sm')
     expect(w.attributes('id')).toBe('a')
   })
+
+  it('is opaque by default', () => {
+    const w = mount(Alert)
+    expect(w.attributes('data-glass')).toBeUndefined()
+    expect(w.classes()).toContain('bg-card')
+  })
+
+  it.each(['default', 'destructive', 'success', 'warning'] as const)('glass replaces the opaque surface of the %s variant', (variant) => {
+    const w = mount(Alert, { props: { variant, glass: true } })
+    expect(w.attributes('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(w.classes(), cls).toContain(cls)
+    expect(w.classes().filter(c => /^bg-(?!\()/.test(c))).toEqual([])
+  })
+
+  it('keeps the variant edge on glass', () => {
+    expect(mount(Alert, { props: { variant: 'destructive', glass: true } }).classes()).toContain('border-destructive/50')
+    expect(mount(Alert, { props: { variant: 'destructive', glass: true } }).classes()).not.toContain('border-(color:--elf-glass-border)')
+  })
 })
