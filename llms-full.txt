@@ -705,6 +705,42 @@ import { ElfButton, ElfDialog, ElfDialogContent, ElfDialogDescription, ElfDialog
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfDialog, ElfDialogClose, ElfDialogContent, ElfDialogDescription, ElfDialogFooter, ElfDialogHeader, ElfDialogTitle, ElfDialogTrigger } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate flex min-h-64 w-full max-w-xl items-center justify-center gap-3 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfDialog>
+      <ElfDialogTrigger as-child>
+        <ElfButton glass>
+          Open dialog
+        </ElfButton>
+      </ElfDialogTrigger>
+      <ElfDialogContent glass>
+        <ElfDialogHeader>
+          <ElfDialogTitle>Match schedule</ElfDialogTitle>
+          <ElfDialogDescription>Your next match starts in 20 minutes.</ElfDialogDescription>
+        </ElfDialogHeader>
+        <ElfDialogFooter>
+          <ElfDialogClose as-child>
+            <ElfButton variant="outline" glass>
+              Close
+            </ElfButton>
+          </ElfDialogClose>
+        </ElfDialogFooter>
+      </ElfDialogContent>
+    </ElfDialog>
+  </div>
+</template>
+```
+
 ### Tabs
 
 Switch between related views. Roving focus and arrow-key navigation on Reka UI.
@@ -3483,6 +3519,32 @@ import { ElfButton, ElfTooltip, ElfTooltipContent, ElfTooltipTrigger } from '@xo
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfTooltip, ElfTooltipContent, ElfTooltipTrigger } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate flex min-h-64 w-full max-w-xl items-center justify-center gap-3 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfTooltip default-open>
+      <ElfTooltipTrigger as-child>
+        <ElfButton glass>
+          Hover or focus me
+        </ElfButton>
+      </ElfTooltipTrigger>
+      <ElfTooltipContent glass side="bottom">
+        Saved to your team library
+      </ElfTooltipContent>
+    </ElfTooltip>
+  </div>
+</template>
+```
+
 #### Icon Buttons
 
 ```vue
@@ -3657,6 +3719,34 @@ import { ElfButton, ElfInput, ElfLabel, ElfPopover, ElfPopoverContent, ElfPopove
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfPopover, ElfPopoverContent, ElfPopoverTrigger } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate flex min-h-64 w-full max-w-xl items-center justify-center gap-3 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfPopover default-open>
+      <ElfPopoverTrigger as-child>
+        <ElfButton glass>
+          Open popover
+        </ElfButton>
+      </ElfPopoverTrigger>
+      <ElfPopoverContent glass side="bottom">
+        <p class="text-sm">
+          Dimensions are in centimeters.
+        </p>
+      </ElfPopoverContent>
+    </ElfPopover>
+  </div>
+</template>
+```
+
 #### Modal
 
 ```vue
@@ -3821,6 +3911,37 @@ import { ElfHoverCard, ElfHoverCardContent, ElfHoverCardTrigger } from '@xouyi/e
       </p>
     </ElfHoverCardContent>
   </ElfHoverCard>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfHoverCard, ElfHoverCardContent, ElfHoverCardTrigger } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate flex min-h-64 w-full max-w-xl items-center justify-center gap-3 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfHoverCard default-open>
+      <ElfHoverCardTrigger as-child>
+        <ElfButton variant="outline" glass>
+          @novatron
+        </ElfButton>
+      </ElfHoverCardTrigger>
+      <ElfHoverCardContent glass side="bottom">
+        <p class="text-sm font-medium">
+          Novatron Robotics
+        </p>
+        <p class="text-sm text-muted-foreground">
+          FRC Team 10202, Istanbul.
+        </p>
+      </ElfHoverCardContent>
+    </ElfHoverCard>
+  </div>
 </template>
 ```
 
@@ -4571,6 +4692,39 @@ import { ElfAlertDialog, ElfAlertDialogAction, ElfAlertDialogCancel, ElfAlertDia
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfAlertDialog, ElfAlertDialogAction, ElfAlertDialogCancel, ElfAlertDialogContent, ElfAlertDialogDescription, ElfAlertDialogFooter, ElfAlertDialogHeader, ElfAlertDialogTitle, ElfAlertDialogTrigger, ElfButton } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate flex min-h-64 w-full max-w-xl items-center justify-center gap-3 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfAlertDialog>
+      <ElfAlertDialogTrigger as-child>
+        <ElfButton glass>
+          Reset robot
+        </ElfButton>
+      </ElfAlertDialogTrigger>
+      <ElfAlertDialogContent glass>
+        <ElfAlertDialogHeader>
+          <ElfAlertDialogTitle>Reset the robot?</ElfAlertDialogTitle>
+          <ElfAlertDialogDescription>Calibration data is cleared.</ElfAlertDialogDescription>
+        </ElfAlertDialogHeader>
+        <ElfAlertDialogFooter>
+          <ElfAlertDialogCancel>Cancel</ElfAlertDialogCancel>
+          <ElfAlertDialogAction>Reset</ElfAlertDialogAction>
+        </ElfAlertDialogFooter>
+      </ElfAlertDialogContent>
+    </ElfAlertDialog>
+  </div>
+</template>
+```
+
 ### Sheet
 
 Edge-anchored modal panel on Reka UI Dialog: side sheets for forms and navigation, and a bottom sheet for mobile. Same focus trap, Escape and focus restore as ElfDialog; an outside click closes it.
@@ -4706,6 +4860,35 @@ import { ElfButton, ElfField, ElfFieldControl, ElfInput, ElfSheet, ElfSheetClose
       </ElfSheetFooter>
     </ElfSheetContent>
   </ElfSheet>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfSheet, ElfSheetContent, ElfSheetDescription, ElfSheetHeader, ElfSheetTitle, ElfSheetTrigger } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate flex min-h-64 w-full max-w-xl items-center justify-center gap-3 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfSheet>
+      <ElfSheetTrigger as-child>
+        <ElfButton glass>
+          Open sheet
+        </ElfButton>
+      </ElfSheetTrigger>
+      <ElfSheetContent glass>
+        <ElfSheetHeader>
+          <ElfSheetTitle>Filters</ElfSheetTitle>
+          <ElfSheetDescription>Narrow the match list.</ElfSheetDescription>
+        </ElfSheetHeader>
+      </ElfSheetContent>
+    </ElfSheet>
+  </div>
 </template>
 ```
 

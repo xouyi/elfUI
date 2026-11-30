@@ -8,7 +8,8 @@
     "@vueuse/core"
   ],
   "registryDependencies": [
-    "https://xouyi.github.io/elfUI/r/utils.json"
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/glass.json"
   ],
   "files": [
     {
@@ -18,7 +19,7 @@
     },
     {
       "path": "registry/_generated/ui/tooltip/TooltipContent.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { TooltipContentEmits } from 'reka-ui'\nimport type { TooltipContentProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { TooltipContent, TooltipPortal, useForwardPropsEmits } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\ndefineOptions({\n  inheritAttrs: false,\n})\n\nconst props = withDefaults(defineProps<TooltipContentProps>(), {\n  sideOffset: 6,\n})\nconst emits = defineEmits<TooltipContentEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'class')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <TooltipPortal>\n    <TooltipContent\n      data-slot=\"tooltip-content\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n      :class=\"cn(\n        'z-50 w-fit max-w-[min(20rem,calc(100vw-1rem))] origin-(--reka-tooltip-content-transform-origin) rounded-md border bg-popover px-3 py-1.5 text-xs text-balance text-popover-foreground shadow-md',\n        'data-[state=closed]:animate-[elf-fade-out_100ms_ease-in_forwards] data-[state=delayed-open]:animate-[elf-fade-in_120ms_ease-out] data-[state=instant-open]:animate-[elf-fade-in_120ms_ease-out] motion-reduce:animate-none!',\n        props.class,\n      )\"\n    >\n      <slot />\n    </TooltipContent>\n  </TooltipPortal>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { TooltipContentEmits } from 'reka-ui'\nimport type { TooltipContentProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { TooltipContent, TooltipPortal, useForwardPropsEmits } from 'reka-ui'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\n\ndefineOptions({\n  inheritAttrs: false,\n})\n\nconst props = withDefaults(defineProps<TooltipContentProps>(), {\n  glass: false,\n  sideOffset: 6,\n})\nconst emits = defineEmits<TooltipContentEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'class', 'glass')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <TooltipPortal>\n    <TooltipContent\n      data-slot=\"tooltip-content\"\n      :data-glass=\"props.glass ? '' : undefined\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n      :class=\"cn(\n        'z-50 w-fit max-w-[min(20rem,calc(100vw-1rem))] origin-(--reka-tooltip-content-transform-origin) rounded-md border bg-popover px-3 py-1.5 text-xs text-balance text-popover-foreground shadow-md',\n        'data-[state=closed]:animate-[elf-fade-out_100ms_ease-in_forwards] data-[state=delayed-open]:animate-[elf-fade-in_120ms_ease-out] data-[state=instant-open]:animate-[elf-fade-in_120ms_ease-out] motion-reduce:animate-none!',\n        props.glass && [glassClasses, 'text-foreground'],\n        props.class,\n      )\"\n    >\n      <slot />\n    </TooltipContent>\n  </TooltipPortal>\n</template>\n",
       "type": "registry:ui"
     },
     {
@@ -38,7 +39,7 @@
     },
     {
       "path": "registry/_generated/ui/tooltip/index.ts",
-      "content": "import type { TooltipContentProps as RekaTooltipContentProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { tooltipProviderKey } from './context'\nexport { default as Tooltip } from './Tooltip.vue'\nexport { default as TooltipContent } from './TooltipContent.vue'\nexport { default as TooltipProvider } from './TooltipProvider.vue'\nexport { default as TooltipTrigger } from './TooltipTrigger.vue'\n\nexport interface TooltipContentProps extends RekaTooltipContentProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n",
+      "content": "import type { TooltipContentProps as RekaTooltipContentProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { tooltipProviderKey } from './context'\nexport { default as Tooltip } from './Tooltip.vue'\nexport { default as TooltipContent } from './TooltipContent.vue'\nexport { default as TooltipProvider } from './TooltipProvider.vue'\nexport { default as TooltipTrigger } from './TooltipTrigger.vue'\n\nexport interface TooltipContentProps extends RekaTooltipContentProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n  /**\n   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn\n   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,\n   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.\n   */\n  glass?: boolean\n}\n",
       "type": "registry:ui"
     }
   ],
