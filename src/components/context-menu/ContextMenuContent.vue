@@ -3,6 +3,7 @@ import type { ContextMenuContentEmits } from 'reka-ui'
 import type { ContextMenuContentProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { ContextMenuContent, ContextMenuPortal, useForwardPropsEmits } from 'reka-ui'
+import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { menuContentClass } from '../dropdown-menu'
 
@@ -10,21 +11,25 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = defineProps<ContextMenuContentProps>()
+const props = withDefaults(defineProps<ContextMenuContentProps>(), {
+  glass: false,
+})
 const emits = defineEmits<ContextMenuContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class')
+const delegatedProps = reactiveOmit(props, 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
   <ContextMenuPortal>
     <ContextMenuContent
+      :data-glass="props.glass ? '' : undefined"
       data-slot="context-menu-content"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(
         menuContentClass,
         'max-h-(--reka-context-menu-content-available-height) origin-(--reka-context-menu-content-transform-origin)',
+        props.glass && [glassClasses, 'text-foreground'],
         props.class,
       )"
     >
