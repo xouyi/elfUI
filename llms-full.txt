@@ -2347,6 +2347,43 @@ const subteam = ref('')
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const subteam = ref('')
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl min-h-60 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="grid w-64 gap-2 rounded-md bg-card p-3">
+      <ElfSelect v-model="subteam">
+        <ElfSelectTrigger aria-label="Subteam">
+          <ElfSelectValue placeholder="Choose a subteam" />
+        </ElfSelectTrigger>
+        <ElfSelectContent glass>
+          <ElfSelectItem value="mechanical">
+            Mechanical
+          </ElfSelectItem>
+          <ElfSelectItem value="electrical">
+            Electrical
+          </ElfSelectItem>
+          <ElfSelectItem value="software">
+            Software
+          </ElfSelectItem>
+        </ElfSelectContent>
+      </ElfSelect>
+    </div>
+  </div>
+</template>
+```
+
 #### Groups
 
 ```vue
@@ -3997,6 +4034,54 @@ import {
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { CreditCard, LogOut, Settings, User } from '@lucide/vue'
+import {
+  ElfButton,
+  ElfDropdownMenu,
+  ElfDropdownMenuContent,
+  ElfDropdownMenuItem,
+  ElfDropdownMenuLabel,
+  ElfDropdownMenuSeparator,
+  ElfDropdownMenuTrigger,
+} from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl min-h-72 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfDropdownMenu>
+      <ElfDropdownMenuTrigger as-child>
+        <ElfButton glass>
+          My account
+        </ElfButton>
+      </ElfDropdownMenuTrigger>
+      <ElfDropdownMenuContent glass class="w-56" align="start">
+        <ElfDropdownMenuLabel>Signed in as ayse</ElfDropdownMenuLabel>
+        <ElfDropdownMenuItem>
+          <User /> Profile
+        </ElfDropdownMenuItem>
+        <ElfDropdownMenuItem>
+          <CreditCard /> Billing
+        </ElfDropdownMenuItem>
+        <ElfDropdownMenuItem>
+          <Settings /> Settings
+        </ElfDropdownMenuItem>
+        <ElfDropdownMenuSeparator />
+        <ElfDropdownMenuItem variant="destructive">
+          <LogOut /> Sign out
+        </ElfDropdownMenuItem>
+      </ElfDropdownMenuContent>
+    </ElfDropdownMenu>
+  </div>
+</template>
+```
+
 #### Radio Items
 
 ```vue
@@ -4226,6 +4311,50 @@ const last = ref('none')
     <p class="text-sm text-muted-foreground">
       last = {{ last }}
     </p>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import {
+  ElfContextMenu,
+  ElfContextMenuContent,
+  ElfContextMenuItem,
+  ElfContextMenuLabel,
+  ElfContextMenuSeparator,
+  ElfContextMenuTrigger,
+} from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl min-h-60 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfContextMenu>
+      <ElfContextMenuTrigger as-child>
+        <div
+          role="group"
+          aria-label="Battery card. Press Shift+F10 or the context menu key for actions."
+          tabindex="0"
+          class="flex h-32 w-full max-w-sm items-center justify-center rounded-md border border-dashed border-foreground/60 bg-card p-4 text-center text-sm text-card-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          Right-click, long-press, or focus and press Shift+F10
+        </div>
+      </ElfContextMenuTrigger>
+      <ElfContextMenuContent glass class="w-56">
+        <ElfContextMenuLabel>Battery 12V</ElfContextMenuLabel>
+        <ElfContextMenuItem>Open</ElfContextMenuItem>
+        <ElfContextMenuItem>Rename</ElfContextMenuItem>
+        <ElfContextMenuSeparator />
+        <ElfContextMenuItem variant="destructive">
+          Delete
+        </ElfContextMenuItem>
+      </ElfContextMenuContent>
+    </ElfContextMenu>
   </div>
 </template>
 ```
@@ -6428,6 +6557,59 @@ const components = [
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import {
+  ElfNavigationMenu,
+  ElfNavigationMenuContent,
+  ElfNavigationMenuItem,
+  ElfNavigationMenuLink,
+  ElfNavigationMenuList,
+  ElfNavigationMenuTrigger,
+} from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl min-h-60 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="w-fit rounded-md bg-card p-1">
+      <ElfNavigationMenu glass>
+        <ElfNavigationMenuList>
+          <ElfNavigationMenuItem>
+            <ElfNavigationMenuTrigger>Getting started</ElfNavigationMenuTrigger>
+            <ElfNavigationMenuContent>
+              <ul class="grid w-64 gap-1">
+                <li>
+                  <ElfNavigationMenuLink href="#">
+                    <span class="font-medium">Installation</span>
+                    <span class="text-muted-foreground">Add the package and a theme.</span>
+                  </ElfNavigationMenuLink>
+                </li>
+                <li>
+                  <ElfNavigationMenuLink href="#">
+                    <span class="font-medium">Theming</span>
+                    <span class="text-muted-foreground">Tokens, themes and radius.</span>
+                  </ElfNavigationMenuLink>
+                </li>
+              </ul>
+            </ElfNavigationMenuContent>
+          </ElfNavigationMenuItem>
+          <ElfNavigationMenuItem>
+            <ElfNavigationMenuLink href="#" variant="trigger">
+              Contact
+            </ElfNavigationMenuLink>
+          </ElfNavigationMenuItem>
+        </ElfNavigationMenuList>
+      </ElfNavigationMenu>
+    </div>
+  </div>
+</template>
+```
+
 #### Links Only
 
 ```vue
@@ -6674,6 +6856,53 @@ import {
       </ElfMenubarContent>
     </ElfMenubarMenu>
   </ElfMenubar>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import {
+  ElfMenubar,
+  ElfMenubarContent,
+  ElfMenubarItem,
+  ElfMenubarMenu,
+  ElfMenubarSeparator,
+  ElfMenubarTrigger,
+} from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl min-h-60 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfMenubar glass>
+      <ElfMenubarMenu>
+        <ElfMenubarTrigger>File</ElfMenubarTrigger>
+        <ElfMenubarContent glass>
+          <ElfMenubarItem>New lesson</ElfMenubarItem>
+          <ElfMenubarItem>Save</ElfMenubarItem>
+          <ElfMenubarSeparator />
+          <ElfMenubarItem disabled>
+            Print
+          </ElfMenubarItem>
+        </ElfMenubarContent>
+      </ElfMenubarMenu>
+      <ElfMenubarMenu>
+        <ElfMenubarTrigger>Edit</ElfMenubarTrigger>
+        <ElfMenubarContent glass>
+          <ElfMenubarItem>Undo</ElfMenubarItem>
+          <ElfMenubarItem>Redo</ElfMenubarItem>
+          <ElfMenubarSeparator />
+          <ElfMenubarItem variant="destructive">
+            Clear all
+          </ElfMenubarItem>
+        </ElfMenubarContent>
+      </ElfMenubarMenu>
+    </ElfMenubar>
+  </div>
 </template>
 ```
 
