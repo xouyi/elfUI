@@ -15,7 +15,7 @@ const forwarded = useForwardProps(delegatedProps)
     data-slot="slider-thumb"
     v-bind="forwarded"
     :class="cn(
-      'block size-(--slider-thumb) rounded-(--elf-radius-pill) border-2 border-(--slider-color) bg-background shadow-sm outline-none after:absolute after:-inset-2 after:content-[\'\'] hover:ring-3 hover:ring-ring/30 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-[box-shadow] forced-colors:border-[Highlight] forced-colors:bg-[Canvas] data-[disabled]:pointer-events-none',
+      'block size-(--slider-thumb) rounded-(--elf-radius-pill) border-2 border-(--slider-color) bg-background shadow-sm group-data-[glass]/slider:bg-(color:--elf-glass-bg) group-data-[glass]/slider:shadow-(--elf-glass-highlight) group-data-[glass]/slider:backdrop-blur-(--elf-glass-blur) group-data-[glass]/slider:backdrop-saturate-150 outline-none after:absolute after:-inset-2 after:content-[\'\'] hover:ring-3 hover:ring-ring/30 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-[box-shadow] forced-colors:border-[Highlight] forced-colors:bg-[Canvas] data-[disabled]:pointer-events-none',
       props.class,
     )"
   />

@@ -18,6 +18,7 @@ defineOptions({
 const props = withDefaults(defineProps<SliderProps>(), {
   size: 'default',
   variant: 'default',
+  glass: false,
 })
 const emits = defineEmits<SliderRootEmits>()
 
@@ -25,7 +26,7 @@ const attrs = useAttrs()
 const NAME_ATTRS = ['aria-label', 'aria-labelledby', 'aria-describedby']
 const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => !NAME_ATTRS.includes(key))))
 
-const delegatedProps = reactiveOmit(props, 'class', 'size', 'variant', 'thumbLabels', 'trackClass', 'rangeClass', 'thumbClass')
+const delegatedProps = reactiveOmit(props, 'class', 'size', 'variant', 'glass', 'thumbLabels', 'trackClass', 'rangeClass', 'thumbClass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
 const baseId = useId(undefined, 'elf-slider')
@@ -62,6 +63,7 @@ function thumbAttrs(index: number, count: number) {
     data-slot="slider"
     :data-size="props.size"
     :data-variant="props.variant"
+    :data-glass="props.glass ? '' : undefined"
     v-bind="{ ...rootAttrs, ...forwarded }"
     :class="cn(sliderVariants({ size: props.size, variant: props.variant }), props.class)"
   >
