@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, ChevronDown, Copy, Pencil, Trash2 } from '@lucide/vue'
+import { ArrowRight, ChevronDown, Copy, Pencil, Trash2, Volume1, Volume2, VolumeX } from '@lucide/vue'
 
 const site = useSite()
 useSeoMeta({
@@ -19,6 +19,8 @@ const plan = ref('weekly')
 const notifications = ref(true)
 const terms = ref(true)
 const progress = ref(68)
+const volume = ref([60])
+const volumeLabel = computed(() => `${volume.value[0] ?? 0}%`)
 
 const members = ['Ayşe Demir', 'Mehmet Kaya', 'Zeynep Arslan', 'Can Yıldız']
 const themeNotes: Record<string, string> = {
@@ -102,6 +104,40 @@ const themeNotes: Record<string, string> = {
           <p class="text-3xl font-semibold tracking-tight">
             Ship <ElfGradientText variant="aurora" animate>faster</ElfGradientText>
           </p>
+        </ShowcaseCard>
+
+        <ShowcaseCard title="Glass" description="A frosted-glass option on cards, buttons, overlays, menus and fields." to="/docs/getting-started/theming#glass">
+          <div class="relative isolate w-full overflow-hidden rounded-xl p-4">
+            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+            <div aria-hidden="true" class="absolute -top-6 -left-6 -z-10 size-28 rounded-full bg-warning opacity-80 blur-2xl" />
+            <div aria-hidden="true" class="absolute -right-6 -bottom-8 -z-10 size-32 rounded-full bg-destructive opacity-70 blur-2xl" />
+            <ElfCard glass class="gap-3 py-4">
+              <ElfCardHeader class="px-4">
+                <ElfCardTitle>Match ready</ElfCardTitle>
+                <ElfCardDescription>All systems calibrated.</ElfCardDescription>
+              </ElfCardHeader>
+              <ElfCardFooter class="gap-2 px-4">
+                <ElfButton size="sm" glass>
+                  Start
+                </ElfButton>
+                <ElfBadge variant="success" glass>
+                  Online
+                </ElfBadge>
+              </ElfCardFooter>
+            </ElfCard>
+          </div>
+        </ShowcaseCard>
+
+        <ShowcaseCard title="Slider" description="Single and range values, sizes and a volume control." to="/docs/components/slider">
+          <div class="flex w-full items-center gap-3">
+            <ElfButton variant="ghost" size="icon" :aria-label="volume[0] === 0 ? 'Unmute' : 'Mute'" @click="volume = [volume[0] === 0 ? 60 : 0]">
+              <VolumeX v-if="volume[0] === 0" />
+              <Volume1 v-else-if="(volume[0] ?? 0) < 50" />
+              <Volume2 v-else />
+            </ElfButton>
+            <ElfSlider v-model="volume" :max="100" :step="1" aria-label="Volume" class="flex-1" />
+            <span class="w-10 text-right text-sm text-muted-foreground tabular-nums">{{ volumeLabel }}</span>
+          </div>
         </ShowcaseCard>
 
         <ShowcaseCard title="Field, Input and Select" description="Labels, hints and form controls wired together." to="/docs/components/field">
