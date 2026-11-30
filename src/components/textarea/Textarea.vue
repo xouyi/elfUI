@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'vue'
 import { useResizeObserver, useVModel } from '@vueuse/core'
 import { nextTick, onMounted, ref, watch } from 'vue'
+import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 
 const props = withDefaults(defineProps<{
@@ -17,10 +18,18 @@ const props = withDefaults(defineProps<{
   rows?: number
   /** Maximum number of characters the user can enter. */
   maxlength?: number
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
+   * opaque surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in
+   * forced-colors mode. The textarea renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }>(), {
   autoResize: false,
+  glass: false,
   invalid: false,
   rows: 3,
 })
@@ -71,6 +80,7 @@ useResizeObserver(el, ([entry]) => {
     ref="el"
     v-model="modelValue"
     data-slot="textarea"
+    :data-glass="props.glass ? '' : undefined"
     :rows="props.rows"
     :maxlength="props.maxlength"
     :aria-invalid="props.invalid ? 'true' : undefined"
@@ -79,6 +89,7 @@ useResizeObserver(el, ([entry]) => {
       'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
       'aria-invalid:border-destructive aria-invalid:ring-destructive/30',
       props.autoResize ? 'resize-none' : 'resize-y',
+      props.glass && glassClasses,
       props.class,
     )"
   />

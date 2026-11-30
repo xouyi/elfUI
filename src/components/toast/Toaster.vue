@@ -15,6 +15,7 @@ const props = withDefaults(defineProps<ToasterProps>(), {
   hotkey: () => ['F8'],
   closeLabel: 'Close',
   closeButton: true,
+  glass: false,
 })
 
 const swipeDirections: Record<ToasterPosition, 'left' | 'right' | 'up' | 'down'> = {
@@ -46,7 +47,7 @@ const swipeDirection = computed(() => swipeDirections[props.position])
     :label="props.announceLabel"
     :swipe-direction="swipeDirection"
   >
-    <ToastList :close-button="props.closeButton" :close-label="props.closeLabel" />
+    <ToastList :close-button="props.closeButton" :close-label="props.closeLabel" :glass="props.glass" />
     <ToastPortal>
       <ToastViewport
         data-slot="toaster"

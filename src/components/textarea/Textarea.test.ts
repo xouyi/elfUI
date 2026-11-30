@@ -52,4 +52,23 @@ describe('Textarea', () => {
   it('merges custom classes', () => {
     expect(mount(Textarea, { props: { class: 'max-h-40' } }).classes()).toContain('max-h-40')
   })
+
+  it('is opaque by default', () => {
+    const w = mount(Textarea)
+    expect(w.attributes('data-glass')).toBeUndefined()
+    expect(w.classes()).toContain('bg-field-bg')
+  })
+
+  it('glass replaces the field surface, keeps the focus ring and invalid styles, and does not leak', () => {
+    const w = mount(Textarea, { props: { glass: true, invalid: true } })
+    expect(w.attributes('data-glass')).toBe('')
+    expect(w.attributes('glass')).toBeUndefined()
+    expect(w.attributes('aria-invalid')).toBe('true')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'border-(color:--elf-glass-border)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(w.classes(), cls).toContain(cls)
+    expect(w.classes()).not.toContain('bg-field-bg')
+    expect(w.classes()).toContain('focus-visible:ring-3')
+    expect(w.classes()).toContain('aria-invalid:border-destructive')
+    expect(mount(Textarea, { props: { glass: true, class: 'bg-red-500' } }).classes()).toContain('bg-red-500')
+  })
 })

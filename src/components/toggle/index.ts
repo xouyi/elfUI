@@ -2,6 +2,7 @@ import type { VariantProps } from 'class-variance-authority'
 import type { ToggleGroupItemProps, ToggleGroupRootProps, ToggleProps as RekaToggleProps } from 'reka-ui'
 import type { HTMLAttributes, InjectionKey } from 'vue'
 import { cva } from 'class-variance-authority'
+import { glassClasses } from '../../lib/glass'
 
 export { default as Toggle } from './Toggle.vue'
 export { default as ToggleGroup } from './ToggleGroup.vue'
@@ -15,15 +16,24 @@ export const toggleVariants = cva(
         default: 'bg-transparent',
         outline: 'border border-outline bg-transparent hover:bg-accent hover:text-accent-foreground',
       },
+      glass: {
+        true: 'motion-reduce:transition-none',
+        false: '',
+      },
       size: {
         default: 'h-9 min-w-9 px-2.5',
         sm: 'h-8 min-w-8 px-2',
         lg: 'h-10 min-w-10 px-3',
       },
     },
+    // A pressed glass toggle is a lighter pane with a clear edge; text stays text-foreground.
+    compoundVariants: [
+      { glass: true, class: [glassClasses, 'text-foreground hover:bg-foreground/10 hover:text-foreground data-[state=on]:border-foreground/50 data-[state=on]:bg-foreground/20 data-[state=on]:text-foreground'] },
+    ],
     defaultVariants: {
       variant: 'default',
       size: 'default',
+      glass: false,
     },
   },
 )
@@ -35,6 +45,13 @@ export interface ToggleProps extends RekaToggleProps {
   variant?: ToggleVariants['variant']
   /** Height and padding. */
   size?: ToggleVariants['size']
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
+   * opaque surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in
+   * forced-colors mode. The toggle renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

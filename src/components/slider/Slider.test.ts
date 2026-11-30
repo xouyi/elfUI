@@ -130,4 +130,17 @@ describe('Slider', () => {
     expect(w.find('.custom-range').exists()).toBe(true)
     expect(thumbs(w).map(x => x.attributes('aria-label'))).toEqual(['Low', 'High'])
   })
+
+  it('glass renders data-glass on the root and lets the track and thumb read it', async () => {
+    const w = mount(Slider, { props: { defaultValue: [30], glass: true }, attrs: { 'aria-label': 'Volume' } })
+    await nextTick()
+    expect(w.attributes('data-glass')).toBe('')
+    expect(w.attributes('glass')).toBeUndefined()
+    expect(w.classes()).toContain('group/slider')
+    expect(w.get('[data-slot="slider-track"]').classes()).toContain('group-data-[glass]/slider:bg-(color:--elf-glass-bg)')
+    expect(thumbs(w)[0]!.classes()).toContain('group-data-[glass]/slider:bg-(color:--elf-glass-bg)')
+    expect(thumbs(w)[0]!.classes()).toContain('border-(--slider-color)')
+    const plain = mount(Slider, { props: { defaultValue: [30] } })
+    expect(plain.attributes('data-glass')).toBeUndefined()
+  })
 })
