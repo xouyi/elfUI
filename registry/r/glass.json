@@ -2,7 +2,7 @@
   "$schema": "https://shadcn-vue.com/schema/registry-item.json",
   "name": "glass",
   "title": "Glass classes",
-  "description": "glassClasses: the frosted-glass utility string used by the glass prop of Button, Card, Badge, Alert and Stat Card.",
+  "description": "glassClasses: the frosted-glass utility string used by the glass prop of ElfUI components (cards, buttons, overlays, menus, fields and more).",
   "files": [
     {
       "path": "registry/_generated/lib/glass.ts",

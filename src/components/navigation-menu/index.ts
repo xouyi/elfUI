@@ -12,6 +12,11 @@ export { default as NavigationMenuViewport } from './NavigationMenuViewport.vue'
 export { navigationMenuItemLinkClass, navigationMenuTriggerStyle } from './styles'
 
 export interface NavigationMenuProps extends RekaRootProps {
+  /**
+   * Frosted-glass flyout: applies `glass` to the shared viewport, or to each `ElfNavigationMenuContent` when `viewport`
+   * is off. See `ElfNavigationMenuViewport` for what glass does.
+   */
+  glass?: boolean
   /** Render the shared viewport, so that every flyout panel grows from one animated surface. Turn it off to let each panel sit under its own trigger. */
   viewport?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
@@ -34,6 +39,13 @@ export interface NavigationMenuTriggerProps extends RekaTriggerProps {
 }
 
 export interface NavigationMenuContentProps extends RekaContentProps {
+  /**
+   * Frosted-glass surface, only used when the root has `viewport` off (the viewport is the surface otherwise): a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Text uses `text-foreground`. It falls back to the opaque popover surface when
+   * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The
+   * element renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
@@ -46,6 +58,13 @@ export interface NavigationMenuLinkProps extends RekaLinkProps {
 }
 
 export interface NavigationMenuViewportProps extends RekaViewportProps {
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Text uses `text-foreground`. It falls back to the opaque popover surface when
+   * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The
+   * element renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

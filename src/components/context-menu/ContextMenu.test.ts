@@ -97,4 +97,21 @@ describe('ContextMenu', () => {
     await openByContextMenu(wrapper)
     expect(q('[role="menu"]')).toBeNull()
   })
+
+  it('is opaque by default and glass on the content when asked', async () => {
+    wrapper = mount({
+      render: () => h(ContextMenu, null, () => [
+        h(ContextMenuTrigger, null, () => 'Area'),
+        h(ContextMenuContent, { glass: true }, () => h(ContextMenuItem, null, () => 'Go')),
+      ]),
+    }, { attachTo: document.body })
+    await openByContextMenu(wrapper)
+    const el = q('[data-slot="context-menu-content"]')!
+    expect(el.getAttribute('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)', 'text-foreground'])
+      expect(el.classList.contains(cls), cls).toBe(true)
+    expect(el.classList.contains('bg-popover')).toBe(false)
+    expect(el.classList.contains('shadow-md')).toBe(false)
+    expect(el.hasAttribute('glass')).toBe(false)
+  })
 })

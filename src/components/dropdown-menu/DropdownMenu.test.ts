@@ -89,4 +89,26 @@ describe('DropdownMenu', () => {
     expect(selected).toEqual(['x'])
     expect(updates).toEqual([false])
   })
+
+  it('is opaque by default and glass on the content when asked', async () => {
+    wrapper = menu(() => [h(DropdownMenuItem, null, () => 'Go')])
+    await nextTick()
+    expect(q('[data-slot="dropdown-menu-content"]')!.hasAttribute('data-glass')).toBe(false)
+    expect(q('[data-slot="dropdown-menu-content"]')!.classList.contains('bg-popover')).toBe(true)
+    wrapper.unmount()
+    wrapper = mount({
+      render: () => h(DropdownMenu, { open: true }, () => [
+        h(DropdownMenuTrigger, null, () => 'Menu'),
+        h(DropdownMenuContent, { glass: true }, () => h(DropdownMenuItem, null, () => 'Go')),
+      ]),
+    }, { attachTo: document.body })
+    await nextTick()
+    const el = q('[data-slot="dropdown-menu-content"]')!
+    expect(el.getAttribute('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)', 'text-foreground'])
+      expect(el.classList.contains(cls), cls).toBe(true)
+    expect(el.classList.contains('bg-popover')).toBe(false)
+    expect(el.classList.contains('shadow-md')).toBe(false)
+    expect(el.hasAttribute('glass')).toBe(false)
+  })
 })

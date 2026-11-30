@@ -24,7 +24,7 @@
       "name": "glass",
       "type": "registry:lib",
       "title": "Glass classes",
-      "description": "glassClasses: the frosted-glass utility string used by the glass prop of Button, Card, Badge, Alert and Stat Card.",
+      "description": "glassClasses: the frosted-glass utility string used by the glass prop of ElfUI components (cards, buttons, overlays, menus, fields and more).",
       "files": [
         {
           "path": "registry/_generated/lib/glass.ts",
@@ -546,6 +546,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/field.json"
       ],
       "files": [
@@ -748,6 +749,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/dropdown-menu.json"
       ],
       "files": [
@@ -825,7 +827,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1577,7 +1580,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1613,6 +1617,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/_generated/ui/navigation-menu/context.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/_generated/ui/navigation-menu/index.ts",
           "type": "registry:ui"
         },
@@ -1634,6 +1642,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/dropdown-menu.json"
       ],
       "files": [
