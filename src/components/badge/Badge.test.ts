@@ -25,4 +25,20 @@ describe('Badge', () => {
   it('supports as', () => {
     expect(mount(Badge, { props: { as: 'a' } }).element.tagName).toBe('A')
   })
+
+  it('is opaque by default', () => {
+    const w = mount(Badge)
+    expect(w.attributes('data-glass')).toBeUndefined()
+    expect(w.classes()).toContain('bg-primary')
+  })
+
+  it.each(['default', 'secondary', 'outline', 'destructive', 'success', 'warning'] as const)('glass replaces the opaque surface of the %s variant', (variant) => {
+    const w = mount(Badge, { props: { variant, glass: true } })
+    expect(w.attributes('data-glass')).toBe('')
+    expect(w.attributes('glass')).toBeUndefined()
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(w.classes(), cls).toContain(cls)
+    expect(w.classes()).toContain('text-foreground')
+    expect(w.classes().filter(c => /^bg-(?!\()/.test(c))).toEqual([])
+  })
 })

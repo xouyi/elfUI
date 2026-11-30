@@ -8,15 +8,17 @@ import { badgeVariants } from './index'
 const props = withDefaults(defineProps<BadgeProps>(), {
   as: 'span',
   variant: 'default',
+  glass: false,
 })
-const delegatedProps = reactiveOmit(props, 'class', 'variant')
+const delegatedProps = reactiveOmit(props, 'class', 'variant', 'glass')
 </script>
 
 <template>
   <Primitive
     data-slot="badge"
     :data-variant="props.variant"
-    :class="cn(badgeVariants({ variant: props.variant }), props.class)"
+    :data-glass="props.glass ? '' : undefined"
+    :class="cn(badgeVariants({ variant: props.variant, glass: props.glass }), props.class)"
     v-bind="delegatedProps"
   >
     <slot />
