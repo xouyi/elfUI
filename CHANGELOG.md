@@ -12,6 +12,7 @@
   - `vampirelf`: pitch black with blood red. `ElfThemeSwitcher` shows it as "Vampire elf".
   - `highelf`: a playful mix on deep indigo (teal primary, purple surfaces, magenta accents, pink focus ring, lime and gold status colours).
 - The `elf-theme` registry item now lists every theme file. Every example is still checked with axe in every theme (one test file per theme, six CI shards); the interaction tests run in `elf`, `nova` and `woodelf`.
+- Add `ElfSlider`, `ElfSliderTrack`, `ElfSliderRange`, `ElfSliderThumb` (`sliderVariants`), built on the Reka UI Slider primitive: `v-model` with `number[]` for single and range values, `min`, `max`, `step`, `minStepsBetweenThumbs`, `orientation`, `inverted`, `disabled`, `name`, `size` (`sm`, `default`, `lg`), `variant` (`default`, `destructive`, `success`, `warning`) and `thumbLabels` for per-thumb names. `aria-label`, `aria-labelledby` and `aria-describedby` go on the thumbs. Arrow keys, Home, End, PageUp and PageDown change the value. Adds a `primary` on `secondary` pair to `bun run contrast`.
 
 ## 0.5.6
 
