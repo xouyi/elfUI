@@ -22,6 +22,8 @@ export interface ToastOptions {
   description?: string
   /** Visual style, icon and announcement priority. `destructive` is announced assertively, the others politely. */
   variant?: ToastVariant
+  /** Frosted-glass surface for this toast, overriding the `glass` of `ElfToaster`. Falls back to the opaque surface like every glass component. */
+  glass?: boolean
   /** Milliseconds before the toast closes. `0` or `Infinity` keeps it until dismissed. Defaults to the `duration` of `ElfToaster`. */
   duration?: number
   /** An action button, for example "Undo". */
@@ -45,6 +47,8 @@ export interface ToastPromiseOptions<Value> {
 
 export interface ToastData {
   variant: ToastVariant
+  /** Per-toast override of the toaster's `glass`. */
+  glass?: boolean
 }
 
 /** A toast as stored by the queue, with its `variant` in `data`. */
@@ -70,7 +74,7 @@ function show(message: string, options: ToastOptions = {}): string {
     duration: options.duration,
     actionProps: toAction(options.action),
     onClose: options.onClose,
-    data: { variant },
+    data: { variant, glass: options.glass },
   })
 }
 

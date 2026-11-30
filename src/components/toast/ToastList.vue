@@ -9,6 +9,8 @@ defineProps<{
   closeButton: boolean
   /** Accessible name of the dismiss button. */
   closeLabel: string
+  /** Glass surface for toasts that do not set their own. */
+  glass?: boolean
 }>()
 
 // Closed toasts stay in the list until their exit animation ends. Render oldest first: Reka ranks toasts by mount order
@@ -57,5 +59,6 @@ watch(() => (toasts.value as ElfToastObject[]).map(t => `${t.id}:${t.updateKey}:
     :toast="toast"
     :close-button="closeButton"
     :close-label="closeLabel"
+    :glass="glass"
   />
 </template>
