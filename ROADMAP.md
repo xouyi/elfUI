@@ -575,7 +575,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** none
 - **Complexity:** S
 - **Novatron screens:** Audio/video lesson controls, filter ranges (stock price).
-- **Status:** planned
+- **Status:** shipped (v0.6.0)
 
 #### ElfTagsInput
 

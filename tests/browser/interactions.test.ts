@@ -128,6 +128,11 @@ import DataTableDefault from '../../src/components/data-table/examples/Default.v
 import DataTableFiltering from '../../src/components/data-table/examples/FilteringAndColumns.vue'
 import DataTableSelection from '../../src/components/data-table/examples/Selection.vue'
 import DataTableServerSide from '../../src/components/data-table/examples/ServerSide.vue'
+import SliderDefault from '../../src/components/slider/examples/Default.vue'
+import SliderDisabled from '../../src/components/slider/examples/Disabled.vue'
+import SliderRange from '../../src/components/slider/examples/Range.vue'
+import SliderVertical from '../../src/components/slider/examples/Vertical.vue'
+import SliderVolume from '../../src/components/slider/examples/Volume.vue'
 import { axeViolations, behaviorThemes, mountComponent, settle, setTheme, themes } from './support'
 import NavigationMenuDefault from '../../src/components/navigation-menu/examples/Default.vue'
 import NavigationMenuLinksOnly from '../../src/components/navigation-menu/examples/LinksOnly.vue'
@@ -3154,6 +3159,132 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
 
       await userEvent.fill(el.querySelector<HTMLInputElement>('input[type="search"]')!, 'sponsor a1')
       await expect.poll(() => firstColumn(el)).toEqual(['Sponsor A1'])
+    })
+  })
+
+  describe('Slider', () => {
+    const sliders = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="slider"]')]
+
+    it('moves a single thumb with arrows, PageUp/PageDown, Home and End', async () => {
+      setTheme(theme)
+      const { el } = await show(SliderDefault)
+      const [thumb] = sliders(el)
+      expect(thumb!.getAttribute('aria-valuenow')).toBe('60')
+      await expect.element(page.getByRole('slider', { name: 'Brightness' })).toBeInTheDocument()
+      thumb!.focus()
+      await userEvent.keyboard('{ArrowRight}')
+      expect(thumb!.getAttribute('aria-valuenow')).toBe('61')
+      await userEvent.keyboard('{ArrowLeft}{ArrowLeft}')
+      expect(thumb!.getAttribute('aria-valuenow')).toBe('59')
+      await userEvent.keyboard('{PageUp}')
+      expect(thumb!.getAttribute('aria-valuenow')).toBe('69')
+      await userEvent.keyboard('{PageDown}{PageDown}')
+      expect(thumb!.getAttribute('aria-valuenow')).toBe('49')
+      await userEvent.keyboard('{Home}')
+      expect(thumb!.getAttribute('aria-valuenow')).toBe('0')
+      await userEvent.keyboard('{End}')
+      expect(thumb!.getAttribute('aria-valuenow')).toBe('100')
+      await userEvent.keyboard('{ArrowRight}')
+      expect(thumb!.getAttribute('aria-valuenow')).toBe('100')
+      expect(el.querySelector('output')!.textContent).toContain('100%')
+    })
+
+    it('shows a focus ring on the thumb and sizes the pointer target to at least 24px', async () => {
+      setTheme(theme)
+      const { el } = await show(SliderDefault)
+      const [thumb] = sliders(el)
+      await userEvent.tab()
+      expect(document.activeElement).toBe(thumb)
+      expect(getComputedStyle(thumb!).boxShadow).not.toBe('none')
+      const target = getComputedStyle(thumb!, '::after')
+      expect(Number.parseFloat(target.width)).toBeGreaterThanOrEqual(24)
+      expect(Number.parseFloat(target.height)).toBeGreaterThanOrEqual(24)
+    })
+
+    it('moves the value with a click on the track', async () => {
+      setTheme(theme)
+      const { el } = await show(SliderDefault)
+      const track = el.querySelector<HTMLElement>('[data-slot="slider-track"]')!
+      const box = track.getBoundingClientRect()
+      await userEvent.click(track, { position: { x: Math.round(box.width * 0.2), y: Math.round(box.height / 2) } })
+      await expect.poll(() => Number(sliders(el)[0]!.getAttribute('aria-valuenow'))).toBeGreaterThanOrEqual(15)
+      expect(Number(sliders(el)[0]!.getAttribute('aria-valuenow'))).toBeLessThanOrEqual(25)
+    })
+
+    it('names and moves both thumbs of a range slider independently and keeps them ordered', async () => {
+      setTheme(theme)
+      const { el } = await show(SliderRange)
+      const [low, high] = sliders(el)
+      expect(low!.getAttribute('aria-label')).toBe('Minimum price')
+      expect(high!.getAttribute('aria-label')).toBe('Maximum price')
+      expect([low, high].map(t => t!.getAttribute('aria-valuenow'))).toEqual(['200', '800'])
+      low!.focus()
+      await userEvent.keyboard('{ArrowRight}')
+      expect(low!.getAttribute('aria-valuenow')).toBe('210')
+      await userEvent.tab()
+      expect(document.activeElement).toBe(high)
+      await userEvent.keyboard('{ArrowLeft}')
+      expect(high!.getAttribute('aria-valuenow')).toBe('790')
+      await userEvent.keyboard('{End}')
+      await expect.poll(() => [low, high].map(t => Number(t!.getAttribute('aria-valuenow')))).toEqual([210, 1000])
+      expect(el.querySelector('output')!.textContent).toContain('210 to 1000')
+      low!.focus()
+      await userEvent.keyboard('{Home}')
+      await expect.poll(() => [low, high].map(t => Number(t!.getAttribute('aria-valuenow')))).toEqual([0, 1000])
+      const range = el.querySelector<HTMLElement>('[data-slot="slider-range"]')!
+      expect(range.getBoundingClientRect().width).toBeGreaterThan(0)
+    })
+
+    it('uses the vertical keymap and reports the orientation', async () => {
+      setTheme(theme)
+      const { el } = await show(SliderVertical)
+      const [bass] = sliders(el)
+      expect(bass!.getAttribute('aria-orientation')).toBe('vertical')
+      expect(sliders(el).map(t => t.getAttribute('aria-label'))).toEqual(['Bass', 'Mid', 'Treble'])
+      const root = el.querySelector<HTMLElement>('[data-slot="slider"]')!
+      expect(root.getBoundingClientRect().height).toBeGreaterThan(root.getBoundingClientRect().width)
+      bass!.focus()
+      await userEvent.keyboard('{ArrowUp}')
+      expect(bass!.getAttribute('aria-valuenow')).toBe('31')
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+      expect(bass!.getAttribute('aria-valuenow')).toBe('29')
+    })
+
+    it('is skipped by Tab and ignores keys when disabled', async () => {
+      setTheme(theme)
+      const { el } = await show(SliderDisabled)
+      const thumbs = sliders(el)
+      expect(thumbs).toHaveLength(3)
+      expect(thumbs.every(t => t.hasAttribute('data-disabled'))).toBe(true)
+      expect(thumbs.every(t => !t.hasAttribute('tabindex'))).toBe(true)
+      await userEvent.tab()
+      expect(thumbs).not.toContain(document.activeElement)
+      expect(getComputedStyle(el.querySelector('[data-slot="slider"]')!).opacity).toBe('0.5')
+      expect(thumbs[0]!.getAttribute('aria-valuenow')).toBe('40')
+    })
+
+    it('drives the volume example: the speaker button mutes, restores and the icon follows the level', async () => {
+      setTheme(theme)
+      const { el } = await show(SliderVolume)
+      const button = () => el.querySelector<HTMLButtonElement>('button')!
+      const thumb = () => sliders(el)[0]!
+      const icon = () => button().querySelector('svg')!.getAttribute('class') ?? ''
+      expect(thumb().getAttribute('aria-valuenow')).toBe('60')
+      expect(button().getAttribute('aria-label')).toBe('Mute')
+      expect(icon()).toContain('volume-2')
+      await userEvent.click(button())
+      await expect.poll(() => thumb().getAttribute('aria-valuenow')).toBe('0')
+      expect(button().getAttribute('aria-label')).toBe('Unmute')
+      expect(button().getAttribute('aria-pressed')).toBe('true')
+      expect(icon()).toContain('volume-x')
+      expect(el.querySelector('output')!.textContent).toContain('0%')
+      await userEvent.click(button())
+      await expect.poll(() => thumb().getAttribute('aria-valuenow')).toBe('60')
+      thumb().focus()
+      await userEvent.keyboard('{PageDown}{PageDown}')
+      await expect.poll(() => icon()).toContain('volume-1')
+      await userEvent.keyboard('{Home}')
+      await expect.poll(() => icon()).toContain('volume-x')
     })
   })
 })

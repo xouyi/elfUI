@@ -13,6 +13,7 @@
   - `highelf`: a playful mix on deep indigo (teal primary, purple surfaces, magenta accents, pink focus ring, lime and gold status colours).
 - The `elf-theme` registry item now lists every theme file. Every example is still checked with axe in every theme (one test file per theme, six CI shards); the interaction tests run in `elf`, `nova` and `woodelf`.
 - Glass: new frosted-glass option. Five theme tokens in every theme (`--elf-glass`, `--elf-glass-bg`, `--elf-glass-border`, `--elf-glass-blur`, `--elf-glass-highlight`), the exported `glassClasses` helper, and a `glass` prop on `ElfButton`, `ElfCard`, `ElfBadge`, `ElfAlert` and `ElfStatCard` (rendered as `data-glass`). Glass falls back to the opaque surface without `backdrop-filter`, under `prefers-reduced-transparency: reduce` and in forced-colors mode. `bun run contrast` now checks text on the glass surface over pure black and pure white. A new `glass` registry item carries the helper.
+- Add `ElfSlider`, `ElfSliderTrack`, `ElfSliderRange`, `ElfSliderThumb` (`sliderVariants`), built on the Reka UI Slider primitive: `v-model` with `number[]` for single and range values, `min`, `max`, `step`, `minStepsBetweenThumbs`, `orientation`, `inverted`, `disabled`, `name`, `size` (`sm`, `default`, `lg`), `variant` (`default`, `destructive`, `success`, `warning`) and `thumbLabels` for per-thumb names. `aria-label`, `aria-labelledby` and `aria-describedby` go on the thumbs. Arrow keys, Home, End, PageUp and PageDown change the value. Adds a `primary` on `secondary` pair to `bun run contrast`.
 
 ## 0.5.6
 

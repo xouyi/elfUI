@@ -92,7 +92,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -2785,6 +2785,253 @@ import { ElfAlert, ElfAlertDescription, ElfAlertTitle } from '@xouyi/elfui'
       <ElfAlertTitle>Could not save the schedule</ElfAlertTitle>
       <ElfAlertDescription>Check your connection and try again.</ElfAlertDescription>
     </ElfAlert>
+  </div>
+</template>
+```
+
+### Slider
+
+Single or range value slider built on Reka UI Slider (role=slider thumbs). ElfSlider renders the track, the range and one thumb per value automatically; v-model is always a number[] (one value, or two for a range). Compose ElfSliderTrack, ElfSliderRange and ElfSliderThumb in the default slot for custom layouts.
+
+Components: `ElfSlider`, `ElfSliderTrack`, `ElfSliderRange`, `ElfSliderThumb`
+
+- size options: `sm`, `default`, `lg` (default `default`)
+- variant options: `default`, `destructive`, `success`, `warning` (default `default`)
+
+Props:
+
+- `modelValue` (number[]): Values, bound with v-model. One thumb per entry. Use default-value when uncontrolled (default [0]).
+- `min` (number, default 0): Minimum value.
+- `max` (number, default 100): Maximum value.
+- `step` (number, default 1): Step between values; arrow keys move by one step, PageUp and PageDown by ten.
+- `minStepsBetweenThumbs` (number, default 0): Minimum distance between range thumbs, in steps.
+- `orientation` ('horizontal' | 'vertical', default horizontal): Direction of the slider. Vertical needs a height (it has a 11rem minimum).
+- `inverted` (boolean, default false): Reverses the direction of the range.
+- `disabled` (boolean, default false): Disables pointer and keyboard input and dims the slider.
+- `name` (string): Form field name; the values are submitted from a hidden input inside a form.
+- `size` ('sm' | 'default' | 'lg', default default): Track thickness and thumb size (4/16, 6/20 or 8/24px).
+- `variant` ('default' | 'destructive' | 'success' | 'warning', default default): Color of the range and thumb border.
+- `thumbLabels` (string[]): Accessible name per thumb (attribute: thumb-labels), for example ["Minimum price", "Maximum price"].
+- `aria-label / aria-labelledby / aria-describedby` (string): Applied to every thumb, not the root. With several thumbs the name gets "Minimum" / "Maximum" appended unless thumbLabels is set.
+- `class, trackClass, rangeClass, thumbClass` (string | array | object): Merged onto the root, track, range and thumbs.
+
+Slots:
+
+- default: replaces the automatic track, range and thumbs (slot prop modelValue); use ElfSliderTrack, ElfSliderRange, ElfSliderThumb
+
+Accessibility:
+
+- Every thumb needs a name: aria-label, aria-labelledby or thumbLabels. Do not put the label on a wrapper only.
+- Arrow keys, Home, End, PageUp and PageDown change the value; the thumb is the only tab stop.
+- Show the current value as text next to the slider when it matters; aria-valuenow is exposed to assistive technology.
+- Transitions stop under prefers-reduced-motion and the range and thumb use system colors in forced-colors mode.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfSlider } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const brightness = ref([60])
+</script>
+
+<template>
+  <div class="grid w-80 max-w-full gap-3">
+    <ElfSlider v-model="brightness" aria-label="Brightness" />
+    <output class="text-sm text-muted-foreground tabular-nums">Brightness: {{ brightness[0] }}%</output>
+  </div>
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { ElfSlider } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid w-80 max-w-full gap-6">
+    <ElfSlider disabled :default-value="[40]" aria-label="Locked volume" />
+    <ElfSlider disabled :default-value="[20, 70]" :thumb-labels="['Locked minimum', 'Locked maximum']" />
+  </div>
+</template>
+```
+
+#### Range
+
+```vue
+<script setup lang="ts">
+import { ElfSlider } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const price = ref([200, 800])
+</script>
+
+<template>
+  <div class="grid w-80 max-w-full gap-3">
+    <ElfSlider
+      v-model="price"
+      :min="0"
+      :max="1000"
+      :step="10"
+      :min-steps-between-thumbs="1"
+      :thumb-labels="['Minimum price', 'Maximum price']"
+    />
+    <output class="text-sm text-muted-foreground tabular-nums">{{ price[0] }} to {{ price[1] }} TRY</output>
+  </div>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfSlider } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid w-80 max-w-full gap-6">
+    <ElfSlider size="sm" :default-value="[30]" aria-label="Small slider" />
+    <ElfSlider :default-value="[50]" aria-label="Default slider" />
+    <ElfSlider size="lg" :default-value="[70]" aria-label="Large slider" />
+  </div>
+</template>
+```
+
+#### Steps
+
+```vue
+<script setup lang="ts">
+import { ElfSlider } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const marks = [0, 25, 50, 75, 100]
+const power = ref([50])
+</script>
+
+<template>
+  <div class="grid w-80 max-w-full gap-2">
+    <div class="flex items-center justify-between text-sm">
+      <span id="power-label" class="font-medium">Shooter power</span>
+      <output class="text-muted-foreground tabular-nums">{{ power[0] }}%</output>
+    </div>
+    <ElfSlider v-model="power" :step="25" aria-labelledby="power-label" />
+    <div class="flex justify-between text-xs text-muted-foreground tabular-nums" aria-hidden="true">
+      <span v-for="mark in marks" :key="mark">{{ mark }}</span>
+    </div>
+  </div>
+</template>
+```
+
+#### Variants
+
+```vue
+<script setup lang="ts">
+import { ElfSlider } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid w-80 max-w-full gap-6">
+    <ElfSlider :default-value="[40]" aria-label="Default" />
+    <ElfSlider variant="success" :default-value="[55]" aria-label="Battery charge" />
+    <ElfSlider variant="warning" :default-value="[75]" aria-label="Motor temperature" />
+    <ElfSlider variant="destructive" :default-value="[90]" aria-label="Current draw" />
+  </div>
+</template>
+```
+
+#### Vertical
+
+```vue
+<script setup lang="ts">
+import { ElfSlider } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const levels = ref([30, 70, 50])
+const labels = ['Bass', 'Mid', 'Treble']
+</script>
+
+<template>
+  <div class="flex h-48 gap-8">
+    <div v-for="(label, index) in labels" :key="label" class="flex flex-col items-center gap-3">
+      <ElfSlider
+        :model-value="[levels[index]!]"
+        orientation="vertical"
+        :aria-label="label"
+        @update:model-value="levels[index] = $event?.[0] ?? 0"
+      />
+      <span class="text-xs text-muted-foreground">{{ label }}</span>
+    </div>
+  </div>
+</template>
+```
+
+#### Volume
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfSlider } from '@xouyi/elfui'
+import { Volume1, Volume2, VolumeX } from '@lucide/vue'
+import { computed, ref } from 'vue'
+
+const volume = ref([60])
+// Remembers the level to restore when the speaker button unmutes.
+const previous = ref(60)
+
+const muted = computed(() => volume.value[0] === 0)
+const icon = computed(() => (muted.value ? VolumeX : (volume.value[0] ?? 0) < 50 ? Volume1 : Volume2))
+
+function toggleMute() {
+  if (muted.value) {
+    volume.value = [previous.value || 50]
+  }
+  else {
+    previous.value = volume.value[0] ?? 50
+    volume.value = [0]
+  }
+}
+</script>
+
+<template>
+  <div class="flex w-80 max-w-full items-center gap-3">
+    <ElfButton
+      variant="ghost"
+      size="icon"
+      :aria-label="muted ? 'Unmute' : 'Mute'"
+      :aria-pressed="muted"
+      @click="toggleMute"
+    >
+      <component :is="icon" />
+    </ElfButton>
+    <ElfSlider v-model="volume" :max="100" :step="1" aria-label="Volume" />
+    <output class="w-10 text-right text-sm text-muted-foreground tabular-nums" aria-hidden="true">{{ volume[0] }}%</output>
+  </div>
+</template>
+```
+
+#### With Label
+
+```vue
+<script setup lang="ts">
+import { ElfLabel, ElfSlider } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const speed = ref([1])
+</script>
+
+<template>
+  <div class="grid w-80 max-w-full gap-3">
+    <div class="flex items-center justify-between">
+      <ElfLabel id="speed-label">
+        Playback speed
+      </ElfLabel>
+      <output class="text-sm text-muted-foreground tabular-nums">{{ speed[0] }}x</output>
+    </div>
+    <ElfSlider v-model="speed" :min="0.5" :max="2" :step="0.25" aria-labelledby="speed-label" />
   </div>
 </template>
 ```
@@ -7456,6 +7703,6 @@ watch([sorting, search, pagination], async () => {
 
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`
