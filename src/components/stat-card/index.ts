@@ -2,6 +2,7 @@ import type { PrimitiveProps } from 'reka-ui'
 import type { VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes } from 'vue'
 import { cva } from 'class-variance-authority'
+import { glassClasses } from '../../lib/glass'
 
 export { default as StatCard } from './StatCard.vue'
 export { default as StatCardLink } from './StatCardLink.vue'
@@ -16,9 +17,20 @@ export const statCardVariants = cva(
         warning: 'border-warning/40',
         destructive: 'border-destructive/50',
       },
+      glass: {
+        true: glassClasses,
+        false: '',
+      },
     },
+    compoundVariants: [
+      // The glass edge is replaced by the tone's tinted edge so the meaning survives.
+      { tone: 'success', glass: true, class: 'border-success/40' },
+      { tone: 'warning', glass: true, class: 'border-warning/40' },
+      { tone: 'destructive', glass: true, class: 'border-destructive/50' },
+    ],
     defaultVariants: {
       tone: 'default',
+      glass: false,
     },
   },
 )
@@ -49,6 +61,13 @@ export interface StatCardProps {
    * trend text or hint explicit.
    */
   tone?: StatCardVariants['tone']
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. The tone stays visible as a tinted edge. It falls back to the opaque card
+   * surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors
+   * mode. The element renders `data-glass`.
+   */
+  glass?: boolean
   /** Show skeletons instead of the value, hint and trend and set `aria-busy`. */
   loading?: boolean
   /** Text announced while loading. */

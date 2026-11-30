@@ -57,4 +57,23 @@ describe('StatCard', () => {
     const child = mount(StatCardLink, { props: { asChild: true }, slots: { default: '<button type="button">Go</button>' } })
     expect(child.element.tagName).toBe('BUTTON')
   })
+
+  it('is opaque by default', () => {
+    const w = mount(StatCard, { props: { label: 'A', value: 1 } })
+    expect(w.attributes('data-glass')).toBeUndefined()
+    expect(w.classes()).toContain('bg-card')
+  })
+
+  it.each(['default', 'success', 'warning', 'destructive'] as const)('glass replaces the opaque surface of the %s tone', (tone) => {
+    const w = mount(StatCard, { props: { label: 'A', value: 1, tone, glass: true } })
+    expect(w.attributes('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(w.classes(), cls).toContain(cls)
+    expect(w.classes()).not.toContain('bg-card')
+    expect(w.classes()).not.toContain('shadow-sm')
+  })
+
+  it('keeps the tone edge on glass', () => {
+    expect(mount(StatCard, { props: { label: 'A', value: 1, tone: 'success', glass: true } }).classes()).toContain('border-success/40')
+  })
 })
