@@ -87,4 +87,32 @@ describe('Select', () => {
     expect(w.get('label').attributes('for')).toBe('f')
     w.unmount()
   })
+
+  it('is opaque by default and glass on the content when asked', async () => {
+    const w = mount(Select, {
+      props: { open: true },
+      slots: {
+        default: () => [
+          h(SelectTrigger, { 'aria-label': 'Role' }, () => h(SelectValue, { placeholder: 'Pick one' })),
+          h(SelectContent, { glass: true }, () => h(SelectItem, { value: 'a' }, () => 'Alpha')),
+        ],
+      },
+      attachTo: document.body,
+    })
+    await new Promise(resolve => setTimeout(resolve, 30))
+    const el = document.body.querySelector<HTMLElement>('[data-slot="select-content"]')!
+    expect(el.getAttribute('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)', 'text-foreground'])
+      expect(el.classList.contains(cls), cls).toBe(true)
+    expect(el.classList.contains('bg-popover')).toBe(false)
+    expect(el.classList.contains('shadow-md')).toBe(false)
+    expect(el.hasAttribute('glass')).toBe(false)
+    w.unmount()
+    const plain = select({ open: true })
+    await new Promise(resolve => setTimeout(resolve, 30))
+    const opaque = document.body.querySelector<HTMLElement>('[data-slot="select-content"]')!
+    expect(opaque.hasAttribute('data-glass')).toBe(false)
+    expect(opaque.classList.contains('bg-popover')).toBe(true)
+    plain.unmount()
+  })
 })
