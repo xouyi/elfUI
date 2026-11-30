@@ -4,7 +4,7 @@
  * Usage: bun scripts/contrast.ts [--json]
  */
 import { join } from 'node:path'
-import { ratio, readThemes, textPairs, toHex, uiPairs } from './lib/color'
+import { glassBackdrops, glassSurface, glassTextTokens, ratio, readThemes, textPairs, toHex, uiPairs } from './lib/color'
 
 let failed = 0
 const results: Record<string, unknown[]> = {}
@@ -25,6 +25,17 @@ for (const theme of readThemes(join(import.meta.dirname, '..'))) {
   }
   check(textPairs, 4.5, 'text')
   check(uiPairs, 3, 'ui')
+  // Glass: text on the translucent surface over the two worst-case backdrops.
+  for (const [name, backdrop] of glassBackdrops) {
+    const surface = glassSurface(theme, backdrop)
+    for (const fg of glassTextTokens) {
+      const r = ratio(tokens[fg]!, surface)
+      const pass = r >= 4.5
+      if (!pass) failed++
+      rows.push({ fg, bg: `glass-bg over ${name}`, ratio: Number(r.toFixed(2)), min: 4.5, pass })
+      console.log(`  ${pass ? 'PASS' : 'FAIL'} text ${fg.padEnd(22)} on glass over ${name.padEnd(5)} ${r.toFixed(2)}:1 (min 4.5)  ${toHex(tokens[fg]!)} / ${toHex(surface)}`)
+    }
+  }
   results[`${theme.name}.css`] = rows
 }
 

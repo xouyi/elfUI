@@ -25,15 +25,16 @@ const dep = (name: string) => `${REGISTRY}/${name}.json`
 
 mkdirSync(join(out, 'lib'), { recursive: true })
 writeFileSync(join(out, 'lib', 'utils.ts'), readFileSync(join(root, 'src/lib/utils.ts'), 'utf8'))
+writeFileSync(join(out, 'lib', 'glass.ts'), readFileSync(join(root, 'src/lib/glass.ts'), 'utf8'))
 writeFileSync(join(out, 'lib', 'themes.ts'), readFileSync(join(root, 'src/lib/themes.ts'), 'utf8'))
 // The theme composable lives in src/composables; in a project it is a lib file so that the CLI's `@/lib/*` rewrite resolves it.
 writeFileSync(join(out, 'lib', 'use-elf-theme.ts'), readFileSync(join(root, 'src/composables/use-elf-theme.ts'), 'utf8').replaceAll(/from '\.\.\/lib\/themes'/g, 'from \'@/lib/themes\''))
 
 const meta: Record<string, { title: string, description: string, dependencies: string[], registryDependencies?: string[] }> = {
-  button: { title: 'Button', description: 'Button with default, secondary, outline, ghost, destructive and link variants.', dependencies: ['reka-ui', 'class-variance-authority'] },
+  button: { title: 'Button', description: 'Button with default, secondary, outline, ghost, destructive and link variants.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('glass')] },
   input: { title: 'Input', description: 'Text input with v-model support.', dependencies: ['@vueuse/core'] },
-  badge: { title: 'Badge', description: 'Badge with default, secondary, outline, destructive, success and warning variants.', dependencies: ['reka-ui', 'class-variance-authority', '@vueuse/core'] },
-  card: { title: 'Card', description: 'Card with header, title, description, action, content and footer.', dependencies: [] },
+  badge: { title: 'Badge', description: 'Badge with default, secondary, outline, destructive, success and warning variants.', dependencies: ['reka-ui', 'class-variance-authority', '@vueuse/core'], registryDependencies: [dep('glass')] },
+  card: { title: 'Card', description: 'Card with header, title, description, action, content and footer.', dependencies: [], registryDependencies: [dep('glass')] },
   dialog: { title: 'Dialog', description: 'Accessible modal dialog built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('button')] },
   tabs: { title: 'Tabs', description: 'Accessible tabs built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core'] },
   label: { title: 'Label', description: 'Accessible label for a form control, built on Reka UI.', dependencies: ['reka-ui'] },
@@ -47,7 +48,7 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   'radio-group': { title: 'Radio Group', description: 'Mutually exclusive options with arrow-key navigation, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core'], registryDependencies: [dep('field')] },
   switch: { title: 'Switch', description: 'On/off setting with sm and default sizes, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', 'class-variance-authority'] },
   select: { title: 'Select', description: 'Dropdown to choose one value from a list, with groups, typeahead and scroll buttons, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('field')] },
-  alert: { title: 'Alert', description: 'Static message with default, destructive, success and warning variants and live region handling.', dependencies: ['class-variance-authority', '@lucide/vue'] },
+  alert: { title: 'Alert', description: 'Static message with default, destructive, success and warning variants and live region handling.', dependencies: ['class-variance-authority', '@lucide/vue'], registryDependencies: [dep('glass')] },
   progress: { title: 'Progress', description: 'Determinate and indeterminate progress bar built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', 'class-variance-authority'] },
   'gradient-text': { title: 'Gradient Text', description: 'Inline gradient text with theme-aware presets, custom stops, direction and a reduced-motion-safe shimmer.', dependencies: ['reka-ui'] },
   avatar: { title: 'Avatar', description: 'Image with initials fallback, four sizes and an overlapping group, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', 'class-variance-authority'] },
@@ -70,7 +71,7 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   pagination: { title: 'Pagination', description: 'Page navigation with numbers, ellipsis, first, previous, next and last, plus a simple previous/next bar, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('button')] },
   table: { title: 'Table', description: 'Semantic styled table with caption, density, sticky header, sortable header affordance and a stacked-card mode on small screens.', dependencies: ['@vueuse/core'] },
   empty: { title: 'Empty', description: 'Empty state with media, title, description and action parts.', dependencies: ['reka-ui', 'class-variance-authority'] },
-  'stat-card': { title: 'Stat Card', description: 'KPI tile with label, value, hint, trend, tone, loading state and an optional stretched link.', dependencies: ['reka-ui', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('skeleton'), dep('visually-hidden')] },
+  'stat-card': { title: 'Stat Card', description: 'KPI tile with label, value, hint, trend, tone, loading state and an optional stretched link.', dependencies: ['reka-ui', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('skeleton'), dep('visually-hidden'), dep('glass')] },
   'navigation-menu': { title: 'Navigation Menu', description: 'Top-level site navigation with flyout panels, a shared animated viewport, an optional indicator and link styles, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'] },
   menubar: { title: 'Menubar', description: 'Desktop-style horizontal menu bar with the same item parts and styles as the Dropdown Menu, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('dropdown-menu')] },
   sidebar: { title: 'Sidebar', description: 'Collapsible app navigation: groups, menu buttons with active state and badges, icon-collapsed mode with tooltips, rail, keyboard shortcut and an off-canvas sheet on phones, composed from Sheet, Tooltip, Separator and ScrollArea.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('button'), dep('sheet'), dep('tooltip'), dep('separator'), dep('scroll-area')] },
@@ -86,6 +87,13 @@ const items: unknown[] = [
     description: 'clsx + tailwind-merge class helper.',
     dependencies: ['clsx', 'tailwind-merge'],
     files: [{ path: 'registry/_generated/lib/utils.ts', type: 'registry:lib', target: 'lib/utils.ts' }],
+  },
+  {
+    name: 'glass',
+    type: 'registry:lib',
+    title: 'Glass classes',
+    description: 'glassClasses: the frosted-glass utility string used by the glass prop of Button, Card, Badge, Alert and Stat Card.',
+    files: [{ path: 'registry/_generated/lib/glass.ts', type: 'registry:lib', target: 'lib/glass.ts' }],
   },
   {
     name: 'elf-themes',
@@ -129,7 +137,7 @@ for (const [name, m] of Object.entries(meta)) {
 
 // Theme tokens and Tailwind mappings, copied into the project as plain CSS.
 mkdirSync(join(out, 'css'), { recursive: true })
-const styles = readFileSync(join(root, 'src/styles.css'), 'utf8').replace(/^@source .*\n\n?/m, '')
+const styles = readFileSync(join(root, 'src/styles.css'), 'utf8').replace(/^@source .*\n\n?/gm, '')
 writeFileSync(join(out, 'css', 'elf.css'), styles)
 cpSync(join(root, 'src/themes'), join(out, 'css', 'themes'), { recursive: true })
 items.push({
