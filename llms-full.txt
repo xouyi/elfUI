@@ -378,6 +378,26 @@ import { ElfInput } from '@xouyi/elfui'
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex max-w-sm flex-col gap-3">
+      <ElfInput glass placeholder="Email address" aria-label="Email" />
+      <ElfInput glass aria-invalid="true" model-value="not-an-email" aria-label="Invalid email" />
+    </div>
+  </div>
+</template>
+```
+
 #### Invalid
 
 ```vue
@@ -787,6 +807,44 @@ import { ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger } from '@xouyi/elf
       Workspace settings.
     </ElfTabsContent>
   </ElfTabs>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfTabs default-value="overview" class="w-full max-w-md">
+      <ElfTabsList glass aria-label="Sections">
+        <ElfTabsTrigger value="overview">
+          Overview
+        </ElfTabsTrigger>
+        <ElfTabsTrigger value="members">
+          Members
+        </ElfTabsTrigger>
+        <ElfTabsTrigger value="settings">
+          Settings
+        </ElfTabsTrigger>
+      </ElfTabsList>
+      <ElfTabsContent value="overview" class="text-sm text-foreground">
+        Team overview and recent activity.
+      </ElfTabsContent>
+      <ElfTabsContent value="members" class="text-sm text-foreground">
+        Member list and roles.
+      </ElfTabsContent>
+      <ElfTabsContent value="settings" class="text-sm text-foreground">
+        Workspace settings.
+      </ElfTabsContent>
+    </ElfTabs>
+  </div>
 </template>
 ```
 
@@ -1518,6 +1576,26 @@ import { ElfTextarea } from '@xouyi/elfui'
 
 <template>
   <ElfTextarea disabled aria-label="Archived note" model-value="This note is archived and can no longer be edited." class="w-80" />
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfTextarea } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex max-w-sm flex-col gap-3">
+      <ElfTextarea glass placeholder="Match notes" aria-label="Match notes" />
+      <ElfTextarea glass invalid model-value="Too short" aria-label="Invalid notes" />
+    </div>
+  </div>
 </template>
 ```
 
@@ -2857,6 +2935,55 @@ import { ElfSlider } from '@xouyi/elfui'
   <div class="grid w-80 max-w-full gap-6">
     <ElfSlider disabled :default-value="[40]" aria-label="Locked volume" />
     <ElfSlider disabled :default-value="[20, 70]" :thumb-labels="['Locked minimum', 'Locked maximum']" />
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfSlider } from '@xouyi/elfui'
+import { Volume1, Volume2, VolumeX } from '@lucide/vue'
+import { computed, ref } from 'vue'
+
+const volume = ref([60])
+// Remembers the level to restore when the speaker button unmutes.
+const previous = ref(60)
+
+const muted = computed(() => volume.value[0] === 0)
+const icon = computed(() => (muted.value ? VolumeX : (volume.value[0] ?? 0) < 50 ? Volume1 : Volume2))
+
+function toggleMute() {
+  if (muted.value) {
+    volume.value = [previous.value || 50]
+  }
+  else {
+    previous.value = volume.value[0] ?? 50
+    volume.value = [0]
+  }
+}
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex w-80 max-w-full items-center gap-3">
+      <ElfButton
+        variant="ghost"
+        size="icon"
+        glass
+        :aria-label="muted ? 'Unmute' : 'Mute'"
+        :aria-pressed="muted"
+        @click="toggleMute"
+      >
+        <component :is="icon" />
+      </ElfButton>
+      <ElfSlider v-model="volume" glass :max="100" :step="1" aria-label="Volume" />
+      <output class="w-10 text-right text-sm text-foreground tabular-nums" aria-hidden="true">{{ volume[0] }}%</output>
+    </div>
   </div>
 </template>
 ```
@@ -4775,6 +4902,7 @@ Transient notifications. Mount one ElfToaster per app and call useToast() (or im
 
 Components: `ElfToaster`
 
+- glass options: `true`, `false` (default `undefined`)
 - variant options: `default`, `success`, `warning`, `destructive` (default `default`)
 
 Props:
@@ -4814,6 +4942,33 @@ const { toast } = useToast()
   <ElfButton variant="outline" @click="toast('Roster saved', { description: 'Your changes are visible to every member.' })">
     Show toast
   </ElfButton>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfButton, useToast } from '@xouyi/elfui'
+
+// Mount one <ElfToaster glass /> in app.vue to make every toast glass, or set `glass` on a single toast as here.
+const { toast } = useToast()
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex flex-wrap gap-2">
+      <ElfButton variant="outline" glass @click="toast('Roster saved', { glass: true, description: 'Your changes are visible to every member.' })">
+        Glass toast
+      </ElfButton>
+      <ElfButton variant="outline" glass @click="toast('Upload failed', { glass: true, variant: 'destructive', description: 'Check your connection and retry.' })">
+        Glass error toast
+      </ElfButton>
+    </div>
+  </div>
 </template>
 ```
 
@@ -5114,6 +5269,32 @@ import { ElfAccordion, ElfAccordionContent, ElfAccordionItem, ElfAccordionTrigge
       <ElfAccordionContent>Arrow keys jump over the disabled item.</ElfAccordionContent>
     </ElfAccordionItem>
   </ElfAccordion>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfAccordion, ElfAccordionContent, ElfAccordionItem, ElfAccordionTrigger } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfAccordion glass type="single" collapsible default-value="rules" class="w-full max-w-md text-foreground">
+      <ElfAccordionItem value="rules">
+        <ElfAccordionTrigger>Match rules</ElfAccordionTrigger>
+        <ElfAccordionContent>Two alliances of three robots compete for 2 minutes and 30 seconds.</ElfAccordionContent>
+      </ElfAccordionItem>
+      <ElfAccordionItem value="pit">
+        <ElfAccordionTrigger>Pit checklist</ElfAccordionTrigger>
+        <ElfAccordionContent>Battery, bumpers, radio and a clean bill of health.</ElfAccordionContent>
+      </ElfAccordionItem>
+    </ElfAccordion>
+  </div>
 </template>
 ```
 
@@ -5451,6 +5632,7 @@ Pressable on/off button (ElfToggle) and a group of them (ElfToggleGroup with Elf
 Components: `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`
 
 - variant options: `default`, `outline` (default `default`)
+- glass options: `true`, `false` (default `undefined`)
 - size options: `default`, `sm`, `lg` (default `default`)
 
 Props:
@@ -5508,6 +5690,34 @@ import { Bold } from '@lucide/vue'
     <ElfToggle variant="outline" disabled default-value aria-label="Bold, on and disabled">
       <Bold />
     </ElfToggle>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfToggle } from '@xouyi/elfui'
+import { Bold, Italic } from '@lucide/vue'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex flex-wrap gap-2">
+      <ElfToggle glass aria-label="Bold" default-pressed>
+        <Bold />
+      </ElfToggle>
+      <ElfToggle glass variant="outline" aria-label="Italic">
+        <Italic />
+      </ElfToggle>
+      <ElfToggle glass variant="outline">
+        Notifications
+      </ElfToggle>
+    </div>
   </div>
 </template>
 ```
@@ -6993,6 +7203,55 @@ const platform = [
       </div>
     </ElfSidebarInset>
   </ElfSidebarProvider>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { Inbox, LayoutDashboard, Settings } from '@lucide/vue'
+import { ElfSidebar, ElfSidebarContent, ElfSidebarGroup, ElfSidebarGroupContent, ElfSidebarInset, ElfSidebarMenu, ElfSidebarMenuButton, ElfSidebarMenuItem, ElfSidebarProvider, ElfSidebarTrigger } from '@xouyi/elfui'
+
+const items = [
+  { title: 'Dashboard', icon: LayoutDashboard },
+  { title: 'Inbox', icon: Inbox },
+  { title: 'Settings', icon: Settings },
+]
+</script>
+
+<template>
+  <div class="relative isolate w-full overflow-hidden rounded-xl p-2">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfSidebarProvider class="h-72 min-h-0 overflow-hidden rounded-lg">
+      <ElfSidebar glass variant="floating" collapsible="icon" label="Main navigation">
+        <ElfSidebarContent>
+          <ElfSidebarGroup>
+            <ElfSidebarGroupContent>
+              <ElfSidebarMenu>
+                <ElfSidebarMenuItem v-for="item in items" :key="item.title">
+                  <ElfSidebarMenuButton :is-active="item.title === 'Dashboard'" :tooltip="item.title" as-child>
+                    <a href="#" @click.prevent>
+                      <component :is="item.icon" />
+                      <span>{{ item.title }}</span>
+                    </a>
+                  </ElfSidebarMenuButton>
+                </ElfSidebarMenuItem>
+              </ElfSidebarMenu>
+            </ElfSidebarGroupContent>
+          </ElfSidebarGroup>
+        </ElfSidebarContent>
+      </ElfSidebar>
+      <ElfSidebarInset class="bg-transparent">
+        <header class="flex h-14 shrink-0 items-center gap-2 px-3">
+          <ElfSidebarTrigger />
+          <span class="text-sm text-foreground">Glass sidebar</span>
+        </header>
+      </ElfSidebarInset>
+    </ElfSidebarProvider>
+  </div>
 </template>
 ```
 

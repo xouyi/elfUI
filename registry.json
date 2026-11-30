@@ -98,7 +98,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -248,7 +249,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -395,7 +397,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1015,7 +1018,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1205,6 +1209,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/button.json"
       ],
       "files": [
@@ -1273,6 +1278,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/collapsible.json"
       ],
       "files": [
@@ -1704,6 +1710,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/button.json",
         "https://xouyi.github.io/elfUI/r/sheet.json",
         "https://xouyi.github.io/elfUI/r/tooltip.json",
@@ -1808,7 +1815,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
