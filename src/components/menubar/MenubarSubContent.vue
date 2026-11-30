@@ -3,6 +3,7 @@ import type { MenubarSubContentEmits } from 'reka-ui'
 import type { MenubarSubContentProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { MenubarSubContent, MenubarPortal, useForwardPropsEmits } from 'reka-ui'
+import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { menuContentClass } from '../dropdown-menu'
 
@@ -11,23 +12,26 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<MenubarSubContentProps>(), {
+  glass: false,
   sideOffset: 2,
   alignOffset: -4,
 })
 const emits = defineEmits<MenubarSubContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class')
+const delegatedProps = reactiveOmit(props, 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
   <MenubarPortal>
     <MenubarSubContent
+      :data-glass="props.glass ? '' : undefined"
       data-slot="menubar-sub-content"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(
         menuContentClass,
         'max-h-(--reka-menubar-content-available-height) origin-(--reka-menubar-content-transform-origin)',
+        props.glass && [glassClasses, 'text-foreground'],
         props.class,
       )"
     >
