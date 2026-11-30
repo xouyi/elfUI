@@ -766,6 +766,8 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(style.backgroundColor, 'translucent background').toMatch(/\/ 0?\.\d+\)$/)
       expect(style.backdropFilter).toContain('blur(')
       expect(style.borderTopWidth).toBe('1px')
+      // Unmount the button example before mounting the card, so nothing focusable leaks into later tests.
+      unmount?.()
       const card = (await show(CardGlass)).el.querySelector<HTMLElement>('[data-slot="card"][data-glass]')!
       expect(getComputedStyle(card).backdropFilter).toContain('blur(')
     })
