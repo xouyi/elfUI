@@ -61,4 +61,21 @@ describe('Tabs', () => {
     expect(document.activeElement).toBe(tabs()[0]!.element)
     expect(wrapper.get('[role="tabpanel"][data-state="active"]').text()).toBe('Panel A')
   })
+
+  it('TabsList glass renders data-glass, merges the glass classes and does not leak', () => {
+    const Glass = {
+      components: { Tabs, TabsList, TabsTrigger },
+      template: '<Tabs default-value="a"><TabsList glass class="mt-2"><TabsTrigger value="a">A</TabsTrigger></TabsList></Tabs>',
+    }
+    const w = mount(Glass)
+    const list = w.get('[data-slot="tabs-list"]')
+    expect(list.attributes('data-glass')).toBe('')
+    expect(list.attributes('glass')).toBeUndefined()
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'border-(color:--elf-glass-border)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(list.classes(), cls).toContain(cls)
+    expect(list.classes()).not.toContain('bg-muted')
+    expect(list.classes()).toContain('mt-2')
+    const opaque = mount({ components: { Tabs, TabsList }, template: '<Tabs default-value="a"><TabsList /></Tabs>' })
+    expect(opaque.get('[data-slot="tabs-list"]').attributes('data-glass')).toBeUndefined()
+  })
 })
