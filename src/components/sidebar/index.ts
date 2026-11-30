@@ -86,6 +86,13 @@ export interface SidebarProps {
   description?: string
   /** Element of the panel, `nav` by default. */
   as?: PrimitiveProps['as']
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
+   * opaque surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in
+   * forced-colors mode. The panel (and the mobile sheet) renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes for the panel, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
