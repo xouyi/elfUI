@@ -1780,6 +1780,42 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Single or range value slider with sizes, color variants and a vertical orientation, built on Reka UI.",
+      "dependencies": [
+        "reka-ui",
+        "@vueuse/core",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/slider/Slider.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/slider/SliderRange.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/slider/SliderThumb.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/slider/SliderTrack.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/slider/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",

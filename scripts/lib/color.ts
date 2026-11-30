@@ -81,6 +81,7 @@ export const textPairs: Array<[string, string]> = [
 export const uiPairs: Array<[string, string]> = [
   ['input', 'background'],
   ['ring', 'background'],
+  ['primary', 'secondary'], // slider range and thumb border on the unfilled track
 ]
 
 /** Tokens whose value is not a color: geometry and the glow strength (a percentage used by `color-mix`). */
