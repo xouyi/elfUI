@@ -54,6 +54,12 @@ export interface SheetContentExtraProps {
   size?: SheetVariants['size']
   /** Render the built-in close button in the top-right corner. */
   showCloseButton?: boolean
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,
+   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

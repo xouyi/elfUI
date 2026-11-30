@@ -8,7 +8,8 @@
     "@vueuse/core"
   ],
   "registryDependencies": [
-    "https://xouyi.github.io/elfUI/r/utils.json"
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/glass.json"
   ],
   "files": [
     {
@@ -28,7 +29,7 @@
     },
     {
       "path": "registry/_generated/ui/popover/PopoverContent.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { PopoverContentEmits } from 'reka-ui'\nimport type { PopoverContentProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { PopoverContent, PopoverPortal, useForwardPropsEmits } from 'reka-ui'\nimport { cn } from '@/lib/utils'\nimport { popoverPanelClass } from './styles'\n\ndefineOptions({\n  inheritAttrs: false,\n})\n\nconst props = withDefaults(defineProps<PopoverContentProps>(), {\n  sideOffset: 4,\n  align: 'center',\n})\nconst emits = defineEmits<PopoverContentEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'class')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <PopoverPortal>\n    <PopoverContent\n      data-slot=\"popover-content\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n      :class=\"cn(\n        popoverPanelClass,\n        'max-h-(--reka-popover-content-available-height) w-72 origin-(--reka-popover-content-transform-origin)',\n        props.class,\n      )\"\n    >\n      <slot />\n    </PopoverContent>\n  </PopoverPortal>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { PopoverContentEmits } from 'reka-ui'\nimport type { PopoverContentProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { PopoverContent, PopoverPortal, useForwardPropsEmits } from 'reka-ui'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\nimport { popoverPanelClass } from './styles'\n\ndefineOptions({\n  inheritAttrs: false,\n})\n\nconst props = withDefaults(defineProps<PopoverContentProps>(), {\n  glass: false,\n  sideOffset: 4,\n  align: 'center',\n})\nconst emits = defineEmits<PopoverContentEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'class', 'glass')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <PopoverPortal>\n    <PopoverContent\n      data-slot=\"popover-content\"\n      :data-glass=\"props.glass ? '' : undefined\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n      :class=\"cn(\n        popoverPanelClass,\n        'max-h-(--reka-popover-content-available-height) w-72 origin-(--reka-popover-content-transform-origin)',\n        props.glass && [glassClasses, 'text-foreground'],\n        props.class,\n      )\"\n    >\n      <slot />\n    </PopoverContent>\n  </PopoverPortal>\n</template>\n",
       "type": "registry:ui"
     },
     {
@@ -38,7 +39,7 @@
     },
     {
       "path": "registry/_generated/ui/popover/index.ts",
-      "content": "import type { PopoverContentProps as RekaPopoverContentProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { popoverPanelClass } from './styles'\nexport { default as Popover } from './Popover.vue'\nexport { default as PopoverAnchor } from './PopoverAnchor.vue'\nexport { default as PopoverClose } from './PopoverClose.vue'\nexport { default as PopoverContent } from './PopoverContent.vue'\nexport { default as PopoverTrigger } from './PopoverTrigger.vue'\n\nexport interface PopoverContentProps extends RekaPopoverContentProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n",
+      "content": "import type { PopoverContentProps as RekaPopoverContentProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { popoverPanelClass } from './styles'\nexport { default as Popover } from './Popover.vue'\nexport { default as PopoverAnchor } from './PopoverAnchor.vue'\nexport { default as PopoverClose } from './PopoverClose.vue'\nexport { default as PopoverContent } from './PopoverContent.vue'\nexport { default as PopoverTrigger } from './PopoverTrigger.vue'\n\nexport interface PopoverContentProps extends RekaPopoverContentProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n  /**\n   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn\n   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,\n   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.\n   */\n  glass?: boolean\n}\n",
       "type": "registry:ui"
     },
     {

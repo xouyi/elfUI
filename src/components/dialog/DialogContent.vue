@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'vue'
 import { X } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { DialogClose, DialogContent, DialogPortal, useForwardPropsEmits } from 'reka-ui'
+import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { dialogContentClass } from './index'
 import DialogOverlay from './DialogOverlay.vue'
@@ -17,12 +18,19 @@ const props = withDefaults(defineProps<DialogContentProps & {
   class?: HTMLAttributes['class']
   /** Render the built-in close button in the top-right corner. */
   showCloseButton?: boolean
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,
+   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.
+   */
+  glass?: boolean
 }>(), {
   showCloseButton: true,
+  glass: false,
 })
 const emits = defineEmits<DialogContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'showCloseButton')
+const delegatedProps = reactiveOmit(props, 'class', 'showCloseButton', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
@@ -31,9 +39,11 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     <DialogOverlay />
     <DialogContent
       data-slot="dialog-content"
+      :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(
         dialogContentClass,
+        props.glass && [glassClasses, 'text-foreground'],
         props.class,
       )"
     >
