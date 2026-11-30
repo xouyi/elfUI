@@ -3,6 +3,7 @@ import type { FocusOutsideEvent, PointerDownOutsideEvent } from 'reka-ui'
 import type { HoverCardContentProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { HoverCardContent, HoverCardPortal, useForwardPropsEmits } from 'reka-ui'
+import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { popoverPanelClass } from '../popover'
 
@@ -11,6 +12,7 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<HoverCardContentProps>(), {
+  glass: false,
   sideOffset: 4,
   align: 'center',
 })
@@ -25,7 +27,7 @@ const emits = defineEmits<{
   interactOutside: [event: PointerDownOutsideEvent | FocusOutsideEvent]
 }>()
 
-const delegatedProps = reactiveOmit(props, 'class')
+const delegatedProps = reactiveOmit(props, 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
@@ -33,10 +35,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <HoverCardPortal>
     <HoverCardContent
       data-slot="hover-card-content"
+      :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(
         popoverPanelClass,
         'max-h-(--reka-hover-card-content-available-height) w-72 origin-(--reka-hover-card-content-transform-origin)',
+        props.glass && [glassClasses, 'text-foreground'],
         props.class,
       )"
     >
