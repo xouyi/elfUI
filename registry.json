@@ -21,6 +21,19 @@
       ]
     },
     {
+      "name": "glass",
+      "type": "registry:lib",
+      "title": "Glass classes",
+      "description": "glassClasses: the frosted-glass utility string used by the glass prop of Button, Card, Badge, Alert and Stat Card.",
+      "files": [
+        {
+          "path": "registry/_generated/lib/glass.ts",
+          "type": "registry:lib",
+          "target": "lib/glass.ts"
+        }
+      ]
+    },
+    {
       "name": "elf-themes",
       "type": "registry:lib",
       "title": "Theme names",
@@ -62,7 +75,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -108,7 +122,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -128,7 +143,8 @@
       "description": "Card with header, title, description, action, content and footer.",
       "dependencies": [],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -585,7 +601,8 @@
         "@lucide/vue"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1518,7 +1535,8 @@
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
         "https://xouyi.github.io/elfUI/r/skeleton.json",
-        "https://xouyi.github.io/elfUI/r/visually-hidden.json"
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {

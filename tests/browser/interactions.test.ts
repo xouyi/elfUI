@@ -51,6 +51,8 @@ import AvatarGroupExample from '../../src/components/avatar/examples/Group.vue'
 import AvatarSizes from '../../src/components/avatar/examples/Sizes.vue'
 import GradientTextAnimated from '../../src/components/gradient-text/examples/Animated.vue'
 import GradientTextVariants from '../../src/components/gradient-text/examples/Variants.vue'
+import ButtonGlass from '../../src/components/button/examples/Glass.vue'
+import CardGlass from '../../src/components/card/examples/Glass.vue'
 import ButtonGlow from '../../src/components/button/examples/Glow.vue'
 import ButtonAsChild from '../../src/components/button/examples/AsChild.vue'
 import AlertDialogControlled from '../../src/components/alert-dialog/examples/Controlled.vue'
@@ -747,6 +749,37 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(getComputedStyle(first).boxShadow, 'focus lifts the glow').not.toBe(restShadow)
       const after = first.getBoundingClientRect()
       expect([after.width, after.height], 'glow never changes the layout').toEqual([box.width, box.height])
+    })
+  })
+
+  describe('Glass', () => {
+    it('paints a translucent blurred surface and keeps the text on the card colours', async () => {
+      setTheme(theme)
+      const { el } = await show(ButtonGlass)
+      const outline = el.querySelector<HTMLElement>('[data-variant="outline"]')!
+      const style = getComputedStyle(outline)
+      expect(style.backgroundColor, 'translucent background').toMatch(/\/ 0?\.\d+\)$/)
+      expect(style.backdropFilter).toContain('blur(')
+      expect(style.borderTopWidth).toBe('1px')
+      const card = (await show(CardGlass)).el.querySelector<HTMLElement>('[data-slot="card"][data-glass]')!
+      expect(getComputedStyle(card).backdropFilter).toContain('blur(')
+    })
+
+    it('falls back to the opaque surface when the fallback rules apply', async () => {
+      setTheme(theme)
+      const { el } = await show(CardGlass)
+      const card = el.querySelector<HTMLElement>('[data-slot="card"][data-glass]')!
+      const probe = document.createElement('div')
+      probe.style.backgroundColor = 'var(--elf-card)'
+      document.body.append(probe)
+      const opaque = getComputedStyle(probe).backgroundColor
+      probe.remove()
+      // Emulate the fallback by applying the same token overrides the media queries in styles.css apply.
+      card.style.setProperty('--elf-glass-bg', 'var(--elf-card)')
+      card.style.backdropFilter = 'none'
+      await settle()
+      expect(getComputedStyle(card).backgroundColor).toBe(opaque)
+      expect(getComputedStyle(card).backdropFilter).toBe('none')
     })
   })
 

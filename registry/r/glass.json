@@ -1,0 +1,15 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "glass",
+  "title": "Glass classes",
+  "description": "glassClasses: the frosted-glass utility string used by the glass prop of Button, Card, Badge, Alert and Stat Card.",
+  "files": [
+    {
+      "path": "registry/_generated/lib/glass.ts",
+      "content": "/**\n * Classes that turn a surface into frosted glass. Merge them LAST (before the consumer's own `class`) through `cn()`\n * so tailwind-merge replaces the component's opaque `bg-*`, `border-*` and `shadow-*` and consumers can still override.\n *\n * They read the theme tokens `--elf-glass-bg`, `--elf-glass-border`, `--elf-glass-blur` and `--elf-glass-highlight`.\n * The element must also carry `data-glass`: `styles.css` uses it to fall back to the opaque card surface when\n * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode.\n */\nexport const glassClasses = 'border border-(color:--elf-glass-border) bg-(color:--elf-glass-bg) shadow-(--elf-glass-highlight) backdrop-blur-(--elf-glass-blur) backdrop-saturate-150'\n",
+      "type": "registry:lib",
+      "target": "lib/glass.ts"
+    }
+  ],
+  "type": "registry:lib"
+}
