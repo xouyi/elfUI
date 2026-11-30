@@ -8,6 +8,7 @@ import { alertVariants } from './index'
 const props = withDefaults(defineProps<AlertProps>(), {
   variant: 'default',
   showIcon: true,
+  glass: false,
 })
 
 const icons = { default: Info, destructive: CircleAlert, success: CircleCheck, warning: TriangleAlert }
@@ -23,7 +24,8 @@ const role = computed(() => {
     data-slot="alert"
     :data-variant="props.variant"
     :role="role"
-    :class="cn(alertVariants({ variant: props.variant }), props.class)"
+    :data-glass="props.glass ? '' : undefined"
+    :class="cn(alertVariants({ variant: props.variant, glass: props.glass }), props.class)"
   >
     <span
       v-if="props.showIcon"
