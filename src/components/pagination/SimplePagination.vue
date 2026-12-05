@@ -9,9 +9,8 @@ import { cn } from '../../lib/utils'
 import { buttonVariants } from '../button'
 
 const props = defineProps<SimplePaginationProps>()
-const { t } = useElfLocale()
 const emits = defineEmits<PaginationRootEmits>()
-
+const { t } = useElfLocale()
 const delegatedProps = reactiveOmit(props, 'class', 'ariaLabel', 'prevLabel', 'nextLabel')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>

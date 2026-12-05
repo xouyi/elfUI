@@ -10,9 +10,8 @@ const props = withDefaults(defineProps<PaginationProps>(), {
   siblingCount: 1,
   showEdges: true,
 })
-const { t } = useElfLocale()
 const emits = defineEmits<PaginationRootEmits>()
-
+const { t } = useElfLocale()
 const delegatedProps = reactiveOmit(props, 'class', 'ariaLabel')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>

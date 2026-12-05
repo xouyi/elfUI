@@ -66,6 +66,22 @@
       ]
     },
     {
+      "name": "use-elf-locale",
+      "type": "registry:lib",
+      "title": "useElfLocale",
+      "description": "Built-in English and Turkish messages, defineElfLocale() for other languages, and the useElfLocale() composable every ElfUI component reads its texts from.",
+      "dependencies": [
+        "vue"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/lib/use-elf-locale.ts",
+          "type": "registry:lib",
+          "target": "lib/use-elf-locale.ts"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -194,6 +210,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/button.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
       ],
@@ -356,6 +373,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/visually-hidden.json"
       ],
       "files": [
@@ -1163,6 +1181,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/dialog.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
       ],
@@ -1218,6 +1237,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/button.json"
       ],
@@ -1350,7 +1370,8 @@
         "@lucide/vue"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
       ],
       "files": [
         {
@@ -1399,6 +1420,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/button.json"
       ],
       "files": [
@@ -1549,6 +1571,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/skeleton.json",
         "https://xouyi.github.io/elfUI/r/visually-hidden.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
@@ -1725,6 +1748,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/button.json",
         "https://xouyi.github.io/elfUI/r/sheet.json",
@@ -1831,6 +1855,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
@@ -1915,6 +1940,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/button.json",
         "https://xouyi.github.io/elfUI/r/checkbox.json",
         "https://xouyi.github.io/elfUI/r/dropdown-menu.json",
@@ -1935,6 +1961,30 @@
         },
         {
           "path": "registry/_generated/ui/data-table/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "config-provider",
+      "type": "registry:ui",
+      "title": "Config Provider",
+      "description": "Sets the language and writing direction of every ElfUI text below it (useElfLocale), and passes them to Reka UI for date formatting.",
+      "dependencies": [
+        "reka-ui",
+        "vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/config-provider/ConfigProvider.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/config-provider/index.ts",
           "type": "registry:ui"
         }
       ]

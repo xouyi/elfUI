@@ -29,9 +29,8 @@ const props = withDefaults(defineProps<DialogContentProps & {
   showCloseButton: true,
   glass: false,
 })
-const { t } = useElfLocale()
 const emits = defineEmits<DialogContentEmits>()
-
+const { t } = useElfLocale()
 const delegatedProps = reactiveOmit(props, 'class', 'showCloseButton', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>

@@ -14,16 +14,15 @@ import { toast, Toaster } from '../toast'
 import { ConfigProvider } from '.'
 
 let wrapper: ReturnType<typeof mount> | undefined
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, onchange: null, dispatchEvent: () => false }))
+})
 afterEach(() => {
   toast.dismiss()
   wrapper?.unmount()
   wrapper = undefined
   document.body.innerHTML = ''
 })
-beforeEach(() => {
-  vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, onchange: null, dispatchEvent: () => false }))
-})
-
 /** Mounts `render()` inside an `ElfConfigProvider` (or bare when `locale` is undefined). */
 function show(locale: string | undefined, render: () => ReturnType<typeof h>) {
   const Root = defineComponent({
