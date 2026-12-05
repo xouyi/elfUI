@@ -7,7 +7,8 @@ const submitted = ref('')
 
 function onSubmit(event: Event) {
   const data = new FormData(event.target as HTMLFormElement)
-  submitted.value = String(data.get('tags'))
+  // Reka submits one field per tag: tags[0], tags[1], ...
+  submitted.value = [...data.entries()].filter(([key]) => key.startsWith('tags[')).map(([, value]) => String(value)).join(',')
 }
 </script>
 

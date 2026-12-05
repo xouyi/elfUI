@@ -15,7 +15,7 @@ provide(tagsInputItemContextKey, { text: () => String(props.value) })
   <TagsInputItem
     data-slot="tags-input-item"
     v-bind="forwarded"
-    :class="cn('inline-flex h-6 items-center gap-1 rounded-badge bg-secondary ps-2 pe-1 text-xs font-medium text-secondary-foreground ring-ring/50 data-[disabled]:opacity-50 data-[state=active]:ring-3', props.class)"
+    :class="cn('inline-flex h-6 items-center gap-1 rounded-badge bg-secondary ps-2 pe-1 text-xs font-medium text-secondary-foreground ring-ring/50 data-[disabled]:bg-muted data-[disabled]:text-muted-foreground data-[state=active]:ring-3', props.class)"
   >
     <slot />
   </TagsInputItem>
