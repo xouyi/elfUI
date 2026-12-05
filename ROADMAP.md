@@ -543,7 +543,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput, ElfPopover styles
 - **Complexity:** M
 - **Novatron screens:** stock `NameAutocomplete` and `DuplicateCard` flow.
-- **Status:** planned (v0.8; ElfCombobox covers most autocomplete needs)
+- **Status:** shipped (v0.8.0)
 
 #### ElfNumberField
 
@@ -620,7 +620,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfButton, ElfProgress, ElfAlert
 - **Complexity:** M
 - **Novatron screens:** courses `AssignmentAttachments`; stock `PhotoSlot` and gallery pick; forum post images.
-- **Status:** planned (v0.8)
+- **Status:** shipped (v0.8.0)
 
 #### ElfCommand
 
@@ -657,7 +657,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Depends on:** ElfButton, ElfTooltip, ElfScrollArea
 - **Complexity:** M
 - **Novatron screens:** courses `LessonBody` code fences; docs.
-- **Status:** planned
+- **Status:** shipped (v0.8.0)
 
 #### ElfTimeline
 
@@ -668,7 +668,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Depends on:** ElfBadge
 - **Complexity:** S
 - **Novatron screens:** stock `activity.vue`; courses `LessonHistory`, `CourseRevisions`; HQ audit.
-- **Status:** planned
+- **Status:** shipped (v0.8.0)
 
 #### ElfChart
 
@@ -679,7 +679,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Depends on:** ElfCard, ElfTooltip
 - **Complexity:** L
 - **Novatron screens:** forum `ActivityChart`; courses/stock dashboards; HQ presence.
-- **Status:** planned
+- **Status:** shipped (v0.8.0)
 
 #### ElfTree
 
@@ -690,7 +690,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Depends on:** ElfCollapsible styles
 - **Complexity:** M
 - **Novatron screens:** courses `SectionManager`, `LessonOutline`; stock `CategoryManager`, locations.
-- **Status:** planned
+- **Status:** shipped (v0.8.0)
 
 #### ElfSplitter
 
@@ -701,7 +701,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Depends on:** none
 - **Complexity:** M
 - **Novatron screens:** courses `LessonMarkdownEditor` split preview; `DiffView`.
-- **Status:** planned
+- **Status:** shipped (v0.8.0)
 
 #### ElfRating
 
@@ -712,7 +712,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Depends on:** none
 - **Complexity:** S
 - **Novatron screens:** Course feedback (future).
-- **Status:** planned
+- **Status:** shipped (v0.8.0)
 
 #### ElfCarousel
 
@@ -723,7 +723,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Depends on:** ElfButton
 - **Complexity:** M
 - **Novatron screens:** stock photo galleries; low priority.
-- **Status:** planned
+- **Status:** shipped (v0.8.0)
 
 #### ElfMarkdown
 
@@ -734,7 +734,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Depends on:** ElfCodeBlock
 - **Complexity:** L
 - **Novatron screens:** forum `MarkdownContent`; courses `LessonBody`; docs.
-- **Status:** planned
+- **Status:** shipped (v0.8.0)
 
 ### v0.9: Layout and utilities
 

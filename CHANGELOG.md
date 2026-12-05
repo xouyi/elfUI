@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.8.0
+
+Rich display and media: charts, code and Markdown, trees, resizable panels, ratings, timelines, carousels, file uploads and autocomplete. Heavy libraries are optional peer dependencies loaded on demand, so apps that do not use these components install and ship nothing extra.
+
+- **Chart**: `ElfLineChart`, `ElfAreaChart`, `ElfBarChart` (vertical, horizontal, grouped, stacked) and `ElfDonutChart`, plus `ElfChartContainer`, `ElfChartLegend`, `ElfChartTooltip` and `ElfChartDataTable`. Drawn with Unovis (`@unovis/vue`, `@unovis/ts`, optional peers). Every chart has an accessible data table (hidden by default, toggled with a button), dash patterns per line, locale number formatting, no animation unless `animate` and never under reduced motion, and `glass`.
+- Theme: new `--elf-chart-1` to `--elf-chart-5` tokens (`bg-chart-1` ...) in all ten themes, checked at 3:1 on `background` and `card`. Custom themes must define all five.
+- **Code block**: `ElfCodeBlock` and `ElfCodeBlockTabs`: syntax highlighting with Shiki (optional peer, only the requested grammar is loaded), themed by ElfUI tokens in all ten themes, filename header, copy button announced through a live region, line numbers, highlighted lines, wrap, max height, `glass`. Plain code is rendered on the server and before highlighting loads.
+- **Markdown**: `ElfMarkdown`: safe Markdown rendering with markdown-it and DOMPurify (optional peers). Raw HTML is off by default and sanitized when on; external links get `rel="noopener noreferrer"`, images load lazily, task lists and scrolling tables, fenced code through `ElfCodeBlock`, `.elf-prose` styles.
+- **Tree**: `ElfTree` and `ElfTreeItem` on Reka UI Tree: `items`, `getKey`, `getChildren`, `getLabel`, `v-model`, `v-model:expanded`, `multiple`, indentation guides, folder and file icons, `item` and `icon` slots, `glass`.
+- **Splitter**: `ElfSplitterGroup`, `ElfSplitterPanel` and `ElfSplitterHandle` on Reka UI Splitter: resizable panels with `direction`, `autoSaveId`, `minSize`, `collapsible`, a keyboard-operable handle with a grip option, `glass`.
+- **Rating**: `ElfRating` on Reka UI Rating: `v-model`, `max`, `allowHalf`, `readonly`, `clearable`, sizes, custom icons, localized names.
+- **Timeline**: `ElfTimeline` with `Item`, `Marker`, `Connector`, `Content`, `Title` and `Time`: vertical or horizontal, alternate alignment, marker tones, `glass` cards, locale-formatted dates.
+- **Carousel**: `ElfCarousel` with `Content`, `Item`, `Previous`, `Next`, `Dots` and `useCarousel()` on Embla (`embla-carousel-vue`, optional peer, loaded lazily): carousel region with labelled slides, arrow keys, vertical orientation, reduced-motion support, `glass`; the autoplay example has a pause button.
+- **File upload**: `ElfFileUpload`: dropzone or button, `v-model` (`File[]`), `accept`, `multiple`, `maxSize`, `maxFiles`, `capture`, validation messages announced live and a `reject` event, file list with locale sizes, image thumbnails, per-file progress, remove buttons, `item` slot, `glass`.
+- **Autocomplete**: `ElfAutocomplete` on Reka UI Autocomplete: free-text `v-model` with string or object suggestions, groups, `loading`, `ignoreFilter` for async search, `select` event, `glass`.
+- i18n: new locale keys for the components above (copy, slides, files, ratings, chart data and more), in English and Turkish.
+
 ## 0.7.0
 
 Advanced inputs and internationalization: ten new form components and Turkish/English texts across the library.

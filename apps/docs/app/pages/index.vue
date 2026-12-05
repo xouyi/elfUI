@@ -24,6 +24,12 @@ const volume = ref([60])
 const leads = [{ id: 1, name: 'Ayşe Demir' }, { id: 2, name: 'Mehmet Kaya' }, { id: 3, name: 'Zeynep Arslan' }]
 const lead = ref<{ id: number, name: string }>()
 const matchDate = shallowRef<DateValue>()
+const chartData = [
+  { team: '10202', auto: 24, teleop: 41 },
+  { team: '254', auto: 31, teleop: 55 },
+  { team: '1678', auto: 28, teleop: 52 },
+]
+const chartConfig = { auto: { label: 'Autonomous' }, teleop: { label: 'Teleop' } }
 const volumeLabel = computed(() => `${volume.value[0] ?? 0}%`)
 
 const members = ['Ayşe Demir', 'Mehmet Kaya', 'Zeynep Arslan', 'Can Yıldız']
@@ -161,6 +167,19 @@ const themeNotes: Record<string, string> = {
             </ElfCombobox>
             <ElfDatePicker v-model="matchDate" clearable aria-label="Match date" class="w-full" />
           </div>
+        </ShowcaseCard>
+
+        <ShowcaseCard title="Chart" description="Themed line, area, bar and donut charts with an accessible data table." to="/docs/components/chart">
+          <ElfBarChart
+            class="w-full"
+            :data="chartData"
+            index="team"
+            :categories="['auto', 'teleop']"
+            :config="chartConfig"
+            index-label="Team"
+            title="Average points by team"
+            :height="180"
+          />
         </ShowcaseCard>
 
         <ShowcaseCard title="Field, Input and Select" description="Labels, hints and form controls wired together." to="/docs/components/field">
