@@ -961,6 +961,41 @@ export const components: ComponentMeta[] = [
     slots: ['header: content above the calendar (slot prop close)', 'footer: content below the calendar, for example presets (slot prop close)'],
     a11y: ['The trigger is a button with aria-haspopup=dialog; focus returns to it when the popover closes. Give it a name through ElfField, a label for= or aria-label (attributes fall through to the trigger).', 'Escape closes the popover; the calendar keyboard model applies inside.'],
   },
+  {
+    dir: 'code-block',
+    name: 'Code Block',
+    summary: 'Syntax-highlighted code with an optional file name and language header, a copy button, line numbers, highlighted lines, wrapping and a maximum height. Highlighting uses Shiki (optional peer, loaded lazily) and follows every theme; without it the plain code is shown. ElfCodeBlockTabs shows several files in tabs.',
+    parts: ['ElfCodeBlock', 'ElfCodeBlockTabs'],
+    props: [
+      { name: 'code', type: 'string', description: 'The source code.' },
+      { name: 'lang', type: 'string', description: 'Language id for highlighting, for example ts, vue, bash, json.' },
+      { name: 'filename', type: 'string', description: 'File name shown in the header.' },
+      { name: 'lineNumbers', type: 'boolean', default: 'false', description: 'Show line numbers.' },
+      { name: 'highlightLines', type: '(number | string)[]', description: 'Lines to emphasise, for example [2, "4-6"].' },
+      { name: 'wrap', type: 'boolean', default: 'false', description: 'Wrap long lines instead of scrolling.' },
+      { name: 'maxHeight', type: 'string | number', description: 'Maximum height; longer code scrolls.' },
+      { name: 'copyable', type: 'boolean', default: 'true', description: 'Show the copy button.' },
+      { name: 'glass', type: 'boolean', default: 'false', description: 'Frosted-glass surface.' },
+      { name: 'ElfCodeBlockTabs files', type: '{ filename, code, lang? }[]', description: 'One tab per file; v-model is the selected file name.' },
+    ],
+    slots: ['actions: extra controls in the header, before the copy button'],
+    a11y: ['The copy button is named from the locale (copyCode) and the result is announced in a polite live region (copied).', 'The code area is keyboard scrollable; with a filename it is a named region.', 'Install the optional peer with `bun add shiki` to enable highlighting.'],
+  },
+  {
+    dir: 'markdown',
+    name: 'Markdown',
+    summary: 'Renders Markdown from users safely. Raw HTML is off by default (shown as text); with html it is sanitized with DOMPurify. External links get rel="noopener noreferrer", images load lazily, tables scroll, task lists are read-only checkboxes and fences can render through ElfCodeBlock. markdown-it and dompurify are optional peers loaded lazily; the plain source shows until they load.',
+    parts: ['ElfMarkdown'],
+    props: [
+      { name: 'source', type: 'string', description: 'The Markdown text.' },
+      { name: 'html', type: 'boolean', default: 'false', description: 'Allow raw HTML (sanitized).' },
+      { name: 'sanitize', type: '(html: string) => string', description: 'Custom sanitizer replacing DOMPurify.' },
+      { name: 'codeBlock', type: 'boolean', default: 'false', description: 'Render top-level fenced code with ElfCodeBlock.' },
+      { name: 'glass', type: 'boolean', default: 'false', description: 'Frosted-glass surface.' },
+    ],
+    slots: ['code: replaces the rendering of a fenced code block (slot props code, lang, filename)'],
+    a11y: ['Headings keep the author\'s levels: choose them so the page outline stays valid.', 'Install the optional peers with `bun add markdown-it dompurify`.'],
+  },
 ]
 
 export const rules = [

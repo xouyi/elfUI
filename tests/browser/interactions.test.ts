@@ -172,6 +172,12 @@ import InputGroupTextarea from '../../src/components/input-group/examples/Textar
 import InputGroupWithButton from '../../src/components/input-group/examples/WithButton.vue'
 import InputGroupWithIcon from '../../src/components/input-group/examples/WithIcon.vue'
 import InputGroupWithText from '../../src/components/input-group/examples/WithText.vue'
+import CodeBlockDefault from '../../src/components/code-block/examples/Default.vue'
+import CodeBlockHighlight from '../../src/components/code-block/examples/Highlight.vue'
+import CodeBlockTabsExample from '../../src/components/code-block/examples/Tabs.vue'
+import CodeBlockTurkish from '../../src/components/code-block/examples/Turkish.vue'
+import MarkdownCodeFences from '../../src/components/markdown/examples/CodeFences.vue'
+import MarkdownUnsafe from '../../src/components/markdown/examples/Unsafe.vue'
 
 let unmount: (() => void) | undefined
 afterEach(() => {
@@ -3918,6 +3924,77 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await userEvent.click(calendarDay('12'))
       await expect.poll(popover).toBeNull()
       expect(trigger.textContent).toMatch(/9 \p{L}+ \d{4} – 12 \p{L}+ \d{4}/u)
+    })
+  })
+
+  describe('CodeBlock', () => {
+    it('copies the code with the named button, announces it in a live region and highlights with Shiki', async () => {
+      setTheme(theme)
+      const { el } = await show(CodeBlockDefault)
+      await expect.poll(() => el.querySelector('[data-slot="code-block"]')!.hasAttribute('data-highlighted')).toBe(true)
+      const button = el.querySelector<HTMLButtonElement>('[data-slot="code-block-copy"]')!
+      expect(button.getAttribute('aria-label')).toBe('Copy code')
+      const status = el.querySelector('[data-slot="code-block-status"]')!
+      expect(status.getAttribute('aria-live')).toBe('polite')
+      expect(status.textContent).toBe('')
+      const written: string[] = []
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text: string) => { written.push(text) } }, configurable: true })
+      await userEvent.click(button)
+      await expect.poll(() => status.textContent).toBe('Copied')
+      expect(written[0]).toContain('const count = ref(0)')
+    })
+
+    it('reaches the copy button with the keyboard and copies with Enter', async () => {
+      setTheme(theme)
+      const { el } = await show(CodeBlockHighlight)
+      const button = el.querySelector<HTMLButtonElement>('[data-slot="code-block-copy"]')!
+      await userEvent.tab()
+      // the scrollable code region is focusable too, so Tab order is header button first, then code
+      expect(document.activeElement).toBe(button)
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.querySelector('[data-slot="code-block-status"]')!.textContent).toBe('Copied')
+      const marked = [...el.querySelectorAll('[data-slot="code-block-line"][data-highlighted]')].map(l => l.getAttribute('data-line'))
+      expect(marked).toEqual(['2', '4', '5', '6'])
+    })
+
+    it('uses the Turkish locale for the button and the announcement', async () => {
+      setTheme(theme)
+      const { el } = await show(CodeBlockTurkish)
+      expect(el.querySelector('[data-slot="code-block-copy"]')!.getAttribute('aria-label')).toBe('Kodu kopyala')
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })
+      await userEvent.click(el.querySelector('[data-slot="code-block-copy"]')!)
+      await expect.poll(() => el.querySelector('[data-slot="code-block-status"]')!.textContent).toBe('Kopyalandı')
+    })
+
+    it('switches files with the arrow keys in the tabs variant', async () => {
+      setTheme(theme)
+      const { el } = await show(CodeBlockTabsExample)
+      const tabs = [...el.querySelectorAll<HTMLElement>('[role="tab"]')]
+      tabs[0]!.focus()
+      await userEvent.keyboard('{ArrowRight}')
+      expect(document.activeElement).toBe(tabs[1])
+      await expect.poll(() => tabs[1]!.getAttribute('aria-selected')).toBe('true')
+      expect(el.textContent).toContain('<ElfButton>Hello</ElfButton>')
+    })
+  })
+
+  describe('Markdown', () => {
+    it('renders fenced code through ElfCodeBlock and keeps links safe', async () => {
+      setTheme(theme)
+      const { el } = await show(MarkdownCodeFences)
+      await expect.poll(() => el.querySelectorAll('[data-slot="code-block"]').length).toBe(2)
+      expect(el.querySelector('[data-slot="code-block-filename"]')!.textContent).toBe('robot.ts')
+    })
+
+    it('shows hostile input inertly', async () => {
+      setTheme(theme)
+      const { el } = await show(MarkdownUnsafe)
+      await expect.poll(() => el.querySelectorAll('[data-slot="markdown-html"]').length).toBe(2)
+      expect(el.querySelector('script')).toBeNull()
+      expect(el.querySelector('img[onerror]')).toBeNull()
+      expect(el.querySelector('a[href^="javascript:"]')).toBeNull()
+      for (const link of el.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]')) expect(link.rel).toBe('noopener noreferrer')
     })
   })
 })
