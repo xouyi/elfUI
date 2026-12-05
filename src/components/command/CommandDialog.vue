@@ -34,7 +34,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       data-slot="command-dialog"
       :glass="props.glass"
       :show-close-button="false"
-      :class="['top-1/4 translate-y-0 overflow-hidden p-0 sm:max-w-lg', props.class]"
+      class="top-1/4 translate-y-0 overflow-hidden p-0 sm:max-w-lg" :class="[props.class]"
     >
       <DialogTitle class="sr-only">
         {{ props.title ?? t('search') }}
@@ -42,7 +42,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       <DialogDescription class="sr-only">
         {{ props.description ?? t('commandPlaceholder') }}
       </DialogDescription>
-      <Command :glass="props.glass" :class="['rounded-lg border-0 bg-transparent', props.commandClass]">
+      <Command :glass="props.glass" class="rounded-lg border-0 bg-transparent" :class="[props.commandClass]">
         <slot />
       </Command>
     </DialogContent>

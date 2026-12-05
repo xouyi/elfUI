@@ -58,6 +58,7 @@ function onSelect(event: CustomEvent<{ originalEvent: PointerEvent | KeyboardEve
     data-slot="command-item"
     :value="props.value"
     :disabled="props.disabled"
+    :aria-disabled="props.disabled ? 'true' : undefined"
     :class="cn(
       'relative flex w-full cursor-default items-center gap-2 rounded-sm px-2 py-2 text-base outline-hidden select-none md:py-1.5 md:text-sm',
       'data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',

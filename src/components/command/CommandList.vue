@@ -17,8 +17,8 @@ const command = useCommandContext()
 
 <template>
   <ListboxContent
-    data-slot="command-list"
     :id="command?.listId"
+    data-slot="command-list"
     :aria-label="props.label ?? t('search')"
     :class="cn('max-h-80 scroll-py-1 overflow-x-hidden overflow-y-auto p-1', props.class)"
   >

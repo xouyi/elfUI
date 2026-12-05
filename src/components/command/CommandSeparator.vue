@@ -14,5 +14,5 @@ const show = computed(() => !command || !command.shouldFilter.value || !command.
 </script>
 
 <template>
-  <div v-if="show" data-slot="command-separator" role="separator" :class="cn('-mx-1 my-1 h-px bg-border', props.class)" />
+  <div v-if="show" data-slot="command-separator" aria-hidden="true" :class="cn('-mx-1 my-1 h-px bg-border', props.class)" />
 </template>
