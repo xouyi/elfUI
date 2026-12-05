@@ -93,7 +93,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -10092,8 +10092,375 @@ function pick(days: number, close: () => void) {
 </template>
 ```
 
+### Code Block
+
+Syntax-highlighted code with an optional file name and language header, a copy button, line numbers, highlighted lines, wrapping and a maximum height. Highlighting uses Shiki (optional peer, loaded lazily) and follows every theme; without it the plain code is shown. ElfCodeBlockTabs shows several files in tabs.
+
+Components: `ElfCodeBlock`, `ElfCodeBlockTabs`
+
+Props:
+
+- `code` (string): The source code.
+- `lang` (string): Language id for highlighting, for example ts, vue, bash, json.
+- `filename` (string): File name shown in the header.
+- `lineNumbers` (boolean, default false): Show line numbers.
+- `highlightLines` ((number | string)[]): Lines to emphasise, for example [2, "4-6"].
+- `wrap` (boolean, default false): Wrap long lines instead of scrolling.
+- `maxHeight` (string | number): Maximum height; longer code scrolls.
+- `copyable` (boolean, default true): Show the copy button.
+- `glass` (boolean, default false): Frosted-glass surface.
+- `ElfCodeBlockTabs files` ({ filename, code, lang? }[]): One tab per file; v-model is the selected file name.
+
+Slots:
+
+- actions: extra controls in the header, before the copy button
+
+Accessibility:
+
+- The copy button is named from the locale (copyCode) and the result is announced in a polite live region (copied).
+- The code area is keyboard scrollable; with a filename it is a named region.
+- Install the optional peer with `bun add shiki` to enable highlighting.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `<script setup lang="ts">
+import { ref } from 'vue'
+
+const count = ref(0)
+<\/script>
+
+<template>
+  <button @click="count++">Clicked {{ count }} times</button>
+</template>`
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="vue" filename="Counter.vue" />
+</template>
+```
+
+#### Filename And Copy
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfCodeBlock } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const code = `bun add @xouyi/elfui
+bun add -d shiki`
+const copies = ref(0)
+</script>
+
+<template>
+  <div class="flex w-full max-w-xl flex-col gap-2">
+    <ElfCodeBlock :code="code" lang="bash" filename="Terminal" @copy="copies++">
+      <template #actions>
+        <ElfButton variant="ghost" size="sm" class="h-7">
+          Run
+        </ElfButton>
+      </template>
+    </ElfCodeBlock>
+    <p class="text-sm text-muted-foreground">
+      Copied {{ copies }} times.
+    </p>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `const alliance = 'blue'
+console.log(\`Playing as \${alliance}\`)`
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfCodeBlock glass :code="code" lang="ts" filename="match.ts" />
+  </div>
+</template>
+```
+
+#### Highlight
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `const drive = new SwerveDrive({
+  modules: 4,
+  maxSpeed: 4.5,
+  gyro: 'navx',
+})
+
+drive.setHeading(0)
+drive.enable()`
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" filename="robot.ts" line-numbers :highlight-lines="[2, '4-6']" />
+</template>
+```
+
+#### Line Numbers
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `export function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), max)
+}
+
+console.log(clamp(12, 0, 10))`
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" line-numbers />
+</template>
+```
+
+#### Max Height
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = Array.from({ length: 30 }, (_, i) => `const step${i + 1} = ${i + 1}`).join('\n')
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" filename="steps.ts" line-numbers max-height="12rem" />
+</template>
+```
+
+#### Tabs
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlockTabs } from '@xouyi/elfui'
+
+const files = [
+  { filename: 'nuxt.config.ts', lang: 'ts', code: `export default defineNuxtConfig({\n  modules: ['@xouyi/elfui/nuxt'],\n})` },
+  { filename: 'app.vue', lang: 'vue', code: `<template>\n  <ElfButton>Hello</ElfButton>\n</template>` },
+  { filename: 'package.json', lang: 'json', code: `{\n  "dependencies": {\n    "@xouyi/elfui": "latest"\n  }\n}` },
+]
+</script>
+
+<template>
+  <ElfCodeBlockTabs class="w-full max-w-xl" :files="files" label="Project files" line-numbers />
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock, ElfConfigProvider } from '@xouyi/elfui'
+
+const code = `bun add @xouyi/elfui
+bun run dev`
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="bash" filename="Terminal" />
+  </ElfConfigProvider>
+</template>
+```
+
+#### Wrap
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `curl -X POST https://hq.example.com/api/v1/notifications -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"title":"Match starts in 10 minutes"}'`
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="bash" wrap />
+</template>
+```
+
+### Markdown
+
+Renders Markdown from users safely. Raw HTML is off by default (shown as text); with html it is sanitized with DOMPurify. External links get rel="noopener noreferrer", images load lazily, tables scroll, task lists are read-only checkboxes and fences can render through ElfCodeBlock. markdown-it and dompurify are optional peers loaded lazily; the plain source shows until they load.
+
+Components: `ElfMarkdown`
+
+Props:
+
+- `source` (string): The Markdown text.
+- `html` (boolean, default false): Allow raw HTML (sanitized).
+- `sanitize` ((html: string) => string): Custom sanitizer replacing DOMPurify.
+- `codeBlock` (boolean, default false): Render top-level fenced code with ElfCodeBlock.
+- `glass` (boolean, default false): Frosted-glass surface.
+
+Slots:
+
+- code: replaces the rendering of a fenced code block (slot props code, lang, filename)
+
+Accessibility:
+
+- Headings keep the author's levels: choose them so the page outline stays valid.
+- Install the optional peers with `bun add markdown-it dompurify`.
+
+Examples:
+
+#### Code Fences
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+const source = `Create the drive subsystem and run it in the \`robotInit\` method:
+
+\`\`\`ts title="robot.ts"
+const drive = new SwerveDrive({ modules: 4 })
+drive.enable()
+\`\`\`
+
+Then start the dev server:
+
+\`\`\`bash
+bun run dev
+\`\`\``
+</script>
+
+<template>
+  <ElfMarkdown class="w-full max-w-xl" :source="source" code-block />
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+const source = `# Lesson 2: Driving a swerve module
+
+A swerve module has **two motors**: one steers the wheel and one drives it. Read the [WPILib docs](https://docs.wpilib.org) for the full API.
+
+## Before you start
+
+- Charge the battery
+- Check the \`CAN\` wiring
+- Tell the pit crew
+
+1. Enable the robot
+2. Rotate the module to \`0\` degrees
+3. Drive forward slowly
+
+> Never test a swerve drive on the floor without the robot on blocks.
+
+---
+
+Next: field-oriented control.`
+</script>
+
+<template>
+  <ElfMarkdown class="w-full max-w-xl" :source="source" />
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+const source = `## Match notes
+
+Keep the **intake** clear and check the \`bumpers\`.
+
+- Alliance: blue
+- Queue: 12 minutes`
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfMarkdown glass :source="source" />
+  </div>
+</template>
+```
+
+#### Tables
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+const source = `| Module | Motor | Status |
+| :-- | :-- | :-- |
+| Front left | NEO | Ready |
+| Front right | NEO | Ready |
+| Back left | Kraken | Calibrating |
+
+- [x] Mount the modules
+- [x] Wire the CAN bus
+- [ ] Tune the PID gains
+
+![A robot icon](data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==)`
+</script>
+
+<template>
+  <ElfMarkdown class="w-full max-w-xl" :source="source" />
+</template>
+```
+
+#### Unsafe
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+// Hostile input: none of it runs. With `html`, the dangerous parts are removed; without it, the HTML is shown as text.
+const source = `Hello <strong>team</strong>
+
+<script>alert('xss')<\/script>
+
+<img src="x" onerror="alert('xss')" alt="broken">
+
+[Click me](javascript:alert('xss')) or [read more](https://example.com).`
+</script>
+
+<template>
+  <div class="flex w-full max-w-xl flex-col gap-6">
+    <div>
+      <p class="mb-2 text-sm font-medium">
+        html enabled (sanitized)
+      </p>
+      <ElfMarkdown html :source="source" />
+    </div>
+    <div>
+      <p class="mb-2 text-sm font-medium">
+        html disabled (default)
+      </p>
+      <ElfMarkdown :source="source" />
+    </div>
+  </div>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`

@@ -2365,6 +2365,73 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Syntax-highlighted code with a file name header, copy button, line numbers, line highlighting, wrapping and a maximum height, plus a tabbed variant for several files. Shiki is an optional, lazily loaded peer.",
+      "dependencies": [
+        "@lucide/vue",
+        "@vueuse/core",
+        "shiki"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/scroll-area.json",
+        "https://xouyi.github.io/elfUI/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/code-block/CodeBlock.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/code-block/CodeBlockTabs.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/code-block/highlight.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/code-block/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Safe Markdown renderer for user content: raw HTML off by default and sanitized when on, styled prose, external link hardening, task lists, scrolling tables and fenced code through Code Block. markdown-it and DOMPurify are optional, lazily loaded peers.",
+      "dependencies": [
+        "@vueuse/core",
+        "markdown-it",
+        "dompurify"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
+        "https://xouyi.github.io/elfUI/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/markdown/Markdown.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/markdown/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/markdown/markdown.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",
