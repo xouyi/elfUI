@@ -22,14 +22,14 @@ Shipped in 0.2.0: **Button, Input, Badge, Card, Dialog, Tabs**, the `elf` (black
 
 Reka UI 2.11 (the version in this repo) already ships primitives for almost everything below: Accordion, AlertDialog, AspectRatio, Autocomplete, Avatar, Calendar, Checkbox, Collapsible, Combobox, ContextMenu, DatePicker, DateRangePicker, Dialog, Drawer, DropdownMenu, Editable, Field, Form, HoverCard, Label, Listbox, Menubar, NavigationMenu, NumberField, Pagination, PinInput, Popover, Progress, RadioGroup, RangeCalendar, Rating, ScrollArea, Select, Separator, Slider, Splitter, Stepper, Switch, Tabs, TagsInput, TimeField, Toast, Toggle, ToggleGroup, Toolbar, Tooltip, Tree and VisuallyHidden. What it does not provide, and ElfUI must compose itself, is Table, Data Table, Sidebar, Breadcrumb, Command (partly), Chart, Code Block, Skeleton, Spinner, Alert, Empty, Kbd, Input Group, File Upload and the toast queue.
 
-**Totals:** 66 planned entries (components, utilities and one layout decision) across 7 milestones (v0.3 to v0.9), plus the v1.0 stabilisation release. With the 6 shipped components, ElfUI covers the shadcn-vue catalogue except Button Group, Item, Native Select, Typography and Resizable naming differences (Resizable is `ElfSplitter`; Sonner is replaced by `ElfToaster`), plus the Reka primitives we consider useful and the Novatron composites. Button Group, Item and Native Select are candidates for v1.x.
+**Totals:** 66 planned entries (components, utilities and one layout decision) across the milestones v0.3 to v0.10, plus the v1.0 stabilisation release. With the 6 shipped components, ElfUI covers the shadcn-vue catalogue except Button Group, Item, Native Select, Typography and Resizable naming differences (Resizable is `ElfSplitter`; Sonner is replaced by `ElfToaster`), plus the Reka primitives we consider useful and the Novatron composites. Button Group, Item and Native Select are candidates for v1.x.
 
 ## Principles
 
 1. **Accessibility is a release gate, not a goal.** Every component follows the matching [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) pattern, is fully keyboard operable, has visible focus in every theme, respects `prefers-reduced-motion`, and reaches WCAG 2.2 AA contrast. axe-core must report zero violations for every example in every theme. A component with a documented keyboard table that is not tested is not done.
 2. **Reka first.** If Reka UI has a primitive, build on it. Do not reimplement focus management, typeahead, dismissal, collision handling or ARIA wiring. If Reka has no primitive, compose from native elements and `Primitive`, and say so in the docs page.
 3. **API conventions.** Every component: `data-slot` on every part, `data-variant`/`data-size` where applicable, `class` merged with `cn()` last, `asChild`/`as` where it renders an element, `v-model` (and `v-model:open`) for state with an uncontrolled default, a `<Name>Props` type exported from the component's `index.ts`, variants through `cva` and exported as `<name>Variants`, sub-parts named `<Parent><Part>`, relative imports inside `src` (the registry sync rewrites them to aliases). No component reaches for a global, a router or Nuxt auto-imports.
-4. **Tokens, not values.** Components use only semantic CSS variables (`--background`, `--foreground`, `--primary`, `--ring`, `--radius` and the additions listed in v0.8). No hard-coded colours or radii. A new theme needs only token values; the `nova` theme must keep working with `--radius: 0`. `elf` and `nova` are dark, `woodelf` is light: components must never assume a dark background.
+4. **Tokens, not values.** Components use only semantic CSS variables (`--background`, `--foreground`, `--primary`, `--ring`, `--radius` and the additions listed in v0.9). No hard-coded colours or radii. A new theme needs only token values; the `nova` theme must keep working with `--radius: 0`. `elf` and `nova` are dark, `woodelf` is light: components must never assume a dark background.
 5. **One source of truth.** A component's props, emits and slots are read from its source by the docs build; examples are single-file components under `src/components/<name>/examples/` and feed docs previews, unit tests, a11y tests and visual baselines. Nothing is described twice.
 6. **Small, copyable, owned.** The package ships source (`@xouyi/elfui`) and a shadcn-vue registry. Avoid runtime dependencies beyond Reka UI, cva, tailwind-merge and `@vueuse/core` where justified. Heavy features (Chart, Code Block, Carousel, Markdown) use optional peer dependencies and lazy loading.
 7. **Frozen public API after 1.0.** Props, slots, emitted events, `data-slot` names and token names are public API. Breaking changes are announced in the changelog one minor release ahead and land only in a major.
@@ -44,10 +44,11 @@ Reka UI 2.11 (the version in this repo) already ships primitives for almost ever
 | v0.3 | Form and feedback foundations | 16 | 14 / 2 / 0 |
 | v0.4 | Overlays and disclosure | 11 | 7 / 4 / 0 |
 | v0.5 | Navigation and data display | 12 | 6 / 4 / 2 |
-| v0.6 | Advanced inputs | 11 | 3 / 4 / 4 |
-| v0.7 | Rich display | 8 | 2 / 4 / 2 |
-| v0.8 | Layout and utilities | 4 | 3 / 1 / 0 |
-| v0.9 | App-level composites | 4 | 0 / 2 / 2 |
+| v0.6 | Glass option and Slider (shipped in 0.6.0; Slider moved up from the inputs milestone) | 1 | 0 / 1 / 0 |
+| v0.7 | Advanced inputs and i18n | 10 | 3 / 3 / 4 |
+| v0.8 | Rich display | 8 | 2 / 4 / 2 |
+| v0.9 | Layout and utilities | 4 | 3 / 1 / 0 |
+| v0.10 | App-level composites | 4 | 0 / 2 / 2 |
 | v1.0 | Stabilisation | 0 | API freeze, a11y audit, docs and migration guide, Novatron apps migrated |
 | **Total** | | **66** | |
 
@@ -518,7 +519,7 @@ The structure of an application: navigation chrome, tables, and the dashboard pr
 - **Novatron screens:** Rich editors (courses `LessonMarkdownEditor`), docs tooling; low priority.
 - **Status:** shipped (v0.5.0)
 
-### v0.6: Advanced inputs
+### v0.7: Advanced inputs and i18n
 
 Search, pickers and uploads: the inputs that are expensive to get right and that Novatron currently hand-rolls.
 
@@ -531,7 +532,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfPopover styles, ElfInput, ElfCheckbox (indicator)
 - **Complexity:** L
 - **Novatron screens:** courses `AudiencePicker`; stock category/location; scout team picker.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfAutocomplete
 
@@ -542,7 +543,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput, ElfPopover styles
 - **Complexity:** M
 - **Novatron screens:** stock `NameAutocomplete` and `DuplicateCard` flow.
-- **Status:** planned
+- **Status:** planned (v0.8; ElfCombobox covers most autocomplete needs)
 
 #### ElfNumberField
 
@@ -553,7 +554,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput styles
 - **Complexity:** M
 - **Novatron screens:** stock `QuantitySheet`; wishlist quantities.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfPinInput
 
@@ -564,7 +565,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput styles
 - **Complexity:** S
 - **Novatron screens:** HQ password change or 2FA flows (future).
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfSlider
 
@@ -586,7 +587,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfBadge styles, ElfCombobox (optional)
 - **Complexity:** M
 - **Novatron screens:** courses tags and audiences; stock labels.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfCalendar
 
@@ -597,7 +598,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfButton
 - **Complexity:** L
 - **Novatron screens:** courses assignment due dates; HQ audit log date range.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfDatePicker
 
@@ -608,7 +609,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfCalendar, ElfPopover, ElfField
 - **Complexity:** L
 - **Novatron screens:** courses `AssignmentForm`; HQ audit filters.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfFileUpload
 
@@ -619,7 +620,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfButton, ElfProgress, ElfAlert
 - **Complexity:** M
 - **Novatron screens:** courses `AssignmentAttachments`; stock `PhotoSlot` and gallery pick; forum post images.
-- **Status:** planned
+- **Status:** planned (v0.8)
 
 #### ElfCommand
 
@@ -630,7 +631,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfDialog, ElfInput, ElfKbd, ElfScrollArea
 - **Complexity:** L
 - **Novatron screens:** courses `QuickSearch`; docs search; HQ global search.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfInputGroup
 
@@ -641,9 +642,9 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput, ElfButton
 - **Complexity:** S
 - **Novatron screens:** Search boxes in `AdminFilterBar`; password reveal.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
-### v0.7: Rich display
+### v0.8: Rich display
 
 Content-heavy components for lessons, activity feeds and dashboards.
 
@@ -735,7 +736,7 @@ Content-heavy components for lessons, activity feeds and dashboards.
 - **Novatron screens:** forum `MarkdownContent`; courses `LessonBody`; docs.
 - **Status:** planned
 
-### v0.8: Layout and utilities
+### v0.9: Layout and utilities
 
 Decide what to ship for layout, finish provider and theme utilities, and harden the registry for third-party themes.
 
@@ -748,7 +749,7 @@ Decide what to ship for layout, finish provider and theme utilities, and harden 
 - **Depends on:** none
 - **Complexity:** S
 - **Novatron screens:** Every app root (`app.vue`); required for Turkish date/number formatting.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfPortal config
 
@@ -783,7 +784,7 @@ Decide what to ship for layout, finish provider and theme utilities, and harden 
 - **Novatron screens:** `nova` theme maintenance; contrast gate in CI.
 - **Status:** planned
 
-### v0.9: App-level composites
+### v0.10: App-level composites
 
 Novatron-specific patterns that are reused across more than one app. Each is built only from core components. Recommendation per item is below.
 
@@ -847,12 +848,12 @@ The audit of `courses/app/components`, `stock/app/components` and `forum/app/com
 | QR code | **App-level** | Single consumer and a thin wrapper over a library. |
 | App navigation (`AppNav`, `BottomTabs`, `MobileTopBar`) | **Core (`ElfSidebar`) plus recipe** | Sidebar is core. The mobile bottom tab bar is a documented recipe over `ElfTabs`/`ElfToggleGroup` styling; revisit if a second pattern appears. |
 
-The v0.9 composites (`ElfAdminPage`, `ElfLightbox`, `ElfCameraCapture`, `ElfQuizRunner`) are specified above so that the core API is designed with them in mind, but they are built last, only after the first consumer app has migrated, and only the generic ones (`ElfLightbox`, the Admin page recipe) go into the core entry point.
+The v0.10 composites (`ElfAdminPage`, `ElfLightbox`, `ElfCameraCapture`, `ElfQuizRunner`) are specified above so that the core API is designed with them in mind, but they are built last, only after the first consumer app has migrated, and only the generic ones (`ElfLightbox`, the Admin page recipe) go into the core entry point.
 
 ## Explicitly out of scope
 
 - **Automatic light/dark switching.** `woodelf` is a light theme chosen with `data-theme`; there is no `prefers-color-scheme` switch.
-- **Layout components** (`Container`, `Stack`, `Grid`): documented as Tailwind recipes (v0.8).
+- **Layout components** (`Container`, `Stack`, `Grid`): documented as Tailwind recipes (v0.9).
 - **Rich text and Markdown editors**: render-only `ElfMarkdown`; editing stays in apps.
 - **Icon set**: ElfUI is icon-agnostic. Components take icons by slot; docs examples use `lucide-vue-next` or `@nuxt/icon`.
 - **Form validation library**: `ElfField` shows errors and wires ARIA; examples document integration with VeeValidate and Zod but ElfUI does not depend on them. Reka's `Form`/`Field` primitives may be reconsidered at v1.0.
@@ -880,8 +881,8 @@ Copy this checklist into the pull request. All boxes are required unless marked 
 
 - Each milestone ships as one minor release when all of its components meet the Definition of Done; partial milestones may ship as patch releases of finished components.
 - Order within a milestone may change when a Novatron app is blocked, but dependencies always come first (for example `ElfLabel` before `ElfField`).
-- The first Novatron migration target is the `stock` app after v0.5 (sheets, toasts, table, autocomplete, camera as an app-level piece), then `courses` after v0.6.
-- **v1.0 criteria:** all of v0.3 to v0.8 shipped; the API freeze review done; a manual screen-reader pass (NVDA with Firefox, VoiceOver with Safari) on Dialog, Select, Combobox, Dropdown Menu, Data Table and Date Picker; `stock` and `courses` running on ElfUI in production; a migration guide from the Novatron hand-rolled components; docs complete, including Testing and Contributing.
+- The first Novatron migration target is the `stock` app after v0.5 (sheets, toasts, table, autocomplete, camera as an app-level piece), then `courses` after v0.7.
+- **v1.0 criteria:** all of v0.3 to v0.9 shipped; the API freeze review done; a manual screen-reader pass (NVDA with Firefox, VoiceOver with Safari) on Dialog, Select, Combobox, Dropdown Menu, Data Table and Date Picker; `stock` and `courses` running on ElfUI in production; a migration guide from the Novatron hand-rolled components; docs complete, including Testing and Contributing.
 
 ## Sources surveyed
 

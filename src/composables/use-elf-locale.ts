@@ -1,0 +1,219 @@
+import type { App, ComputedRef, InjectionKey, MaybeRefOrGetter } from 'vue'
+import { computed, hasInjectionContext, inject, provide, toValue } from 'vue'
+
+/**
+ * Every built-in text ElfUI renders: visually hidden labels, ARIA labels, placeholders and empty states. Components read
+ * them through `useElfLocale()`; an explicit prop (for example `closeLabel`) always wins over the locale.
+ * `{name}` placeholders are replaced by `t(key, { name: value })`.
+ */
+export interface ElfMessages {
+  close: string
+  loading: string
+  more: string
+  morePages: string
+  previous: string
+  next: string
+  previousPage: string
+  nextPage: string
+  search: string
+  noResults: string
+  breadcrumb: string
+  pagination: string
+  notifications: string
+  toggleSidebar: string
+  selectPlaceholder: string
+  searchPlaceholder: string
+  clear: string
+  remove: string
+  removeItem: string
+  increment: string
+  decrement: string
+  calendar: string
+  previousMonth: string
+  nextMonth: string
+  previousYear: string
+  nextYear: string
+  pickDate: string
+  pickDateRange: string
+  today: string
+  commandPlaceholder: string
+  commandEmpty: string
+  addTag: string
+  minimum: string
+  maximum: string
+  thumbValue: string
+  columns: string
+  selectAll: string
+  selectRow: string
+  noRowsDescription: string
+  rowsSelected: string
+  pageOf: string
+  sidebar: string
+  sidebarDescription: string
+  notification: string
+  theme: string
+  switchTheme: string
+}
+
+export type ElfMessageKey = keyof ElfMessages
+
+/** A locale: a BCP 47 code (used by `Intl` and by Reka UI date components), the writing direction and the messages. */
+export interface ElfLocale {
+  code: string
+  dir?: 'ltr' | 'rtl'
+  messages: ElfMessages
+}
+
+export const elfLocaleEn: ElfLocale = {
+  code: 'en',
+  dir: 'ltr',
+  messages: {
+    close: 'Close',
+    loading: 'Loading',
+    more: 'More',
+    morePages: 'More pages',
+    previous: 'Previous',
+    next: 'Next',
+    previousPage: 'Go to previous page',
+    nextPage: 'Go to next page',
+    search: 'Search',
+    noResults: 'No results',
+    breadcrumb: 'Breadcrumb',
+    pagination: 'Pagination',
+    notifications: 'Notifications ({hotkey})',
+    toggleSidebar: 'Toggle sidebar',
+    selectPlaceholder: 'Select an option',
+    searchPlaceholder: 'Search…',
+    clear: 'Clear',
+    remove: 'Remove',
+    removeItem: 'Remove {item}',
+    increment: 'Increase',
+    decrement: 'Decrease',
+    calendar: 'Calendar',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    previousYear: 'Previous year',
+    nextYear: 'Next year',
+    pickDate: 'Pick a date',
+    pickDateRange: 'Pick a date range',
+    today: 'Today',
+    commandPlaceholder: 'Type a command or search…',
+    commandEmpty: 'No results found.',
+    addTag: 'Add a tag',
+    minimum: 'Minimum',
+    maximum: 'Maximum',
+    thumbValue: 'Value {index} of {count}',
+    columns: 'Columns',
+    selectAll: 'Select all rows',
+    selectRow: 'Select row',
+    noRowsDescription: 'There are no rows to show.',
+    rowsSelected: '{selected} of {total} row(s) selected',
+    pageOf: 'Page {page} of {pageCount}',
+    sidebar: 'Sidebar',
+    sidebarDescription: 'Application navigation.',
+    notification: 'Notification',
+    theme: 'Theme',
+    switchTheme: '{label}: {current}. Switch to {next}.',
+  },
+}
+
+export const elfLocaleTr: ElfLocale = {
+  code: 'tr',
+  dir: 'ltr',
+  messages: {
+    close: 'Kapat',
+    loading: 'Yükleniyor',
+    more: 'Daha fazla',
+    morePages: 'Diğer sayfalar',
+    previous: 'Önceki',
+    next: 'Sonraki',
+    previousPage: 'Önceki sayfaya git',
+    nextPage: 'Sonraki sayfaya git',
+    search: 'Ara',
+    noResults: 'Sonuç yok',
+    breadcrumb: 'İçerik yolu',
+    pagination: 'Sayfalama',
+    notifications: 'Bildirimler ({hotkey})',
+    toggleSidebar: 'Kenar çubuğunu aç/kapat',
+    selectPlaceholder: 'Bir seçenek seçin',
+    searchPlaceholder: 'Ara…',
+    clear: 'Temizle',
+    remove: 'Kaldır',
+    removeItem: '{item} öğesini kaldır',
+    increment: 'Artır',
+    decrement: 'Azalt',
+    calendar: 'Takvim',
+    previousMonth: 'Önceki ay',
+    nextMonth: 'Sonraki ay',
+    previousYear: 'Önceki yıl',
+    nextYear: 'Sonraki yıl',
+    pickDate: 'Tarih seçin',
+    pickDateRange: 'Tarih aralığı seçin',
+    today: 'Bugün',
+    commandPlaceholder: 'Bir komut yazın veya arayın…',
+    commandEmpty: 'Sonuç bulunamadı.',
+    addTag: 'Etiket ekle',
+    minimum: 'En az',
+    maximum: 'En çok',
+    thumbValue: 'Değer {index} / {count}',
+    columns: 'Sütunlar',
+    selectAll: 'Tüm satırları seç',
+    selectRow: 'Satırı seç',
+    noRowsDescription: 'Gösterilecek satır yok.',
+    rowsSelected: '{total} satırdan {selected} tanesi seçili',
+    pageOf: 'Sayfa {page} / {pageCount}',
+    sidebar: 'Kenar çubuğu',
+    sidebarDescription: 'Uygulama gezinmesi.',
+    notification: 'Bildirim',
+    theme: 'Tema',
+    switchTheme: '{label}: {current}. {next} temasına geç.',
+  },
+}
+
+/** The built-in locales, by code. */
+export const elfLocales = { en: elfLocaleEn, tr: elfLocaleTr } as const
+export type ElfLocaleCode = keyof typeof elfLocales
+
+/** Builds a locale from a code and partial messages; missing messages fall back to English. */
+export function defineElfLocale(code: string, messages: Partial<ElfMessages>, dir: 'ltr' | 'rtl' = 'ltr'): ElfLocale {
+  return { code, dir, messages: { ...elfLocaleEn.messages, ...messages } }
+}
+
+/** Resolves a built-in code or a locale object. Unknown codes fall back to English. */
+export function resolveElfLocale(locale: ElfLocaleCode | ElfLocale | string | undefined): ElfLocale {
+  if (!locale) return elfLocaleEn
+  if (typeof locale === 'string') return elfLocales[locale as ElfLocaleCode] ?? elfLocaleEn
+  return { ...locale, messages: { ...elfLocaleEn.messages, ...locale.messages } }
+}
+
+export const ElfLocaleKey: InjectionKey<ComputedRef<ElfLocale>> = Symbol('ElfLocale')
+
+function format(message: string, params?: Record<string, string | number>) {
+  if (!params) return message
+  return message.replace(/\{(\w+)\}/g, (match, name: string) => (name in params ? String(params[name]) : match))
+}
+
+export interface UseElfLocaleReturn {
+  /** The active locale. English unless an `ElfConfigProvider`, `provideElfLocale` or the Nuxt `elfui.locale` option sets one. */
+  locale: ComputedRef<ElfLocale>
+  /** Returns a message of the active locale with `{name}` placeholders filled in. */
+  t: (key: ElfMessageKey, params?: Record<string, string | number>) => string
+}
+
+/** Reads the active locale. Safe outside a component (returns English). */
+export function useElfLocale(): UseElfLocaleReturn {
+  const injected = hasInjectionContext() ? inject(ElfLocaleKey, null) : null
+  const locale = injected ?? computed(() => elfLocaleEn)
+  return {
+    locale,
+    t: (key, params) => format(locale.value.messages[key] ?? elfLocaleEn.messages[key], params),
+  }
+}
+
+/** Provides a locale to every ElfUI component below the current component (or the whole app when `app` is passed). */
+export function provideElfLocale(locale: MaybeRefOrGetter<ElfLocaleCode | ElfLocale | string | undefined>, app?: App): ComputedRef<ElfLocale> {
+  const resolved = computed(() => resolveElfLocale(toValue(locale)))
+  if (app) app.provide(ElfLocaleKey, resolved)
+  else provide(ElfLocaleKey, resolved)
+  return resolved
+}

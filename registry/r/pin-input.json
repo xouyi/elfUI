@@ -1,0 +1,48 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "pin-input",
+  "title": "Pin Input",
+  "description": "One-time code and PIN input with numeric or alphanumeric slots, masking, paste and a complete event, built on Reka UI.",
+  "dependencies": [
+    "reka-ui",
+    "@vueuse/core",
+    "@lucide/vue"
+  ],
+  "registryDependencies": [
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/glass.json"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/ui/pin-input/PinInput.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { PinInputProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { PinInputRoot, useForwardPropsEmits } from 'reka-ui'\nimport { computed, provide, useAttrs } from 'vue'\nimport { cn } from '@/lib/utils'\nimport { pinInputContextKey } from './context'\nimport PinInputGroup from './PinInputGroup.vue'\nimport PinInputSlot from './PinInputSlot.vue'\n\n// `aria-invalid` belongs on the slots, not on the group around them.\ndefineOptions({\n  inheritAttrs: false,\n})\n\nconst props = withDefaults(defineProps<PinInputProps>(), {\n  length: 6,\n  type: 'text',\n  mask: false,\n  otp: false,\n  disabled: false,\n  invalid: false,\n  glass: false,\n  required: false,\n})\nconst emits = defineEmits<{\n  /** Emitted with the entries whenever a slot changes. */\n  'update:modelValue': [value: Array<string | number>]\n  /** Emitted with the entries once every slot is filled. */\n  'complete': [value: Array<string | number>]\n}>()\n\nconst attrs = useAttrs()\nconst invalid = computed(() => props.invalid || attrs['aria-invalid'] === 'true' || attrs['aria-invalid'] === true)\nconst rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== 'aria-invalid')))\nprovide(pinInputContextKey, { glass: () => props.glass, invalid: () => invalid.value })\n\nconst delegatedProps = reactiveOmit(props, 'class', 'length', 'glass', 'invalid')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits as never)\n// Reka types the value per `type` (strings or numbers); the union prop is forwarded as one bag.\nconst bound = computed<Record<string, unknown>>(() => ({ ...rootAttrs.value, ...forwarded.value }))\n</script>\n\n<template>\n  <PinInputRoot\n    v-slot=\"slotProps\"\n    data-slot=\"pin-input\"\n    role=\"group\"\n    v-bind=\"bound\"\n    :class=\"cn('flex w-fit items-center gap-2', props.class)\"\n  >\n    <slot v-bind=\"slotProps\">\n      <PinInputGroup>\n        <PinInputSlot v-for=\"index in props.length\" :key=\"index\" :index=\"index - 1\" />\n      </PinInputGroup>\n    </slot>\n  </PinInputRoot>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/pin-input/PinInputGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { PinInputGroupProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<PinInputGroupProps>()\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"pin-input-group\"\n    role=\"group\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex items-center gap-2', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/pin-input/PinInputSeparator.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { PinInputSeparatorProps } from './index'\nimport { Minus } from '@lucide/vue'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<PinInputSeparatorProps>()\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"pin-input-separator\"\n    aria-hidden=\"true\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex items-center text-muted-foreground [&_svg]:size-4', props.class)\"\n  >\n    <slot>\n      <Minus />\n    </slot>\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/pin-input/PinInputSlot.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { PinInputSlotProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { PinInputInput, useForwardProps } from 'reka-ui'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\nimport { usePinInputContext } from './context'\n\nconst props = defineProps<PinInputSlotProps>()\nconst forwarded = useForwardProps(reactiveOmit(props, 'class'))\nconst context = usePinInputContext()\n</script>\n\n<template>\n  <PinInputInput\n    data-slot=\"pin-input-slot\"\n    :data-glass=\"context?.glass() ? '' : undefined\"\n    :aria-invalid=\"context?.invalid() ? 'true' : undefined\"\n    v-bind=\"forwarded\"\n    :class=\"cn(\n      'size-10 min-w-0 rounded-md border border-field bg-field-bg text-center text-base text-foreground transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',\n      'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',\n      'aria-invalid:border-destructive aria-invalid:ring-destructive/30',\n      context?.glass() && glassClasses,\n      props.class,\n    )\"\n  />\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/pin-input/context.ts",
+      "content": "import type { InjectionKey } from 'vue'\nimport { inject } from 'vue'\n\n/** Provided by `ElfPinInput` so that every `ElfPinInputSlot` shares the glass surface and the invalid state. */\nexport interface PinInputContext {\n  glass: () => boolean\n  invalid: () => boolean\n}\n\nexport const pinInputContextKey: InjectionKey<PinInputContext> = Symbol('elf-pin-input')\n\nexport function usePinInputContext(): PinInputContext | undefined {\n  return inject(pinInputContextKey, undefined)\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/pin-input/index.ts",
+      "content": "import type { PinInputInputProps, PrimitiveProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { pinInputContextKey, usePinInputContext } from './context'\nexport type { PinInputContext } from './context'\nexport { default as PinInput } from './PinInput.vue'\nexport { default as PinInputGroup } from './PinInputGroup.vue'\nexport { default as PinInputSeparator } from './PinInputSeparator.vue'\nexport { default as PinInputSlot } from './PinInputSlot.vue'\n\nexport interface PinInputProps extends PrimitiveProps {\n  /** Current value, one entry per slot, bound with `v-model`. Entries are numbers when `type` is `number`. */\n  modelValue?: Array<string | number> | null\n  /** Initial value when uncontrolled. */\n  defaultValue?: Array<string | number>\n  /** Number of slots rendered when no default slot is given. */\n  length?: number\n  /** `text` accepts any character (alphanumeric codes), `number` accepts digits only and shows the numeric keyboard on touch devices. */\n  type?: 'text' | 'number'\n  /** Show the entered characters as dots (`type=\"password\"` on each slot). */\n  mask?: boolean\n  /** Let mobile devices suggest the one-time code from an SMS or the clipboard (`autocomplete=\"one-time-code\"`). */\n  otp?: boolean\n  /** Character shown in empty slots. */\n  placeholder?: string\n  /** Reading direction. Inherits from `ElfConfigProvider`, otherwise left to right. */\n  dir?: 'ltr' | 'rtl'\n  /** Prevents interaction and dims the slots. */\n  disabled?: boolean\n  /** Marks every slot as invalid (`aria-invalid=\"true\"` and the destructive border and ring). `aria-invalid` on the component does the same. */\n  invalid?: boolean\n  /** Id of the hidden form input. */\n  id?: string\n  /** Name of the hidden form input; its value is the joined code. */\n  name?: string\n  /** The code is required in a form. */\n  required?: boolean\n  /**\n   * Frosted-glass surface for every slot: a translucent background with a backdrop blur, a soft edge and an inner top\n   * highlight, drawn from the theme tokens `--elf-glass-*`. Use it over imagery or gradients. Each slot renders `data-glass`.\n   */\n  glass?: boolean\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface PinInputGroupProps extends PrimitiveProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface PinInputSlotProps extends PinInputInputProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface PinInputSeparatorProps extends PrimitiveProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

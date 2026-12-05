@@ -34,7 +34,7 @@ const nav = [
           <ElfTabsList aria-label="Theme">
             <ElfTabsTrigger value="nova"><Palette class="size-3.5" /> Nova</ElfTabsTrigger>
             <ElfTabsTrigger value="elf"><Palette class="size-3.5" /> Elf</ElfTabsTrigger>
-            <ElfTabsTrigger value="elfwood"><Palette class="size-3.5" /> Elfwood</ElfTabsTrigger>
+            <ElfTabsTrigger value="woodelf"><Palette class="size-3.5" /> Woodelf</ElfTabsTrigger>
           </ElfTabsList>
         </ElfTabs>
       </div>

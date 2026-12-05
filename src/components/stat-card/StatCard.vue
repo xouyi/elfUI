@@ -2,6 +2,7 @@
 import type { StatCardProps } from './index'
 import { Minus, TrendingDown, TrendingUp } from '@lucide/vue'
 import { useId } from 'vue'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import Skeleton from '../skeleton/Skeleton.vue'
 import VisuallyHidden from '../visually-hidden/VisuallyHidden.vue'
@@ -10,10 +11,10 @@ import { statCardVariants } from './index'
 const props = withDefaults(defineProps<StatCardProps>(), {
   tone: 'default',
   trendDirection: 'flat',
-  loadingLabel: 'Loading',
   glass: false,
 })
 
+const { t } = useElfLocale()
 const labelId = useId()
 const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
 </script>
@@ -36,7 +37,7 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
     </p>
     <template v-if="props.loading">
       <VisuallyHidden role="status">
-        {{ props.loadingLabel }}
+        {{ props.loadingLabel ?? t('loading') }}
       </VisuallyHidden>
       <Skeleton class="mt-1 h-8 w-24" />
       <Skeleton class="mt-1 h-4 w-32" />

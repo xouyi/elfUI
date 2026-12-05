@@ -1,4 +1,4 @@
-export type DemoTheme = 'elf' | 'nova' | 'elfwood'
+export type DemoTheme = 'elf' | 'nova' | 'woodelf'
 
 /**
  * Theme persisted in a cookie so server rendering already uses the right `data-theme`.

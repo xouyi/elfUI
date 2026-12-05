@@ -17,6 +17,7 @@ const rewrite = (s: string) =>
   s
     .replaceAll(/from '\.\.\/\.\.\/lib\/utils'/g, 'from \'@/lib/utils\'')
     .replaceAll(/from '\.\.\/\.\.\/composables\/use-elf-theme'/g, 'from \'@/lib/use-elf-theme\'')
+    .replaceAll(/from '\.\.\/\.\.\/composables\/use-elf-locale'/g, 'from \'@/lib/use-elf-locale\'')
     .replaceAll(/from '\.\.\/([a-z-]+)'/g, 'from \'@/components/ui/$1\'')
 
 // Primary host is GitHub Pages; https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r is the fallback.
@@ -29,18 +30,20 @@ writeFileSync(join(out, 'lib', 'glass.ts'), readFileSync(join(root, 'src/lib/gla
 writeFileSync(join(out, 'lib', 'themes.ts'), readFileSync(join(root, 'src/lib/themes.ts'), 'utf8'))
 // The theme composable lives in src/composables; in a project it is a lib file so that the CLI's `@/lib/*` rewrite resolves it.
 writeFileSync(join(out, 'lib', 'use-elf-theme.ts'), readFileSync(join(root, 'src/composables/use-elf-theme.ts'), 'utf8').replaceAll(/from '\.\.\/lib\/themes'/g, 'from \'@/lib/themes\''))
+// The locale composable (messages, useElfLocale, provideElfLocale) is a lib file too; components read their built-in texts from it.
+writeFileSync(join(out, 'lib', 'use-elf-locale.ts'), readFileSync(join(root, 'src/composables/use-elf-locale.ts'), 'utf8'))
 
 const meta: Record<string, { title: string, description: string, dependencies: string[], registryDependencies?: string[] }> = {
   button: { title: 'Button', description: 'Button with default, secondary, outline, ghost, destructive and link variants.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('glass')] },
   input: { title: 'Input', description: 'Text input with v-model support.', dependencies: ['@vueuse/core'], registryDependencies: [dep('glass')] },
   badge: { title: 'Badge', description: 'Badge with default, secondary, outline, destructive, success and warning variants.', dependencies: ['reka-ui', 'class-variance-authority', '@vueuse/core'], registryDependencies: [dep('glass')] },
   card: { title: 'Card', description: 'Card with header, title, description, action, content and footer.', dependencies: [], registryDependencies: [dep('glass')] },
-  dialog: { title: 'Dialog', description: 'Accessible modal dialog built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('button'), dep('glass')] },
+  dialog: { title: 'Dialog', description: 'Accessible modal dialog built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('use-elf-locale'), dep('button'), dep('glass')] },
   tabs: { title: 'Tabs', description: 'Accessible tabs built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core'], registryDependencies: [dep('glass')] },
   label: { title: 'Label', description: 'Accessible label for a form control, built on Reka UI.', dependencies: ['reka-ui'] },
   separator: { title: 'Separator', description: 'Horizontal or vertical divider, built on Reka UI.', dependencies: ['reka-ui'] },
   kbd: { title: 'Kbd', description: 'Keyboard key hint with a group for shortcuts.', dependencies: ['reka-ui'] },
-  spinner: { title: 'Spinner', description: 'Indeterminate busy indicator announced through role status.', dependencies: ['class-variance-authority'], registryDependencies: [dep('visually-hidden')] },
+  spinner: { title: 'Spinner', description: 'Indeterminate busy indicator announced through role status.', dependencies: ['class-variance-authority'], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
   skeleton: { title: 'Skeleton', description: 'Placeholder block shown while content loads.', dependencies: [] },
   textarea: { title: 'Textarea', description: 'Multi-line text input with v-model and optional auto-grow.', dependencies: ['@vueuse/core'], registryDependencies: [dep('glass')] },
   field: { title: 'Field', description: 'Form row with label, control, description and error wired through ids and ARIA attributes.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('label')] },
@@ -62,22 +65,31 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   'aspect-ratio': { title: 'Aspect Ratio', description: 'Fixed-ratio frame for images, video and placeholders, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core'] },
   'visually-hidden': { title: 'Visually Hidden', description: 'Hides content visually while keeping it available to assistive technology.', dependencies: ['reka-ui'] },
   'alert-dialog': { title: 'Alert Dialog', description: 'Modal that demands a decision, with Cancel and Action parts and initial focus on Cancel, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core'], registryDependencies: [dep('button'), dep('dialog'), dep('glass')] },
-  sheet: { title: 'Sheet', description: 'Edge-anchored modal panel (top, right, bottom, left) with a mobile-friendly bottom sheet, built on Reka UI Dialog.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('dialog'), dep('glass')] },
-  toast: { title: 'Toast', description: 'Toaster and useToast(): a queue of transient notifications with variants, actions, promise toasts, swipe to dismiss and an F8 hotkey, built on Reka UI Toast.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('glass'), dep('button')] },
+  sheet: { title: 'Sheet', description: 'Edge-anchored modal panel (top, right, bottom, left) with a mobile-friendly bottom sheet, built on Reka UI Dialog.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('use-elf-locale'), dep('dialog'), dep('glass')] },
+  toast: { title: 'Toast', description: 'Toaster and useToast(): a queue of transient notifications with variants, actions, promise toasts, swipe to dismiss and an F8 hotkey, built on Reka UI Toast.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('use-elf-locale'), dep('glass'), dep('button')] },
   collapsible: { title: 'Collapsible', description: 'Single show and hide region with an animated height, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core'] },
   accordion: { title: 'Accordion', description: 'Stacked collapsible sections, single or multiple, with arrow-key navigation, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass'), dep('collapsible')] },
   'theme-switcher': { title: 'Theme Switcher', description: 'Ready-made control to switch themes as a select, a segmented radio group or one toggle button, driven by useElfTheme.', dependencies: ['reka-ui', '@lucide/vue', 'vue'], registryDependencies: [dep('button'), dep('select'), dep('use-elf-theme')] },
-  breadcrumb: { title: 'Breadcrumb', description: 'Hierarchical location trail with list, item, link, page, separator and ellipsis parts, composed from native elements.', dependencies: ['reka-ui', '@lucide/vue'] },
-  pagination: { title: 'Pagination', description: 'Page navigation with numbers, ellipsis, first, previous, next and last, plus a simple previous/next bar, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('button')] },
+  breadcrumb: { title: 'Breadcrumb', description: 'Hierarchical location trail with list, item, link, page, separator and ellipsis parts, composed from native elements.', dependencies: ['reka-ui', '@lucide/vue'], registryDependencies: [dep('use-elf-locale')] },
+  pagination: { title: 'Pagination', description: 'Page navigation with numbers, ellipsis, first, previous, next and last, plus a simple previous/next bar, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('use-elf-locale'), dep('button')] },
   table: { title: 'Table', description: 'Semantic styled table with caption, density, sticky header, sortable header affordance and a stacked-card mode on small screens.', dependencies: ['@vueuse/core'] },
   empty: { title: 'Empty', description: 'Empty state with media, title, description and action parts.', dependencies: ['reka-ui', 'class-variance-authority'] },
-  'stat-card': { title: 'Stat Card', description: 'KPI tile with label, value, hint, trend, tone, loading state and an optional stretched link.', dependencies: ['reka-ui', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('skeleton'), dep('visually-hidden'), dep('glass')] },
+  'stat-card': { title: 'Stat Card', description: 'KPI tile with label, value, hint, trend, tone, loading state and an optional stretched link.', dependencies: ['reka-ui', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('use-elf-locale'), dep('skeleton'), dep('visually-hidden'), dep('glass')] },
   'navigation-menu': { title: 'Navigation Menu', description: 'Top-level site navigation with flyout panels, a shared animated viewport, an optional indicator and link styles, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('glass')] },
   menubar: { title: 'Menubar', description: 'Desktop-style horizontal menu bar with the same item parts and styles as the Dropdown Menu, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass'), dep('dropdown-menu')] },
-  sidebar: { title: 'Sidebar', description: 'Collapsible app navigation: groups, menu buttons with active state and badges, icon-collapsed mode with tooltips, rail, keyboard shortcut and an off-canvas sheet on phones, composed from Sheet, Tooltip, Separator and ScrollArea.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('glass'), dep('button'), dep('sheet'), dep('tooltip'), dep('separator'), dep('scroll-area')] },
-  slider: { title: 'Slider', description: 'Single or range value slider with sizes, color variants and a vertical orientation, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', 'class-variance-authority'], registryDependencies: [dep('glass')] },
+  sidebar: { title: 'Sidebar', description: 'Collapsible app navigation: groups, menu buttons with active state and badges, icon-collapsed mode with tooltips, rail, keyboard shortcut and an off-canvas sheet on phones, composed from Sheet, Tooltip, Separator and ScrollArea.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('use-elf-locale'), dep('glass'), dep('button'), dep('sheet'), dep('tooltip'), dep('separator'), dep('scroll-area')] },
+  slider: { title: 'Slider', description: 'Single or range value slider with sizes, color variants and a vertical orientation, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', 'class-variance-authority'], registryDependencies: [dep('use-elf-locale'), dep('glass')] },
   stepper: { title: 'Stepper', description: 'Multi-step progress and wizard header, linear or free, horizontal or vertical, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'] },
-  'data-table': { title: 'Data Table', description: 'Table with sorting, global search, column visibility, row selection, pagination, loading and empty states and a server-driven mode, composed on Table with TanStack Table Vue.', dependencies: ['@tanstack/vue-table', '@lucide/vue'], registryDependencies: [dep('button'), dep('checkbox'), dep('dropdown-menu'), dep('empty'), dep('input'), dep('pagination'), dep('skeleton'), dep('table')] },
+  'data-table': { title: 'Data Table', description: 'Table with sorting, global search, column visibility, row selection, pagination, loading and empty states and a server-driven mode, composed on Table with TanStack Table Vue.', dependencies: ['@tanstack/vue-table', '@lucide/vue'], registryDependencies: [dep('use-elf-locale'), dep('button'), dep('checkbox'), dep('dropdown-menu'), dep('empty'), dep('input'), dep('pagination'), dep('skeleton'), dep('table')] },
+  'config-provider': { title: 'Config Provider', description: 'Sets the language and writing direction of every ElfUI text below it (useElfLocale), and passes them to Reka UI for date formatting.', dependencies: ['reka-ui', 'vue'], registryDependencies: [dep('use-elf-locale')] },
+  combobox: { title: 'Combobox', description: 'Input with a filterable list of options for single or multiple selection, with groups, clear button and empty state, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass'), dep('field'), dep('use-elf-locale')] },
+  command: { title: 'Command', description: 'Searchable command menu with groups, shortcuts and a dialog for a Ctrl K palette, composed on Reka UI Listbox.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'vue'], registryDependencies: [dep('dialog'), dep('glass'), dep('use-elf-locale')] },
+  'number-field': { title: 'Number Field', description: 'Number input with increase and decrease buttons, min, max, step and locale-aware formatting (currency, percent, units), built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass'), dep('use-elf-locale')] },
+  'tags-input': { title: 'Tags Input', description: 'Chips input: add tags with Enter, a delimiter or paste, remove them with a button or Backspace, with a maximum and no duplicates, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass'), dep('use-elf-locale')] },
+  'pin-input': { title: 'Pin Input', description: 'One-time code and PIN input with numeric or alphanumeric slots, masking, paste and a complete event, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass')] },
+  'input-group': { title: 'Input Group', description: 'Composes an input or textarea with addons (icons, text, kbd) and compact buttons inside one bordered field. No Reka primitive.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('button'), dep('glass')] },
+  calendar: { title: 'Calendar', description: 'Single date calendar and range calendar with locale-aware month names, min and max dates, unavailable dates and several months, built on Reka UI and @internationalized/date.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', '@internationalized/date'], registryDependencies: [dep('button'), dep('glass'), dep('use-elf-locale')] },
+  'date-picker': { title: 'Date Picker', description: 'Button trigger that opens a popover with a calendar to pick a date or a date range, with clear button, presets slots and a glass option.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', '@internationalized/date'], registryDependencies: [dep('calendar'), dep('popover'), dep('button'), dep('glass'), dep('use-elf-locale')] },
 }
 
 const items: unknown[] = [
@@ -111,6 +123,14 @@ const items: unknown[] = [
     dependencies: ['vue'],
     registryDependencies: [dep('elf-themes')],
     files: [{ path: 'registry/_generated/lib/use-elf-theme.ts', type: 'registry:lib', target: 'lib/use-elf-theme.ts' }],
+  },
+  {
+    name: 'use-elf-locale',
+    type: 'registry:lib',
+    title: 'useElfLocale',
+    description: 'Built-in English and Turkish messages, defineElfLocale() for other languages, and the useElfLocale() composable every ElfUI component reads its texts from.',
+    dependencies: ['vue'],
+    files: [{ path: 'registry/_generated/lib/use-elf-locale.ts', type: 'registry:lib', target: 'lib/use-elf-locale.ts' }],
   },
 ]
 

@@ -2,6 +2,7 @@
 import type { ToasterPosition, ToasterProps } from './index'
 import { ToastPortal, ToastProvider, ToastViewport } from 'reka-ui'
 import { computed } from 'vue'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import ToastList from './ToastList.vue'
 import { toastManager } from './use-toast'
@@ -10,13 +11,13 @@ const props = withDefaults(defineProps<ToasterProps>(), {
   position: 'bottom-right',
   limit: 3,
   duration: 5000,
-  label: 'Notifications ({hotkey})',
-  announceLabel: 'Notification',
+  announceLabel: undefined,
   hotkey: () => ['F8'],
-  closeLabel: 'Close',
   closeButton: true,
   glass: false,
 })
+
+const { t } = useElfLocale()
 
 const swipeDirections: Record<ToasterPosition, 'left' | 'right' | 'up' | 'down'> = {
   'top-left': 'left',
@@ -44,15 +45,15 @@ const swipeDirection = computed(() => swipeDirections[props.position])
     :toast-manager="toastManager"
     :limit="props.limit"
     :duration="props.duration"
-    :label="props.announceLabel"
+    :label="props.announceLabel ?? t('notification')"
     :swipe-direction="swipeDirection"
   >
-    <ToastList :close-button="props.closeButton" :close-label="props.closeLabel" :glass="props.glass" />
+    <ToastList :close-button="props.closeButton" :close-label="props.closeLabel ?? t('close')" :glass="props.glass" />
     <ToastPortal>
       <ToastViewport
         data-slot="toaster"
         :hotkey="props.hotkey"
-        :label="props.label"
+        :label="props.label ?? t('notifications')"
         :class="cn('fixed z-[100] m-0 flex max-h-dvh w-full list-none gap-2 px-4 py-4 outline-none', placement[props.position], props.class)"
       />
     </ToastPortal>

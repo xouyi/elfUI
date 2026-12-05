@@ -1,4 +1,4 @@
-import { ElfButton, ElfInput, ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger, ElfToaster, toast } from '@xouyi/elfui'
+import { ElfButton, ElfInput, ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger, ElfToaster, toast, ElfConfigProvider } from '@xouyi/elfui'
 import { page, userEvent } from 'vitest/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
@@ -133,12 +133,45 @@ import SliderDisabled from '../../src/components/slider/examples/Disabled.vue'
 import SliderRange from '../../src/components/slider/examples/Range.vue'
 import SliderVertical from '../../src/components/slider/examples/Vertical.vue'
 import SliderVolume from '../../src/components/slider/examples/Volume.vue'
+import CalendarDefault from '../../src/components/calendar/examples/Default.vue'
+import CalendarRange from '../../src/components/calendar/examples/Range.vue'
+import CalendarMinMax from '../../src/components/calendar/examples/MinMax.vue'
+import CalendarTurkish from '../../src/components/calendar/examples/Turkish.vue'
+import DatePickerDefault from '../../src/components/date-picker/examples/Default.vue'
+import DatePickerRangeExample from '../../src/components/date-picker/examples/Range.vue'
+import DatePickerForm from '../../src/components/date-picker/examples/Form.vue'
+import DatePickerPresets from '../../src/components/date-picker/examples/WithPresets.vue'
+import DatePickerTurkish from '../../src/components/date-picker/examples/Turkish.vue'
 import { axeViolations, behaviorThemes, mountComponent, settle, setTheme, themes } from './support'
+import ConfigProviderTurkish from '../../src/components/config-provider/examples/Turkish.vue'
 import NavigationMenuDefault from '../../src/components/navigation-menu/examples/Default.vue'
 import NavigationMenuLinksOnly from '../../src/components/navigation-menu/examples/LinksOnly.vue'
 import NavigationMenuWithoutViewport from '../../src/components/navigation-menu/examples/WithoutViewport.vue'
 import MenubarDefault from '../../src/components/menubar/examples/Default.vue'
 import MenubarOptions from '../../src/components/menubar/examples/Options.vue'
+import ComboboxDefault from '../../src/components/combobox/examples/Default.vue'
+import ComboboxMultiple from '../../src/components/combobox/examples/Multiple.vue'
+import ComboboxWithClear from '../../src/components/combobox/examples/WithClear.vue'
+import ComboboxDisabled from '../../src/components/combobox/examples/Disabled.vue'
+import CommandDefault from '../../src/components/command/examples/Default.vue'
+import CommandDialogExample from '../../src/components/command/examples/Dialog.vue'
+import NumberFieldCurrency from '../../src/components/number-field/examples/Currency.vue'
+import NumberFieldDefault from '../../src/components/number-field/examples/Default.vue'
+import NumberFieldDisabled from '../../src/components/number-field/examples/Disabled.vue'
+import NumberFieldMinMaxStep from '../../src/components/number-field/examples/MinMaxStep.vue'
+import NumberFieldTurkish from '../../src/components/number-field/examples/Turkish.vue'
+import TagsInputDefault from '../../src/components/tags-input/examples/Default.vue'
+import TagsInputDelimiter from '../../src/components/tags-input/examples/Delimiter.vue'
+import TagsInputForm from '../../src/components/tags-input/examples/Form.vue'
+import TagsInputMax from '../../src/components/tags-input/examples/Max.vue'
+import TagsInputTurkish from '../../src/components/tags-input/examples/Turkish.vue'
+import PinInputDefault from '../../src/components/pin-input/examples/Default.vue'
+import PinInputMasked from '../../src/components/pin-input/examples/Masked.vue'
+import PinInputSeparator from '../../src/components/pin-input/examples/Separator.vue'
+import InputGroupTextarea from '../../src/components/input-group/examples/Textarea.vue'
+import InputGroupWithButton from '../../src/components/input-group/examples/WithButton.vue'
+import InputGroupWithIcon from '../../src/components/input-group/examples/WithIcon.vue'
+import InputGroupWithText from '../../src/components/input-group/examples/WithText.vue'
 
 let unmount: (() => void) | undefined
 afterEach(() => {
@@ -3287,6 +3320,604 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await expect.poll(() => icon()).toContain('volume-1')
       await userEvent.keyboard('{Home}')
       await expect.poll(() => icon()).toContain('volume-x')
+    })
+  })
+
+  describe('ConfigProvider', () => {
+    it('names the built-in dialog close button in Turkish inside locale="tr"', async () => {
+      setTheme(theme)
+      const Wrapped = defineComponent({ setup: () => () => h(ElfConfigProvider, { locale: 'tr' }, () => h(DialogDefault)) })
+      const { el } = await show(Wrapped)
+      await userEvent.click(el.querySelector<HTMLElement>('[aria-haspopup="dialog"]')!)
+      await settle(150)
+      const closes = [...document.querySelectorAll<HTMLElement>('[role="dialog"] [data-slot="dialog-close"]')]
+      expect(closes.map(c => c.textContent?.trim())).toContain('Kapat')
+      await expect.element(page.getByRole('button', { name: 'Kapat' }).first()).toBeVisible()
+    })
+
+    it('renders the Turkish example texts', async () => {
+      setTheme(theme)
+      const { el } = await show(ConfigProviderTurkish)
+      expect(el.querySelector('[data-slot="spinner"]')!.textContent).toBe('Yükleniyor')
+      expect(el.querySelector('[data-slot="simple-pagination-prev"]')!.getAttribute('aria-label')).toBe('Önceki')
+    })
+  })
+
+  describe('Combobox', () => {
+    const input = (el: Element) => el.querySelector<HTMLInputElement>('input[role="combobox"]')!
+    const options = () => [...document.querySelectorAll<HTMLElement>('[role="option"]')]
+    const labels = () => options().map(o => o.textContent?.trim())
+
+    it('filters while typing, shows the empty state, selects with arrows and Enter and closes on Escape', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxDefault)
+      const field = input(el)
+      expect(field.getAttribute('aria-expanded')).toBe('false')
+      expect(field.getAttribute('aria-autocomplete')).toBe('list')
+      await userEvent.click(field)
+      await userEvent.keyboard('el')
+      await expect.poll(() => labels()).toEqual(['Elif Demir', 'Selin Arslan'])
+      expect(field.getAttribute('aria-expanded')).toBe('true')
+      expect(document.querySelector('[role="listbox"]')).not.toBeNull()
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => field.getAttribute('aria-activedescendant') ?? options().find(o => o.hasAttribute('data-highlighted'))?.id).toBeTruthy()
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.textContent).toMatch(/(Elif Demir|Selin Arslan), /)
+      await expect.poll(() => document.querySelector('[role="listbox"]')).toBeNull()
+      await userEvent.clear(field)
+      await userEvent.keyboard('zzz')
+      await expect.poll(() => document.querySelector('[data-slot="combobox-empty"]')?.textContent?.trim()).toBe('No results')
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => document.querySelector('[role="listbox"]')).toBeNull()
+    })
+
+    it('opens from the toggle and selects an item with a click', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxDefault)
+      await userEvent.click(el.querySelector<HTMLElement>('[data-slot="combobox-trigger"]')!)
+      await expect.poll(() => options().length).toBe(5)
+      await userEvent.click(options()[1]!)
+      await expect.poll(() => input(el).value).toBe('Deniz Kaya')
+      expect(el.textContent).toContain('Deniz Kaya, Mechanical')
+    })
+
+    it('selects several values and keeps the list open', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxMultiple)
+      expect(el.textContent).toContain('1 selected')
+      await userEvent.click(input(el))
+      await expect.poll(() => options().length).toBe(5)
+      expect(document.querySelector('[role="listbox"]')!.getAttribute('aria-multiselectable')).toBe('true')
+      await userEvent.click(options()[2]!)
+      await expect.poll(() => el.textContent).toContain('2 selected')
+      expect(document.querySelector('[role="listbox"]')).not.toBeNull()
+      await userEvent.click(el.querySelector<HTMLElement>('[aria-label="Remove Ada Yilmaz"]')!)
+      await expect.poll(() => el.textContent).toContain('1 selected')
+    })
+
+    it('clears the value with the clear button', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxWithClear)
+      expect(input(el).value).toBe('Marmara Event')
+      await userEvent.click(el.querySelector<HTMLElement>('[data-slot="combobox-cancel"]')!)
+      await expect.poll(() => input(el).value).toBe('')
+      await expect.poll(() => el.querySelector('[data-slot="combobox-cancel"]')).toBeNull()
+    })
+
+    it('skips disabled options and disables the whole field', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxDisabled)
+      const [locked, other] = [...el.querySelectorAll<HTMLInputElement>('input[role="combobox"]')]
+      expect(locked!.disabled).toBe(true)
+      await userEvent.click(other!)
+      await expect.poll(() => options().length).toBe(3)
+      expect(options()[1]!.hasAttribute('data-disabled')).toBe(true)
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => options().findIndex(o => o.hasAttribute('data-highlighted'))).toBe(2)
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => other!.value).toBe('Electrical')
+    })
+
+    it('has no axe violations while open', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxDefault)
+      await userEvent.click(input(el))
+      await expect.poll(() => options().length).toBe(5)
+      await settle(150)
+      expect(await axeViolations(document)).toEqual([])
+    })
+  })
+
+  describe('Command', () => {
+    const input = () => document.querySelector<HTMLInputElement>('[data-slot="command-input"]')!
+    const items = () => [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')]
+
+    it('filters while typing, moves the highlight with arrows and selects with Enter', async () => {
+      setTheme(theme)
+      const { el } = await show(CommandDefault)
+      expect(input().getAttribute('role')).toBe('combobox')
+      expect(items().length).toBe(5)
+      await userEvent.click(input())
+      await userEvent.keyboard('s')
+      await expect.poll(() => items().map(i => i.textContent?.trim())).toEqual(['Schedule', 'Roster', 'Pit checklist', 'Scouting reports'])
+      await userEvent.keyboard('c')
+      await expect.poll(() => items().map(i => i.textContent?.trim())).toEqual(['Schedule', 'Scouting reports'])
+      await expect.poll(() => items()[0]!.hasAttribute('data-highlighted')).toBe(true)
+      expect(input().getAttribute('aria-activedescendant')).toBe(items()[0]!.id)
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => items()[1]!.hasAttribute('data-highlighted')).toBe(true)
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.textContent).toContain('Opened Scouting reports.')
+      await userEvent.keyboard('zzz')
+      await expect.poll(() => document.querySelector('[data-slot="command-empty"]')?.textContent?.trim()).toBe('No results found.')
+    })
+
+    it('opens the dialog with Ctrl K, filters, runs a command with Enter and closes on Escape', async () => {
+      setTheme(theme)
+      const { el } = await show(CommandDialogExample)
+      expect(document.querySelector('[role="dialog"]')).toBeNull()
+      await userEvent.keyboard('{Control>}k{/Control}')
+      await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull()
+      await expect.poll(() => document.activeElement).toBe(input())
+      expect(document.querySelector('[role="dialog"]')!.getAttribute('aria-labelledby')).toBeTruthy()
+      await userEvent.keyboard('ros')
+      await expect.poll(() => items().map(i => i.textContent?.trim().replace(/\s+/g, ' '))).toEqual(['Roster G R'])
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.textContent).toContain('Ran: Roster.')
+      await expect.poll(() => document.querySelector('[role="dialog"]')).toBeNull()
+      await userEvent.keyboard('{Control>}k{/Control}')
+      await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull()
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => document.querySelector('[role="dialog"]')).toBeNull()
+    })
+
+    it('has no axe violations in the open dialog', async () => {
+      setTheme(theme)
+      const { el } = await show(CommandDialogExample)
+      await userEvent.click(el.querySelector<HTMLElement>('[aria-haspopup="dialog"]')!)
+      await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull()
+      await settle(150)
+      expect(await axeViolations(document)).toEqual([])
+    })
+  })
+
+  describe('NumberField', () => {
+    const field = (el: Element) => el.querySelector<HTMLInputElement>('[role="spinbutton"]')!
+
+    it('steps with the keyboard, clamps at the range and keeps the buttons out of the tab order', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldMinMaxStep)
+      const input = field(el)
+      expect(input.getAttribute('aria-label')).toBe('Volume')
+      expect(el.querySelectorAll('button[tabindex="-1"]')).toHaveLength(2)
+      input.focus()
+      await userEvent.keyboard('{ArrowUp}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('55')
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('45')
+      await userEvent.keyboard('{End}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('100')
+      await userEvent.keyboard('{ArrowUp}')
+      expect(input.getAttribute('aria-valuenow')).toBe('100')
+      await userEvent.keyboard('{Home}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('0')
+      await userEvent.keyboard('{ArrowDown}')
+      expect(input.getAttribute('aria-valuenow')).toBe('0')
+      expect(el.querySelector<HTMLButtonElement>('[data-slot="number-field-decrement"]')!.disabled).toBe(true)
+      await userEvent.keyboard('{PageUp}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('50')
+    })
+
+    it('clamps and snaps a typed value on Enter', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldMinMaxStep)
+      const input = field(el)
+      await userEvent.fill(input, '500')
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('100')
+      await userEvent.fill(input, '7')
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('5')
+    })
+
+    it('increases and decreases with the named buttons', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldDefault)
+      const input = field(el)
+      expect(input.getAttribute('aria-valuenow')).toBe('2')
+      await userEvent.click(page.getByRole('button', { name: 'Increase' }))
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('3')
+      await userEvent.click(page.getByRole('button', { name: 'Decrease' }))
+      await userEvent.click(page.getByRole('button', { name: 'Decrease' }))
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('1')
+    })
+
+    it('formats currency and shows a focus ring on the whole field', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldCurrency)
+      const input = field(el)
+      expect(input.value).toBe('$49.90')
+      const surface = el.querySelector<HTMLElement>('[data-slot="number-field"]')!
+      const hasRing = () => /(?:^|\s)[1-9]\d*px(?:,|$)/.test(getComputedStyle(surface).boxShadow)
+      expect(hasRing()).toBe(false)
+      input.focus()
+      await userEvent.keyboard('{ArrowUp}')
+      await expect.poll(() => input.value).toBe('$50.00')
+      await expect.poll(hasRing).toBe(true)
+    })
+
+    it('uses Turkish formatting and button names inside the Turkish provider', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldTurkish)
+      const [price] = [...el.querySelectorAll<HTMLInputElement>('[role="spinbutton"]')]
+      expect(price!.value.replace(/\s/g, '')).toBe('₺1.249,90')
+      expect(el.querySelector('[data-slot="number-field-increment"]')!.getAttribute('aria-label')).toBe('Artır')
+      expect(el.querySelector('[data-slot="number-field-decrement"]')!.getAttribute('aria-label')).toBe('Azalt')
+    })
+
+    it('ignores input when disabled', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldDisabled)
+      expect(field(el).disabled).toBe(true)
+      expect(el.querySelector<HTMLButtonElement>('[data-slot="number-field-increment"]')!.disabled).toBe(true)
+    })
+  })
+
+  describe('TagsInput', () => {
+    const chips = (el: Element) => [...el.querySelectorAll<HTMLElement>('[data-slot="tags-input-item-text"]')].map(c => c.textContent?.trim())
+    const textInput = (el: Element) => el.querySelector<HTMLInputElement>('[data-slot="tags-input-input"]')!
+
+    it('adds tags with Enter and a comma, rejects duplicates and removes with Backspace', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputDefault)
+      expect(chips(el)).toEqual(['Vue', 'Tailwind'])
+      textInput(el).focus()
+      await userEvent.keyboard('Nuxt{Enter}')
+      await expect.poll(() => chips(el)).toEqual(['Vue', 'Tailwind', 'Nuxt'])
+      expect(textInput(el).value).toBe('')
+      await userEvent.keyboard('Bun,')
+      await expect.poll(() => chips(el)).toEqual(['Vue', 'Tailwind', 'Nuxt', 'Bun'])
+      await userEvent.keyboard('Vue{Enter}')
+      expect(chips(el)).toEqual(['Vue', 'Tailwind', 'Nuxt', 'Bun'])
+      await userEvent.fill(textInput(el), '')
+      await userEvent.keyboard('{Backspace}')
+      await expect.poll(() => el.querySelector('[data-slot="tags-input-item"][data-state="active"]')).not.toBeNull()
+      await userEvent.keyboard('{Backspace}')
+      await expect.poll(() => chips(el)).toEqual(['Vue', 'Tailwind', 'Nuxt'])
+    })
+
+    it('removes a tag with its named button', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputDefault)
+      await userEvent.click(page.getByRole('button', { name: 'Remove Vue' }))
+      await expect.poll(() => chips(el)).toEqual(['Tailwind'])
+    })
+
+    it('stops at the maximum, reports the rejected tag and clears everything', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputMax)
+      textInput(el).focus()
+      await userEvent.keyboard('Audio{Enter}')
+      await expect.poll(() => chips(el)).toEqual(['Design', 'Code', 'Audio'])
+      await userEvent.keyboard('Video{Enter}')
+      await expect.poll(() => el.querySelector('[data-testid="rejected"]')?.textContent).toContain('Video')
+      expect(chips(el)).toHaveLength(3)
+      await userEvent.click(page.getByRole('button', { name: 'Clear' }))
+      await expect.poll(() => chips(el)).toEqual([])
+      expect(el.querySelector('[data-slot="tags-input-clear"]')).toBeNull()
+    })
+
+    it('splits pasted text on the delimiter', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputDelimiter)
+      const input = textInput(el)
+      input.focus()
+      const data = new DataTransfer()
+      data.setData('text', 'a@x.com;b@x.com')
+      input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+      await expect.poll(() => chips(el)).toEqual(['a@x.com', 'b@x.com'])
+    })
+
+    it('submits the tags in a form and wires the field label, description and name', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputForm)
+      const input = textInput(el)
+      expect(el.querySelector('label')!.getAttribute('for')).toBe(input.id)
+      expect(input.getAttribute('aria-describedby')).toBeTruthy()
+      await userEvent.click(page.getByRole('button', { name: 'Save' }))
+      await expect.poll(() => el.textContent).toContain('Submitted: frc,robotics')
+    })
+
+    it('uses Turkish texts inside the Turkish provider', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputTurkish)
+      expect(textInput(el).placeholder).toBe('Etiket ekle')
+      expect(el.querySelector('[data-slot="tags-input-item-delete"]')!.getAttribute('aria-label')).toBe('Robotik öğesini kaldır')
+      expect(el.querySelector('[data-slot="tags-input-clear"]')!.getAttribute('aria-label')).toBe('Temizle')
+    })
+  })
+
+  describe('PinInput', () => {
+    const slots = (el: Element) => [...el.querySelectorAll<HTMLInputElement>('[data-slot="pin-input-slot"]')]
+
+    it('types digits across the slots, completes, moves back with Backspace and rejects letters', async () => {
+      setTheme(theme)
+      const { el } = await show(PinInputDefault)
+      expect(slots(el)).toHaveLength(6)
+      slots(el)[0]!.focus()
+      await userEvent.keyboard('a')
+      expect(slots(el)[0]!.value).toBe('')
+      await userEvent.keyboard('12345')
+      expect(el.querySelector('[data-testid="complete"]')).toBeNull()
+      await userEvent.keyboard('6')
+      await expect.poll(() => el.querySelector('[data-testid="complete"]')?.textContent).toContain('123456')
+      expect(slots(el).map(s => s.value).join('')).toBe('123456')
+      await userEvent.keyboard('{Backspace}')
+      await expect.poll(() => slots(el)[5]!.value).toBe('')
+      await userEvent.keyboard('{ArrowLeft}')
+      await expect.poll(() => document.activeElement).toBe(slots(el)[4])
+    })
+
+    it('fills every slot from a pasted code', async () => {
+      setTheme(theme)
+      const { el } = await show(PinInputDefault)
+      const first = slots(el)[0]!
+      first.focus()
+      const data = new DataTransfer()
+      data.setData('text', '987654')
+      first.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+      await expect.poll(() => el.querySelector('[data-testid="complete"]')?.textContent).toContain('987654')
+    })
+
+    it('moves across the groups of the separator example and names the group', async () => {
+      setTheme(theme)
+      const { el } = await show(PinInputSeparator)
+      expect(el.querySelector('[data-slot="pin-input"]')!.getAttribute('aria-label')).toBe('Verification code')
+      expect(slots(el)).toHaveLength(6)
+      slots(el)[2]!.focus()
+      await userEvent.keyboard('7')
+      await expect.poll(() => document.activeElement).toBe(slots(el)[3])
+    })
+
+    it('masks the characters', async () => {
+      setTheme(theme)
+      const { el } = await show(PinInputMasked)
+      expect(slots(el).every(s => s.type === 'password')).toBe(true)
+      slots(el)[0]!.focus()
+      await userEvent.keyboard('12')
+      await expect.poll(() => slots(el)[1]!.value).toBe('2')
+    })
+  })
+
+  describe('InputGroup', () => {
+    const hasRing = (node: Element) => /(?:^|\s)[1-9]\d*px(?:,|$)/.test(getComputedStyle(node).boxShadow)
+    const group = (el: Element, i = 0) => el.querySelectorAll<HTMLElement>('[data-slot="input-group"]')[i]!
+
+    it('draws the focus ring on the whole group and not on the bare input', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupWithIcon)
+      const input = el.querySelector<HTMLInputElement>('input')!
+      expect(hasRing(group(el))).toBe(false)
+      await userEvent.click(input)
+      await expect.poll(() => hasRing(group(el))).toBe(true)
+      expect(hasRing(input)).toBe(false)
+      expect(getComputedStyle(input).borderTopWidth).toBe('0px')
+      input.blur()
+      await expect.poll(() => hasRing(group(el))).toBe(false)
+    })
+
+    it('moves focus to the control when the addon is clicked', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupWithIcon)
+      await userEvent.click(el.querySelector<HTMLElement>('[data-slot="input-group-addon"]')!)
+      await expect.poll(() => document.activeElement).toBe(el.querySelector('input'))
+    })
+
+    it('propagates aria-invalid from the input to the group border', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupWithText)
+      const [plain, invalid] = [group(el, 0), group(el, 1)]
+      await expect.poll(() => getComputedStyle(invalid).borderTopColor).not.toBe(getComputedStyle(plain).borderTopColor)
+    })
+
+    it('activates the button inside the field with the keyboard and shows the feedback', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupWithButton)
+      const button = page.getByRole('button', { name: 'Copy link' })
+      await userEvent.tab()
+      await userEvent.tab()
+      expect(document.activeElement).toBe(el.querySelector('[data-slot="input-group-button"]'))
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.querySelector('[data-slot="input-group-button"]')!.getAttribute('aria-label')).toBe('Copied')
+      expect(button).toBeDefined()
+    })
+
+    it('sends from the textarea row: the button is disabled until there is text', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupTextarea)
+      const send = el.querySelector<HTMLButtonElement>('[data-slot="input-group-button"]')!
+      expect(send.disabled).toBe(true)
+      await userEvent.click(el.querySelector('textarea')!)
+      await userEvent.keyboard('Hello')
+      await expect.poll(() => send.disabled).toBe(false)
+      expect(el.textContent).toContain('5 / 280')
+      await userEvent.click(send)
+      await expect.poll(() => el.textContent).toContain('Sent: Hello')
+      expect(el.querySelector('textarea')!.value).toBe('')
+    })
+  })
+
+  describe('Calendar', () => {
+    const day = (root: ParentNode, n: string) => [...root.querySelectorAll<HTMLElement>('[data-slot$="calendar-day"]')].find(d => d.textContent!.trim() === n && !d.hasAttribute('data-outside-view'))!
+
+    it('selects a date by click and by keyboard, and moves by day, week, month and week edges', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarDefault)
+      const value = () => el.querySelector('[data-testid="calendar-value"]')!.textContent
+      expect(value()).toBe('2026-12-10')
+      expect(day(el, '10').getAttribute('data-selected')).not.toBeNull()
+      await userEvent.click(day(el, '15'))
+      await expect.poll(value).toBe('2026-12-15')
+      day(el, '15').focus()
+      await userEvent.keyboard('{ArrowRight}')
+      expect(document.activeElement).toBe(day(el, '16'))
+      await userEvent.keyboard('{ArrowDown}')
+      expect(document.activeElement).toBe(day(el, '23'))
+      await userEvent.keyboard('{ArrowLeft}{ArrowUp}')
+      expect(document.activeElement).toBe(day(el, '15'))
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(value).toBe('none')
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(value).toBe('2026-12-15')
+      await userEvent.keyboard('{ArrowRight}{Space}')
+      await expect.poll(value).toBe('2026-12-16')
+      await userEvent.keyboard('{PageDown}')
+      await expect.poll(() => el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('January 2027')
+      await userEvent.keyboard('{PageUp}')
+      await expect.poll(() => el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('December 2026')
+    })
+
+    it('navigates months with the labelled buttons', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarDefault)
+      const heading = () => el.querySelector('[data-slot="calendar-heading"]')!.textContent
+      await userEvent.click(el.querySelector('button[aria-label="Next month"]')!)
+      await expect.poll(heading).toBe('January 2027')
+      await userEvent.click(el.querySelector('button[aria-label="Previous month"]')!)
+      await userEvent.click(el.querySelector('button[aria-label="Previous month"]')!)
+      await expect.poll(heading).toBe('November 2026')
+    })
+
+    it('selects a range with two clicks and tints the days between', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarRange)
+      const value = () => el.querySelector('[data-testid="range-value"]')!.textContent
+      expect(value()).toBe('2026-12-07 to 2026-12-12')
+      await userEvent.click(day(el, '14'))
+      await userEvent.click(day(el, '18'))
+      await expect.poll(value).toBe('2026-12-14 to 2026-12-18')
+      expect([...el.querySelectorAll('[data-selected]')].map(d => d.textContent!.trim())).toEqual(['14', '15', '16', '17', '18'])
+      expect(el.querySelector('[data-selection-start]')!.textContent!.trim()).toBe('14')
+      expect(el.querySelector('[data-selection-end]')!.textContent!.trim()).toBe('18')
+      expect(getComputedStyle(day(el, '16')).backgroundColor).not.toBe(getComputedStyle(day(el, '14')).backgroundColor)
+    })
+
+    it('does not select days outside min and max', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarMinMax)
+      expect(day(el, '10').hasAttribute('data-disabled')).toBe(true)
+      expect(day(el, '20').getAttribute('data-selected')).not.toBeNull()
+      expect(day(el, '10').getAttribute('aria-disabled')).toBe('true')
+      expect(day(el, '16').hasAttribute('data-disabled')).toBe(false)
+      await userEvent.click(day(el, '16'))
+      await expect.poll(() => day(el, '16').getAttribute('data-selected')).not.toBeNull()
+    })
+
+    it('shows Turkish month names and button labels inside the config provider', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarTurkish)
+      expect(el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('Aralık 2026')
+      expect(el.querySelector('button[aria-label="Önceki ay"]')).not.toBeNull()
+      await userEvent.click(el.querySelector('button[aria-label="Sonraki ay"]')!)
+      await expect.poll(() => el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('Ocak 2027')
+      expect(el.querySelector('thead th')!.textContent!.trim()).toBe('P')
+    })
+  })
+
+  describe('DatePicker', () => {
+    const popover = () => document.querySelector<HTMLElement>('[data-slot="popover-content"]')
+    const calendarDay = (n: string) => [...document.querySelectorAll<HTMLElement>('[data-slot$="calendar-day"]')].find(d => d.textContent!.trim() === n && !d.hasAttribute('data-outside-view'))!
+
+    it('opens with Enter, selects a date with the keyboard, updates the trigger and returns focus', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerDefault)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      expect(trigger.textContent).toContain('Pick a date')
+      trigger.focus()
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(popover).not.toBeNull()
+      await settle(150)
+      expect(popover()!.contains(document.activeElement)).toBe(true)
+      await userEvent.keyboard('{ArrowRight}{Enter}')
+      await expect.poll(popover).toBeNull()
+      expect(trigger.textContent).toMatch(/\w{3} \d{1,2}, \d{4}/)
+      await expect.poll(() => document.activeElement).toBe(trigger)
+    })
+
+    it('closes with Escape and returns focus to the trigger', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerDefault)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(popover).toBeNull()
+      await expect.poll(() => document.activeElement).toBe(trigger)
+    })
+
+    it('shows the picked date in the trigger after a click and clears it', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerDefault)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      await userEvent.click(calendarDay('20'))
+      await expect.poll(() => trigger.textContent).toContain('20,')
+      await userEvent.click(el.querySelector('[data-slot="date-picker-clear"]')!)
+      await expect.poll(() => trigger.textContent).toContain('Pick a date')
+      expect(el.querySelector('[data-slot="date-picker-clear"]')).toBeNull()
+    })
+
+    it('picks a range with two clicks and closes after the second', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerRangeExample)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-range-picker-trigger"]')!
+      expect(trigger.textContent).toContain('Pick a date range')
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      await userEvent.click(calendarDay('9'))
+      await userEvent.click(calendarDay('12'))
+      await expect.poll(popover).toBeNull()
+      expect(trigger.textContent).toMatch(/9, \d{4} – .* 12, \d{4}/)
+    })
+
+    it('uses the preset buttons to set the date and close', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerPresets)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      const today = [...popover()!.querySelectorAll('button')].find(b => b.textContent!.trim() === 'Today')!
+      await userEvent.click(today)
+      await expect.poll(popover).toBeNull()
+      const formatted = new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date())
+      expect(trigger.textContent).toContain(formatted)
+    })
+
+    it('is labelled by the field and shows the validation message', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerForm)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      expect(el.querySelector('label')!.getAttribute('for')).toBe(trigger.id)
+      await userEvent.click(el.querySelector('button[type="submit"]')!)
+      await expect.poll(() => el.textContent).toContain('Choose the date of the event.')
+      expect(trigger.getAttribute('aria-invalid')).toBe('true')
+      expect(trigger.getAttribute('aria-describedby')).toContain('error')
+    })
+
+    it('shows Turkish texts, month names and the formatted range', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerTurkish)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-range-picker-trigger"]')!
+      expect(trigger.textContent).toContain('Tarih aralığı seçin')
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      expect(popover()!.querySelector('[data-slot="range-calendar-heading"]')!.textContent).toMatch(/^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ \d{4}$/)
+      expect(popover()!.querySelector('button[aria-label="Önceki ay"]')).not.toBeNull()
+      await userEvent.click(calendarDay('9'))
+      await userEvent.click(calendarDay('12'))
+      await expect.poll(popover).toBeNull()
+      expect(trigger.textContent).toMatch(/9 \p{L}+ \d{4} – 12 \p{L}+ \d{4}/u)
     })
   })
 })

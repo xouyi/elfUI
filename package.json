@@ -1,6 +1,6 @@
 {
   "name": "@xouyi/elfui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "ElfUI: a Vue 3 / Nuxt 4 design system built on Reka UI and Tailwind CSS v4.",
   "keywords": [
     "vue",
@@ -91,6 +91,7 @@
     "prepack": "bun run build:cli"
   },
   "dependencies": {
+    "@internationalized/date": "3.12.4",
     "@lucide/vue": "1.79.0",
     "@nuxt/kit": "4.7.0",
     "@tanstack/vue-table": "^9.3.1",

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.7.0
+
+Advanced inputs and internationalization: ten new form components and Turkish/English texts across the library.
+
+- **Internationalization**: every built-in text (close buttons, loading labels, pagination, empty states, data table, sidebar, toaster, theme switcher, date pickers...) now comes from the active locale. Built-in `en` and `tr` locales.
+  - `ElfConfigProvider` (`locale`, `dir`) sets the language for everything below it and passes the locale to Reka UI (date and number formatting).
+  - Nuxt: `elfui: { locale: 'tr' }` sets the language for the whole app.
+  - `useElfLocale()` reads the active locale and its messages, `defineElfLocale(code, messages)` adds another language (missing texts fall back to English), `provideElfLocale()` for plain Vue apps.
+  - Label props such as `closeLabel`, `label`, `ariaLabel`, `prevLabel` and DataTable `labels` now default to the locale text; an explicit prop still wins.
+  - New docs page: Internationalization, with the full message table.
+- **Combobox**: `ElfCombobox` with `Anchor`, `Input`, `Trigger`, `Cancel`, `List`, `Item`, `ItemIndicator`, `Group`, `Label`, `Separator` and `Empty`, on Reka UI Combobox: filtering, single and multiple selection, object values (`by`, `displayValue`), clear button, empty state and `glass`.
+- **Command**: `ElfCommand` with `Input`, `List`, `Empty`, `Group`, `Item`, `Shortcut`, `Separator` and `ElfCommandDialog`: an always-open command menu with built-in filtering (`keywords`, custom `filter`), shortcuts, a Ctrl/Cmd+K dialog and `glass`.
+- **Calendar**: `ElfCalendar` and `ElfRangeCalendar` on Reka UI with `@internationalized/date` values: min/max, unavailable dates, several months, `weekStartsOn`, locale month and weekday names, `glass`.
+- **Date pickers**: `ElfDatePicker` and `ElfDateRangePicker`: a button trigger with a popover calendar, locale-formatted text, `format`, `clearable`, `closeOnSelect`, `header`/`footer` slots and `glass`. `@internationalized/date` is now a dependency.
+- **Number field**: `ElfNumberField` with `Input`, `Increment` and `Decrement` on Reka UI NumberField: min, max, step, locale-aware `formatOptions` (currency, percent, units), labelled +/- buttons, `glass`.
+- **Tags input**: `ElfTagsInput` with `Item`, `ItemText`, `ItemDelete`, `Input` and `Clear` on Reka UI TagsInput: Enter, comma, delimiter and paste add tags, `max`, no duplicates, `clearable`, `glass`.
+- **Pin input**: `ElfPinInput` with `Group`, `Slot` and `Separator` on Reka UI PinInput: numeric or alphanumeric, `mask`, `otp`, `complete` event, `glass`.
+- **Input group**: `ElfInputGroup` with `Addon`, `Button` and `Text`: icons, text, keyboard hints and buttons inside one field with one focus ring, block addons for textareas, `glass`.
+- Registry: new `use-elf-locale`, `config-provider`, `combobox`, `command`, `calendar`, `date-picker`, `number-field`, `tags-input`, `pin-input` and `input-group` items.
+- Example app: uses 0.6 and the `woodelf` theme.
+
 ## 0.6.0
 
 Theme names, the new Slider and a frosted-glass option across the library. Breaking: the `elfwood` theme is now `woodelf`.
