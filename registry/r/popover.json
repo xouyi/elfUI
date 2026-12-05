@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/use-elf-config.json",
     "https://xouyi.github.io/elfUI/r/glass.json"
   ],
   "files": [
@@ -29,7 +30,7 @@
     },
     {
       "path": "registry/_generated/ui/popover/PopoverContent.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { PopoverContentEmits } from 'reka-ui'\nimport type { PopoverContentProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { PopoverContent, PopoverPortal, useForwardPropsEmits } from 'reka-ui'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\nimport { popoverPanelClass } from './styles'\n\ndefineOptions({\n  inheritAttrs: false,\n})\n\nconst props = withDefaults(defineProps<PopoverContentProps>(), {\n  glass: false,\n  sideOffset: 4,\n  align: 'center',\n})\nconst emits = defineEmits<PopoverContentEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'class', 'glass')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <PopoverPortal>\n    <PopoverContent\n      data-slot=\"popover-content\"\n      :data-glass=\"props.glass ? '' : undefined\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n      :class=\"cn(\n        popoverPanelClass,\n        'max-h-(--reka-popover-content-available-height) w-72 origin-(--reka-popover-content-transform-origin)',\n        props.glass && [glassClasses, 'text-foreground'],\n        props.class,\n      )\"\n    >\n      <slot />\n    </PopoverContent>\n  </PopoverPortal>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { PopoverContentEmits } from 'reka-ui'\nimport type { PopoverContentProps } from './index'\nimport type { ElfPortalProps } from '@/lib/use-elf-config'\nimport { reactiveOmit } from '@vueuse/core'\nimport { PopoverContent, PopoverPortal, useForwardPropsEmits } from 'reka-ui'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\nimport { popoverPanelClass } from './styles'\n\ndefineOptions({\n  inheritAttrs: false,\n})\n\nconst props = withDefaults(defineProps<PopoverContentProps & ElfPortalProps>(), {\n  glass: false,\n  sideOffset: 4,\n  align: 'center',\n})\nconst emits = defineEmits<PopoverContentEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'glass')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <PopoverPortal :to=\"props.portalTo\">\n    <PopoverContent\n      data-slot=\"popover-content\"\n      :data-glass=\"props.glass ? '' : undefined\"\n      v-bind=\"{ ...$attrs, ...forwarded }\"\n      :class=\"cn(\n        popoverPanelClass,\n        'max-h-(--reka-popover-content-available-height) w-72 origin-(--reka-popover-content-transform-origin)',\n        props.glass && [glassClasses, 'text-foreground'],\n        props.class,\n      )\"\n    >\n      <slot />\n    </PopoverContent>\n  </PopoverPortal>\n</template>\n",
       "type": "registry:ui"
     },
     {

@@ -49,7 +49,8 @@ function themeValue(theme: string, token: string) {
 }
 
 // Fail loudly when a component directory has no curated metadata, or exports drift.
-const dirs = readdirSync(join(root, 'src/components'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort(byCodePoint)
+// Example-only directories (layout-recipes) have no index.ts: they are documented in the Layout recipes guide, not as a component.
+const dirs = readdirSync(join(root, 'src/components'), { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(join(root, 'src/components', d.name, 'index.ts'))).map(d => d.name).sort(byCodePoint)
 for (const d of dirs) {
   if (!components.some(c => c.dir === d)) throw new Error(`src/components/${d} has no entry in scripts/llms-meta.ts`)
 }
@@ -160,6 +161,8 @@ const index = [
   `- [Theming](${SITE}/docs/getting-started/theming): tokens, data-theme, creating a theme`,
   `- [CLI](${SITE}/docs/getting-started/cli): bunx @xouyi/elfui init, add, list, diff`,
   `- [useElfTheme](${SITE}/docs/getting-started/use-elf-theme): switch themes in one line: Nuxt module options or createElfTheme() plus useElfTheme() (SSR-safe, persisted, no flash)`,
+  `- [Configuration](${SITE}/docs/getting-started/configuration): ElfConfigProvider defaults (locale, dir, portalTo, tooltipDelay, scrollBody, useId), useElfConfig(), the #elf-portal contract and SSR notes`,
+  `- [Layout recipes](${SITE}/docs/getting-started/layout-recipes): Tailwind layout recipes built from ElfUI components (page shell, page header, card grid, forms, settings, dashboard, auth card, empty and error pages)`,
   `- [Registry](${SITE}/docs/getting-started/registry): copy components with bunx @xouyi/elfui add (or the shadcn-vue CLI)`,
   ...components.map(c => `- [${c.name}](${SITE}/docs/components/${c.dir}): ${c.summary}`),
   '',
