@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 0.6.0). Install with `bun add @xouyi/elfui` or `bunx @xouyi/elfui@latest init`. All Vue components use the `Elf` prefix. Use Bun for every command.
+ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 0.7.0). Install with `bun add @xouyi/elfui` or `bunx @xouyi/elfui@latest init`. All Vue components use the `Elf` prefix. Use Bun for every command.
 
 ## Docs
 

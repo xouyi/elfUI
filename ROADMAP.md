@@ -532,7 +532,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfPopover styles, ElfInput, ElfCheckbox (indicator)
 - **Complexity:** L
 - **Novatron screens:** courses `AudiencePicker`; stock category/location; scout team picker.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfAutocomplete
 
@@ -543,7 +543,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput, ElfPopover styles
 - **Complexity:** M
 - **Novatron screens:** stock `NameAutocomplete` and `DuplicateCard` flow.
-- **Status:** planned
+- **Status:** planned (v0.8; ElfCombobox covers most autocomplete needs)
 
 #### ElfNumberField
 
@@ -554,7 +554,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput styles
 - **Complexity:** M
 - **Novatron screens:** stock `QuantitySheet`; wishlist quantities.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfPinInput
 
@@ -565,7 +565,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput styles
 - **Complexity:** S
 - **Novatron screens:** HQ password change or 2FA flows (future).
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfSlider
 
@@ -587,7 +587,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfBadge styles, ElfCombobox (optional)
 - **Complexity:** M
 - **Novatron screens:** courses tags and audiences; stock labels.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfCalendar
 
@@ -598,7 +598,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfButton
 - **Complexity:** L
 - **Novatron screens:** courses assignment due dates; HQ audit log date range.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfDatePicker
 
@@ -609,7 +609,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfCalendar, ElfPopover, ElfField
 - **Complexity:** L
 - **Novatron screens:** courses `AssignmentForm`; HQ audit filters.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfFileUpload
 
@@ -620,7 +620,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfButton, ElfProgress, ElfAlert
 - **Complexity:** M
 - **Novatron screens:** courses `AssignmentAttachments`; stock `PhotoSlot` and gallery pick; forum post images.
-- **Status:** planned
+- **Status:** planned (v0.8)
 
 #### ElfCommand
 
@@ -631,7 +631,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfDialog, ElfInput, ElfKbd, ElfScrollArea
 - **Complexity:** L
 - **Novatron screens:** courses `QuickSearch`; docs search; HQ global search.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfInputGroup
 
@@ -642,7 +642,7 @@ Search, pickers and uploads: the inputs that are expensive to get right and that
 - **Depends on:** ElfInput, ElfButton
 - **Complexity:** S
 - **Novatron screens:** Search boxes in `AdminFilterBar`; password reveal.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 ### v0.8: Rich display
 
@@ -749,7 +749,7 @@ Decide what to ship for layout, finish provider and theme utilities, and harden 
 - **Depends on:** none
 - **Complexity:** S
 - **Novatron screens:** Every app root (`app.vue`); required for Turkish date/number formatting.
-- **Status:** planned
+- **Status:** shipped (v0.7.0)
 
 #### ElfPortal config
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DateValue } from '@internationalized/date'
 import { ArrowRight, ChevronDown, Copy, Pencil, Trash2, Volume1, Volume2, VolumeX } from '@lucide/vue'
 
 const site = useSite()
@@ -20,6 +21,9 @@ const notifications = ref(true)
 const terms = ref(true)
 const progress = ref(68)
 const volume = ref([60])
+const leads = [{ id: 1, name: 'Ayşe Demir' }, { id: 2, name: 'Mehmet Kaya' }, { id: 3, name: 'Zeynep Arslan' }]
+const lead = ref<{ id: number, name: string }>()
+const matchDate = shallowRef<DateValue>()
 const volumeLabel = computed(() => `${volume.value[0] ?? 0}%`)
 
 const members = ['Ayşe Demir', 'Mehmet Kaya', 'Zeynep Arslan', 'Can Yıldız']
@@ -137,6 +141,25 @@ const themeNotes: Record<string, string> = {
             </ElfButton>
             <ElfSlider v-model="volume" :max="100" :step="1" aria-label="Volume" class="flex-1" />
             <span class="w-10 text-right text-sm text-muted-foreground tabular-nums">{{ volumeLabel }}</span>
+          </div>
+        </ShowcaseCard>
+
+        <ShowcaseCard title="Combobox and Date Picker" description="Searchable selects and locale-aware dates, in English or Turkish." to="/docs/components/combobox">
+          <div class="grid w-full gap-3">
+            <ElfCombobox v-model="lead" by="id">
+              <ElfComboboxAnchor>
+                <ElfComboboxInput aria-label="Team lead" placeholder="Pick a team lead" :display-value="(value: { name: string }) => value?.name ?? ''" />
+                <ElfComboboxTrigger />
+              </ElfComboboxAnchor>
+              <ElfComboboxList>
+                <ElfComboboxEmpty />
+                <ElfComboboxItem v-for="m in leads" :key="m.id" :value="m">
+                  {{ m.name }}
+                  <ElfComboboxItemIndicator />
+                </ElfComboboxItem>
+              </ElfComboboxList>
+            </ElfCombobox>
+            <ElfDatePicker v-model="matchDate" clearable aria-label="Match date" class="w-full" />
           </div>
         </ShowcaseCard>
 
