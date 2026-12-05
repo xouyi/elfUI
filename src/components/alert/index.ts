@@ -16,6 +16,7 @@ export const alertVariants = cva(
         destructive: 'border-destructive/50 bg-destructive/10',
         success: 'border-success/40 bg-success/10',
         warning: 'border-warning/40 bg-warning/10',
+        info: 'border-info/40 bg-info/10',
       },
       glass: {
         true: glassClasses,
@@ -27,6 +28,7 @@ export const alertVariants = cva(
       { variant: 'destructive', glass: true, class: 'border-destructive/50' },
       { variant: 'success', glass: true, class: 'border-success/40' },
       { variant: 'warning', glass: true, class: 'border-warning/40' },
+      { variant: 'info', glass: true, class: 'border-info/40' },
     ],
     defaultVariants: {
       variant: 'default',

@@ -1,7 +1,7 @@
 import type { ToastObject } from 'reka-ui'
 import { createToastManager } from 'reka-ui'
 
-export type ToastVariant = 'default' | 'success' | 'warning' | 'destructive'
+export type ToastVariant = 'default' | 'success' | 'warning' | 'info' | 'destructive'
 
 export interface ToastActionOptions {
   /** Text of the action button ("Undo"). */
@@ -112,6 +112,8 @@ export interface ToastFunction {
   success: (message: string, options?: Omit<ToastOptions, 'variant'>) => string
   /** Show a `warning` toast. */
   warning: (message: string, options?: Omit<ToastOptions, 'variant'>) => string
+  /** Show an `info` toast. */
+  info: (message: string, options?: Omit<ToastOptions, 'variant'>) => string
   /** Show a `destructive` toast (announced assertively). */
   error: (message: string, options?: Omit<ToastOptions, 'variant'>) => string
   /** Show a loading toast that becomes a `success` or `destructive` toast when the promise settles. Returns the promise. */
@@ -127,6 +129,7 @@ export const toast: ToastFunction = Object.assign(
   {
     success: (message: string, options?: Omit<ToastOptions, 'variant'>) => show(message, { ...options, variant: 'success' }),
     warning: (message: string, options?: Omit<ToastOptions, 'variant'>) => show(message, { ...options, variant: 'warning' }),
+    info: (message: string, options?: Omit<ToastOptions, 'variant'>) => show(message, { ...options, variant: 'info' }),
     error: (message: string, options?: Omit<ToastOptions, 'variant'>) => show(message, { ...options, variant: 'destructive' }),
     promise,
     update(id: string, options: ToastOptions & { message?: string }) {

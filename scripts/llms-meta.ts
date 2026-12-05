@@ -304,7 +304,7 @@ export const components: ComponentMeta[] = [
   {
     dir: 'alert',
     name: 'Alert',
-    summary: 'Static message with an icon, a title and a description. Variants: default, destructive, success, warning. Composed from native elements (no Reka primitive): ElfAlert with ElfAlertTitle and ElfAlertDescription.',
+    summary: 'Static message with an icon, a title and a description. Variants: default, destructive, success, warning, info. Composed from native elements (no Reka primitive): ElfAlert with ElfAlertTitle and ElfAlertDescription.',
     parts: ['ElfAlert', 'ElfAlertTitle', 'ElfAlertDescription'],
     variants: 'alertVariants',
     props: [
@@ -531,7 +531,7 @@ export const components: ComponentMeta[] = [
   {
     dir: 'toast',
     name: 'Toast',
-    summary: 'Transient notifications. Mount one ElfToaster per app and call useToast() (or import toast) from anywhere: toast(message, options), toast.success/warning/error, toast.promise, toast.update, toast.dismiss. Built on the Reka UI Toast viewport and manager; the queue is a module singleton that is a no-op on the server.',
+    summary: 'Transient notifications. Mount one ElfToaster per app and call useToast() (or import toast) from anywhere: toast(message, options), toast.success/warning/info/error, toast.promise, toast.update, toast.dismiss. Built on the Reka UI Toast viewport and manager; the queue is a module singleton that is a no-op on the server.',
     parts: ['ElfToaster'],
     variants: 'toastVariants',
     props: [
@@ -541,7 +541,7 @@ export const components: ComponentMeta[] = [
       { name: 'ElfToaster hotkey', type: 'string[]', default: '[\'F8\']', description: 'Keys that focus the notification region.' },
       { name: 'ElfToaster closeButton / closeLabel', type: 'boolean / string', default: 'true / locale: Close', description: 'Dismiss button and its accessible name (attributes: close-button, close-label).' },
       { name: 'ElfToaster label / announceLabel', type: 'string', description: 'Region landmark label ({hotkey} is replaced) and the name read before each toast.' },
-      { name: 'toast(message, options)', type: 'ToastOptions', description: 'options: description, variant (default | success | warning | destructive), duration, action ({ label, onClick, altText }), id, onClose. Returns the id.' },
+      { name: 'toast(message, options)', type: 'ToastOptions', description: 'options: description, variant (default | success | warning | info | destructive), duration, action ({ label, onClick, altText }), id, onClose. Returns the id.' },
       { name: 'toast.promise(promise, { loading, success, error })', type: 'Promise<T>', description: 'Loading toast that becomes success or destructive; returns and rethrows the promise.' },
     ],
     slots: ['No slots: toasts are created through the API.'],

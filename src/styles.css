@@ -35,6 +35,9 @@
   --color-success-foreground: var(--elf-success-foreground);
   --color-warning: var(--elf-warning);
   --color-warning-foreground: var(--elf-warning-foreground);
+  --color-info: var(--elf-info);
+  --color-info-foreground: var(--elf-info-foreground);
+  --color-info-text: var(--elf-info-text);
   --color-success-text: var(--elf-success-text);
   --color-warning-text: var(--elf-warning-text);
   --color-border: var(--elf-border);

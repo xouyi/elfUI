@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ElfBadge } from '@xouyi/elfui'
 
-const variants = ['default', 'secondary', 'outline', 'destructive', 'success', 'warning'] as const
+const variants = ['default', 'secondary', 'outline', 'destructive', 'success', 'warning', 'info'] as const
 </script>
 
 <template>

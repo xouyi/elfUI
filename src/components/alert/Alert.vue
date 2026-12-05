@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { AlertProps } from './index'
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from '@lucide/vue'
+import { BadgeInfo, CircleAlert, CircleCheck, Info, TriangleAlert } from '@lucide/vue'
 import { computed } from 'vue'
 import { cn } from '../../lib/utils'
 import { alertVariants } from './index'
@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<AlertProps>(), {
   glass: false,
 })
 
-const icons = { default: Info, destructive: CircleAlert, success: CircleCheck, warning: TriangleAlert }
+const icons = { default: Info, destructive: CircleAlert, success: CircleCheck, warning: TriangleAlert, info: BadgeInfo }
 const role = computed(() => {
   if (props.role === 'none')
     return undefined
@@ -31,7 +31,7 @@ const role = computed(() => {
       v-if="props.showIcon"
       data-slot="alert-icon"
       aria-hidden="true"
-      class="mt-0.5 shrink-0 group-data-[variant=destructive]/alert:text-destructive-text group-data-[variant=success]/alert:text-success-text group-data-[variant=warning]/alert:text-warning-text [&_svg]:size-4"
+      class="mt-0.5 shrink-0 group-data-[variant=destructive]/alert:text-destructive-text group-data-[variant=success]/alert:text-success-text group-data-[variant=warning]/alert:text-warning-text group-data-[variant=info]/alert:text-info-text [&_svg]:size-4"
     >
       <slot name="icon">
         <component :is="icons[props.variant ?? 'default']" />

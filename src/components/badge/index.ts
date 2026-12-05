@@ -17,6 +17,7 @@ export const badgeVariants = cva(
         destructive: 'border-transparent bg-destructive text-destructive-foreground [a&]:hover:bg-destructive/90',
         success: 'border-transparent bg-success text-success-foreground [a&]:hover:bg-success/90',
         warning: 'border-transparent bg-warning text-warning-foreground [a&]:hover:bg-warning/90',
+        info: 'border-transparent bg-info text-info-foreground [a&]:hover:bg-info/90',
       },
       // The glass surface is added per variant in compoundVariants, where the variant keeps a tinted edge.
       glass: {
@@ -31,6 +32,7 @@ export const badgeVariants = cva(
       { variant: 'destructive', glass: true, class: [glassClasses, 'border-destructive/60 text-foreground [a&]:hover:bg-destructive/25'] },
       { variant: 'success', glass: true, class: [glassClasses, 'border-success/60 text-foreground [a&]:hover:bg-success/25'] },
       { variant: 'warning', glass: true, class: [glassClasses, 'border-warning/60 text-foreground [a&]:hover:bg-warning/25'] },
+      { variant: 'info', glass: true, class: [glassClasses, 'border-info/60 text-foreground [a&]:hover:bg-info/25'] },
     ],
     defaultVariants: {
       variant: 'default',

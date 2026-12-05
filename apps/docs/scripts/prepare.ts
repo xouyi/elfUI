@@ -48,6 +48,7 @@ const themes = readThemes(root)
 const tokenNames = Object.keys(themes[0]!.raw)
 const tokens = {
   themes: themes.map(t => t.name),
+  schemes: Object.fromEntries(themes.map(t => [t.name, t.scheme ?? 'dark'])),
   tokens: tokenNames.map(name => ({
     name,
     isColor: !NON_COLOR_TOKENS.has(name),

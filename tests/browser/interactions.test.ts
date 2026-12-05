@@ -1593,11 +1593,11 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       setTheme(theme)
       const { el } = await show(AlertVariants)
       const alerts = [...el.querySelectorAll<HTMLElement>('[data-slot="alert"]')]
-      expect(alerts.map(a => a.dataset.variant)).toEqual(['default', 'success', 'warning', 'destructive'])
-      expect(alerts.map(a => a.getAttribute('role'))).toEqual(['status', 'status', 'status', 'alert'])
+      expect(alerts.map(a => a.dataset.variant)).toEqual(['default', 'success', 'warning', 'info', 'destructive'])
+      expect(alerts.map(a => a.getAttribute('role'))).toEqual(['status', 'status', 'status', 'status', 'alert'])
       await expect.element(page.getByRole('alert')).toBeInTheDocument()
       expect(el.querySelector('[role="alert"]')?.textContent).toContain('Could not save the schedule')
-      expect(el.querySelectorAll('[data-slot="alert-icon"][aria-hidden="true"] svg')).toHaveLength(4)
+      expect(el.querySelectorAll('[data-slot="alert-icon"][aria-hidden="true"] svg')).toHaveLength(5)
     })
 
     it('draws variant-specific colors from the theme tokens', async () => {
@@ -1607,7 +1607,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       const colors = alerts.map(a => getComputedStyle(a.querySelector('[data-slot="alert-title"]')!).color)
       expect(new Set(colors).size, 'title colors differ per variant').toBe(colors.length)
       const borders = alerts.map(a => getComputedStyle(a).borderTopColor)
-      expect(new Set(borders).size, 'every variant has its own border color').toBe(4)
+      expect(new Set(borders).size, 'every variant has its own border color').toBe(5)
     })
 
     it('renders a custom icon, and role none and no icon when asked', async () => {

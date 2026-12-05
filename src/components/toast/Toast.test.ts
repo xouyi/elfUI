@@ -42,7 +42,7 @@ describe('Toast', () => {
     expect(items().map(i => i.textContent)).toEqual([expect.stringContaining('Early')])
   })
 
-  it.each([['success', 'success'], ['warning', 'warning'], ['error', 'destructive']] as const)('toast.%s uses the %s variant with an icon', async (method, variant) => {
+  it.each([['success', 'success'], ['warning', 'warning'], ['info', 'info'], ['error', 'destructive']] as const)('toast.%s uses the %s variant with an icon', async (method, variant) => {
     await mountToaster()
     toast[method]('Message')
     await flush()
