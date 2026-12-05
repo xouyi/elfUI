@@ -13,6 +13,7 @@ CSS-variable theming) and styled with Tailwind CSS v4.
 - Themes: `elf` (pure black with violet accents, rounded, default), `nova` (gold on obsidian, sharp corners) `woodelf` (light: green on white), `darkelf` (monochrome: white on pure black, shadcn-style), `seaelf` (light: sea blue on white), `moonelf` (moonlit blue on black), `sunelf` (light: sun orange and gold), `snowelf` (light: icy blue on snow white), `vampirelf` (blood red on black) and `highelf` (a playful colour mix)
 - Glass: a `glass` prop gives cards, buttons, badges, alerts, overlays, menus, tabs, fields, toasts, the sidebar, the slider and more a frosted-glass surface, tuned per theme and falling back to the solid surface when transparency is reduced or unsupported
 - Languages: built-in English and Turkish texts (`<ElfConfigProvider locale="tr">` or `elfui: { locale: 'tr' }` in Nuxt), plus `defineElfLocale()` for any other language
+- Themes of your own: `defineElfTheme()` / `checkElfTheme()` and the interactive [Create a theme](https://xouyi.github.io/elfUI/docs/getting-started/create-a-theme) builder
 - Distribution: the npm package [`@xouyi/elfui`](https://www.npmjs.com/package/@xouyi/elfui) (with its own CLI), plus a registry for copying components into your project
 - Docs: a Nuxt Content site built with ElfUI itself, published at https://xouyi.github.io/elfUI/ (`bun run docs:dev` locally)
 - AI assistants: `llms.txt` and `llms-full.txt`, generated from the sources (`bun run llms`)

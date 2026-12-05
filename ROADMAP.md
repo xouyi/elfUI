@@ -760,7 +760,7 @@ Decide what to ship for layout, finish provider and theme utilities, and harden 
 - **Depends on:** ElfConfigProvider
 - **Complexity:** S
 - **Novatron screens:** Overlays inside scroll containers; docs previews.
-- **Status:** planned
+- **Status:** shipped (v0.9.0)
 
 #### Layout helpers (decision)
 
@@ -771,7 +771,7 @@ Decide what to ship for layout, finish provider and theme utilities, and harden 
 - **Depends on:** —
 - **Complexity:** S
 - **Novatron screens:** Recipes derive from `AdminSection` and `AdminPageHeader`.
-- **Status:** planned
+- **Status:** shipped (v0.9.0, as documented recipes)
 
 #### Theme utilities
 
@@ -782,7 +782,7 @@ Decide what to ship for layout, finish provider and theme utilities, and harden 
 - **Depends on:** none
 - **Complexity:** M
 - **Novatron screens:** `nova` theme maintenance; contrast gate in CI.
-- **Status:** planned
+- **Status:** shipped (v0.9.0)
 
 ### v0.10: App-level composites
 
