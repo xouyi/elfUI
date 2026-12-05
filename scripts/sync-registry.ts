@@ -82,6 +82,8 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   stepper: { title: 'Stepper', description: 'Multi-step progress and wizard header, linear or free, horizontal or vertical, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'] },
   'data-table': { title: 'Data Table', description: 'Table with sorting, global search, column visibility, row selection, pagination, loading and empty states and a server-driven mode, composed on Table with TanStack Table Vue.', dependencies: ['@tanstack/vue-table', '@lucide/vue'], registryDependencies: [dep('use-elf-locale'), dep('button'), dep('checkbox'), dep('dropdown-menu'), dep('empty'), dep('input'), dep('pagination'), dep('skeleton'), dep('table')] },
   'config-provider': { title: 'Config Provider', description: 'Sets the language and writing direction of every ElfUI text below it (useElfLocale), and passes them to Reka UI for date formatting.', dependencies: ['reka-ui', 'vue'], registryDependencies: [dep('use-elf-locale')] },
+  combobox: { title: 'Combobox', description: 'Input with a filterable list of options for single or multiple selection, with groups, clear button and empty state, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass'), dep('field'), dep('use-elf-locale')] },
+  command: { title: 'Command', description: 'Searchable command menu with groups, shortcuts and a dialog for a Ctrl K palette, composed on Reka UI Listbox.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'vue'], registryDependencies: [dep('dialog'), dep('glass'), dep('use-elf-locale')] },
 }
 
 const items: unknown[] = [
