@@ -43,6 +43,11 @@
   --color-field: var(--elf-field, var(--elf-input));
   --color-field-bg: var(--elf-field-bg, transparent);
   --color-ring: var(--elf-ring);
+  --color-chart-1: var(--elf-chart-1);
+  --color-chart-2: var(--elf-chart-2);
+  --color-chart-3: var(--elf-chart-3);
+  --color-chart-4: var(--elf-chart-4);
+  --color-chart-5: var(--elf-chart-5);
 
   --radius-sm: max(0px, calc(var(--elf-radius) - 4px));
   --radius-md: max(0px, calc(var(--elf-radius) - 2px));

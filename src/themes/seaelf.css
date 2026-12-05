@@ -29,6 +29,11 @@
   --elf-input: #6b84a6;
   --elf-field: #a9bdd8;
   --elf-ring: #1d4ed8;
+  --elf-chart-1: oklch(0.55 0.15 260);
+  --elf-chart-2: oklch(0.55 0.15 195);
+  --elf-chart-3: oklch(0.55 0.15 150);
+  --elf-chart-4: oklch(0.55 0.15 60);
+  --elf-chart-5: oklch(0.55 0.15 330);
   --elf-radius: 0.75rem;
   --elf-radius-pill: 9999px;
   --elf-glow: 22%;
