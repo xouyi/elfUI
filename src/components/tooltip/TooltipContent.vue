@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { TooltipContentEmits } from 'reka-ui'
 import type { TooltipContentProps } from './index'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { TooltipContent, TooltipPortal, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -10,18 +11,18 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<TooltipContentProps>(), {
+const props = withDefaults(defineProps<TooltipContentProps & ElfPortalProps>(), {
   glass: false,
   sideOffset: 6,
 })
 const emits = defineEmits<TooltipContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <TooltipPortal>
+  <TooltipPortal :to="props.portalTo">
     <TooltipContent
       data-slot="tooltip-content"
       :data-glass="props.glass ? '' : undefined"

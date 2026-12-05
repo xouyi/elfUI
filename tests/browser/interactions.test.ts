@@ -4573,3 +4573,32 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     })
   })
 })
+
+describe.each(behaviorThemes)('ConfigProvider portalTo in the %s theme', (theme) => {
+  it('renders a Dialog inside a scrolling container target and still traps focus', async () => {
+    setTheme(theme)
+    const Scrolling = defineComponent({
+      setup: () => () => h('div', { id: 'scroll-host', style: 'height: 240px; overflow: auto; position: relative' }, [
+        h('div', { id: 'scroll-portal' }),
+        h(ElfConfigProvider, { portalTo: '#scroll-portal' }, () => h(DialogDefault)),
+      ]),
+    })
+    const { el } = await show(Scrolling)
+    const trigger = el.querySelector<HTMLElement>('[aria-haspopup="dialog"]')!
+    await userEvent.click(trigger)
+    await settle(150)
+
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    expect(dialog).not.toBeNull()
+    expect(el.querySelector('#scroll-portal')!.contains(dialog), 'dialog rendered inside the configured target').toBe(true)
+    expect(dialog.contains(document.activeElement), 'focus moved into the dialog').toBe(true)
+    for (let i = 0; i < 8; i++) {
+      await userEvent.tab()
+      expect(dialog.contains(document.activeElement), `focus stayed inside after Tab #${i + 1}`).toBe(true)
+    }
+    await userEvent.keyboard('{Escape}')
+    await settle(150)
+    expect(document.querySelector('[role="dialog"]')).toBeNull()
+    expect(document.activeElement, 'focus returned to the trigger').toBe(trigger)
+  })
+})

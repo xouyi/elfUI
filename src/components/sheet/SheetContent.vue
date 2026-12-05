@@ -2,6 +2,7 @@
 import type { DialogContentEmits, DialogContentProps } from 'reka-ui'
 import type { SheetContentExtraProps } from './index'
 import { X } from '@lucide/vue'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -14,7 +15,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<DialogContentProps & SheetContentExtraProps>(), {
+const props = withDefaults(defineProps<DialogContentProps & ElfPortalProps & SheetContentExtraProps>(), {
   side: 'right',
   size: 'default',
   showCloseButton: true,
@@ -22,12 +23,12 @@ const props = withDefaults(defineProps<DialogContentProps & SheetContentExtraPro
 })
 const emits = defineEmits<DialogContentEmits>()
 const { t } = useElfLocale()
-const delegatedProps = reactiveOmit(props, 'class', 'side', 'size', 'showCloseButton', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'side', 'size', 'showCloseButton', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <DialogPortal>
+  <DialogPortal :to="props.portalTo">
     <DialogOverlay
       data-slot="sheet-overlay"
       :class="dialogOverlayClass"

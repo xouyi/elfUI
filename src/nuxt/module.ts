@@ -59,6 +59,7 @@ export default defineNuxtModule<ModuleOptions>({
       { name: 'useToast', from: resolve('../components/toast/use-toast') },
       { name: 'useElfLocale', from: resolve('../composables/use-elf-locale') },
       { name: 'defineElfLocale', from: resolve('../composables/use-elf-locale') },
+      { name: 'useElfConfig', from: resolve('../composables/use-elf-config') },
     ])
 
     // Theme tokens are plain CSS variables; Tailwind mappings live in styles.css,

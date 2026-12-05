@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { FocusOutsideEvent, PointerDownOutsideEvent } from 'reka-ui'
 import type { HoverCardContentProps } from './index'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { HoverCardContent, HoverCardPortal, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -11,7 +12,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<HoverCardContentProps>(), {
+const props = withDefaults(defineProps<HoverCardContentProps & ElfPortalProps>(), {
   glass: false,
   sideOffset: 4,
   align: 'center',
@@ -27,12 +28,12 @@ const emits = defineEmits<{
   interactOutside: [event: PointerDownOutsideEvent | FocusOutsideEvent]
 }>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <HoverCardPortal>
+  <HoverCardPortal :to="props.portalTo">
     <HoverCardContent
       data-slot="hover-card-content"
       :data-glass="props.glass ? '' : undefined"

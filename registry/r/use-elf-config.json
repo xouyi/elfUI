@@ -1,0 +1,18 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "use-elf-config",
+  "title": "useElfConfig",
+  "description": "Global defaults read by every overlay: the teleport target (portalTo) and the tooltip delay, provided by ElfConfigProvider.",
+  "dependencies": [
+    "vue"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/lib/use-elf-config.ts",
+      "content": "import type { ComputedRef, InjectionKey, MaybeRefOrGetter } from 'vue'\nimport { computed, hasInjectionContext, inject, provide, toValue } from 'vue'\n\n/** Where an overlay is teleported: a CSS selector (`'#elf-portal'`) or an element. */\nexport type ElfPortalTarget = string | HTMLElement\n\n/** Props shared by every overlay content component (`ElfDialogContent`, `ElfPopoverContent`...). */\nexport interface ElfPortalProps {\n  /**\n   * Teleport target of this overlay: a CSS selector or an element. Overrides `portalTo` of `ElfConfigProvider`;\n   * both default to `body`.\n   */\n  portalTo?: ElfPortalTarget\n}\n\n/** Delay in milliseconds before a tooltip opens when nothing else sets it. */\nexport const elfDefaultTooltipDelay = 400\n\nexport interface ElfConfig {\n  /** Teleport target of every overlay. `undefined` means `body`. */\n  portalTo: ElfPortalTarget | undefined\n  /** Delay in milliseconds before a tooltip opens. */\n  tooltipDelay: number\n}\n\nexport const ElfConfigKey: InjectionKey<ComputedRef<Partial<ElfConfig>>> = Symbol('ElfConfig')\n\nexport interface UseElfConfigReturn {\n  /** Teleport target of every overlay; `body` unless an `ElfConfigProvider` sets `portalTo`. */\n  portalTo: ComputedRef<ElfPortalTarget>\n  /** Delay in milliseconds before a tooltip opens; 400 unless an `ElfConfigProvider` sets `tooltipDelay`. */\n  tooltipDelay: ComputedRef<number>\n}\n\n/** Reads the global defaults of the nearest `ElfConfigProvider`. Safe without a provider (returns the defaults). */\nexport function useElfConfig(): UseElfConfigReturn {\n  const injected = hasInjectionContext() ? inject(ElfConfigKey, null) : null\n  return {\n    portalTo: computed(() => injected?.value.portalTo ?? 'body'),\n    tooltipDelay: computed(() => injected?.value.tooltipDelay ?? elfDefaultTooltipDelay),\n  }\n}\n\n/** Provides global defaults to every ElfUI component below the current component. Nested providers inherit what they leave unset. */\nexport function provideElfConfig(config: MaybeRefOrGetter<Partial<ElfConfig>>): ComputedRef<Partial<ElfConfig>> {\n  const parent = hasInjectionContext() ? inject(ElfConfigKey, null) : null\n  const merged = computed(() => {\n    const own = toValue(config)\n    return {\n      portalTo: own.portalTo ?? parent?.value.portalTo,\n      tooltipDelay: own.tooltipDelay ?? parent?.value.tooltipDelay,\n    }\n  })\n  provide(ElfConfigKey, merged)\n  return merged\n}\n",
+      "type": "registry:lib",
+      "target": "lib/use-elf-config.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

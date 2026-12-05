@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { MenubarContentEmits } from 'reka-ui'
 import type { MenubarContentProps } from './index'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { MenubarContent, MenubarPortal, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -11,7 +12,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<MenubarContentProps>(), {
+const props = withDefaults(defineProps<MenubarContentProps & ElfPortalProps>(), {
   glass: false,
   align: 'start',
   alignOffset: -4,
@@ -19,12 +20,12 @@ const props = withDefaults(defineProps<MenubarContentProps>(), {
 })
 const emits = defineEmits<MenubarContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <MenubarPortal>
+  <MenubarPortal :to="props.portalTo">
     <MenubarContent
       :data-glass="props.glass ? '' : undefined"
       data-slot="menubar-content"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ContextMenuContentEmits } from 'reka-ui'
 import type { ContextMenuContentProps } from './index'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { ContextMenuContent, ContextMenuPortal, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -11,17 +12,17 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<ContextMenuContentProps>(), {
+const props = withDefaults(defineProps<ContextMenuContentProps & ElfPortalProps>(), {
   glass: false,
 })
 const emits = defineEmits<ContextMenuContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <ContextMenuPortal>
+  <ContextMenuPortal :to="props.portalTo">
     <ContextMenuContent
       :data-glass="props.glass ? '' : undefined"
       data-slot="context-menu-content"

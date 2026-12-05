@@ -49,7 +49,7 @@ const swipeDirection = computed(() => swipeDirections[props.position])
     :swipe-direction="swipeDirection"
   >
     <ToastList :close-button="props.closeButton" :close-label="props.closeLabel ?? t('close')" :glass="props.glass" />
-    <ToastPortal>
+    <ToastPortal :to="props.portalTo">
       <ToastViewport
         data-slot="toaster"
         :hotkey="props.hotkey"

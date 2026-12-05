@@ -12,6 +12,8 @@ ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 0.
 - [Theming](https://xouyi.github.io/elfUI/docs/getting-started/theming): tokens, data-theme, creating a theme
 - [CLI](https://xouyi.github.io/elfUI/docs/getting-started/cli): bunx @xouyi/elfui init, add, list, diff
 - [useElfTheme](https://xouyi.github.io/elfUI/docs/getting-started/use-elf-theme): switch themes in one line: Nuxt module options or createElfTheme() plus useElfTheme() (SSR-safe, persisted, no flash)
+- [Configuration](https://xouyi.github.io/elfUI/docs/getting-started/configuration): ElfConfigProvider defaults (locale, dir, portalTo, tooltipDelay, scrollBody, useId), useElfConfig(), the #elf-portal contract and SSR notes
+- [Layout recipes](https://xouyi.github.io/elfUI/docs/getting-started/layout-recipes): Tailwind layout recipes built from ElfUI components (page shell, page header, card grid, forms, settings, dashboard, auth card, empty and error pages)
 - [Registry](https://xouyi.github.io/elfUI/docs/getting-started/registry): copy components with bunx @xouyi/elfui add (or the shadcn-vue CLI)
 - [Button](https://xouyi.github.io/elfUI/docs/components/button): Triggers an action. Renders a native button; use as-child to render a link or other element.
 - [Input](https://xouyi.github.io/elfUI/docs/components/input): Single-line text input with v-model. A native input: all native attributes fall through.
