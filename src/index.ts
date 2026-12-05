@@ -114,6 +114,10 @@ export { elfThemes, isElfTheme } from './lib/themes'
 export type { ElfTheme } from './lib/themes'
 
 export { createElfTheme, elfThemeBootScript, provideElfTheme, useElfTheme } from './composables/use-elf-theme'
+export { defineElfLocale, elfLocaleEn, elfLocales, elfLocaleTr, ElfLocaleKey, provideElfLocale, resolveElfLocale, useElfLocale } from './composables/use-elf-locale'
+export type { ElfLocale, ElfLocaleCode, ElfMessageKey, ElfMessages, UseElfLocaleReturn } from './composables/use-elf-locale'
+export { ConfigProvider as ElfConfigProvider } from './components/config-provider'
+export type { ConfigProviderProps } from './components/config-provider'
 export type { ElfThemeBootScriptOptions, ElfThemeConfig, ElfThemePersist, ElfThemeStorage, UseElfThemeOptions, UseElfThemeReturn } from './composables/use-elf-theme'
 
 export {

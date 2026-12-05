@@ -17,6 +17,11 @@ export interface ModuleOptions {
   persist: ElfThemePersist
   /** Component name prefix. */
   prefix: string
+  /**
+   * Language of the built-in component texts (`'en'` or `'tr'`). Defaults to `'en'`. Wrap a part of the app in
+   * `<ElfConfigProvider locale="...">` to override it there, or pass a custom locale from `defineElfLocale()` to the provider.
+   */
+  locale?: string
 }
 
 export default defineNuxtModule<ModuleOptions>({
@@ -52,6 +57,8 @@ export default defineNuxtModule<ModuleOptions>({
       { name: 'elfThemeBootScript', from: resolve('../composables/use-elf-theme') },
       { name: 'isElfTheme', from: resolve('../lib/themes') },
       { name: 'useToast', from: resolve('../components/toast/use-toast') },
+      { name: 'useElfLocale', from: resolve('../composables/use-elf-locale') },
+      { name: 'defineElfLocale', from: resolve('../composables/use-elf-locale') },
     ])
 
     // Theme tokens are plain CSS variables; Tailwind mappings live in styles.css,
@@ -64,7 +71,7 @@ export default defineNuxtModule<ModuleOptions>({
     // The themes useElfTheme() accepts: the bundled ones, in the order given (the default first unless `themes` lists it).
     const names = options.themes?.includes(options.theme) ? [...options.themes] : [...themes]
     const storageKey = 'elfui-theme'
-    nuxt.options.runtimeConfig.public.elfui = { themes: names, defaultTheme: options.theme, persist: options.persist, storageKey }
+    nuxt.options.runtimeConfig.public.elfui = { themes: names, defaultTheme: options.theme, persist: options.persist, storageKey, locale: options.locale ?? 'en' }
     addPlugin({ src: resolve('./runtime/plugin') })
 
     // Prerendered pages cannot read the cookie on the server, so a tiny inline script applies the stored choice before the first paint.
