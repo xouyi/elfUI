@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { DialogClose } from 'reka-ui'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { Button } from '../button'
 
 const props = withDefaults(defineProps<{
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
-  /** Render a `Close` button after the slot content. */
+  /** Render a close button (named by the locale) after the slot content. */
   showCloseButton?: boolean
 }>(), {
   showCloseButton: false,
 })
+const { t } = useElfLocale()
 </script>
 
 <template>
@@ -22,7 +24,7 @@ const props = withDefaults(defineProps<{
     <slot />
     <DialogClose v-if="props.showCloseButton" as-child>
       <Button variant="outline">
-        Close
+        {{ t('close') }}
       </Button>
     </DialogClose>
   </div>

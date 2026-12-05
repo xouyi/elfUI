@@ -1,0 +1,27 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "config-provider",
+  "title": "Config Provider",
+  "description": "Sets the language and writing direction of every ElfUI text below it (useElfLocale), and passes them to Reka UI for date formatting.",
+  "dependencies": [
+    "reka-ui",
+    "vue"
+  ],
+  "registryDependencies": [
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/ui/config-provider/ConfigProvider.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ConfigProviderProps } from './index'\nimport { ConfigProvider } from 'reka-ui'\nimport { computed } from 'vue'\nimport { provideElfLocale } from '@/lib/use-elf-locale'\n\nconst props = defineProps<ConfigProviderProps>()\n\n// Provides the ElfUI messages and passes the locale code and direction to Reka UI (date formatting, RTL keyboard handling).\nconst locale = provideElfLocale(() => props.locale)\nconst dir = computed(() => props.dir ?? locale.value.dir ?? 'ltr')\n</script>\n\n<template>\n  <ConfigProvider :locale=\"locale.code\" :dir=\"dir\">\n    <slot />\n  </ConfigProvider>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/config-provider/index.ts",
+      "content": "import type { ElfLocale, ElfLocaleCode } from '@/lib/use-elf-locale'\n\nexport { default as ConfigProvider } from './ConfigProvider.vue'\n\nexport interface ConfigProviderProps {\n  /**\n   * Language of every built-in ElfUI text (close buttons, loading labels, pagination, empty states, date pickers...).\n   * A built-in code (`en`, `tr`) or a locale made with `defineElfLocale()`. Defaults to English.\n   */\n  locale?: ElfLocaleCode | ElfLocale | string\n  /** Writing direction. Defaults to the locale's direction. */\n  dir?: 'ltr' | 'rtl'\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

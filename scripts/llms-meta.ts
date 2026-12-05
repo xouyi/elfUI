@@ -157,7 +157,7 @@ export const components: ComponentMeta[] = [
     variants: 'spinnerVariants',
     props: [
       { name: 'size', type: 'size union', default: 'default', description: 'Diameter: sm, default, lg, xl.' },
-      { name: 'label', type: 'string', default: 'Loading', description: 'Announced to assistive technology, not shown.' },
+      { name: 'label', type: 'string', default: 'locale: Loading', description: 'Announced to assistive technology, not shown.' },
       { name: 'class', type: 'string | array | object', description: 'Merged with base classes; set the color with a text utility.' },
     ],
     a11y: ['Mount the spinner when work starts so the status is announced.', 'Use a specific label when several spinners can appear.', 'Animation stops under prefers-reduced-motion.'],
@@ -539,7 +539,7 @@ export const components: ComponentMeta[] = [
       { name: 'ElfToaster limit', type: 'number', default: '3', description: 'Maximum toasts visible at once; older ones stay queued.' },
       { name: 'ElfToaster duration', type: 'number', default: '5000', description: 'Default milliseconds before a toast closes; 0 keeps it until dismissed.' },
       { name: 'ElfToaster hotkey', type: 'string[]', default: '[\'F8\']', description: 'Keys that focus the notification region.' },
-      { name: 'ElfToaster closeButton / closeLabel', type: 'boolean / string', default: 'true / Close', description: 'Dismiss button and its accessible name (attributes: close-button, close-label).' },
+      { name: 'ElfToaster closeButton / closeLabel', type: 'boolean / string', default: 'true / locale: Close', description: 'Dismiss button and its accessible name (attributes: close-button, close-label).' },
       { name: 'ElfToaster label / announceLabel', type: 'string', description: 'Region landmark label ({hotkey} is replaced) and the name read before each toast.' },
       { name: 'toast(message, options)', type: 'ToastOptions', description: 'options: description, variant (default | success | warning | destructive), duration, action ({ label, onClick, altText }), id, onClose. Returns the id.' },
       { name: 'toast.promise(promise, { loading, success, error })', type: 'Promise<T>', description: 'Loading toast that becomes success or destructive; returns and rethrows the promise.' },
@@ -582,9 +582,9 @@ export const components: ComponentMeta[] = [
     summary: 'Hierarchical location trail composed from native elements: a labelled nav with an ordered list. Collapse long trails with ElfBreadcrumbEllipsis inside an ElfDropdownMenu.',
     parts: ['ElfBreadcrumb', 'ElfBreadcrumbList', 'ElfBreadcrumbItem', 'ElfBreadcrumbLink', 'ElfBreadcrumbPage', 'ElfBreadcrumbSeparator', 'ElfBreadcrumbEllipsis'],
     props: [
-      { name: 'ElfBreadcrumb ariaLabel', type: 'string', default: 'Breadcrumb', description: 'Accessible name of the nav landmark; translate it.' },
+      { name: 'ElfBreadcrumb ariaLabel', type: 'string', default: 'locale: Breadcrumb', description: 'Accessible name of the nav landmark; follows the locale.' },
       { name: 'ElfBreadcrumbLink as / asChild', type: 'string | Component / boolean', default: 'a', description: 'Render a router link with as-child, for example <NuxtLink>.' },
-      { name: 'ElfBreadcrumbEllipsis label', type: 'string', default: 'More', description: 'Screen reader text for the icon.' },
+      { name: 'ElfBreadcrumbEllipsis label', type: 'string', default: 'locale: More', description: 'Screen reader text for the icon.' },
       { name: 'class', type: 'string | array | object', description: 'Accepted by every part; merged with base classes.' },
     ],
     slots: ['ElfBreadcrumbSeparator default: replaces the chevron icon', 'ElfBreadcrumbEllipsis default: replaces the ellipsis icon'],
@@ -601,8 +601,8 @@ export const components: ComponentMeta[] = [
       { name: 'ElfPagination itemsPerPage', type: 'number', description: 'Required. Items on one page.' },
       { name: 'ElfPagination siblingCount', type: 'number', default: '1', description: 'Pages shown on each side of the current page.' },
       { name: 'ElfPagination showEdges', type: 'boolean', default: 'true', description: 'Always show the first and last page.' },
-      { name: 'ElfPagination ariaLabel', type: 'string', default: 'Pagination', description: 'Accessible name of the nav; translate it.' },
-      { name: 'ElfSimplePagination prevLabel / nextLabel', type: 'string', default: 'Previous / Next', description: 'Button text and accessible names.' },
+      { name: 'ElfPagination ariaLabel', type: 'string', default: 'locale: Pagination', description: 'Accessible name of the nav; follows the locale.' },
+      { name: 'ElfSimplePagination prevLabel / nextLabel', type: 'string', default: 'locale: Previous / Next', description: 'Button text and accessible names.' },
     ],
     slots: ['ElfPaginationContent default: { items } where each item is { type: \'page\', value } or { type: \'ellipsis\' }', 'ElfSimplePagination status: { page, pageCount }'],
     a11y: ['Nav landmark with native buttons; the current page has aria-current="page" and prev/next are disabled at the ends.', 'Translate ariaLabel and the simple labels; reset to page 1 when filters change.'],
@@ -682,7 +682,7 @@ export const components: ComponentMeta[] = [
       { name: 'ElfStatCard trendDirection', type: '\'up\' | \'down\' | \'flat\'', default: 'flat', description: 'Arrow beside the trend (attribute: trend-direction).' },
       { name: 'ElfStatCard trendLabel', type: 'string', description: 'Accessible sentence for the trend, read instead of the bare text (attribute: trend-label).' },
       { name: 'ElfStatCard tone', type: '\'default\' | \'success\' | \'warning\' | \'destructive\'', default: 'default', description: 'Tints the border and trend; never the only carrier of meaning.' },
-      { name: 'ElfStatCard loading / loadingLabel', type: 'boolean / string', default: 'false / Loading', description: 'Skeleton state and the text announced (attribute: loading-label).' },
+      { name: 'ElfStatCard loading / loadingLabel', type: 'boolean / string', default: 'false / locale: Loading', description: 'Skeleton state and the text announced (attribute: loading-label).' },
       { name: 'ElfStatCardLink as / asChild', type: 'string / boolean', default: 'a / false', description: 'Render a router link instead of an anchor (attribute: as-child).' },
     ],
     slots: ['ElfStatCard label, default (value) and hint', 'ElfStatCardLink default: the link text'],
@@ -787,6 +787,18 @@ export const components: ComponentMeta[] = [
     slots: ['cell-<columnId>: body cell content (value, row, column, cell)', 'header-<columnId>: header label (column, header, sorted)', 'actions: toolbar buttons', 'empty: replaces the default ElfEmpty', 'loading: replaces the skeleton rows'],
     a11y: ['Sortable headers are native buttons inside the th with aria-sort on the th; Enter and Space sort.', 'Selection checkboxes are named Select all rows and Select row (translate with labels).', 'Wide tables scroll inside their container (or use stackOnMobile); the page never scrolls sideways.'],
   },
+  {
+    dir: 'config-provider',
+    name: 'Config Provider',
+    summary: 'Sets the language and writing direction of every built-in ElfUI text below it (close buttons, loading labels, pagination, empty states). Wraps Reka UI ConfigProvider and passes the locale code and dir, so date components format correctly. Built-in locales: en (default) and tr; make others with defineElfLocale(). In Nuxt the module option elfui: { locale: \'tr\' } sets it for the whole app. Components read texts through useElfLocale(); an explicit prop always wins.',
+    parts: ['ElfConfigProvider'],
+    props: [
+      { name: 'locale', type: '\'en\' | \'tr\' | ElfLocale', default: 'en', description: 'Built-in code or a locale object from defineElfLocale(code, messages, dir).' },
+      { name: 'dir', type: '\'ltr\' | \'rtl\'', description: 'Writing direction; defaults to the locale direction.' },
+    ],
+    slots: ['default: the app or section to localize'],
+    a11y: ['Nested providers override the outer one for their subtree.', 'Texts missing from a custom locale fall back to English.', 'Set lang on the page yourself; the provider does not touch the DOM.'],
+  },
 ]
 
 export const rules = [
@@ -803,6 +815,7 @@ export const rules = [
   'Dialogs need a title and description; tabs lists need an aria-label.',
   'Keep exactly one primary (default variant) button per view; use destructive only for irreversible actions.',
   'Install from npm (`bun add @xouyi/elfui`, or `bunx @xouyi/elfui@latest init` to set up a project); typescript 5 or 6 (not 7) must be installed in the consumer project.',
+  'Built-in texts (close buttons, loading labels, pagination) follow the locale: set it once with the Nuxt option `elfui: { locale: "tr" }` or wrap a subtree in <ElfConfigProvider locale="tr">; explicit label props always win.',
   'Use Bun for all package commands (bun add, bun run, bunx), never npm, pnpm or yarn.',
 ]
 

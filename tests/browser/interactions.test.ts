@@ -1,4 +1,4 @@
-import { ElfButton, ElfInput, ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger, ElfToaster, toast } from '@xouyi/elfui'
+import { ElfButton, ElfInput, ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger, ElfToaster, toast, ElfConfigProvider } from '@xouyi/elfui'
 import { page, userEvent } from 'vitest/browser'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
@@ -134,6 +134,7 @@ import SliderRange from '../../src/components/slider/examples/Range.vue'
 import SliderVertical from '../../src/components/slider/examples/Vertical.vue'
 import SliderVolume from '../../src/components/slider/examples/Volume.vue'
 import { axeViolations, behaviorThemes, mountComponent, settle, setTheme, themes } from './support'
+import ConfigProviderTurkish from '../../src/components/config-provider/examples/Turkish.vue'
 import NavigationMenuDefault from '../../src/components/navigation-menu/examples/Default.vue'
 import NavigationMenuLinksOnly from '../../src/components/navigation-menu/examples/LinksOnly.vue'
 import NavigationMenuWithoutViewport from '../../src/components/navigation-menu/examples/WithoutViewport.vue'
@@ -3287,6 +3288,26 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await expect.poll(() => icon()).toContain('volume-1')
       await userEvent.keyboard('{Home}')
       await expect.poll(() => icon()).toContain('volume-x')
+    })
+  })
+
+  describe('ConfigProvider', () => {
+    it('names the built-in dialog close button in Turkish inside locale="tr"', async () => {
+      setTheme(theme)
+      const Wrapped = defineComponent({ setup: () => () => h(ElfConfigProvider, { locale: 'tr' }, () => h(DialogDefault)) })
+      const { el } = await show(Wrapped)
+      await userEvent.click(el.querySelector<HTMLElement>('[aria-haspopup="dialog"]')!)
+      await settle(150)
+      const closes = [...document.querySelectorAll<HTMLElement>('[role="dialog"] [data-slot="dialog-close"]')]
+      expect(closes.map(c => c.textContent?.trim())).toContain('Kapat')
+      await expect.element(page.getByRole('button', { name: 'Kapat' }).first()).toBeVisible()
+    })
+
+    it('renders the Turkish example texts', async () => {
+      setTheme(theme)
+      const { el } = await show(ConfigProviderTurkish)
+      expect(el.querySelector('[data-slot="spinner"]')!.textContent).toBe('Yükleniyor')
+      expect(el.querySelector('[data-slot="simple-pagination-prev"]')!.getAttribute('aria-label')).toBe('Önceki')
     })
   })
 })

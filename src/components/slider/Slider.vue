@@ -4,6 +4,7 @@ import type { SliderProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { SliderRoot, useForwardPropsEmits, useId } from 'reka-ui'
 import { computed, useAttrs } from 'vue'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { sliderVariants } from './index'
 import SliderRange from './SliderRange.vue'
@@ -22,6 +23,7 @@ const props = withDefaults(defineProps<SliderProps>(), {
 })
 const emits = defineEmits<SliderRootEmits>()
 
+const { t } = useElfLocale()
 const attrs = useAttrs()
 const NAME_ATTRS = ['aria-label', 'aria-labelledby', 'aria-describedby']
 const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => !NAME_ATTRS.includes(key))))
@@ -37,7 +39,7 @@ function thumbAttrs(index: number, count: number) {
   const shared = attrs['aria-label'] as string | undefined
   const labelledby = attrs['aria-labelledby'] as string | undefined
   const explicit = props.thumbLabels?.[index]
-  const fallback = count === 2 ? ['Minimum', 'Maximum'][index] : count > 2 ? `Value ${index + 1} of ${count}` : undefined
+  const fallback = count === 2 ? [t('minimum'), t('maximum')][index] : count > 2 ? `Value ${index + 1} of ${count}` : undefined
   const result: Record<string, string | undefined> = { 'aria-describedby': attrs['aria-describedby'] as string | undefined }
   if (explicit) {
     result['aria-label'] = explicit

@@ -3,15 +3,15 @@ import type { PaginationRootEmits } from 'reka-ui'
 import type { PaginationProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { PaginationRoot, useForwardPropsEmits } from 'reka-ui'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 
 const props = withDefaults(defineProps<PaginationProps>(), {
-  ariaLabel: 'Pagination',
   siblingCount: 1,
   showEdges: true,
 })
 const emits = defineEmits<PaginationRootEmits>()
-
+const { t } = useElfLocale()
 const delegatedProps = reactiveOmit(props, 'class', 'ariaLabel')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
@@ -20,7 +20,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <PaginationRoot
     v-slot="slotProps"
     data-slot="pagination"
-    :aria-label="props.ariaLabel"
+    :aria-label="props.ariaLabel ?? t('pagination')"
     v-bind="forwarded"
     :class="cn('mx-auto flex w-full justify-center', props.class)"
   >

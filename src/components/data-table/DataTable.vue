@@ -4,6 +4,7 @@ import type { DataTableLabels, DataTableProps } from './index'
 import { ArrowDown, ArrowUp, ChevronsUpDown, Columns3, Inbox } from '@lucide/vue'
 import { FlexRender, functionalUpdate, useTable } from '@tanstack/vue-table'
 import { computed, watch } from 'vue'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { Button } from '../button'
 import { Checkbox } from '../checkbox'
@@ -44,21 +45,24 @@ const pagination = defineModel<PaginationState>('pagination')
 /** The search text. Bind with `v-model:globalFilter`. */
 const globalFilter = defineModel<string>('globalFilter', { default: '' })
 
-const defaultLabels: DataTableLabels = {
-  search: 'Search',
+const { t } = useElfLocale()
+// Texts with a locale key follow the active locale; `columns`, `selectAll`, `selectRow`, `emptyDescription`, `selected` and
+// `status` have no key yet, so they stay English unless the `labels` prop translates them.
+const defaultLabels = computed<DataTableLabels>(() => ({
+  search: t('search'),
   columns: 'Columns',
   selectAll: 'Select all rows',
   selectRow: 'Select row',
-  loading: 'Loading',
-  emptyTitle: 'No results',
+  loading: t('loading'),
+  emptyTitle: t('noResults'),
   emptyDescription: 'There are no rows to show.',
-  pagination: 'Pagination',
-  previous: 'Previous',
-  next: 'Next',
+  pagination: t('pagination'),
+  previous: t('previous'),
+  next: t('next'),
   selected: (selected, total) => `${selected} of ${total} row(s) selected`,
   status: (page, pageCount) => `Page ${page} of ${pageCount}`,
-}
-const text = computed<DataTableLabels>(() => ({ ...defaultLabels, ...props.labels }))
+}))
+const text = computed<DataTableLabels>(() => ({ ...defaultLabels.value, ...props.labels }))
 
 const pageState = computed<PaginationState>(() => pagination.value ?? { pageIndex: 0, pageSize: props.pageSize })
 watch(() => props.pageSize, (size) => {

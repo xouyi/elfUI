@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { BreadcrumbEllipsisProps } from './index'
 import { Ellipsis } from '@lucide/vue'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 
-const props = withDefaults(defineProps<BreadcrumbEllipsisProps>(), {
-  label: 'More',
-})
+const props = defineProps<BreadcrumbEllipsisProps>()
+const { t } = useElfLocale()
 </script>
 
 <template>
@@ -16,6 +16,6 @@ const props = withDefaults(defineProps<BreadcrumbEllipsisProps>(), {
     <slot>
       <Ellipsis class="size-4" aria-hidden="true" />
     </slot>
-    <span class="sr-only">{{ props.label }}</span>
+    <span class="sr-only">{{ props.label ?? t('more') }}</span>
   </span>
 </template>

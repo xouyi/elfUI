@@ -60,6 +60,7 @@ ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 0.
 - [Sidebar](https://xouyi.github.io/elfUI/docs/components/sidebar): Collapsible app navigation composed from Sheet, Tooltip, Collapsible, Separator and ScrollArea. Wrap the layout in ElfSidebarProvider, put ElfSidebar (header, content, footer) beside ElfSidebarInset (the main area) and add an ElfSidebarTrigger. On desktop it collapses to an icon rail (collapsible="icon") or slides away (offcanvas); below 768px it becomes an off-canvas sheet. useSidebar() exposes state, open, setOpen, openMobile, setOpenMobile, isMobile and toggleSidebar. Ctrl/Cmd+B toggles it.
 - [Stepper](https://xouyi.github.io/elfUI/docs/components/stepper): Multi-step progress and wizard header on Reka UI Stepper. ElfStepper contains ElfStepperItem (step, 1-based) with an ElfStepperTrigger holding an ElfStepperIndicator and an ElfStepperTitle, plus an ElfStepperSeparator between steps. It renders no step content.
 - [DataTable](https://xouyi.github.io/elfUI/docs/components/data-table): Data table composed on ElfTable with TanStack Table Vue: sorting, a global search, column visibility, row selection, pagination, skeleton loading rows and an empty state, in client or server-driven mode. Define columns with createDataTableColumnHelper<Row>() (no TanStack import needed), pass columns, data and rowKey, and bind the state with v-model:sorting, selection, columnVisibility, pagination and globalFilter.
+- [Config Provider](https://xouyi.github.io/elfUI/docs/components/config-provider): Sets the language and writing direction of every built-in ElfUI text below it (close buttons, loading labels, pagination, empty states). Wraps Reka UI ConfigProvider and passes the locale code and dir, so date components format correctly. Built-in locales: en (default) and tr; make others with defineElfLocale(). In Nuxt the module option elfui: { locale: 'tr' } sets it for the whole app. Components read texts through useElfLocale(); an explicit prop always wins.
 
 ## Reference
 
@@ -84,6 +85,7 @@ ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 0.
 - Dialogs need a title and description; tabs lists need an aria-label.
 - Keep exactly one primary (default variant) button per view; use destructive only for irreversible actions.
 - Install from npm (`bun add @xouyi/elfui`, or `bunx @xouyi/elfui@latest init` to set up a project); typescript 5 or 6 (not 7) must be installed in the consumer project.
+- Built-in texts (close buttons, loading labels, pagination) follow the locale: set it once with the Nuxt option `elfui: { locale: "tr" }` or wrap a subtree in <ElfConfigProvider locale="tr">; explicit label props always win.
 - Use Bun for all package commands (bun add, bun run, bunx), never npm, pnpm or yarn.
 
 ## Optional
