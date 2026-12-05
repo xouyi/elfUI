@@ -120,7 +120,7 @@ describe('elfui CLI (built binary)', () => {
     expect(read(dir, 'app/assets/css/main.css')).toBe('@import \'tailwindcss\';\n@import \'@xouyi/elfui/styles.css\';\n')
     expect(elfui(dir, 'add', 'button', '--registry', registry, '--no-install').code).toBe(0)
     expect(read(dir, 'app/components/ui/button/Button.vue')).toContain('from \'~/lib/utils\'')
-    const bad = elfui(dir, 'add', 'carousel', '--registry', registry, '--no-install')
+    const bad = elfui(dir, 'add', 'not-a-component', '--registry', registry, '--no-install')
     expect(bad.code).toBe(1)
     expect(bad.out).toContain('Unknown component')
   })
