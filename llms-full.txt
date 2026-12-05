@@ -93,7 +93,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, carousel, file-upload, autocomplete, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -10092,8 +10092,632 @@ function pick(days: number, close: () => void) {
 </template>
 ```
 
+### Carousel
+
+Swipeable slides on Embla Carousel (optional peer: bun add embla-carousel-vue; add embla-carousel-autoplay for autoplay). Parts: ElfCarousel root (region), ElfCarouselContent (clipping viewport and track), ElfCarouselItem (one slide, width with basis-* classes), ElfCarouselPrevious / ElfCarouselNext (disabled at the ends unless loop), ElfCarouselDots. The Embla API arrives with @init-api and useCarousel(). Embla is loaded lazily, only when a carousel renders.
+
+Components: `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselItem`, `ElfCarouselPrevious`, `ElfCarouselNext`, `ElfCarouselDots`
+
+Props:
+
+- `ElfCarousel opts` (EmblaOptionsType): Embla options: loop, align, slidesToScroll, dragFree, startIndex ...
+- `ElfCarousel plugins` (EmblaPluginType[]): Embla plugins such as Autoplay().
+- `ElfCarousel orientation` ('horizontal' | 'vertical', default horizontal): Scroll axis. Give ElfCarouselContent a height (class="h-48") when vertical.
+- `ElfCarousel label` (string): Accessible name of the region; defaults to the locale message carousel. Name it after its content.
+- `ElfCarousel glass` (boolean, default false): Frosted-glass buttons and dots.
+- `init-api` (event): Emitted with the Embla API once ready.
+- `ElfCarouselItem label` (string): Slide name; defaults to "Slide n of N" from the locale.
+- `ElfCarouselPrevious / ElfCarouselNext label` (string): Button name; defaults to the locale messages previousSlide and nextSlide.
+
+Slots:
+
+- ElfCarousel default: ElfCarouselContent and the controls (scope: api, canScrollPrev, canScrollNext, selectedIndex)
+
+Accessibility:
+
+- The root is role=region with aria-roledescription=carousel and a name; every slide is role=group with aria-roledescription=slide and "Slide n of N".
+- ArrowLeft/ArrowRight (ArrowUp/ArrowDown when vertical, mirrored in RTL) move the carousel while focus is inside it.
+- Autoplay needs a visible pause button (WCAG 2.2.2) and must not start under prefers-reduced-motion; the slide track is aria-live=polite unless autoplay is running.
+- Reduced motion removes the scroll animation.
+
+Examples:
+
+#### Autoplay
+
+```vue
+<script setup lang="ts">
+import type { CarouselApi } from '@xouyi/elfui'
+import { Pause, Play } from '@lucide/vue'
+import { ElfButton, ElfCarousel, ElfCarouselContent, ElfCarouselDots, ElfCarouselItem } from '@xouyi/elfui'
+import Autoplay from 'embla-carousel-autoplay'
+import { ref } from 'vue'
+
+const slides = ['Welcome', 'Sponsors', 'Schedule', 'Awards']
+const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Autoplay never starts for people who prefer reduced motion; a visible button always pauses and resumes it (WCAG 2.2.2).
+const autoplay = Autoplay({ delay: 3000, playOnInit: !reduceMotion, stopOnInteraction: false, stopOnMouseEnter: true })
+const playing = ref(!reduceMotion)
+const api = ref<CarouselApi>()
+
+function onInitApi(instance: CarouselApi) {
+  api.value = instance
+  playing.value = Boolean(instance.plugins().autoplay?.isPlaying())
+  instance.on('autoplay:play', () => (playing.value = true))
+  instance.on('autoplay:stop', () => (playing.value = false))
+}
+
+function toggle() {
+  const plugin = api.value?.plugins().autoplay
+  if (!plugin)
+    return
+  if (plugin.isPlaying())
+    plugin.stop()
+  else
+    plugin.play()
+}
+</script>
+
+<template>
+  <div class="grid w-full max-w-xs gap-3">
+    <ElfCarousel label="Event highlights" :opts="{ loop: true }" :plugins="[autoplay]" @init-api="onInitApi">
+      <ElfCarouselContent>
+        <ElfCarouselItem v-for="slide in slides" :key="slide">
+          <div class="flex aspect-video items-center justify-center rounded-md border bg-card text-2xl font-semibold text-card-foreground">
+            {{ slide }}
+          </div>
+        </ElfCarouselItem>
+      </ElfCarouselContent>
+      <ElfCarouselDots />
+    </ElfCarousel>
+    <ElfButton
+      variant="outline"
+      size="sm"
+      class="justify-self-start"
+      :aria-label="playing ? 'Pause slideshow' : 'Play slideshow'"
+      @click="toggle"
+    >
+      <Pause v-if="playing" aria-hidden="true" />
+      <Play v-else aria-hidden="true" />
+      {{ playing ? 'Pause' : 'Play' }}
+    </ElfButton>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const slides = ['Chassis', 'Drivetrain', 'Intake', 'Arm', 'Climber']
+</script>
+
+<template>
+  <ElfCarousel class="w-full max-w-xs" label="Robot subsystems">
+    <ElfCarouselContent>
+      <ElfCarouselItem v-for="slide in slides" :key="slide">
+        <div class="flex aspect-square items-center justify-center rounded-md border bg-card p-6 text-2xl font-semibold text-card-foreground">
+          {{ slide }}
+        </div>
+      </ElfCarouselItem>
+    </ElfCarouselContent>
+    <ElfCarouselPrevious />
+    <ElfCarouselNext />
+  </ElfCarousel>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselDots, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const slides = ['Pit', 'Field', 'Stands']
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfCarousel glass class="mx-auto max-w-xs" label="Event photos">
+      <ElfCarouselContent>
+        <ElfCarouselItem v-for="slide in slides" :key="slide">
+          <div class="flex aspect-video items-center justify-center rounded-md bg-card text-2xl font-semibold text-card-foreground">
+            {{ slide }}
+          </div>
+        </ElfCarouselItem>
+      </ElfCarouselContent>
+      <ElfCarouselPrevious />
+      <ElfCarouselNext />
+      <ElfCarouselDots />
+    </ElfCarousel>
+  </div>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const matches = Array.from({ length: 8 }, (_, i) => `Match ${i + 1}`)
+</script>
+
+<template>
+  <ElfCarousel class="w-full max-w-md" label="Qualification matches" :opts="{ align: 'start' }">
+    <ElfCarouselContent>
+      <ElfCarouselItem v-for="match in matches" :key="match" class="basis-1/2 sm:basis-1/3">
+        <div class="flex aspect-square items-center justify-center rounded-md border bg-card p-2 text-center text-lg font-semibold text-card-foreground">
+          {{ match }}
+        </div>
+      </ElfCarouselItem>
+    </ElfCarouselContent>
+    <ElfCarouselPrevious />
+    <ElfCarouselNext />
+  </ElfCarousel>
+</template>
+```
+
+#### Vertical
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const notes = ['Pit crew briefing', 'Drive team practice', 'Inspection checklist', 'Scouting meeting']
+</script>
+
+<template>
+  <ElfCarousel orientation="vertical" class="w-full max-w-xs" label="Event schedule" :opts="{ align: 'start' }">
+    <ElfCarouselContent class="h-48">
+      <ElfCarouselItem v-for="note in notes" :key="note" class="basis-1/2">
+        <div class="flex h-full items-center justify-center rounded-md border bg-card p-4 text-center font-semibold text-card-foreground">
+          {{ note }}
+        </div>
+      </ElfCarouselItem>
+    </ElfCarouselContent>
+    <ElfCarouselPrevious />
+    <ElfCarouselNext />
+  </ElfCarousel>
+</template>
+```
+
+#### With Dots
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselDots, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const slides = ['Design', 'Build', 'Wire', 'Program']
+</script>
+
+<template>
+  <ElfCarousel class="w-full max-w-xs" label="Build season phases" :opts="{ loop: true }">
+    <ElfCarouselContent>
+      <ElfCarouselItem v-for="slide in slides" :key="slide">
+        <div class="flex aspect-video items-center justify-center rounded-md border bg-card text-2xl font-semibold text-card-foreground">
+          {{ slide }}
+        </div>
+      </ElfCarouselItem>
+    </ElfCarouselContent>
+    <ElfCarouselPrevious />
+    <ElfCarouselNext />
+    <ElfCarouselDots />
+  </ElfCarousel>
+</template>
+```
+
+### File Upload
+
+File picker composed from a native input type=file (no Reka primitive): a dropzone with a browse button or a button-only variant, drag and drop, accept / maxSize / maxFiles validation with visible, live-announced messages, a file list with size in the locale, image thumbnails, optional per-file progress and remove buttons. Uploading is up to you: bind v-model (File[]) and send the files yourself.
+
+Components: `ElfFileUpload`
+
+Props:
+
+- `modelValue` (File[]): Selected files, bound with v-model.
+- `variant` ('dropzone' | 'button', default dropzone): Drop area with browse button, or only a button.
+- `accept / multiple / capture / name / disabled` (native input attributes): accept also validates dropped files; without multiple a new file replaces the old one.
+- `maxSize` (number (bytes)): Larger files are rejected.
+- `maxFiles` (number): Total number of files; the rest are rejected.
+- `progress` (Record<string, number> | (file: File) => number | undefined): Progress in percent per file, shown as a bar on its row.
+- `preview` (boolean, default true): Image thumbnails (object URLs, revoked on unmount).
+- `label / dropLabel / browseLabel / chooseLabel` (string): Override the locale texts.
+- `glass` (boolean, default false): Frosted-glass dropzone or button.
+- `reject` (event): Emitted with { file, reason: size | type | count, message }[] for files that were not added.
+
+Slots:
+
+- default: hint inside the dropzone ("PNG up to 5 MB")
+- item: replaces a row (file, index, progress, previewUrl, remove)
+
+Accessibility:
+
+- The browse control is a real button (Enter and Space open the picker); the drop area is an extra convenience, never the only way.
+- Rejection messages are visible text in a polite live region.
+- Remove buttons are named "Remove <file name>"; give the button variant an aria-label when the surrounding text does not name it.
+
+Examples:
+
+#### Button Only
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+</script>
+
+<template>
+  <div class="w-full max-w-md">
+    <ElfFileUpload v-model="files" variant="button" accept=".pdf,.docx">
+      PDF or Word
+    </ElfFileUpload>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+</script>
+
+<template>
+  <div class="w-full max-w-md">
+    <ElfFileUpload v-model="files" multiple>
+      Any file type, as many as you need
+    </ElfFileUpload>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="grid w-full max-w-sm gap-3 rounded-md bg-card p-3">
+      <ElfFileUpload v-model="files" glass multiple>
+        Glass dropzone
+      </ElfFileUpload>
+      <ElfFileUpload variant="button" glass>
+        Glass button
+      </ElfFileUpload>
+    </div>
+  </div>
+</template>
+```
+
+#### Images
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const photos = ref<File[]>([])
+</script>
+
+<template>
+  <div class="w-full max-w-md">
+    <ElfFileUpload v-model="photos" accept="image/*" multiple>
+      Robot photos: PNG, JPG or WebP
+    </ElfFileUpload>
+  </div>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfConfigProvider, ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <div class="w-full max-w-md">
+      <ElfFileUpload v-model="files" multiple :max-size="1024 * 1024">
+        En fazla 1 MB
+      </ElfFileUpload>
+    </div>
+  </ElfConfigProvider>
+</template>
+```
+
+#### Validation
+
+```vue
+<script setup lang="ts">
+import type { FileRejection } from '@xouyi/elfui'
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+const rejected = ref(0)
+
+function onReject(rejections: FileRejection[]) {
+  rejected.value += rejections.length
+}
+</script>
+
+<template>
+  <div class="grid w-full max-w-md gap-2">
+    <ElfFileUpload
+      v-model="files"
+      multiple
+      accept="image/*,.pdf"
+      :max-size="2 * 1024 * 1024"
+      :max-files="3"
+      @reject="onReject"
+    >
+      Images or PDF, up to 2 MB each, at most 3 files
+    </ElfFileUpload>
+    <p class="text-sm text-muted-foreground">
+      {{ files.length }} added, {{ rejected }} rejected.
+    </p>
+  </div>
+</template>
+```
+
+#### With Progress
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { onBeforeUnmount, reactive, ref } from 'vue'
+
+const files = ref<File[]>([])
+const progress = reactive(new Map<File, number>())
+const timers = new Map<File, ReturnType<typeof setInterval>>()
+
+// Simulated upload: ElfFileUpload only shows the progress you give it. Replace this with your own request.
+function upload(file: File) {
+  progress.set(file, 0)
+  const timer = setInterval(() => {
+    const next = Math.min(100, (progress.get(file) ?? 0) + 25)
+    progress.set(file, next)
+    if (next === 100) {
+      clearInterval(timer)
+      timers.delete(file)
+    }
+  }, 400)
+  timers.set(file, timer)
+}
+
+function onUpdate(next: File[]) {
+  files.value = next
+  for (const file of next) {
+    if (!progress.has(file))
+      upload(file)
+  }
+}
+
+onBeforeUnmount(() => timers.forEach(timer => clearInterval(timer)))
+</script>
+
+<template>
+  <div class="w-full max-w-md">
+    <ElfFileUpload
+      :model-value="files"
+      multiple
+      :progress="file => progress.get(file)"
+      @update:model-value="onUpdate"
+    >
+      Progress is simulated in this example
+    </ElfFileUpload>
+  </div>
+</template>
+```
+
+### Autocomplete
+
+Free-text input with suggestions on the Reka UI Autocomplete primitive: the value is always the typed text (picking a suggestion copies its text into the input). Suggestions are strings or objects (getLabel, getGroup, disabled), filtered by contains unless ignore-filter is set (async or server search). Reuses the ElfCombobox surfaces. Use ElfCombobox instead when the value must be one of the options.
+
+Components: `ElfAutocomplete`
+
+Props:
+
+- `modelValue` (string): The text, bound with v-model.
+- `suggestions` ((string | object)[]): Rows of the list; objects use label (or getLabel), group (or getGroup) and disabled.
+- `loading` (boolean, default false): Spinner in the field and a loading row while there are no suggestions yet.
+- `ignoreFilter` (boolean, default false): Do not filter the suggestions (they are already filtered).
+- `openOnFocus` (boolean, default false): Open the list on focus.
+- `placeholder / noResultsText / disabled / name / required / invalid` (mixed): noResultsText defaults to the locale message noResults.
+- `glass` (boolean, default false): Frosted-glass field and list.
+- `select` (event): Emitted with the original suggestion when one is picked.
+
+Slots:
+
+- item: row content (suggestion, label)
+- empty: replaces the empty state
+
+Accessibility:
+
+- Give the input an aria-label (attributes are forwarded to it) or a visible label; it is role=combobox with aria-autocomplete=list.
+- ArrowDown and ArrowUp open and move through the list, Enter picks, Escape closes; typing never requires picking.
+
+Examples:
+
+#### Async
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete } from '@xouyi/elfui'
+import { onBeforeUnmount, ref, watch } from 'vue'
+
+const teams = ['Novatron Robotics', 'Nova Gears', 'Northern Lights', 'Neon Wrench', 'Night Owls', 'Nuts and Bolts']
+
+let debounceTimer: ReturnType<typeof setTimeout> | undefined
+let searchTimer: ReturnType<typeof setTimeout> | undefined
+
+// A pretend search API that answers after 300 ms. Replace it with your own fetch.
+function search(query: string): Promise<string[]> {
+  return new Promise((resolve) => {
+    searchTimer = setTimeout(() => resolve(teams.filter(name => name.toLowerCase().includes(query.toLowerCase()))), 300)
+  })
+}
+
+const query = ref('')
+const results = ref<string[]>([])
+const loading = ref(false)
+let latest = 0
+
+// Debounce the typing, then ignore answers that arrive after a newer request.
+watch(query, (value) => {
+  clearTimeout(debounceTimer)
+  const id = ++latest
+  if (!value.trim()) {
+    results.value = []
+    loading.value = false
+    return
+  }
+  loading.value = true
+  debounceTimer = setTimeout(async () => {
+    const found = await search(value)
+    if (id === latest) {
+      results.value = found
+      loading.value = false
+    }
+  }, 250)
+})
+
+onBeforeUnmount(() => {
+  clearTimeout(debounceTimer)
+  clearTimeout(searchTimer)
+})
+</script>
+
+<template>
+  <div class="w-full max-w-xs">
+    <ElfAutocomplete
+      v-model="query"
+      :suggestions="results"
+      :loading="loading"
+      ignore-filter
+      placeholder="Search teams"
+      aria-label="Search teams"
+    />
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const cities = ['Istanbul', 'Ankara', 'Izmir', 'Bursa', 'Antalya', 'Adana', 'Konya']
+const city = ref('')
+</script>
+
+<template>
+  <div class="grid w-full max-w-xs gap-2">
+    <ElfAutocomplete v-model="city" :suggestions="cities" placeholder="Home city" aria-label="Home city" />
+    <p class="text-sm text-muted-foreground">
+      {{ city ? `You typed: ${city}` : 'Type anything or pick a suggestion.' }}
+    </p>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const members = ['Ada Yilmaz', 'Deniz Kaya', 'Elif Demir', 'Mert Aydin']
+const member = ref('')
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl min-h-60 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="grid w-64 gap-2 rounded-md bg-card p-3">
+      <ElfAutocomplete v-model="member" glass :suggestions="members" placeholder="Team member" aria-label="Team member" />
+    </div>
+  </div>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete, ElfConfigProvider } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const cities = ['İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya']
+const city = ref('')
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <div class="w-full max-w-xs">
+      <ElfAutocomplete v-model="city" :suggestions="cities" placeholder="Şehir" aria-label="Şehir" />
+    </div>
+  </ElfConfigProvider>
+</template>
+```
+
+#### With Groups
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const tools = [
+  { label: 'Drill', group: 'Power tools' },
+  { label: 'Impact driver', group: 'Power tools' },
+  { label: 'Band saw', group: 'Power tools' },
+  { label: 'Hex keys', group: 'Hand tools' },
+  { label: 'Wire strippers', group: 'Hand tools' },
+  { label: 'Crimper', group: 'Hand tools', disabled: true },
+  { label: 'Safety glasses', group: 'Safety' },
+]
+const tool = ref('')
+</script>
+
+<template>
+  <div class="w-full max-w-xs">
+    <ElfAutocomplete v-model="tool" :suggestions="tools" placeholder="Tool" aria-label="Tool" />
+  </div>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`

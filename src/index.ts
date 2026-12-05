@@ -426,3 +426,12 @@ export { Calendar as ElfCalendar, RangeCalendar as ElfRangeCalendar, calendarCel
 export type { CalendarProps, RangeCalendarProps } from './components/calendar'
 export { DatePicker as ElfDatePicker, DateRangePicker as ElfDateRangePicker, formatDate, formatDateRange } from './components/date-picker'
 export type { DatePickerProps, DatePickerRange, DateRangePickerProps } from './components/date-picker'
+
+export { Carousel as ElfCarousel, CarouselContent as ElfCarouselContent, CarouselDots as ElfCarouselDots, CarouselItem as ElfCarouselItem, CarouselNext as ElfCarouselNext, CarouselPrevious as ElfCarouselPrevious, carouselContextKey, useCarousel } from './components/carousel'
+export type { CarouselApi, CarouselContext, CarouselOptions, CarouselPlugin } from './components/carousel'
+
+export { FileUpload as ElfFileUpload, fileKey, formatFileSize, matchesAccept } from './components/file-upload'
+export type { FileRejection, FileRejectionReason } from './components/file-upload'
+
+export { Autocomplete as ElfAutocomplete, suggestionGroup, suggestionLabel } from './components/autocomplete'
+export type { AutocompleteSuggestion } from './components/autocomplete'
