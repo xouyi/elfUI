@@ -1940,6 +1940,78 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Single date calendar and range calendar with locale-aware month names, min and max dates, unavailable dates and several months, built on Reka UI and @internationalized/date.",
+      "dependencies": [
+        "reka-ui",
+        "@vueuse/core",
+        "@lucide/vue",
+        "@internationalized/date"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/calendar/Calendar.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/calendar/RangeCalendar.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/calendar/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/calendar/styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Button trigger that opens a popover with a calendar to pick a date or a date range, with clear button, presets slots and a glass option.",
+      "dependencies": [
+        "reka-ui",
+        "@vueuse/core",
+        "@lucide/vue",
+        "@internationalized/date"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/calendar.json",
+        "https://xouyi.github.io/elfUI/r/popover.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/date-picker/DatePicker.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/date-picker/DateRangePicker.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/date-picker/format.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/date-picker/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",
