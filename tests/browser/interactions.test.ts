@@ -146,6 +146,23 @@ import ComboboxWithClear from '../../src/components/combobox/examples/WithClear.
 import ComboboxDisabled from '../../src/components/combobox/examples/Disabled.vue'
 import CommandDefault from '../../src/components/command/examples/Default.vue'
 import CommandDialogExample from '../../src/components/command/examples/Dialog.vue'
+import NumberFieldCurrency from '../../src/components/number-field/examples/Currency.vue'
+import NumberFieldDefault from '../../src/components/number-field/examples/Default.vue'
+import NumberFieldDisabled from '../../src/components/number-field/examples/Disabled.vue'
+import NumberFieldMinMaxStep from '../../src/components/number-field/examples/MinMaxStep.vue'
+import NumberFieldTurkish from '../../src/components/number-field/examples/Turkish.vue'
+import TagsInputDefault from '../../src/components/tags-input/examples/Default.vue'
+import TagsInputDelimiter from '../../src/components/tags-input/examples/Delimiter.vue'
+import TagsInputForm from '../../src/components/tags-input/examples/Form.vue'
+import TagsInputMax from '../../src/components/tags-input/examples/Max.vue'
+import TagsInputTurkish from '../../src/components/tags-input/examples/Turkish.vue'
+import PinInputDefault from '../../src/components/pin-input/examples/Default.vue'
+import PinInputMasked from '../../src/components/pin-input/examples/Masked.vue'
+import PinInputSeparator from '../../src/components/pin-input/examples/Separator.vue'
+import InputGroupTextarea from '../../src/components/input-group/examples/Textarea.vue'
+import InputGroupWithButton from '../../src/components/input-group/examples/WithButton.vue'
+import InputGroupWithIcon from '../../src/components/input-group/examples/WithIcon.vue'
+import InputGroupWithText from '../../src/components/input-group/examples/WithText.vue'
 
 let unmount: (() => void) | undefined
 afterEach(() => {
@@ -3452,6 +3469,272 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull()
       await settle(150)
       expect(await axeViolations(document)).toEqual([])
+    })
+  })
+
+  describe('NumberField', () => {
+    const field = (el: Element) => el.querySelector<HTMLInputElement>('[role="spinbutton"]')!
+
+    it('steps with the keyboard, clamps at the range and keeps the buttons out of the tab order', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldMinMaxStep)
+      const input = field(el)
+      expect(input.getAttribute('aria-label')).toBe('Volume')
+      expect(el.querySelectorAll('button[tabindex="-1"]')).toHaveLength(2)
+      input.focus()
+      await userEvent.keyboard('{ArrowUp}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('55')
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('45')
+      await userEvent.keyboard('{End}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('100')
+      await userEvent.keyboard('{ArrowUp}')
+      expect(input.getAttribute('aria-valuenow')).toBe('100')
+      await userEvent.keyboard('{Home}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('0')
+      await userEvent.keyboard('{ArrowDown}')
+      expect(input.getAttribute('aria-valuenow')).toBe('0')
+      expect(el.querySelector<HTMLButtonElement>('[data-slot="number-field-decrement"]')!.disabled).toBe(true)
+      await userEvent.keyboard('{PageUp}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('50')
+    })
+
+    it('clamps and snaps a typed value on Enter', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldMinMaxStep)
+      const input = field(el)
+      await userEvent.fill(input, '500')
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('100')
+      await userEvent.fill(input, '7')
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('5')
+    })
+
+    it('increases and decreases with the named buttons', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldDefault)
+      const input = field(el)
+      expect(input.getAttribute('aria-valuenow')).toBe('2')
+      await userEvent.click(page.getByRole('button', { name: 'Increase' }))
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('3')
+      await userEvent.click(page.getByRole('button', { name: 'Decrease' }))
+      await userEvent.click(page.getByRole('button', { name: 'Decrease' }))
+      await expect.poll(() => input.getAttribute('aria-valuenow')).toBe('1')
+    })
+
+    it('formats currency and shows a focus ring on the whole field', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldCurrency)
+      const input = field(el)
+      expect(input.value).toBe('$49.90')
+      const surface = el.querySelector<HTMLElement>('[data-slot="number-field"]')!
+      const hasRing = () => /(?:^|\s)[1-9]\d*px(?:,|$)/.test(getComputedStyle(surface).boxShadow)
+      expect(hasRing()).toBe(false)
+      input.focus()
+      await userEvent.keyboard('{ArrowUp}')
+      await expect.poll(() => input.value).toBe('$50.00')
+      await expect.poll(hasRing).toBe(true)
+    })
+
+    it('uses Turkish formatting and button names inside the Turkish provider', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldTurkish)
+      const [price] = [...el.querySelectorAll<HTMLInputElement>('[role="spinbutton"]')]
+      expect(price!.value.replace(/\s/g, '')).toBe('₺1.249,90')
+      expect(el.querySelector('[data-slot="number-field-increment"]')!.getAttribute('aria-label')).toBe('Artır')
+      expect(el.querySelector('[data-slot="number-field-decrement"]')!.getAttribute('aria-label')).toBe('Azalt')
+    })
+
+    it('ignores input when disabled', async () => {
+      setTheme(theme)
+      const { el } = await show(NumberFieldDisabled)
+      expect(field(el).disabled).toBe(true)
+      expect(el.querySelector<HTMLButtonElement>('[data-slot="number-field-increment"]')!.disabled).toBe(true)
+    })
+  })
+
+  describe('TagsInput', () => {
+    const chips = (el: Element) => [...el.querySelectorAll<HTMLElement>('[data-slot="tags-input-item-text"]')].map(c => c.textContent?.trim())
+    const textInput = (el: Element) => el.querySelector<HTMLInputElement>('[data-slot="tags-input-input"]')!
+
+    it('adds tags with Enter and a comma, rejects duplicates and removes with Backspace', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputDefault)
+      expect(chips(el)).toEqual(['Vue', 'Tailwind'])
+      textInput(el).focus()
+      await userEvent.keyboard('Nuxt{Enter}')
+      await expect.poll(() => chips(el)).toEqual(['Vue', 'Tailwind', 'Nuxt'])
+      expect(textInput(el).value).toBe('')
+      await userEvent.keyboard('Bun,')
+      await expect.poll(() => chips(el)).toEqual(['Vue', 'Tailwind', 'Nuxt', 'Bun'])
+      await userEvent.keyboard('Vue{Enter}')
+      expect(chips(el)).toEqual(['Vue', 'Tailwind', 'Nuxt', 'Bun'])
+      await userEvent.fill(textInput(el), '')
+      await userEvent.keyboard('{Backspace}')
+      await expect.poll(() => el.querySelector('[data-slot="tags-input-item"][data-state="active"]')).not.toBeNull()
+      await userEvent.keyboard('{Backspace}')
+      await expect.poll(() => chips(el)).toEqual(['Vue', 'Tailwind', 'Nuxt'])
+    })
+
+    it('removes a tag with its named button', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputDefault)
+      await userEvent.click(page.getByRole('button', { name: 'Remove Vue' }))
+      await expect.poll(() => chips(el)).toEqual(['Tailwind'])
+    })
+
+    it('stops at the maximum, reports the rejected tag and clears everything', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputMax)
+      textInput(el).focus()
+      await userEvent.keyboard('Audio{Enter}')
+      await expect.poll(() => chips(el)).toEqual(['Design', 'Code', 'Audio'])
+      await userEvent.keyboard('Video{Enter}')
+      await expect.poll(() => el.querySelector('[data-testid="rejected"]')?.textContent).toContain('Video')
+      expect(chips(el)).toHaveLength(3)
+      await userEvent.click(page.getByRole('button', { name: 'Clear' }))
+      await expect.poll(() => chips(el)).toEqual([])
+      expect(el.querySelector('[data-slot="tags-input-clear"]')).toBeNull()
+    })
+
+    it('splits pasted text on the delimiter', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputDelimiter)
+      const input = textInput(el)
+      input.focus()
+      const data = new DataTransfer()
+      data.setData('text', 'a@x.com;b@x.com')
+      input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+      await expect.poll(() => chips(el)).toEqual(['a@x.com', 'b@x.com'])
+    })
+
+    it('submits the tags in a form and wires the field label, description and name', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputForm)
+      const input = textInput(el)
+      expect(el.querySelector('label')!.getAttribute('for')).toBe(input.id)
+      expect(input.getAttribute('aria-describedby')).toBeTruthy()
+      await userEvent.click(page.getByRole('button', { name: 'Save' }))
+      await expect.poll(() => el.textContent).toContain('Submitted: frc,robotics')
+    })
+
+    it('uses Turkish texts inside the Turkish provider', async () => {
+      setTheme(theme)
+      const { el } = await show(TagsInputTurkish)
+      expect(textInput(el).placeholder).toBe('Etiket ekle')
+      expect(el.querySelector('[data-slot="tags-input-item-delete"]')!.getAttribute('aria-label')).toBe('Robotik öğesini kaldır')
+      expect(el.querySelector('[data-slot="tags-input-clear"]')!.getAttribute('aria-label')).toBe('Temizle')
+    })
+  })
+
+  describe('PinInput', () => {
+    const slots = (el: Element) => [...el.querySelectorAll<HTMLInputElement>('[data-slot="pin-input-slot"]')]
+
+    it('types digits across the slots, completes, moves back with Backspace and rejects letters', async () => {
+      setTheme(theme)
+      const { el } = await show(PinInputDefault)
+      expect(slots(el)).toHaveLength(6)
+      slots(el)[0]!.focus()
+      await userEvent.keyboard('a')
+      expect(slots(el)[0]!.value).toBe('')
+      await userEvent.keyboard('12345')
+      expect(el.querySelector('[data-testid="complete"]')).toBeNull()
+      await userEvent.keyboard('6')
+      await expect.poll(() => el.querySelector('[data-testid="complete"]')?.textContent).toContain('123456')
+      expect(slots(el).map(s => s.value).join('')).toBe('123456')
+      await userEvent.keyboard('{Backspace}')
+      await expect.poll(() => slots(el)[5]!.value).toBe('')
+      await userEvent.keyboard('{ArrowLeft}')
+      await expect.poll(() => document.activeElement).toBe(slots(el)[4])
+    })
+
+    it('fills every slot from a pasted code', async () => {
+      setTheme(theme)
+      const { el } = await show(PinInputDefault)
+      const first = slots(el)[0]!
+      first.focus()
+      const data = new DataTransfer()
+      data.setData('text', '987654')
+      first.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+      await expect.poll(() => el.querySelector('[data-testid="complete"]')?.textContent).toContain('987654')
+    })
+
+    it('moves across the groups of the separator example and names the group', async () => {
+      setTheme(theme)
+      const { el } = await show(PinInputSeparator)
+      expect(el.querySelector('[data-slot="pin-input"]')!.getAttribute('aria-label')).toBe('Verification code')
+      expect(slots(el)).toHaveLength(6)
+      slots(el)[2]!.focus()
+      await userEvent.keyboard('7')
+      await expect.poll(() => document.activeElement).toBe(slots(el)[3])
+    })
+
+    it('masks the characters', async () => {
+      setTheme(theme)
+      const { el } = await show(PinInputMasked)
+      expect(slots(el).every(s => s.type === 'password')).toBe(true)
+      slots(el)[0]!.focus()
+      await userEvent.keyboard('12')
+      await expect.poll(() => slots(el)[1]!.value).toBe('2')
+    })
+  })
+
+  describe('InputGroup', () => {
+    const hasRing = (node: Element) => /(?:^|\s)[1-9]\d*px(?:,|$)/.test(getComputedStyle(node).boxShadow)
+    const group = (el: Element, i = 0) => el.querySelectorAll<HTMLElement>('[data-slot="input-group"]')[i]!
+
+    it('draws the focus ring on the whole group and not on the bare input', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupWithIcon)
+      const input = el.querySelector<HTMLInputElement>('input')!
+      expect(hasRing(group(el))).toBe(false)
+      await userEvent.click(input)
+      await expect.poll(() => hasRing(group(el))).toBe(true)
+      expect(hasRing(input)).toBe(false)
+      expect(getComputedStyle(input).borderTopWidth).toBe('0px')
+      input.blur()
+      await expect.poll(() => hasRing(group(el))).toBe(false)
+    })
+
+    it('moves focus to the control when the addon is clicked', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupWithIcon)
+      await userEvent.click(el.querySelector<HTMLElement>('[data-slot="input-group-addon"]')!)
+      await expect.poll(() => document.activeElement).toBe(el.querySelector('input'))
+    })
+
+    it('propagates aria-invalid from the input to the group border', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupWithText)
+      const [plain, invalid] = [group(el, 0), group(el, 1)]
+      await expect.poll(() => getComputedStyle(invalid).borderTopColor).not.toBe(getComputedStyle(plain).borderTopColor)
+    })
+
+    it('activates the button inside the field with the keyboard and shows the feedback', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupWithButton)
+      const button = page.getByRole('button', { name: 'Copy link' })
+      await userEvent.tab()
+      await userEvent.tab()
+      expect(document.activeElement).toBe(el.querySelector('[data-slot="input-group-button"]'))
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.querySelector('[data-slot="input-group-button"]')!.getAttribute('aria-label')).toBe('Copied')
+      expect(button).toBeDefined()
+    })
+
+    it('sends from the textarea row: the button is disabled until there is text', async () => {
+      setTheme(theme)
+      const { el } = await show(InputGroupTextarea)
+      const send = el.querySelector<HTMLButtonElement>('[data-slot="input-group-button"]')!
+      expect(send.disabled).toBe(true)
+      await userEvent.click(el.querySelector('textarea')!)
+      await userEvent.keyboard('Hello')
+      await expect.poll(() => send.disabled).toBe(false)
+      expect(el.textContent).toContain('5 / 280')
+      await userEvent.click(send)
+      await expect.poll(() => el.textContent).toContain('Sent: Hello')
+      expect(el.querySelector('textarea')!.value).toBe('')
     })
   })
 })

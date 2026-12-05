@@ -93,7 +93,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -9078,8 +9078,681 @@ import { Calendar, Plus, Settings } from '@lucide/vue'
 </template>
 ```
 
+### Number Field
+
+Number input with increase and decrease buttons built on Reka UI NumberField (role=spinbutton). min, max and step clamp the value; formatOptions (Intl.NumberFormat) formats currency, percent and units with the active locale. v-model is a number (or undefined when empty). The default layout is [decrease][input][increase]; compose ElfNumberFieldDecrement, ElfNumberFieldInput and ElfNumberFieldIncrement in the default slot for another layout.
+
+Components: `ElfNumberField`, `ElfNumberFieldInput`, `ElfNumberFieldIncrement`, `ElfNumberFieldDecrement`
+
+Props:
+
+- `v-model / defaultValue` (number): Current value; undefined while the input is empty.
+- `min / max / step` (number, default step 1): Range and increment. The value is clamped and snapped (stepSnapping).
+- `formatOptions` (Intl.NumberFormatOptions): Display format, for example { style: 'currency', currency: 'TRY' } or { style: 'percent' }. Uses the active locale.
+- `locale` (string): BCP 47 code; defaults to the ElfConfigProvider locale.
+- `disabled / readonly` (boolean, default false): Disables or locks the field.
+- `hideButtons` (boolean, default false): Hide the buttons in the default layout (keyboard and wheel still work).
+- `incrementLabel / decrementLabel` (string): Button names; default to the locale texts increment and decrement.
+- `glass` (boolean, default false): Frosted-glass field surface.
+- `class` (string | array | object): Merged with base classes on the field surface.
+
+Slots:
+
+- default: replaces the buttons and input (slot props from Reka NumberField)
+
+Accessibility:
+
+- Name the field with aria-label, aria-labelledby or ElfField; aria-label, aria-labelledby, aria-describedby and aria-invalid are applied to the spinbutton input.
+- ArrowUp and ArrowDown step, PageUp and PageDown step by 10x, Home and End jump to min and max; the mouse wheel changes the value while the input is focused (disableWheelChange turns it off).
+- The buttons are out of the tab order on purpose: the input is the single tab stop.
+
+Examples:
+
+#### Currency
+
+```vue
+<script setup lang="ts">
+import { ElfNumberField } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNumberField
+    :default-value="49.9"
+    :min="0"
+    :step="0.5"
+    :format-options="{ style: 'currency', currency: 'USD' }"
+    aria-label="Price"
+    class="w-48"
+  />
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfNumberField } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNumberField :default-value="2" aria-label="Quantity" class="w-40" />
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { ElfNumberField } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNumberField disabled :default-value="4" aria-label="Quantity" class="w-40" />
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfNumberField } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex max-w-xs flex-col gap-3">
+      <ElfNumberField glass :default-value="3" :min="0" aria-label="Guests" />
+      <ElfNumberField glass :default-value="12" aria-invalid="true" aria-label="Invalid quantity" />
+    </div>
+  </div>
+</template>
+```
+
+#### Min Max Step
+
+```vue
+<script setup lang="ts">
+import { ElfNumberField } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex flex-col gap-1.5">
+    <ElfNumberField :default-value="50" :min="0" :max="100" :step="5" aria-label="Volume" class="w-40" />
+    <p class="text-sm text-muted-foreground">
+      0 to 100 in steps of 5. Values outside the range are clamped.
+    </p>
+  </div>
+</template>
+```
+
+#### Percent
+
+```vue
+<script setup lang="ts">
+import { ElfNumberField } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNumberField
+    :default-value="0.25"
+    :min="0"
+    :max="1"
+    :step="0.05"
+    :format-options="{ style: 'percent' }"
+    aria-label="Discount"
+    class="w-40"
+  />
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfConfigProvider, ElfNumberField } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <div class="flex flex-col gap-3">
+      <ElfNumberField
+        :default-value="1249.9"
+        :min="0"
+        :step="10"
+        :format-options="{ style: 'currency', currency: 'TRY' }"
+        aria-label="Fiyat"
+        class="w-48"
+      />
+      <ElfNumberField :default-value="1234.5" :format-options="{ maximumFractionDigits: 2 }" aria-label="Miktar" class="w-48" />
+    </div>
+  </ElfConfigProvider>
+</template>
+```
+
+### Tags Input
+
+Chips input built on Reka UI TagsInput. Type and press Enter (or the delimiter, comma by default, or paste text with delimiters) to add a tag; Backspace selects then removes the last tag. v-model is a string[]. The default layout renders the tags, the text input and an optional clear button; compose the item parts in the default slot for custom chips.
+
+Components: `ElfTagsInput`, `ElfTagsInputItem`, `ElfTagsInputItemText`, `ElfTagsInputItemDelete`, `ElfTagsInputInput`, `ElfTagsInputClear`
+
+Props:
+
+- `v-model / defaultValue` (string[]): The tags.
+- `max` (number, default 0): Maximum number of tags (0 is unlimited). Further input emits invalid.
+- `duplicate` (boolean, default false): Allow the same tag twice.
+- `delimiter` (string | RegExp, default ","): Character that adds a tag and splits pasted text.
+- `addOnPaste / addOnBlur / addOnTab` (boolean, default true / false / false): Extra ways to add a tag.
+- `placeholder` (string): Input placeholder; defaults to the locale text addTag.
+- `clearable / clearLabel` (boolean / string, default false): Show a button that removes every tag; its name defaults to the locale text clear.
+- `name / required` (string / boolean): Form field; one form field per tag, named name[0], name[1], ...
+- `glass` (boolean, default false): Frosted-glass field surface.
+
+Slots:
+
+- default: replaces the automatic tags, input and clear button (slot prop modelValue)
+
+Accessibility:
+
+- Name the input with aria-label, aria-labelledby or ElfField; aria-* name and state attributes are applied to the text input.
+- Each remove button is named "Remove {tag}" from the locale (removeItem).
+- Backspace in the empty input selects the last tag, a second Backspace removes it; ArrowLeft and ArrowRight move between tags; Delete removes the selected tag.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfTagsInput } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const tags = ref(['Vue', 'Tailwind'])
+</script>
+
+<template>
+  <div class="flex w-full max-w-sm flex-col gap-2">
+    <ElfTagsInput v-model="tags" aria-label="Skills" />
+    <p class="text-sm text-muted-foreground">
+      Press Enter or type a comma to add a tag. Backspace removes the last one.
+    </p>
+  </div>
+</template>
+```
+
+#### Delimiter
+
+```vue
+<script setup lang="ts">
+import { ElfTagsInput } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const emails = ref<string[]>([])
+</script>
+
+<template>
+  <div class="flex w-full max-w-sm flex-col gap-2">
+    <ElfTagsInput v-model="emails" delimiter=";" placeholder="name@example.com" aria-label="Recipients" />
+    <p class="text-sm text-muted-foreground">
+      Type or paste addresses separated by a semicolon.
+    </p>
+  </div>
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { ElfTagsInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfTagsInput disabled :default-value="['Archived', 'Read only']" aria-label="Labels" class="max-w-sm" />
+</template>
+```
+
+#### Form
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfField, ElfFieldControl, ElfTagsInput } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const tags = ref(['frc', 'robotics'])
+const submitted = ref('')
+
+function onSubmit(event: Event) {
+  const data = new FormData(event.target as HTMLFormElement)
+  // Reka submits one field per tag: tags[0], tags[1], ...
+  submitted.value = [...data.entries()].filter(([key]) => key.startsWith('tags[')).map(([, value]) => String(value)).join(',')
+}
+</script>
+
+<template>
+  <form class="flex w-full max-w-sm flex-col gap-4" @submit.prevent="onSubmit">
+    <ElfField label="Tags" description="Shown on your public profile." :error="tags.length === 0 ? 'Add at least one tag.' : undefined">
+      <ElfFieldControl>
+        <ElfTagsInput v-model="tags" name="tags" />
+      </ElfFieldControl>
+    </ElfField>
+    <div class="flex items-center gap-3">
+      <ElfButton type="submit">
+        Save
+      </ElfButton>
+      <span v-if="submitted" class="text-sm text-muted-foreground">Submitted: {{ submitted }}</span>
+    </div>
+  </form>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfTagsInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex max-w-sm flex-col gap-3">
+      <ElfTagsInput glass :default-value="['Vue', 'Nuxt']" aria-label="Frameworks" />
+    </div>
+  </div>
+</template>
+```
+
+#### Max
+
+```vue
+<script setup lang="ts">
+import { ElfTagsInput } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const tags = ref(['Design', 'Code'])
+const rejected = ref('')
+</script>
+
+<template>
+  <div class="flex w-full max-w-sm flex-col gap-2">
+    <ElfTagsInput v-model="tags" :max="3" clearable aria-label="Topics" @invalid="rejected = $event" />
+    <p class="text-sm text-muted-foreground">
+      Up to 3 topics, no duplicates.
+      <span v-if="rejected" data-testid="rejected">Rejected: {{ rejected }}</span>
+    </p>
+  </div>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfConfigProvider, ElfTagsInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <ElfTagsInput :default-value="['Robotik', 'Yazılım']" clearable aria-label="Etiketler" class="max-w-sm" />
+  </ElfConfigProvider>
+</template>
+```
+
+### Pin Input
+
+One-time code and PIN input built on Reka UI PinInput: one single-character input per slot with automatic focus movement, paste of the whole code, Backspace and arrow keys. v-model is an array with one entry per slot (numbers when type="number"); the complete event fires with the full array once every slot is filled. ElfPinInput renders `length` slots by default; compose ElfPinInputGroup, ElfPinInputSlot (index) and ElfPinInputSeparator for groups such as 3-3.
+
+Components: `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSlot`, `ElfPinInputSeparator`
+
+Props:
+
+- `v-model / defaultValue` ((string | number)[]): One entry per slot.
+- `length` (number, default 6): Slots rendered when no default slot is given.
+- `type` ('text' | 'number', default text): number accepts digits only and shows the numeric keyboard.
+- `mask` (boolean, default false): Render the slots as password inputs.
+- `otp` (boolean, default false): autocomplete="one-time-code" for SMS suggestions.
+- `placeholder` (string): Character shown in empty slots.
+- `invalid` (boolean, default false): Mark every slot aria-invalid (aria-invalid="true" on the component does the same).
+- `name / required` (string / boolean): Form field; the value is submitted as the joined code.
+- `glass` (boolean, default false): Frosted-glass slots.
+- `complete` (event): Emitted with the full value array once every slot is filled; update:modelValue fires on every change.
+- `ElfPinInputSlot index` (number): Position of the entry this slot edits (required).
+
+Slots:
+
+- ElfPinInput default: replaces the automatic slots (use ElfPinInputGroup, ElfPinInputSlot, ElfPinInputSeparator)
+
+Accessibility:
+
+- The root is role=group: give it aria-label or aria-labelledby ("Verification code"). Reka names the slots "pin input n of N" in English; override per slot with aria-label for another language.
+- Typing moves to the next slot, Backspace clears and moves back, ArrowLeft and ArrowRight move between slots, pasting fills all slots.
+- The separator is decorative (aria-hidden).
+
+Examples:
+
+#### Alphanumeric
+
+```vue
+<script setup lang="ts">
+import { ElfPinInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfPinInput :length="6" aria-label="Invite code" />
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfPinInput } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const code = ref<Array<string | number>>([])
+const done = ref('')
+</script>
+
+<template>
+  <div class="flex flex-col gap-2">
+    <ElfPinInput v-model="code" type="number" otp aria-label="Verification code" @complete="done = $event.join('')" />
+    <p class="text-sm text-muted-foreground">
+      Enter the 6-digit code. Paste works too.
+      <span v-if="done" data-testid="complete">Code: {{ done }}</span>
+    </p>
+  </div>
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { ElfPinInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfPinInput disabled :default-value="[1, 2, 3, 4]" :length="6" type="number" aria-label="Verification code" />
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfPinInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex flex-col gap-3">
+      <ElfPinInput glass type="number" :length="4" aria-label="Verification code" />
+      <ElfPinInput glass type="number" :length="4" aria-invalid="true" aria-label="Wrong code" />
+    </div>
+  </div>
+</template>
+```
+
+#### Masked
+
+```vue
+<script setup lang="ts">
+import { ElfPinInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfPinInput mask type="number" :length="4" aria-label="PIN" />
+</template>
+```
+
+#### Separator
+
+```vue
+<script setup lang="ts">
+import { ElfPinInput, ElfPinInputGroup, ElfPinInputSeparator, ElfPinInputSlot } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfPinInput type="number" aria-label="Verification code">
+    <ElfPinInputGroup>
+      <ElfPinInputSlot v-for="index in 3" :key="index" :index="index - 1" />
+    </ElfPinInputGroup>
+    <ElfPinInputSeparator />
+    <ElfPinInputGroup>
+      <ElfPinInputSlot v-for="index in 3" :key="index" :index="index + 2" />
+    </ElfPinInputGroup>
+  </ElfPinInput>
+</template>
+```
+
+### Input Group
+
+Composition helper (no Reka primitive) that wraps ElfInput or ElfTextarea with addons and compact buttons inside one bordered field: one border, one focus ring and one invalid ring for the whole group. Put the control and the addons as direct children of ElfInputGroup.
+
+Components: `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`
+
+Props:
+
+- `ElfInputGroup glass` (boolean, default false): Frosted-glass surface for the whole group; the wrapped control stays transparent.
+- `ElfInputGroup disabled` (boolean, default false): Dims the group. Also disable the wrapped control.
+- `ElfInputGroupAddon align` ('start' | 'end' | 'block-start' | 'block-end', default start): Before or after the control on the same line, or a full-width row above or below (for ElfTextarea).
+- `ElfInputGroupButton size` ('xs' | 'sm' | 'icon-xs' | 'icon-sm', default xs): Compact ElfButton sizes. variant defaults to ghost, type to button.
+- `class` (string | array | object): Merged with base classes.
+
+Slots:
+
+- ElfInputGroup default: the control and the addons
+- ElfInputGroupAddon default: icon, ElfInputGroupText, ElfKbd or ElfInputGroupButton
+
+Accessibility:
+
+- The control keeps its own accessible name (aria-label or ElfField label); addons are not labels.
+- Icon-only ElfInputGroupButton needs an aria-label; decorative icons need aria-hidden.
+- To connect an ElfField, wrap the ElfInput (not the group) in ElfFieldControl so id, aria-invalid and aria-describedby reach the control.
+- Clicking a non-interactive addon moves focus to the control.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfInput, ElfInputGroup, ElfInputGroupAddon } from '@xouyi/elfui'
+import { Search } from '@lucide/vue'
+</script>
+
+<template>
+  <ElfInputGroup class="max-w-sm">
+    <ElfInputGroupAddon>
+      <Search aria-hidden="true" />
+    </ElfInputGroupAddon>
+    <ElfInput placeholder="Search teams" aria-label="Search teams" />
+  </ElfInputGroup>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfInput, ElfInputGroup, ElfInputGroupAddon, ElfInputGroupText } from '@xouyi/elfui'
+import { Search } from '@lucide/vue'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex max-w-sm flex-col gap-3">
+      <ElfInputGroup glass>
+        <ElfInputGroupAddon>
+          <Search aria-hidden="true" />
+        </ElfInputGroupAddon>
+        <ElfInput placeholder="Search" aria-label="Search" />
+      </ElfInputGroup>
+      <ElfInputGroup glass>
+        <ElfInput placeholder="example" aria-label="Domain name" />
+        <ElfInputGroupAddon align="end">
+          <ElfInputGroupText>.com</ElfInputGroupText>
+        </ElfInputGroupAddon>
+      </ElfInputGroup>
+    </div>
+  </div>
+</template>
+```
+
+#### Textarea
+
+```vue
+<script setup lang="ts">
+import { ElfInputGroup, ElfInputGroupAddon, ElfInputGroupButton, ElfInputGroupText, ElfTextarea } from '@xouyi/elfui'
+import { ArrowUp } from '@lucide/vue'
+import { computed, ref } from 'vue'
+
+const message = ref('')
+const sent = ref('')
+const count = computed(() => message.value.length)
+
+function send() {
+  sent.value = message.value
+  message.value = ''
+}
+</script>
+
+<template>
+  <div class="flex w-full max-w-md flex-col gap-2">
+    <ElfInputGroup>
+      <ElfTextarea v-model="message" placeholder="Write a message" aria-label="Message" />
+      <ElfInputGroupAddon align="block-end">
+        <ElfInputGroupText>{{ count }} / 280</ElfInputGroupText>
+        <ElfInputGroupButton variant="default" size="icon-sm" class="ms-auto" aria-label="Send message" :disabled="count === 0" @click="send">
+          <ArrowUp aria-hidden="true" />
+        </ElfInputGroupButton>
+      </ElfInputGroupAddon>
+    </ElfInputGroup>
+    <p v-if="sent" class="text-sm text-muted-foreground">
+      Sent: {{ sent }}
+    </p>
+  </div>
+</template>
+```
+
+#### With Button
+
+```vue
+<script setup lang="ts">
+import { ElfInput, ElfInputGroup, ElfInputGroupAddon, ElfInputGroupButton } from '@xouyi/elfui'
+import { Check, Copy } from '@lucide/vue'
+import { ref } from 'vue'
+
+const url = 'https://xouyi.github.io/elfUI'
+const copied = ref(false)
+
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(url)
+  }
+  catch {
+    // The clipboard can be unavailable (insecure context); the feedback below is still shown.
+  }
+  copied.value = true
+}
+</script>
+
+<template>
+  <ElfInputGroup class="max-w-sm">
+    <ElfInput :model-value="url" readonly aria-label="Share link" />
+    <ElfInputGroupAddon align="end">
+      <ElfInputGroupButton size="icon-xs" :aria-label="copied ? 'Copied' : 'Copy link'" @click="copy">
+        <Check v-if="copied" aria-hidden="true" />
+        <Copy v-else aria-hidden="true" />
+      </ElfInputGroupButton>
+    </ElfInputGroupAddon>
+  </ElfInputGroup>
+</template>
+```
+
+#### With Icon
+
+```vue
+<script setup lang="ts">
+import { ElfInput, ElfInputGroup, ElfInputGroupAddon } from '@xouyi/elfui'
+import { Search } from '@lucide/vue'
+</script>
+
+<template>
+  <ElfInputGroup class="max-w-sm">
+    <ElfInputGroupAddon>
+      <Search aria-hidden="true" />
+    </ElfInputGroupAddon>
+    <ElfInput placeholder="Search teams" aria-label="Search teams" />
+  </ElfInputGroup>
+</template>
+```
+
+#### With Kbd
+
+```vue
+<script setup lang="ts">
+import { ElfInput, ElfInputGroup, ElfInputGroupAddon, ElfKbd, ElfKbdGroup } from '@xouyi/elfui'
+import { Search } from '@lucide/vue'
+</script>
+
+<template>
+  <ElfInputGroup class="max-w-sm">
+    <ElfInputGroupAddon>
+      <Search aria-hidden="true" />
+    </ElfInputGroupAddon>
+    <ElfInput placeholder="Search" aria-label="Search" />
+    <ElfInputGroupAddon align="end">
+      <ElfKbdGroup>
+        <ElfKbd>⌘</ElfKbd>
+        <ElfKbd>K</ElfKbd>
+      </ElfKbdGroup>
+    </ElfInputGroupAddon>
+  </ElfInputGroup>
+</template>
+```
+
+#### With Text
+
+```vue
+<script setup lang="ts">
+import { ElfInput, ElfInputGroup, ElfInputGroupAddon, ElfInputGroupText } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex w-full max-w-sm flex-col gap-3">
+    <ElfInputGroup>
+      <ElfInputGroupAddon>
+        <ElfInputGroupText>https://</ElfInputGroupText>
+      </ElfInputGroupAddon>
+      <ElfInput placeholder="example" aria-label="Domain name" />
+      <ElfInputGroupAddon align="end">
+        <ElfInputGroupText>.com</ElfInputGroupText>
+      </ElfInputGroupAddon>
+    </ElfInputGroup>
+    <ElfInputGroup>
+      <ElfInput aria-invalid="true" model-value="12" aria-label="Amount" />
+      <ElfInputGroupAddon align="end">
+        <ElfInputGroupText>kg</ElfInputGroupText>
+      </ElfInputGroupAddon>
+    </ElfInputGroup>
+  </div>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`
