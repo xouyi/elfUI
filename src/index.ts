@@ -382,3 +382,30 @@ export type { DataTableColumn, DataTableColumnInstance, DataTableColumnVisibilit
 
 export { Slider as ElfSlider, SliderRange as ElfSliderRange, SliderThumb as ElfSliderThumb, SliderTrack as ElfSliderTrack, sliderVariants } from './components/slider'
 export type { SliderProps, SliderRangeProps, SliderThumbProps, SliderTrackProps, SliderVariants } from './components/slider'
+
+export {
+  Combobox as ElfCombobox,
+  ComboboxAnchor as ElfComboboxAnchor,
+  ComboboxCancel as ElfComboboxCancel,
+  ComboboxEmpty as ElfComboboxEmpty,
+  ComboboxGroup as ElfComboboxGroup,
+  ComboboxInput as ElfComboboxInput,
+  ComboboxItem as ElfComboboxItem,
+  ComboboxItemIndicator as ElfComboboxItemIndicator,
+  ComboboxLabel as ElfComboboxLabel,
+  ComboboxList as ElfComboboxList,
+  ComboboxSeparator as ElfComboboxSeparator,
+  ComboboxTrigger as ElfComboboxTrigger,
+} from './components/combobox'
+
+export {
+  Command as ElfCommand,
+  CommandDialog as ElfCommandDialog,
+  CommandEmpty as ElfCommandEmpty,
+  CommandGroup as ElfCommandGroup,
+  CommandInput as ElfCommandInput,
+  CommandItem as ElfCommandItem,
+  CommandList as ElfCommandList,
+  CommandSeparator as ElfCommandSeparator,
+  CommandShortcut as ElfCommandShortcut,
+} from './components/command'
