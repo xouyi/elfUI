@@ -41,6 +41,8 @@ export type ToastVariants = VariantProps<typeof toastVariants>
 export type ToasterPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
 
 export interface ToasterProps {
+  /** Teleport target of the toast viewport: a CSS selector or an element. Overrides `portalTo` of `ElfConfigProvider`; defaults to `body`. */
+  portalTo?: string | HTMLElement
   /** Where the stack sits. On small screens toasts always span the width. */
   position?: ToasterPosition
   /** Maximum number of toasts shown at once; older ones stay queued, hidden, until a slot frees up. */

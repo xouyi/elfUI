@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ComboboxContentEmits, ComboboxContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxContent, ComboboxPortal, ComboboxViewport, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -10,7 +11,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<ComboboxContentProps & {
+const props = withDefaults(defineProps<ComboboxContentProps & ElfPortalProps & {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
   /**
@@ -27,12 +28,12 @@ const props = withDefaults(defineProps<ComboboxContentProps & {
 })
 const emits = defineEmits<ComboboxContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <ComboboxPortal>
+  <ComboboxPortal :to="props.portalTo">
     <ComboboxContent
       data-slot="combobox-list"
       :data-glass="props.glass ? '' : undefined"

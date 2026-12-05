@@ -2,6 +2,7 @@
 import type { TooltipRootEmits, TooltipRootProps } from 'reka-ui'
 import { TooltipProvider, TooltipRoot, useForwardPropsEmits } from 'reka-ui'
 import { inject } from 'vue'
+import { useElfConfig } from '../../composables/use-elf-config'
 import { tooltipProviderKey } from './context'
 
 const props = defineProps<TooltipRootProps>()
@@ -9,6 +10,7 @@ const emits = defineEmits<TooltipRootEmits>()
 
 const forwarded = useForwardPropsEmits(props, emits)
 // Without an ElfTooltipProvider above, the tooltip creates its own so it works standalone.
+const { tooltipDelay } = useElfConfig()
 const hasProvider = inject(tooltipProviderKey, null) !== null
 </script>
 
@@ -21,7 +23,7 @@ const hasProvider = inject(tooltipProviderKey, null) !== null
   >
     <slot v-bind="slotProps" />
   </TooltipRoot>
-  <TooltipProvider v-else :delay-duration="400">
+  <TooltipProvider v-else :delay-duration="tooltipDelay">
     <TooltipRoot
       v-slot="slotProps"
       data-slot="tooltip"
