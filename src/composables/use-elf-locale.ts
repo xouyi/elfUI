@@ -53,6 +53,28 @@ export interface ElfMessages {
   notification: string
   theme: string
   switchTheme: string
+  copy: string
+  copied: string
+  copyCode: string
+  expand: string
+  collapse: string
+  resize: string
+  rating: string
+  ratingValue: string
+  previousSlide: string
+  nextSlide: string
+  slideOf: string
+  carousel: string
+  dropFiles: string
+  browseFiles: string
+  chooseFiles: string
+  removeFile: string
+  fileTooLarge: string
+  fileTypeNotAllowed: string
+  tooManyFiles: string
+  chartData: string
+  showData: string
+  hideData: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -114,6 +136,28 @@ export const elfLocaleEn: ElfLocale = {
     notification: 'Notification',
     theme: 'Theme',
     switchTheme: '{label}: {current}. Switch to {next}.',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyCode: 'Copy code',
+    expand: 'Expand',
+    collapse: 'Collapse',
+    resize: 'Resize',
+    rating: 'Rating',
+    ratingValue: '{value} of {max}',
+    previousSlide: 'Previous slide',
+    nextSlide: 'Next slide',
+    slideOf: 'Slide {index} of {count}',
+    carousel: 'Carousel',
+    dropFiles: 'Drop files here or',
+    browseFiles: 'browse',
+    chooseFiles: 'Choose files',
+    removeFile: 'Remove {name}',
+    fileTooLarge: '{name} is larger than {size}',
+    fileTypeNotAllowed: '{name} is not an allowed file type',
+    tooManyFiles: 'You can add at most {max} files',
+    chartData: 'Chart data',
+    showData: 'Show data table',
+    hideData: 'Hide data table',
   },
 }
 
@@ -167,6 +211,28 @@ export const elfLocaleTr: ElfLocale = {
     notification: 'Bildirim',
     theme: 'Tema',
     switchTheme: '{label}: {current}. {next} temasına geç.',
+    copy: 'Kopyala',
+    copied: 'Kopyalandı',
+    copyCode: 'Kodu kopyala',
+    expand: 'Genişlet',
+    collapse: 'Daralt',
+    resize: 'Yeniden boyutlandır',
+    rating: 'Puan',
+    ratingValue: '{max} üzerinden {value}',
+    previousSlide: 'Önceki slayt',
+    nextSlide: 'Sonraki slayt',
+    slideOf: 'Slayt {index} / {count}',
+    carousel: 'Karusel',
+    dropFiles: 'Dosyaları buraya bırakın veya',
+    browseFiles: 'göz atın',
+    chooseFiles: 'Dosya seçin',
+    removeFile: '{name} dosyasını kaldır',
+    fileTooLarge: '{name}, {size} sınırını aşıyor',
+    fileTypeNotAllowed: '{name} izin verilen bir dosya türü değil',
+    tooManyFiles: 'En fazla {max} dosya ekleyebilirsiniz',
+    chartData: 'Grafik verileri',
+    showData: 'Veri tablosunu göster',
+    hideData: 'Veri tablosunu gizle',
   },
 }
 

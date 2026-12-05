@@ -172,6 +172,43 @@ import InputGroupTextarea from '../../src/components/input-group/examples/Textar
 import InputGroupWithButton from '../../src/components/input-group/examples/WithButton.vue'
 import InputGroupWithIcon from '../../src/components/input-group/examples/WithIcon.vue'
 import InputGroupWithText from '../../src/components/input-group/examples/WithText.vue'
+import CodeBlockDefault from '../../src/components/code-block/examples/Default.vue'
+import CodeBlockHighlight from '../../src/components/code-block/examples/Highlight.vue'
+import CodeBlockTabsExample from '../../src/components/code-block/examples/Tabs.vue'
+import CodeBlockTurkish from '../../src/components/code-block/examples/Turkish.vue'
+import MarkdownCodeFences from '../../src/components/markdown/examples/CodeFences.vue'
+import MarkdownUnsafe from '../../src/components/markdown/examples/Unsafe.vue'
+import TreeDefault from '../../src/components/tree/examples/Default.vue'
+import TreeSelection from '../../src/components/tree/examples/Selection.vue'
+import TreeMultiple from '../../src/components/tree/examples/Multiple.vue'
+import SplitterHorizontal from '../../src/components/splitter/examples/Horizontal.vue'
+import SplitterVertical from '../../src/components/splitter/examples/Vertical.vue'
+import SplitterWithHandle from '../../src/components/splitter/examples/WithHandle.vue'
+import SplitterCollapsible from '../../src/components/splitter/examples/Collapsible.vue'
+import SplitterNested from '../../src/components/splitter/examples/Nested.vue'
+import RatingDefault from '../../src/components/rating/examples/Default.vue'
+import RatingHalf from '../../src/components/rating/examples/Half.vue'
+import RatingReadonly from '../../src/components/rating/examples/Readonly.vue'
+import RatingDisabled from '../../src/components/rating/examples/Disabled.vue'
+import RatingTurkish from '../../src/components/rating/examples/Turkish.vue'
+import TimelineDefault from '../../src/components/timeline/examples/Default.vue'
+import TimelineAlternate from '../../src/components/timeline/examples/Alternate.vue'
+import TimelineHorizontal from '../../src/components/timeline/examples/Horizontal.vue'
+import ChartDefault from '../../src/components/chart/examples/Default.vue'
+import ChartDonut from '../../src/components/chart/examples/Donut.vue'
+import ChartBarHorizontal from '../../src/components/chart/examples/BarHorizontal.vue'
+import ChartTurkish from '../../src/components/chart/examples/Turkish.vue'
+import ChartWithDataTable from '../../src/components/chart/examples/WithDataTable.vue'
+import CarouselDefault from '../../src/components/carousel/examples/Default.vue'
+import CarouselWithDots from '../../src/components/carousel/examples/WithDots.vue'
+import CarouselVertical from '../../src/components/carousel/examples/Vertical.vue'
+import CarouselAutoplay from '../../src/components/carousel/examples/Autoplay.vue'
+import FileUploadDefault from '../../src/components/file-upload/examples/Default.vue'
+import FileUploadValidation from '../../src/components/file-upload/examples/Validation.vue'
+import FileUploadImages from '../../src/components/file-upload/examples/Images.vue'
+import FileUploadTurkish from '../../src/components/file-upload/examples/Turkish.vue'
+import AutocompleteDefault from '../../src/components/autocomplete/examples/Default.vue'
+import AutocompleteAsync from '../../src/components/autocomplete/examples/Async.vue'
 
 let unmount: (() => void) | undefined
 afterEach(() => {
@@ -3918,6 +3955,621 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await userEvent.click(calendarDay('12'))
       await expect.poll(popover).toBeNull()
       expect(trigger.textContent).toMatch(/9 \p{L}+ \d{4} – 12 \p{L}+ \d{4}/u)
+    })
+  })
+
+  describe('CodeBlock', () => {
+    it('copies the code with the named button, announces it in a live region and highlights with Shiki', async () => {
+      setTheme(theme)
+      const { el } = await show(CodeBlockDefault)
+      await expect.poll(() => el.querySelector('[data-slot="code-block"]')!.hasAttribute('data-highlighted')).toBe(true)
+      const button = el.querySelector<HTMLButtonElement>('[data-slot="code-block-copy"]')!
+      expect(button.getAttribute('aria-label')).toBe('Copy code')
+      const status = el.querySelector('[data-slot="code-block-status"]')!
+      expect(status.getAttribute('aria-live')).toBe('polite')
+      expect(status.textContent).toBe('')
+      const written: string[] = []
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text: string) => { written.push(text) } }, configurable: true })
+      await userEvent.click(button)
+      await expect.poll(() => status.textContent).toBe('Copied')
+      expect(written[0]).toContain('const count = ref(0)')
+    })
+
+    it('reaches the copy button with the keyboard and copies with Enter', async () => {
+      setTheme(theme)
+      const { el } = await show(CodeBlockHighlight)
+      const button = el.querySelector<HTMLButtonElement>('[data-slot="code-block-copy"]')!
+      await userEvent.tab()
+      // the scrollable code region is focusable too, so Tab order is header button first, then code
+      expect(document.activeElement).toBe(button)
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.querySelector('[data-slot="code-block-status"]')!.textContent).toBe('Copied')
+      const marked = [...el.querySelectorAll('[data-slot="code-block-line"][data-highlighted]')].map(l => l.getAttribute('data-line'))
+      expect(marked).toEqual(['2', '4', '5', '6'])
+    })
+
+    it('uses the Turkish locale for the button and the announcement', async () => {
+      setTheme(theme)
+      const { el } = await show(CodeBlockTurkish)
+      expect(el.querySelector('[data-slot="code-block-copy"]')!.getAttribute('aria-label')).toBe('Kodu kopyala')
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} }, configurable: true })
+      await userEvent.click(el.querySelector('[data-slot="code-block-copy"]')!)
+      await expect.poll(() => el.querySelector('[data-slot="code-block-status"]')!.textContent).toBe('Kopyalandı')
+    })
+
+    it('switches files with the arrow keys in the tabs variant', async () => {
+      setTheme(theme)
+      const { el } = await show(CodeBlockTabsExample)
+      const tabs = [...el.querySelectorAll<HTMLElement>('[role="tab"]')]
+      tabs[0]!.focus()
+      await userEvent.keyboard('{ArrowRight}')
+      expect(document.activeElement).toBe(tabs[1])
+      await expect.poll(() => tabs[1]!.getAttribute('aria-selected')).toBe('true')
+      expect(el.textContent).toContain('<ElfButton>Hello</ElfButton>')
+    })
+  })
+
+  describe('Markdown', () => {
+    it('renders fenced code through ElfCodeBlock and keeps links safe', async () => {
+      setTheme(theme)
+      const { el } = await show(MarkdownCodeFences)
+      await expect.poll(() => el.querySelectorAll('[data-slot="code-block"]').length).toBe(2)
+      expect(el.querySelector('[data-slot="code-block-filename"]')!.textContent).toBe('robot.ts')
+    })
+
+    it('shows hostile input inertly', async () => {
+      setTheme(theme)
+      const { el } = await show(MarkdownUnsafe)
+      await expect.poll(() => el.querySelectorAll('[data-slot="markdown-html"]').length).toBe(2)
+      expect(el.querySelector('script')).toBeNull()
+      expect(el.querySelector('img[onerror]')).toBeNull()
+      expect(el.querySelector('a[href^="javascript:"]')).toBeNull()
+      for (const link of el.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]')) expect(link.rel).toBe('noopener noreferrer')
+    })
+  })
+
+  describe('Tree', () => {
+    const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="treeitem"]')]
+    const label = (row: HTMLElement) => row.querySelector('[data-slot="tree-label"]')!.textContent
+
+    it('navigates with the arrow keys, Home and End, expands and collapses, and selects with Enter', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeDefault)
+      expect(el.querySelector('[role="tree"]')!.getAttribute('aria-label')).toBe('Robot project files')
+      expect(rows(el).map(label)).toEqual(['src', 'subsystems', 'Robot.java', 'Constants.java', 'vendordeps', 'build.gradle'])
+      rows(el)[0]!.focus()
+      await userEvent.keyboard('{ArrowDown}')
+      expect(document.activeElement).toBe(rows(el)[1])
+      await userEvent.keyboard('{ArrowRight}')
+      await expect.poll(() => rows(el)[1]!.getAttribute('aria-expanded')).toBe('true')
+      expect(rows(el).map(label)).toContain('Drive.java')
+      await userEvent.keyboard('{ArrowRight}')
+      expect(label(document.activeElement as HTMLElement)).toBe('Drive.java')
+      await userEvent.keyboard('{ArrowLeft}')
+      expect(label(document.activeElement as HTMLElement)).toBe('subsystems')
+      await userEvent.keyboard('{ArrowLeft}')
+      await expect.poll(() => rows(el)[1]!.getAttribute('aria-expanded')).toBe('false')
+      await userEvent.keyboard('{End}')
+      expect(label(document.activeElement as HTMLElement)).toBe('build.gradle')
+      await userEvent.keyboard('{Home}')
+      expect(label(document.activeElement as HTMLElement)).toBe('src')
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
+      await expect.poll(() => rows(el)[2]!.getAttribute('aria-selected')).toBe('true')
+      expect(rows(el)[2]!.hasAttribute('data-selected')).toBe(true)
+    })
+
+    it('jumps to a node by typing its first letters', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeDefault)
+      rows(el)[0]!.focus()
+      await userEvent.keyboard('v')
+      await expect.poll(() => label(document.activeElement as HTMLElement)).toBe('vendordeps')
+    })
+
+    it('toggles on a click and only toggles when the chevron is clicked', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeDefault)
+      const vendor = () => rows(el).find(r => label(r) === 'vendordeps')!
+      expect(vendor().getAttribute('aria-expanded')).toBe('false')
+      await userEvent.click(vendor().querySelector('[data-slot="tree-chevron"]')!)
+      await expect.poll(() => vendor().getAttribute('aria-expanded')).toBe('true')
+      expect(vendor().getAttribute('aria-selected')).toBe('false')
+      await userEvent.click(vendor())
+      await expect.poll(() => vendor().getAttribute('aria-expanded')).toBe('false')
+      expect(vendor().getAttribute('aria-selected')).toBe('true')
+    })
+
+    it('reflects the selection in v-model', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeSelection)
+      expect(el.textContent).toContain('Selected: Istanbul Regional')
+      await userEvent.click(rows(el).find(r => label(r) === 'Izmir Regional')!)
+      await expect.poll(() => el.textContent).toContain('Selected: Izmir Regional')
+    })
+
+    it('selects several nodes with multiple', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeMultiple)
+      expect(el.querySelector('[role="tree"]')!.getAttribute('aria-multiselectable')).toBe('true')
+      await userEvent.click(rows(el).find(r => label(r) === 'Vision')!)
+      await userEvent.click(rows(el).find(r => label(r) === 'Intake')!)
+      await expect.poll(() => el.textContent).toContain('2 selected')
+      await userEvent.click(rows(el).find(r => label(r) === 'Intake')!)
+      await expect.poll(() => el.textContent).toContain('1 selected')
+    })
+  })
+
+  describe('Splitter', () => {
+    const handle = (el: Element, index = 0) => [...el.querySelectorAll<HTMLElement>('[role="separator"]')][index]!
+    const size = (el: Element, index = 0) => Number([...el.querySelectorAll<HTMLElement>('[data-panel]')][index]!.getAttribute('data-panel-size'))
+
+    it('has a named, focusable handle that resizes with the arrow keys and shows a focus ring', async () => {
+      setTheme(theme)
+      const { el } = await show(SplitterHorizontal)
+      expect(handle(el).getAttribute('aria-label')).toBe('Resize')
+      expect(size(el)).toBe(35)
+      await userEvent.tab()
+      expect(document.activeElement).toBe(handle(el))
+      expect(getComputedStyle(handle(el)).boxShadow).not.toBe('none')
+      await userEvent.keyboard('{ArrowRight}')
+      await expect.poll(() => size(el)).toBe(45)
+      await userEvent.keyboard('{ArrowLeft}{ArrowLeft}')
+      await expect.poll(() => size(el)).toBe(25)
+      await userEvent.keyboard('{ArrowLeft}{ArrowLeft}')
+      await expect.poll(() => size(el), { message: 'minSize 20 stops the first panel' }).toBe(20)
+      await userEvent.keyboard('{Home}')
+      await expect.poll(() => size(el)).toBe(20)
+      await userEvent.keyboard('{End}')
+      await expect.poll(() => size(el)).toBe(70)
+    })
+
+    it('resizes a vertical group with the Up and Down keys', async () => {
+      setTheme(theme)
+      const { el } = await show(SplitterVertical)
+      expect(handle(el).getAttribute('data-orientation')).toBe('vertical')
+      handle(el).focus()
+      await userEvent.keyboard('{ArrowUp}')
+      await expect.poll(() => size(el)).toBe(50)
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+      await expect.poll(() => size(el)).toBe(70)
+    })
+
+    it('names every handle of a nested group and shows the grip', async () => {
+      setTheme(theme)
+      const { el } = await show(SplitterNested)
+      const handles = [...el.querySelectorAll('[role="separator"]')]
+      expect(handles.map(h => h.getAttribute('aria-label'))).toEqual(['Resize', 'Resize schedule and notes'])
+      expect(el.querySelectorAll('[data-slot="splitter-grip"]')).toHaveLength(2)
+    })
+
+    it('saves the layout with autoSaveId and restores it on the next mount', async () => {
+      setTheme(theme)
+      localStorage.clear()
+      const first = await mountComponent(SplitterWithHandle)
+      handle(first.el).focus()
+      await userEvent.keyboard('{ArrowRight}')
+      await expect.poll(() => size(first.el)).toBe(60)
+      await expect.poll(() => Object.keys(localStorage).some(k => k.includes('elf-splitter-with-handle'))).toBe(true)
+      first.unmount()
+      const { el } = await show(SplitterWithHandle)
+      await expect.poll(() => size(el)).toBe(60)
+      localStorage.clear()
+    })
+
+    it('collapses a collapsible panel when it is pushed below its minimum', async () => {
+      setTheme(theme)
+      const { el } = await show(SplitterCollapsible)
+      expect(el.querySelector('[data-testid="collapsed-state"]')!.textContent).toContain('open')
+      handle(el).focus()
+      await userEvent.keyboard('{ArrowLeft}{ArrowLeft}{ArrowLeft}')
+      await expect.poll(() => size(el)).toBe(0)
+      await expect.poll(() => el.querySelector('[data-testid="collapsed-state"]')!.textContent).toContain('collapsed')
+    })
+  })
+
+  describe('Rating', () => {
+    const radios = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="radio"]')]
+    const checked = (el: Element) => radios(el).find(r => r.getAttribute('aria-checked') === 'true')?.getAttribute('aria-label')
+    // Reka checks a radio from a 0ms timeout that requires the arrow key to still be down, so hold the key briefly like a person does.
+    const arrow = async (key: string) => {
+      await userEvent.keyboard(`{${key}>}`)
+      await settle(30)
+      await userEvent.keyboard(`{/${key}}`)
+      await settle()
+    }
+
+    it('moves and selects with the arrow keys and enters the group with Tab on the current value', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingDefault)
+      expect(el.querySelector('[role="radiogroup"]')!.getAttribute('aria-label')).toBe('Match experience')
+      expect(checked(el)).toBe('3 of 5')
+      await userEvent.tab()
+      expect(document.activeElement).toBe(radios(el)[2])
+      await arrow('ArrowRight')
+      await expect.poll(() => checked(el)).toBe('4 of 5')
+      expect(el.textContent).toContain('rated this event 4 out of 5')
+      await arrow('ArrowLeft')
+      await arrow('ArrowLeft')
+      await expect.poll(() => checked(el)).toBe('2 of 5')
+      expect(getComputedStyle(document.activeElement!).boxShadow).not.toBe('none')
+    })
+
+    it('selects a star with a click and fills the stars up to it', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingDefault)
+      await userEvent.click(radios(el)[4]!)
+      await expect.poll(() => checked(el)).toBe('5 of 5')
+      expect(el.textContent).toContain('rated this event 5 out of 5')
+      expect(el.querySelectorAll('[role="radio"] svg.fill-current')).toHaveLength(5)
+    })
+
+    it('steps by half a star with allowHalf', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingHalf)
+      expect(radios(el)).toHaveLength(10)
+      await userEvent.tab()
+      await arrow('ArrowRight')
+      await expect.poll(() => el.textContent).toContain('Score: 4')
+      await arrow('ArrowLeft')
+      await arrow('ArrowLeft')
+      await expect.poll(() => el.textContent).toContain('Score: 3')
+      await userEvent.click(radios(el).find(r => r.getAttribute('aria-label') === '2.5 of 5')!, { force: true })
+      await expect.poll(() => el.textContent).toContain('Score: 2.5')
+    })
+
+    it('shows a readonly value as an image', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingReadonly)
+      const img = el.querySelector('[role="img"]')!
+      expect(img.getAttribute('aria-label')).toBe('Average rating: 3.7 of 5')
+      expect(el.querySelectorAll('[role="radio"]')).toHaveLength(0)
+    })
+
+    it('does not change a disabled rating', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingDisabled)
+      expect(radios(el).every(r => r.hasAttribute('disabled') || r.hasAttribute('data-disabled'))).toBe(true)
+      await userEvent.click(radios(el)[4]!, { force: true })
+      expect(checked(el)).toBe('2 of 5')
+    })
+
+    it('names the stars in Turkish', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingTurkish)
+      expect(el.querySelector('[role="radiogroup"]')!.getAttribute('aria-label')).toBe('Puan')
+      expect(checked(el)).toBe('5 üzerinden 4')
+      expect(el.querySelector('[role="img"]')!.getAttribute('aria-label')).toBe('Puan: 5 üzerinden 3,5')
+    })
+  })
+
+  describe('Timeline', () => {
+    const items = (el: Element) => [...el.querySelectorAll<HTMLElement>('[data-slot="timeline-item"]')]
+
+    it('renders an ordered list of events with machine-readable times and no connector after the last event', async () => {
+      setTheme(theme)
+      const { el } = await show(TimelineDefault)
+      expect(el.querySelector('ol')!.getAttribute('aria-label')).toBe('Season events')
+      expect(items(el)).toHaveLength(3)
+      expect([...el.querySelectorAll('time')].map(t => t.getAttribute('datetime'))).toEqual(['2026-01-10', '2026-02-01', '2026-03-20'])
+      const connectors = [...el.querySelectorAll<HTMLElement>('[data-slot="timeline-connector"]')]
+      expect(getComputedStyle(connectors[0]!).display).not.toBe('none')
+      expect(getComputedStyle(connectors[2]!).display).toBe('none')
+    })
+
+    it('puts the content of alternate entries on both sides of the line', async () => {
+      setTheme(theme)
+      const { el } = await show(TimelineAlternate)
+      const centres = items(el).map((item) => {
+        const marker = item.querySelector('[data-slot="timeline-marker"]')!.getBoundingClientRect()
+        const content = item.querySelector('[data-slot="timeline-content"]')!.getBoundingClientRect()
+        return content.left + content.width / 2 < marker.left + marker.width / 2 ? 'left' : 'right'
+      })
+      expect(centres).toEqual(['left', 'right', 'left', 'right'])
+    })
+
+    it('lays the entries out side by side when horizontal', async () => {
+      setTheme(theme)
+      const { el } = await show(TimelineHorizontal)
+      const rects = items(el).map(i => i.getBoundingClientRect())
+      expect(rects[1]!.left).toBeGreaterThan(rects[0]!.left + 20)
+      expect(Math.abs(rects[1]!.top - rects[0]!.top)).toBeLessThan(2)
+      const content = el.querySelector('[data-slot="timeline-content"]')!.getBoundingClientRect()
+      const marker = el.querySelector('[data-slot="timeline-marker"]')!.getBoundingClientRect()
+      expect(content.top).toBeGreaterThan(marker.bottom)
+    })
+  })
+
+  describe('Chart', () => {
+    const drawn = (el: HTMLElement) => expect.poll(() => el.querySelector('[data-slot="chart-graphic"] svg'), { timeout: 15000 }).not.toBeNull()
+
+    it('draws the graphic as a named image and keeps the data table hidden until toggled', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartDefault)
+      await drawn(el)
+      const graphic = el.querySelector<HTMLElement>('[data-slot="chart-graphic"]')!
+      expect(graphic.getAttribute('role')).toBe('img')
+      expect(graphic.getAttribute('aria-label')).toContain('Match points and rank by event')
+      const table = el.querySelector<HTMLElement>('[data-slot="chart-data-table"]')!
+      expect(table.getAttribute('data-visible')).toBe('false')
+      expect(table.getBoundingClientRect().width).toBeLessThanOrEqual(1)
+      const toggle = el.querySelector<HTMLElement>('[data-slot="chart-data-toggle"]')!
+      expect(toggle.textContent?.trim()).toBe('Show data table')
+      expect(toggle.getAttribute('aria-expanded')).toBe('false')
+      await userEvent.click(toggle)
+      await expect.poll(() => table.getAttribute('data-visible')).toBe('true')
+      expect(toggle.textContent?.trim()).toBe('Hide data table')
+      expect(toggle.getAttribute('aria-expanded')).toBe('true')
+      expect(table.getBoundingClientRect().width).toBeGreaterThan(100)
+      expect(table.querySelectorAll('tbody tr')).toHaveLength(5)
+    })
+
+    it('shows the table opened from the start with tableVisible', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartWithDataTable)
+      const table = el.querySelector<HTMLElement>('[data-slot="chart-data-table"]')!
+      expect(table.getAttribute('data-visible')).toBe('true')
+      expect(table.querySelector('caption')!.textContent).toContain('Chart data')
+      await userEvent.click(el.querySelector('[data-slot="chart-data-toggle"]')!)
+      await expect.poll(() => table.getAttribute('data-visible')).toBe('false')
+    })
+
+    it('shows a tooltip with the values of the hovered point', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartDefault)
+      await drawn(el)
+      const svg = el.querySelector<HTMLElement>('[data-slot="chart-graphic"] svg')!
+      const box = svg.getBoundingClientRect()
+      await userEvent.hover(svg, { position: { x: box.width * 0.5, y: box.height * 0.5 } })
+      await expect.poll(() => document.querySelector('[data-slot="chart-tooltip"]')?.textContent).toContain('Week 3')
+      expect(document.querySelector('[data-slot="chart-tooltip"]')!.textContent).toContain('Match points')
+    })
+
+    it('shows a tooltip when hovering a bar', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartBarHorizontal)
+      await drawn(el)
+      await userEvent.hover(el.querySelector<HTMLElement>('[data-vis-xy-container] svg path[class*="-bar"]')!)
+      await expect.poll(() => document.querySelector('[data-slot="chart-tooltip"]')?.textContent).toContain('Build hours')
+    })
+
+    it('shows a tooltip when hovering a donut segment', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartDonut)
+      await drawn(el)
+      // Hover the ring 30 degrees clockwise from the top, which lies inside the first (largest) segment.
+      const svg = el.querySelector<HTMLElement>('[data-slot="chart-graphic"] svg')!
+      const box = svg.getBoundingClientRect()
+      const mid = 288 / 2 - 8 - 18
+      await userEvent.hover(svg, { position: { x: box.width / 2 + mid * Math.sin(Math.PI / 6), y: box.height / 2 - mid * Math.cos(Math.PI / 6) } })
+      await expect.poll(() => document.querySelector('[data-slot="chart-tooltip"]')?.textContent).toContain('Mechanical')
+    })
+
+    it('formats numbers and texts with the Turkish locale', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartTurkish)
+      await drawn(el)
+      await userEvent.click(el.querySelector('[data-slot="chart-data-toggle"]')!)
+      const table = el.querySelector<HTMLElement>('[data-slot="chart-data-table"]')!
+      await expect.poll(() => table.getAttribute('data-visible')).toBe('true')
+      expect(el.querySelector('[data-slot="chart-data-toggle"]')!.textContent?.trim()).toBe('Veri tablosunu gizle')
+      expect(table.querySelector('caption')!.textContent).toContain('Grafik verileri')
+      expect(table.textContent).toContain('1.830,25')
+    })
+  })
+
+  describe('Carousel', () => {
+    const track = (el: HTMLElement) => el.querySelector<HTMLElement>('[data-slot="carousel-content"]')!
+    const position = (el: HTMLElement) => getComputedStyle(track(el)).transform
+
+    it('is a named carousel region with numbered slides and moves with the buttons', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselDefault)
+      const region = el.querySelector('[role="region"]')!
+      expect(region.getAttribute('aria-roledescription')).toBe('carousel')
+      expect(region.getAttribute('aria-label')).toBe('Robot subsystems')
+      expect(el.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(5)
+      expect(el.querySelector('[aria-roledescription="slide"]')!.getAttribute('aria-label')).toBe('Slide 1 of 5')
+      const prev = el.querySelector<HTMLButtonElement>('[data-slot="carousel-previous"]')!
+      const next = el.querySelector<HTMLButtonElement>('[data-slot="carousel-next"]')!
+      await expect.poll(() => next.disabled).toBe(false)
+      expect(prev.disabled).toBe(true)
+      expect(prev.getAttribute('aria-label')).toBe('Previous slide')
+      const before = position(el)
+      await userEvent.click(next)
+      await expect.poll(() => prev.disabled).toBe(false)
+      await expect.poll(() => position(el)).not.toBe(before)
+      await userEvent.click(prev)
+      await expect.poll(() => prev.disabled).toBe(true)
+    })
+
+    it('moves with the arrow keys while focus is inside and disables next at the end', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselDefault)
+      const prev = el.querySelector<HTMLButtonElement>('[data-slot="carousel-previous"]')!
+      const next = el.querySelector<HTMLButtonElement>('[data-slot="carousel-next"]')!
+      await expect.poll(() => next.disabled).toBe(false)
+      next.focus()
+      await userEvent.keyboard('{ArrowRight}')
+      await expect.poll(() => prev.disabled).toBe(false)
+      await userEvent.keyboard('{ArrowLeft}')
+      await expect.poll(() => prev.disabled).toBe(true)
+      for (let i = 0; i < 4; i++) {
+        await userEvent.keyboard('{ArrowRight}')
+        await settle(100)
+      }
+      await expect.poll(() => next.disabled).toBe(true)
+    })
+
+    it('marks the selected dot and jumps to a slide from a dot', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselWithDots)
+      await expect.poll(() => el.querySelectorAll('[data-slot="carousel-dot"]').length).toBe(4)
+      const dots = [...el.querySelectorAll<HTMLElement>('[data-slot="carousel-dot"]')]
+      expect(dots[0]!.getAttribute('aria-current')).toBe('true')
+      expect(dots[2]!.getAttribute('aria-label')).toBe('Slide 3 of 4')
+      await userEvent.click(dots[2]!)
+      await expect.poll(() => dots[2]!.getAttribute('aria-current')).toBe('true')
+      expect(dots[0]!.hasAttribute('aria-current')).toBe(false)
+    })
+
+    it('scrolls vertically with ArrowDown', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselVertical)
+      const next = el.querySelector<HTMLButtonElement>('[data-slot="carousel-next"]')!
+      const prev = el.querySelector<HTMLButtonElement>('[data-slot="carousel-previous"]')!
+      await expect.poll(() => next.disabled).toBe(false)
+      next.focus()
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => prev.disabled).toBe(false)
+      await userEvent.keyboard('{ArrowUp}')
+      await expect.poll(() => prev.disabled).toBe(true)
+    })
+
+    it('pauses and resumes autoplay with a visible button', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselAutoplay)
+      const button = el.querySelector<HTMLButtonElement>('button[aria-label$="slideshow"]')!
+      await expect.poll(() => button.getAttribute('aria-label')).toBe('Pause slideshow')
+      expect(track(el).getAttribute('aria-live')).toBe('off')
+      await userEvent.click(button)
+      await expect.poll(() => button.getAttribute('aria-label')).toBe('Play slideshow')
+      expect(track(el).getAttribute('aria-live')).toBe('polite')
+      const paused = position(el)
+      await settle(150)
+      expect(position(el)).toBe(paused)
+      await userEvent.click(button)
+      await expect.poll(() => button.getAttribute('aria-label')).toBe('Pause slideshow')
+      await expect.poll(() => position(el), { timeout: 8000 }).not.toBe(paused)
+    })
+  })
+
+  describe('FileUpload', () => {
+    function pick(el: HTMLElement, files: File[]) {
+      const input = el.querySelector<HTMLInputElement>('input[type="file"]')!
+      const data = new DataTransfer()
+      files.forEach(file => data.items.add(file))
+      input.files = data.files
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+    const names = (el: HTMLElement) => [...el.querySelectorAll('[data-slot="file-upload-name"]')].map(n => n.textContent)
+
+    it('has a keyboard reachable browse button that names the whole prompt', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadDefault)
+      const trigger = el.querySelector<HTMLButtonElement>('[data-slot="file-upload-trigger"]')!
+      await userEvent.tab()
+      expect(document.activeElement).toBe(trigger)
+      expect(trigger.getAttribute('aria-label')).toBe('Drop files here or browse')
+    })
+
+    it('adds picked files with name and size and removes them with the remove button', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadDefault)
+      pick(el, [new File(['hello world'], 'notes.txt', { type: 'text/plain' }), new File([new Uint8Array(2048)], 'data.bin')])
+      await expect.poll(() => names(el)).toEqual(['notes.txt', 'data.bin'])
+      expect(el.querySelectorAll('[data-slot="file-upload-size"]')[1]!.textContent).toMatch(/2\s?kB/)
+      const remove = el.querySelector<HTMLElement>('button[aria-label="Remove notes.txt"]')!
+      await userEvent.click(remove)
+      await expect.poll(() => names(el)).toEqual(['data.bin'])
+    })
+
+    it('adds files dropped on the dropzone and styles the drag over state', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadDefault)
+      const zone = el.querySelector<HTMLElement>('[data-slot="file-upload-dropzone"]')!
+      const data = new DataTransfer()
+      data.items.add(new File(['x'], 'dropped.txt', { type: 'text/plain' }))
+      zone.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: data }))
+      await expect.poll(() => zone.hasAttribute('data-dragging')).toBe(true)
+      zone.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data }))
+      await expect.poll(() => names(el)).toEqual(['dropped.txt'])
+      expect(zone.hasAttribute('data-dragging')).toBe(false)
+    })
+
+    it('shows validation messages for size, type and count in a live region', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadValidation)
+      const live = el.querySelector('[data-slot="file-upload-messages"]')!
+      expect(live.getAttribute('aria-live')).toBe('polite')
+      pick(el, [
+        new File([new Uint8Array(3 * 1024 * 1024)], 'huge.pdf', { type: 'application/pdf' }),
+        new File(['x'], 'notes.txt', { type: 'text/plain' }),
+        new File(['x'], 'a.pdf', { type: 'application/pdf' }),
+      ])
+      await expect.poll(() => live.textContent).toContain('huge.pdf is larger than 2 MB')
+      expect(live.textContent).toContain('notes.txt is not an allowed file type')
+      expect(names(el)).toEqual(['a.pdf'])
+      expect(el.textContent).toContain('1 added, 2 rejected.')
+      pick(el, ['b.pdf', 'c.pdf', 'd.pdf'].map(name => new File(['x'], name, { type: 'application/pdf' })))
+      await expect.poll(() => live.textContent).toContain('You can add at most 3 files')
+      expect(names(el)).toEqual(['a.pdf', 'b.pdf', 'c.pdf'])
+    })
+
+    it('renders image thumbnails for image files only', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadImages)
+      const png = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0))
+      pick(el, [new File([png], 'robot.png', { type: 'image/png' })])
+      await expect.poll(() => el.querySelector<HTMLImageElement>('li img')?.src ?? '').toMatch(/^blob:/)
+      expect(el.querySelector('li img')!.getAttribute('alt')).toBe('')
+    })
+
+    it('shows Turkish texts and sizes', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadTurkish)
+      expect(el.textContent).toContain('Dosyaları buraya bırakın veya')
+      pick(el, [new File([new Uint8Array(1536)], 'rapor.bin'), new File([new Uint8Array(2 * 1024 * 1024)], 'cok-buyuk.bin')])
+      await expect.poll(() => names(el)).toEqual(['rapor.bin'])
+      expect(el.querySelector('[data-slot="file-upload-size"]')!.textContent).toMatch(/1,5/)
+      expect(el.querySelector('[data-slot="file-upload-messages"]')!.textContent).toContain('cok-buyuk.bin, 1 MB sınırını aşıyor')
+      expect(el.querySelector('button[aria-label="rapor.bin dosyasını kaldır"]')).not.toBeNull()
+    })
+  })
+
+  describe('Autocomplete', () => {
+    const list = () => document.querySelector('[data-slot="combobox-list"]')
+
+    it('opens while typing, filters, and picking a suggestion puts its text in the input', async () => {
+      setTheme(theme)
+      const { el } = await show(AutocompleteDefault)
+      const input = el.querySelector<HTMLInputElement>('input')!
+      await userEvent.click(input)
+      await userEvent.keyboard('Is')
+      await expect.poll(list).not.toBeNull()
+      expect(input.getAttribute('aria-expanded')).toBe('true')
+      await expect.poll(() => [...document.querySelectorAll('[data-slot="autocomplete-item"]')].map(i => i.textContent!.trim())).toEqual(['Istanbul'])
+      await userEvent.keyboard('{ArrowDown}{Enter}')
+      await expect.poll(() => input.value).toBe('Istanbul')
+      expect(el.textContent).toContain('You typed: Istanbul')
+      await expect.poll(list).toBeNull()
+    })
+
+    it('keeps free text that matches no suggestion, shows the empty state and keeps it on Escape', async () => {
+      setTheme(theme)
+      const { el } = await show(AutocompleteDefault)
+      const input = el.querySelector<HTMLInputElement>('input')!
+      await userEvent.click(input)
+      await userEvent.keyboard('Zonguldak')
+      await expect.poll(() => document.querySelector('[data-slot="combobox-empty"]')?.textContent).toContain('No results')
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(list).toBeNull()
+      expect(input.value).toBe('Zonguldak')
+      expect(el.textContent).toContain('You typed: Zonguldak')
+      await userEvent.tab()
+      expect(input.value).toBe('Zonguldak')
+    })
+
+    it('shows the spinner while a debounced search is loading and then the results', async () => {
+      setTheme(theme)
+      const { el } = await show(AutocompleteAsync)
+      const input = el.querySelector<HTMLInputElement>('input')!
+      await userEvent.click(input)
+      await userEvent.keyboard('no')
+      await expect.poll(() => el.querySelector('[data-slot="spinner"]')).not.toBeNull()
+      expect(input.getAttribute('aria-busy')).toBe('true')
+      await expect.poll(() => document.querySelectorAll('[data-slot="autocomplete-item"]').length).toBeGreaterThan(1)
+      expect(el.querySelector('[data-slot="spinner"]')).toBeNull()
     })
   })
 })

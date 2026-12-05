@@ -82,6 +82,16 @@ export const uiPairs: Array<[string, string]> = [
   ['input', 'background'],
   ['ring', 'background'],
   ['primary', 'secondary'], // slider range and thumb border on the unfilled track
+  ['chart-1', 'background'],
+  ['chart-2', 'background'],
+  ['chart-3', 'background'],
+  ['chart-4', 'background'],
+  ['chart-5', 'background'],
+  ['chart-1', 'card'],
+  ['chart-2', 'card'],
+  ['chart-3', 'card'],
+  ['chart-4', 'card'],
+  ['chart-5', 'card'],
 ]
 
 /** Tokens whose value is not a plain color: geometry, the glow strength and the glass tokens (percentage, blur, translucent values). */
@@ -143,7 +153,7 @@ export function readThemes(root: string): ThemeTokens[] {
     const css = readFileSync(join(dir, file), 'utf8')
     const raw: Record<string, string> = {}
     const colors: Record<string, RGB> = {}
-    for (const m of css.matchAll(/--elf-([a-z-]+):\s*([^;]+);/g)) {
+    for (const m of css.matchAll(/--elf-([a-z0-9-]+):\s*([^;]+);/g)) {
       raw[m[1]!] = m[2]!.trim()
       if (!NON_COLOR_TOKENS.has(m[1]!)) colors[m[1]!] = parseColor(m[2]!)
     }

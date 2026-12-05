@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-Version 0.7.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
+Version 0.8.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
 ## Rules for AI assistants
 
@@ -93,7 +93,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -144,6 +144,11 @@ Tokens (CSS variables `--elf-<name>`, Tailwind utilities `bg-<name>`, `text-<nam
 | field | `#363636` | `#363636` | `#4c2f80` | `#263352` | `#363636` | `#a9bdd8` | `#aecbdc` | `#e2c38c` | `#3a1a1d` | `#6f8a77` |
 | field-bg | `rgb(255 255 255 / 0.045)` | `rgb(255 255 255 / 0.045)` | `rgb(196 181 253 / 0.06)` | `rgb(120 160 255 / 0.05)` | `rgb(255 255 255 / 0.045)` | `` | `` | `` | `rgb(255 80 80 / 0.04)` | `` |
 | ring | `#a1a1a1` | `oklch(0.7 0.16 293)` | `#f472b6` | `#60a5fa` | `#ffcc00` | `#1d4ed8` | `#0284c7` | `#ea580c` | `#ef4444` | `#15803d` |
+| chart-1 | `oklch(0.72 0.12 260)` | `oklch(0.72 0.17 293)` | `oklch(0.72 0.15 185)` | `oklch(0.72 0.15 255)` | `oklch(0.72 0.16 90)` | `oklch(0.55 0.15 260)` | `oklch(0.55 0.14 235)` | `oklch(0.55 0.15 45)` | `oklch(0.72 0.17 25)` | `oklch(0.55 0.15 150)` |
+| chart-2 | `oklch(0.72 0.12 160)` | `oklch(0.72 0.17 200)` | `oklch(0.72 0.15 305)` | `oklch(0.72 0.15 190)` | `oklch(0.72 0.16 245)` | `oklch(0.55 0.15 195)` | `oklch(0.55 0.14 305)` | `oklch(0.55 0.15 255)` | `oklch(0.72 0.17 70)` | `oklch(0.55 0.15 255)` |
+| chart-3 | `oklch(0.72 0.12 80)` | `oklch(0.72 0.17 150)` | `oklch(0.72 0.15 85)` | `oklch(0.72 0.15 305)` | `oklch(0.72 0.16 150)` | `oklch(0.55 0.15 150)` | `oklch(0.55 0.14 150)` | `oklch(0.55 0.15 150)` | `oklch(0.72 0.17 350)` | `oklch(0.55 0.15 65)` |
+| chart-4 | `oklch(0.72 0.12 20)` | `oklch(0.72 0.17 75)` | `oklch(0.72 0.15 350)` | `oklch(0.72 0.15 150)` | `oklch(0.72 0.16 325)` | `oklch(0.55 0.15 60)` | `oklch(0.55 0.14 55)` | `oklch(0.55 0.15 330)` | `oklch(0.72 0.17 300)` | `oklch(0.55 0.15 20)` |
+| chart-5 | `oklch(0.72 0.12 320)` | `oklch(0.72 0.17 350)` | `oklch(0.72 0.15 255)` | `oklch(0.72 0.15 80)` | `oklch(0.72 0.16 30)` | `oklch(0.55 0.15 330)` | `oklch(0.55 0.14 350)` | `oklch(0.55 0.15 200)` | `oklch(0.72 0.17 205)` | `oklch(0.55 0.15 315)` |
 | radius | `0.625rem` | `0.625rem` | `1rem` | `0.625rem` | `0px` | `0.75rem` | `1rem` | `0.5rem` | `0.375rem` | `0.5rem` |
 | radius-pill | `9999px` | `9999px` | `9999px` | `9999px` | `0px` | `9999px` | `9999px` | `9999px` | `9999px` | `9999px` |
 | glow | `25%` | `40%` | `60%` | `40%` | `45%` | `22%` | `22%` | `25%` | `50%` | `22%` |
@@ -10092,8 +10097,2174 @@ function pick(days: number, close: () => void) {
 </template>
 ```
 
+### Code Block
+
+Syntax-highlighted code with an optional file name and language header, a copy button, line numbers, highlighted lines, wrapping and a maximum height. Highlighting uses Shiki (optional peer, loaded lazily) and follows every theme; without it the plain code is shown. ElfCodeBlockTabs shows several files in tabs.
+
+Components: `ElfCodeBlock`, `ElfCodeBlockTabs`
+
+Props:
+
+- `code` (string): The source code.
+- `lang` (string): Language id for highlighting, for example ts, vue, bash, json.
+- `filename` (string): File name shown in the header.
+- `lineNumbers` (boolean, default false): Show line numbers.
+- `highlightLines` ((number | string)[]): Lines to emphasise, for example [2, "4-6"].
+- `wrap` (boolean, default false): Wrap long lines instead of scrolling.
+- `maxHeight` (string | number): Maximum height; longer code scrolls.
+- `copyable` (boolean, default true): Show the copy button.
+- `glass` (boolean, default false): Frosted-glass surface.
+- `ElfCodeBlockTabs files` ({ filename, code, lang? }[]): One tab per file; v-model is the selected file name.
+
+Slots:
+
+- actions: extra controls in the header, before the copy button
+
+Accessibility:
+
+- The copy button is named from the locale (copyCode) and the result is announced in a polite live region (copied).
+- The code area is keyboard scrollable; with a filename it is a named region.
+- Install the optional peer with `bun add shiki` to enable highlighting.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `<script setup lang="ts">
+import { ref } from 'vue'
+
+const count = ref(0)
+<\/script>
+
+<template>
+  <button @click="count++">Clicked {{ count }} times</button>
+</template>`
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="vue" filename="Counter.vue" />
+</template>
+```
+
+#### Filename And Copy
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfCodeBlock } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const code = `bun add @xouyi/elfui
+bun add -d shiki`
+const copies = ref(0)
+</script>
+
+<template>
+  <div class="flex w-full max-w-xl flex-col gap-2">
+    <ElfCodeBlock :code="code" lang="bash" filename="Terminal" @copy="copies++">
+      <template #actions>
+        <ElfButton variant="ghost" size="sm" class="h-7">
+          Run
+        </ElfButton>
+      </template>
+    </ElfCodeBlock>
+    <p class="text-sm text-muted-foreground">
+      Copied {{ copies }} times.
+    </p>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `const alliance = 'blue'
+console.log(\`Playing as \${alliance}\`)`
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfCodeBlock glass :code="code" lang="ts" filename="match.ts" />
+  </div>
+</template>
+```
+
+#### Highlight
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `const drive = new SwerveDrive({
+  modules: 4,
+  maxSpeed: 4.5,
+  gyro: 'navx',
+})
+
+drive.setHeading(0)
+drive.enable()`
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" filename="robot.ts" line-numbers :highlight-lines="[2, '4-6']" />
+</template>
+```
+
+#### Line Numbers
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `export function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), max)
+}
+
+console.log(clamp(12, 0, 10))`
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" line-numbers />
+</template>
+```
+
+#### Max Height
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = Array.from({ length: 30 }, (_, i) => `const step${i + 1} = ${i + 1}`).join('\n')
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" filename="steps.ts" line-numbers max-height="12rem" />
+</template>
+```
+
+#### Tabs
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlockTabs } from '@xouyi/elfui'
+
+const files = [
+  { filename: 'nuxt.config.ts', lang: 'ts', code: `export default defineNuxtConfig({\n  modules: ['@xouyi/elfui/nuxt'],\n})` },
+  { filename: 'app.vue', lang: 'vue', code: `<template>\n  <ElfButton>Hello</ElfButton>\n</template>` },
+  { filename: 'package.json', lang: 'json', code: `{\n  "dependencies": {\n    "@xouyi/elfui": "latest"\n  }\n}` },
+]
+</script>
+
+<template>
+  <ElfCodeBlockTabs class="w-full max-w-xl" :files="files" label="Project files" line-numbers />
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock, ElfConfigProvider } from '@xouyi/elfui'
+
+const code = `bun add @xouyi/elfui
+bun run dev`
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="bash" filename="Terminal" />
+  </ElfConfigProvider>
+</template>
+```
+
+#### Wrap
+
+```vue
+<script setup lang="ts">
+import { ElfCodeBlock } from '@xouyi/elfui'
+
+const code = `curl -X POST https://hq.example.com/api/v1/notifications -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"title":"Match starts in 10 minutes"}'`
+</script>
+
+<template>
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="bash" wrap />
+</template>
+```
+
+### Markdown
+
+Renders Markdown from users safely. Raw HTML is off by default (shown as text); with html it is sanitized with DOMPurify. External links get rel="noopener noreferrer", images load lazily, tables scroll, task lists are read-only checkboxes and fences can render through ElfCodeBlock. markdown-it and dompurify are optional peers loaded lazily; the plain source shows until they load.
+
+Components: `ElfMarkdown`
+
+Props:
+
+- `source` (string): The Markdown text.
+- `html` (boolean, default false): Allow raw HTML (sanitized).
+- `sanitize` ((html: string) => string): Custom sanitizer replacing DOMPurify.
+- `codeBlock` (boolean, default false): Render top-level fenced code with ElfCodeBlock.
+- `glass` (boolean, default false): Frosted-glass surface.
+
+Slots:
+
+- code: replaces the rendering of a fenced code block (slot props code, lang, filename)
+
+Accessibility:
+
+- Headings keep the author's levels: choose them so the page outline stays valid.
+- Install the optional peers with `bun add markdown-it dompurify`.
+
+Examples:
+
+#### Code Fences
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+const source = `Create the drive subsystem and run it in the \`robotInit\` method:
+
+\`\`\`ts title="robot.ts"
+const drive = new SwerveDrive({ modules: 4 })
+drive.enable()
+\`\`\`
+
+Then start the dev server:
+
+\`\`\`bash
+bun run dev
+\`\`\``
+</script>
+
+<template>
+  <ElfMarkdown class="w-full max-w-xl" :source="source" code-block />
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+const source = `# Lesson 2: Driving a swerve module
+
+A swerve module has **two motors**: one steers the wheel and one drives it. Read the [WPILib docs](https://docs.wpilib.org) for the full API.
+
+## Before you start
+
+- Charge the battery
+- Check the \`CAN\` wiring
+- Tell the pit crew
+
+1. Enable the robot
+2. Rotate the module to \`0\` degrees
+3. Drive forward slowly
+
+> Never test a swerve drive on the floor without the robot on blocks.
+
+---
+
+Next: field-oriented control.`
+</script>
+
+<template>
+  <ElfMarkdown class="w-full max-w-xl" :source="source" />
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+const source = `## Match notes
+
+Keep the **intake** clear and check the \`bumpers\`.
+
+- Alliance: blue
+- Queue: 12 minutes`
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfMarkdown glass :source="source" />
+  </div>
+</template>
+```
+
+#### Tables
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+const source = `| Module | Motor | Status |
+| :-- | :-- | :-- |
+| Front left | NEO | Ready |
+| Front right | NEO | Ready |
+| Back left | Kraken | Calibrating |
+
+- [x] Mount the modules
+- [x] Wire the CAN bus
+- [ ] Tune the PID gains
+
+![A robot icon](data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==)`
+</script>
+
+<template>
+  <ElfMarkdown class="w-full max-w-xl" :source="source" />
+</template>
+```
+
+#### Unsafe
+
+```vue
+<script setup lang="ts">
+import { ElfMarkdown } from '@xouyi/elfui'
+
+// Hostile input: none of it runs. With `html`, the dangerous parts are removed; without it, the HTML is shown as text.
+const source = `Hello <strong>team</strong>
+
+<script>alert('xss')<\/script>
+
+<img src="x" onerror="alert('xss')" alt="broken">
+
+[Click me](javascript:alert('xss')) or [read more](https://example.com).`
+</script>
+
+<template>
+  <div class="flex w-full max-w-xl flex-col gap-6">
+    <div>
+      <p class="mb-2 text-sm font-medium">
+        html enabled (sanitized)
+      </p>
+      <ElfMarkdown html :source="source" />
+    </div>
+    <div>
+      <p class="mb-2 text-sm font-medium">
+        html disabled (default)
+      </p>
+      <ElfMarkdown :source="source" />
+    </div>
+  </div>
+</template>
+```
+
+### Tree
+
+Hierarchical list built on Reka UI Tree (role=tree). Pass nested items and read the key, children and label with getKey (default node.id), getChildren (default node.children) and getLabel (default node.label). v-model is the selected node (an array with multiple); v-model:expanded is the array of expanded keys. A click selects a node and toggles its children; the chevron toggles only. Folder and file icons and indentation guides are built in.
+
+Components: `ElfTree`, `ElfTreeItem`
+
+Props:
+
+- `items` (TreeNode[]): Root nodes (required).
+- `getKey / getChildren / getLabel / getDisabled` (function): Read a node. Defaults: id, children, label then name, disabled.
+- `v-model / defaultValue` (TreeNode | TreeNode[]): Selected node(s).
+- `v-model:expanded / defaultExpanded` (string[]): Keys of expanded nodes.
+- `multiple` (boolean, default false): Several selected nodes; aria-multiselectable.
+- `selectionBehavior` ('toggle' | 'replace', default replace (toggle with multiple)): What a click does to the selection.
+- `propagateSelect / bubbleSelect` (boolean, default false): With multiple: select descendants, or select a parent when all its children are selected.
+- `icons` (boolean, default true): Folder and file icons.
+- `glass` (boolean, default false): Frosted-glass surface.
+- `class` (string | array | object): Merged with base classes.
+
+Slots:
+
+- item: row content after the chevron (props item, level, hasChildren, isExpanded, isSelected, isIndeterminate, isDisabled, toggle, select)
+- icon: icon of a row (props item, hasChildren, isExpanded, isSelected)
+
+Accessibility:
+
+- Give the tree an aria-label. Arrow Up/Down move, Right expands or moves to the first child, Left collapses or moves to the parent, Home/End jump, Enter and Space select, typing jumps to a matching label.
+- The chevron is decorative (aria-hidden); the row carries aria-expanded and aria-selected.
+
+Examples:
+
+#### Custom Item
+
+```vue
+<script setup lang="ts">
+import { ElfBadge, ElfTree } from '@xouyi/elfui'
+import { Cpu, Wrench } from '@lucide/vue'
+
+interface Node {
+  id: string
+  label: string
+  count?: number
+  children?: Node[]
+}
+
+const items: Node[] = [
+  {
+    id: 'tasks',
+    label: 'Build tasks',
+    count: 3,
+    children: [
+      { id: 'chassis', label: 'Chassis' },
+      { id: 'wiring', label: 'Wiring' },
+      { id: 'pneumatics', label: 'Pneumatics' },
+    ],
+  },
+  { id: 'inspection', label: 'Inspection', count: 1 },
+]
+</script>
+
+<template>
+  <ElfTree :items="items" :default-expanded="['tasks']" aria-label="Build tasks" class="w-full max-w-xs">
+    <template #icon="{ hasChildren }">
+      <Wrench v-if="hasChildren" class="size-4" />
+      <Cpu v-else class="size-4" />
+    </template>
+    <template #item="{ item }">
+      <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+      <ElfBadge v-if="item.count" variant="secondary">
+        {{ item.count }}
+      </ElfBadge>
+    </template>
+  </ElfTree>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfTree } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+interface FileNode {
+  id: string
+  label: string
+  children?: FileNode[]
+}
+
+const files: FileNode[] = [
+  {
+    id: 'src',
+    label: 'src',
+    children: [
+      {
+        id: 'src/subsystems',
+        label: 'subsystems',
+        children: [
+          { id: 'src/subsystems/Drive.java', label: 'Drive.java' },
+          { id: 'src/subsystems/Arm.java', label: 'Arm.java' },
+        ],
+      },
+      { id: 'src/Robot.java', label: 'Robot.java' },
+      { id: 'src/Constants.java', label: 'Constants.java' },
+    ],
+  },
+  {
+    id: 'vendordeps',
+    label: 'vendordeps',
+    children: [{ id: 'vendordeps/Phoenix6.json', label: 'Phoenix6.json' }],
+  },
+  { id: 'build.gradle', label: 'build.gradle' },
+]
+
+const expanded = ref(['src'])
+</script>
+
+<template>
+  <ElfTree
+    v-model:expanded="expanded"
+    :items="files"
+    aria-label="Robot project files"
+    class="w-full max-w-xs"
+  />
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfTree } from '@xouyi/elfui'
+
+const items = [
+  {
+    id: 'docs',
+    label: 'Documents',
+    children: [
+      { id: 'docs/strategy', label: 'Strategy.md' },
+      { id: 'docs/budget', label: 'Budget.csv' },
+    ],
+  },
+  { id: 'readme', label: 'README.md' },
+]
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfTree glass :items="items" :default-expanded="['docs']" aria-label="Documents" class="w-full max-w-xs" />
+  </div>
+</template>
+```
+
+#### Multiple
+
+```vue
+<script setup lang="ts">
+import { ElfTree } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+interface Node {
+  id: string
+  label: string
+  children?: Node[]
+}
+
+const items: Node[] = [
+  {
+    id: 'mechanical',
+    label: 'Mechanical',
+    children: [
+      { id: 'drivetrain', label: 'Drivetrain' },
+      { id: 'intake', label: 'Intake' },
+    ],
+  },
+  {
+    id: 'software',
+    label: 'Software',
+    children: [
+      { id: 'vision', label: 'Vision' },
+      { id: 'autonomous', label: 'Autonomous' },
+    ],
+  },
+]
+
+const selected = ref<Node[]>([])
+</script>
+
+<template>
+  <div class="grid w-full max-w-xs gap-2">
+    <ElfTree
+      v-model="selected"
+      multiple
+      :items="items"
+      :default-expanded="['mechanical', 'software']"
+      aria-label="Subteams"
+    />
+    <p class="text-sm text-muted-foreground">
+      {{ selected.length }} selected
+    </p>
+  </div>
+</template>
+```
+
+#### Selection
+
+```vue
+<script setup lang="ts">
+import { ElfTree } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+interface Node {
+  id: string
+  label: string
+  children?: Node[]
+}
+
+const items: Node[] = [
+  {
+    id: 'season',
+    label: 'Season 2026',
+    children: [
+      { id: 'istanbul', label: 'Istanbul Regional' },
+      { id: 'izmir', label: 'Izmir Regional' },
+    ],
+  },
+  { id: 'offseason', label: 'Off-season events' },
+]
+
+const selected = ref<Node | undefined>(items[0]!.children![0])
+</script>
+
+<template>
+  <div class="grid w-full max-w-xs gap-2">
+    <ElfTree v-model="selected" :items="items" :default-expanded="['season']" aria-label="Events" :icons="false" />
+    <p class="text-sm text-muted-foreground">
+      Selected: {{ selected?.label ?? 'nothing' }}
+    </p>
+  </div>
+</template>
+```
+
+### Splitter
+
+Resizable panels built on Reka UI Splitter. ElfSplitterGroup sets the direction (horizontal puts panels side by side), ElfSplitterPanel holds the content with sizes in percent, and ElfSplitterHandle between two panels is a focusable separator that moves with the arrow keys. Groups can be nested and a layout is saved to localStorage with autoSaveId.
+
+Components: `ElfSplitterGroup`, `ElfSplitterPanel`, `ElfSplitterHandle`
+
+Props:
+
+- `ElfSplitterGroup direction` ('horizontal' | 'vertical'): Required. Orientation of the panels.
+- `ElfSplitterGroup autoSaveId` (string): Persists the layout to localStorage under this id.
+- `ElfSplitterGroup keyboardResizeBy` (number, default 10): Percent moved per arrow key press.
+- `ElfSplitterGroup glass` (boolean, default false): Frosted-glass surface.
+- `ElfSplitterPanel defaultSize / minSize / maxSize` (number): Percent sizes. Sizes of all panels should add up to 100.
+- `ElfSplitterPanel collapsible / collapsedSize` (boolean | number): Collapse when dragged below minSize; emits collapse and expand.
+- `ElfSplitterHandle withHandle` (boolean, default false): Show a grip in the middle of the divider.
+- `ElfSplitterHandle label` (string): Accessible name; defaults to the locale text resize.
+
+Slots:
+
+- ElfSplitterGroup default: panels and handles (slot prop layout)
+
+Accessibility:
+
+- The handle has role=separator, is a tab stop with a visible focus ring and is named from the locale (Resize). Name the handle more specifically with label when a page has several.
+- Arrow keys move the divider, Home and End move it to the extremes, Enter collapses or expands a collapsible panel.
+
+Examples:
+
+#### Collapsible
+
+```vue
+<script setup lang="ts">
+import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const collapsed = ref(false)
+</script>
+
+<template>
+  <div class="grid w-full max-w-lg gap-2">
+    <ElfSplitterGroup direction="horizontal" class="h-40">
+      <ElfSplitterPanel
+        :default-size="30"
+        :min-size="15"
+        :collapsed-size="0"
+        collapsible
+        class="p-4"
+        @collapse="collapsed = true"
+        @expand="collapsed = false"
+      >
+        <p class="text-sm font-medium">
+          Sidebar
+        </p>
+      </ElfSplitterPanel>
+      <ElfSplitterHandle with-handle />
+      <ElfSplitterPanel :default-size="70" :min-size="30" class="p-4">
+        <p class="text-sm font-medium">
+          Content
+        </p>
+      </ElfSplitterPanel>
+    </ElfSplitterGroup>
+    <p class="text-sm text-muted-foreground" data-testid="collapsed-state">
+      Sidebar is {{ collapsed ? 'collapsed' : 'open' }}. Drag the handle past the minimum to collapse it.
+    </p>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfSplitterGroup direction="horizontal" glass class="h-40 w-full">
+      <ElfSplitterPanel :default-size="50" :min-size="25" class="p-4">
+        <p class="text-sm font-medium">
+          Left
+        </p>
+      </ElfSplitterPanel>
+      <ElfSplitterHandle with-handle />
+      <ElfSplitterPanel :default-size="50" :min-size="25" class="p-4">
+        <p class="text-sm font-medium">
+          Right
+        </p>
+      </ElfSplitterPanel>
+    </ElfSplitterGroup>
+  </div>
+</template>
+```
+
+#### Horizontal
+
+```vue
+<script setup lang="ts">
+import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfSplitterGroup direction="horizontal" class="h-40 w-full max-w-lg">
+    <ElfSplitterPanel :default-size="35" :min-size="20" class="p-4">
+      <p class="text-sm font-medium">
+        Scouting list
+      </p>
+    </ElfSplitterPanel>
+    <ElfSplitterHandle />
+    <ElfSplitterPanel :default-size="65" :min-size="30" class="p-4">
+      <p class="text-sm font-medium">
+        Match details
+      </p>
+    </ElfSplitterPanel>
+  </ElfSplitterGroup>
+</template>
+```
+
+#### Nested
+
+```vue
+<script setup lang="ts">
+import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfSplitterGroup direction="horizontal" class="h-72 w-full max-w-lg">
+    <ElfSplitterPanel :default-size="30" :min-size="20" class="p-4">
+      <p class="text-sm font-medium">
+        Teams
+      </p>
+    </ElfSplitterPanel>
+    <ElfSplitterHandle with-handle />
+    <ElfSplitterPanel :default-size="70" :min-size="30">
+      <ElfSplitterGroup direction="vertical" class="rounded-none border-0">
+        <ElfSplitterPanel :default-size="55" :min-size="25" class="p-4">
+          <p class="text-sm font-medium">
+            Schedule
+          </p>
+        </ElfSplitterPanel>
+        <ElfSplitterHandle with-handle label="Resize schedule and notes" />
+        <ElfSplitterPanel :default-size="45" :min-size="20" class="p-4">
+          <p class="text-sm font-medium">
+            Notes
+          </p>
+        </ElfSplitterPanel>
+      </ElfSplitterGroup>
+    </ElfSplitterPanel>
+  </ElfSplitterGroup>
+</template>
+```
+
+#### Vertical
+
+```vue
+<script setup lang="ts">
+import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfSplitterGroup direction="vertical" class="h-64 w-full max-w-lg">
+    <ElfSplitterPanel :default-size="60" :min-size="25" class="p-4">
+      <p class="text-sm font-medium">
+        Code
+      </p>
+    </ElfSplitterPanel>
+    <ElfSplitterHandle />
+    <ElfSplitterPanel :default-size="40" :min-size="20" class="p-4">
+      <p class="text-sm font-medium">
+        Console
+      </p>
+    </ElfSplitterPanel>
+  </ElfSplitterGroup>
+</template>
+```
+
+#### With Handle
+
+```vue
+<script setup lang="ts">
+import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfSplitterGroup direction="horizontal" auto-save-id="elf-splitter-with-handle" class="h-40 w-full max-w-lg">
+    <ElfSplitterPanel :default-size="50" :min-size="25" class="p-4">
+      <p class="text-sm font-medium">
+        Before
+      </p>
+    </ElfSplitterPanel>
+    <ElfSplitterHandle with-handle />
+    <ElfSplitterPanel :default-size="50" :min-size="25" class="p-4">
+      <p class="text-sm font-medium">
+        After
+      </p>
+    </ElfSplitterPanel>
+  </ElfSplitterGroup>
+</template>
+```
+
+### Rating
+
+Star rating built on Reka UI Rating (a radio group of stars). v-model is a number (0 or undefined means none); max sets the star count (default 5); allowHalf steps by 0.5; readonly renders a single role=img with the value in its name and allows fractional values; hoverable previews under the pointer. The icon slot (prop active) replaces the star. Stars use the warning-text colour.
+
+Components: `ElfRating`
+
+- size options: `sm`, `default`, `lg` (default `default`)
+
+Props:
+
+- `v-model / defaultValue` (number): Current rating.
+- `max` (number, default 5): Number of stars.
+- `allowHalf` (boolean, default false): Half-star steps.
+- `readonly / disabled` (boolean, default false): Display only, or disabled input.
+- `size` (variant union, default default): sm, default or lg.
+- `clearable` (boolean, default false): Selecting the current value again clears it.
+- `class` (string | array | object): Merged with base classes.
+
+Slots:
+
+- icon: custom icon, slot prop active (true for the filled layer); the wrapper sizes it
+
+Accessibility:
+
+- The group is named Rating (or your aria-label / aria-labelledby); each star is a radio named "3 of 5" from the locale. Arrow keys move and select, Tab leaves the group.
+- Readonly renders role=img named "Rating: 3.5 of 5".
+
+Examples:
+
+#### Custom Icon
+
+```vue
+<script setup lang="ts">
+import { ElfRating } from '@xouyi/elfui'
+import { Heart } from '@lucide/vue'
+</script>
+
+<template>
+  <ElfRating :default-value="3" :max="5" aria-label="Favourite robot">
+    <template #icon="{ active }">
+      <Heart :stroke-width="1.5" :class="active ? 'fill-current' : ''" />
+    </template>
+  </ElfRating>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfRating } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const rating = ref(3)
+</script>
+
+<template>
+  <div class="grid gap-2">
+    <ElfRating v-model="rating" aria-label="Match experience" hoverable />
+    <p class="text-sm text-muted-foreground">
+      You rated this event {{ rating }} out of 5.
+    </p>
+  </div>
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { ElfRating } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfRating :default-value="2" disabled aria-label="Disabled rating" />
+</template>
+```
+
+#### Half
+
+```vue
+<script setup lang="ts">
+import { ElfRating } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const rating = ref(3.5)
+</script>
+
+<template>
+  <div class="grid gap-2">
+    <ElfRating v-model="rating" allow-half aria-label="Scouting score" />
+    <p class="text-sm text-muted-foreground">
+      Score: {{ rating }}
+    </p>
+  </div>
+</template>
+```
+
+#### Readonly
+
+```vue
+<script setup lang="ts">
+import { ElfRating } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex flex-wrap items-center gap-3">
+    <ElfRating :model-value="3.7" readonly size="sm" aria-label="Average rating" />
+    <span class="text-sm text-muted-foreground">3.7 average from 42 reviews</span>
+  </div>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfRating } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid gap-3">
+    <ElfRating size="sm" :default-value="2" aria-label="Small rating" />
+    <ElfRating :default-value="3" aria-label="Default rating" />
+    <ElfRating size="lg" :default-value="4" aria-label="Large rating" />
+  </div>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfConfigProvider, ElfRating } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <div class="grid gap-3">
+      <ElfRating :default-value="4" allow-half />
+      <ElfRating :model-value="3.5" readonly size="sm" />
+    </div>
+  </ElfConfigProvider>
+</template>
+```
+
+### Timeline
+
+Ordered list of events composed from native elements. ElfTimeline (ol) holds ElfTimelineItem (li) entries, each with ElfTimelineMarker, ElfTimelineConnector and ElfTimelineContent containing ElfTimelineTitle and ElfTimelineTime (time element). orientation is vertical or horizontal; align is left or alternate (vertical only). The content can be a bordered card or a glass card.
+
+Components: `ElfTimeline`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineTitle`, `ElfTimelineTime`
+
+
+Props:
+
+- `ElfTimeline orientation` ('vertical' | 'horizontal', default vertical): Direction.
+- `ElfTimeline align` ('left' | 'alternate', default left): Sides of the line (vertical only).
+- `ElfTimelineMarker tone` ('default' | 'success' | 'warning' | 'destructive', default default): Ring and icon colour. Decorative: state the status in text.
+- `ElfTimelineContent card / glass` (boolean, default false): Bordered card, or a frosted-glass card.
+- `ElfTimelineTime datetime` (string | Date): Value of the datetime attribute; without slot content the date is shown in the active locale.
+
+Slots:
+
+- ElfTimelineMarker default: icon (a dot when empty)
+- ElfTimelineTime default: custom text
+
+Accessibility:
+
+- The list is an ordered list: give it an aria-label. Markers and connectors are aria-hidden; put the meaning in the title and time.
+
+Examples:
+
+#### Alternate
+
+```vue
+<script setup lang="ts">
+import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
+
+const steps = [
+  { id: 'design', title: 'Design', datetime: '2026-01-15' },
+  { id: 'prototype', title: 'Prototype', datetime: '2026-02-05' },
+  { id: 'test', title: 'Test', datetime: '2026-02-25' },
+  { id: 'ship', title: 'Ship', datetime: '2026-03-10' },
+]
+</script>
+
+<template>
+  <ElfTimeline align="alternate" class="w-full max-w-md" aria-label="Robot milestones">
+    <ElfTimelineItem v-for="step in steps" :key="step.id">
+      <ElfTimelineMarker />
+      <ElfTimelineConnector />
+      <ElfTimelineContent>
+        <ElfTimelineTitle>{{ step.title }}</ElfTimelineTitle>
+        <ElfTimelineTime :datetime="step.datetime" />
+      </ElfTimelineContent>
+    </ElfTimelineItem>
+  </ElfTimeline>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
+
+const events = [
+  { id: 'kickoff', title: 'Kickoff', datetime: '2026-01-10', text: 'The game is revealed and the team reads the manual.' },
+  { id: 'build', title: 'Build season', datetime: '2026-02-01', text: 'Drivetrain and mechanisms take shape.' },
+  { id: 'regional', title: 'Istanbul Regional', datetime: '2026-03-20', text: 'Twelve qualification matches and the playoffs.' },
+]
+</script>
+
+<template>
+  <ElfTimeline class="w-full max-w-sm" aria-label="Season events">
+    <ElfTimelineItem v-for="event in events" :key="event.id">
+      <ElfTimelineMarker />
+      <ElfTimelineConnector />
+      <ElfTimelineContent>
+        <ElfTimelineTitle>{{ event.title }}</ElfTimelineTitle>
+        <ElfTimelineTime :datetime="event.datetime" />
+        <p class="mt-1 text-muted-foreground">
+          {{ event.text }}
+        </p>
+      </ElfTimelineContent>
+    </ElfTimelineItem>
+  </ElfTimeline>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfTimeline aria-label="Match log" class="w-full max-w-xs">
+      <ElfTimelineItem>
+        <ElfTimelineMarker />
+        <ElfTimelineConnector />
+        <ElfTimelineContent glass>
+          <ElfTimelineTitle>Autonomous</ElfTimelineTitle>
+          <ElfTimelineTime datetime="2026-03-20" />
+        </ElfTimelineContent>
+      </ElfTimelineItem>
+      <ElfTimelineItem>
+        <ElfTimelineMarker />
+        <ElfTimelineConnector />
+        <ElfTimelineContent glass>
+          <ElfTimelineTitle>Teleop</ElfTimelineTitle>
+          <ElfTimelineTime datetime="2026-03-20" />
+        </ElfTimelineContent>
+      </ElfTimelineItem>
+    </ElfTimeline>
+  </div>
+</template>
+```
+
+#### Horizontal
+
+```vue
+<script setup lang="ts">
+import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
+
+const stages = [
+  { id: 'q', title: 'Qualification', datetime: '2026-03-20' },
+  { id: 'p', title: 'Playoffs', datetime: '2026-03-21' },
+  { id: 'f', title: 'Finals', datetime: '2026-03-22' },
+]
+</script>
+
+<template>
+  <ElfTimeline orientation="horizontal" class="w-full max-w-lg" aria-label="Event schedule">
+    <ElfTimelineItem v-for="stage in stages" :key="stage.id">
+      <ElfTimelineMarker />
+      <ElfTimelineConnector />
+      <ElfTimelineContent>
+        <ElfTimelineTitle>{{ stage.title }}</ElfTimelineTitle>
+        <ElfTimelineTime :datetime="stage.datetime" />
+      </ElfTimelineContent>
+    </ElfTimelineItem>
+  </ElfTimeline>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfConfigProvider, ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <ElfTimeline class="w-full max-w-sm" aria-label="Sezon takvimi">
+      <ElfTimelineItem>
+        <ElfTimelineMarker />
+        <ElfTimelineConnector />
+        <ElfTimelineContent>
+          <ElfTimelineTitle>Sezon açılışı</ElfTimelineTitle>
+          <ElfTimelineTime datetime="2026-01-10" />
+        </ElfTimelineContent>
+      </ElfTimelineItem>
+      <ElfTimelineItem>
+        <ElfTimelineMarker />
+        <ElfTimelineConnector />
+        <ElfTimelineContent>
+          <ElfTimelineTitle>İstanbul Bölgesel</ElfTimelineTitle>
+          <ElfTimelineTime datetime="2026-03-20" />
+        </ElfTimelineContent>
+      </ElfTimelineItem>
+    </ElfTimeline>
+  </ElfConfigProvider>
+</template>
+```
+
+#### With Icons
+
+```vue
+<script setup lang="ts">
+import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
+import { AlertTriangle, Check, X } from '@lucide/vue'
+</script>
+
+<template>
+  <ElfTimeline class="w-full max-w-sm" aria-label="Inspection history">
+    <ElfTimelineItem>
+      <ElfTimelineMarker tone="success">
+        <Check />
+      </ElfTimelineMarker>
+      <ElfTimelineConnector />
+      <ElfTimelineContent>
+        <ElfTimelineTitle>Weight check passed</ElfTimelineTitle>
+        <ElfTimelineTime datetime="2026-03-20T09:30:00Z" />
+      </ElfTimelineContent>
+    </ElfTimelineItem>
+    <ElfTimelineItem>
+      <ElfTimelineMarker tone="warning">
+        <AlertTriangle />
+      </ElfTimelineMarker>
+      <ElfTimelineConnector />
+      <ElfTimelineContent>
+        <ElfTimelineTitle>Bumper fix required</ElfTimelineTitle>
+        <ElfTimelineTime datetime="2026-03-20T10:15:00Z" />
+      </ElfTimelineContent>
+    </ElfTimelineItem>
+    <ElfTimelineItem>
+      <ElfTimelineMarker tone="destructive">
+        <X />
+      </ElfTimelineMarker>
+      <ElfTimelineConnector />
+      <ElfTimelineContent>
+        <ElfTimelineTitle>Battery rejected</ElfTimelineTitle>
+        <ElfTimelineTime datetime="2026-03-20T11:00:00Z" />
+      </ElfTimelineContent>
+    </ElfTimelineItem>
+  </ElfTimeline>
+</template>
+```
+
+### Chart
+
+Themed, accessible charts for dashboards, drawn with Unovis (@unovis/vue and @unovis/ts, optional peer dependencies loaded on demand in the browser). ElfLineChart, ElfAreaChart, ElfBarChart and ElfDonutChart take data (rows), index (the x key or slice name) and categories (the series keys). Series colours are the theme tokens chart-1 to chart-5. Every chart names its graphic (role img, from title and description) and carries a data table with the same data, visually hidden until toggled.
+
+Components: `ElfLineChart`, `ElfAreaChart`, `ElfBarChart`, `ElfDonutChart`, `ElfChartContainer`, `ElfChartLegend`, `ElfChartTooltip`, `ElfChartDataTable`
+
+Props:
+
+- `data / index / categories` (object[] / string / string[]): Rows, the key of the x value, and the keys of the numeric series. A donut has one slice per row: index names the slice, categories[0] (or category) is the value.
+- `config` (Record<string, { label?: string, color?: string }>): Label and colour of each series key (a donut keys by slice name). color is chart-1..chart-5 or any CSS colour.
+- `colors` (string[]): Colours in categories order; wins over config.
+- `title / description` (string): Accessible name of the graphic. Always set them.
+- `height` (number, default 288): Graphic height in pixels; the width fills the parent.
+- `showLegend / showTooltip / showGrid` (boolean, default true): Legend, hover tooltip and grid lines (attributes: show-legend, show-tooltip, show-grid).
+- `xFormatter / yFormatter` ((value) => string): Tick, tooltip and table formatters. Default: Intl.NumberFormat for the active locale.
+- `v-model:tableVisible / showDataToggle` (boolean, default false / true): Show the data table; the toggle button is labelled by the locale (showData, hideData).
+- `ElfLineChart curve / showMarkers` ('linear' | 'monotone' | 'step' / boolean, default monotone / false): Line shape and per-series marker shapes.
+- `ElfAreaChart stacked` (boolean, default false): Stack the series.
+- `ElfBarChart orientation / type` ('vertical' | 'horizontal' / 'grouped' | 'stacked', default vertical / grouped): Bar direction and arrangement.
+- `ElfDonutChart centerLabel / centerSubLabel / arcWidth` (string / string / number): Text in the ring and ring thickness.
+- `glass` (boolean, default false): Frosted-glass surface behind the chart.
+
+Slots:
+
+- ElfChartContainer default: a custom graphic
+
+Accessibility:
+
+- Set title and description: they are the accessible name of the graphic (role img).
+- The data table holds the same numbers as the graphic; keep it available.
+- Series are told apart by dash patterns (lines), markers and the legend, not by colour alone.
+- Transitions are off by default and never run under prefers-reduced-motion.
+- Install the optional peers with `bun add @unovis/vue @unovis/ts`.
+
+Examples:
+
+#### Area
+
+```vue
+<script setup lang="ts">
+import { ElfAreaChart } from '@xouyi/elfui'
+
+const data = [
+  { month: 'Sep', cubes: 120, cones: 80 },
+  { month: 'Oct', cubes: 150, cones: 95 },
+  { month: 'Nov', cubes: 135, cones: 110 },
+  { month: 'Dec', cubes: 180, cones: 120 },
+  { month: 'Jan', cubes: 210, cones: 160 },
+]
+const config = {
+  cubes: { label: 'Cubes' },
+  cones: { label: 'Cones' },
+}
+</script>
+
+<template>
+  <ElfAreaChart
+    class="w-full max-w-2xl"
+    :data="data"
+    index="month"
+    :categories="['cubes', 'cones']"
+    :config="config"
+    stacked
+    title="Game piece stock by month"
+    description="Cube and cone stock grows every month, stacked."
+  />
+</template>
+```
+
+#### Bar
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart } from '@xouyi/elfui'
+
+const data = [
+  { team: '10202', auto: 24, teleop: 41 },
+  { team: '254', auto: 31, teleop: 55 },
+  { team: '1678', auto: 28, teleop: 52 },
+  { team: '118', auto: 22, teleop: 47 },
+]
+const config = {
+  auto: { label: 'Autonomous' },
+  teleop: { label: 'Teleop' },
+}
+</script>
+
+<template>
+  <ElfBarChart
+    class="w-full max-w-2xl"
+    :data="data"
+    index="team"
+    :categories="['auto', 'teleop']"
+    :config="config"
+    index-label="Team"
+    title="Average points by team"
+    description="Teleop points exceed autonomous points for every team."
+  />
+</template>
+```
+
+#### Bar Horizontal
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart } from '@xouyi/elfui'
+
+const data = [
+  { subteam: 'Mechanical', hours: 320 },
+  { subteam: 'Programming', hours: 280 },
+  { subteam: 'Electrical', hours: 190 },
+  { subteam: 'Design', hours: 150 },
+  { subteam: 'Outreach', hours: 120 },
+]
+const config = { hours: { label: 'Build hours', color: 'chart-1' } }
+</script>
+
+<template>
+  <ElfBarChart
+    class="w-full max-w-2xl"
+    orientation="horizontal"
+    :data="data"
+    index="subteam"
+    :categories="['hours']"
+    :config="config"
+    :show-legend="false"
+    index-label="Subteam"
+    title="Build hours by subteam"
+    description="Mechanical logged the most hours, outreach the fewest."
+  />
+</template>
+```
+
+#### Bar Stacked
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart } from '@xouyi/elfui'
+
+const data = [
+  { shelf: 'A', motors: 12, sensors: 20, cables: 35 },
+  { shelf: 'B', motors: 8, sensors: 14, cables: 22 },
+  { shelf: 'C', motors: 15, sensors: 9, cables: 18 },
+  { shelf: 'D', motors: 6, sensors: 25, cables: 30 },
+]
+const config = {
+  motors: { label: 'Motors' },
+  sensors: { label: 'Sensors' },
+  cables: { label: 'Cables' },
+}
+</script>
+
+<template>
+  <ElfBarChart
+    class="w-full max-w-2xl"
+    type="stacked"
+    :data="data"
+    index="shelf"
+    :categories="['motors', 'sensors', 'cables']"
+    :config="config"
+    index-label="Shelf"
+    title="Parts in stock by shelf"
+    description="Cables make up the largest share on shelves A, B and D."
+  />
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfLineChart } from '@xouyi/elfui'
+
+const data = [
+  { event: 'Week 1', points: 42, rank: 18 },
+  { event: 'Week 2', points: 55, rank: 14 },
+  { event: 'Week 3', points: 48, rank: 15 },
+  { event: 'Week 4', points: 67, rank: 9 },
+  { event: 'Regional', points: 74, rank: 6 },
+]
+const config = {
+  points: { label: 'Match points', color: 'chart-1' },
+  rank: { label: 'Rank', color: 'chart-2' },
+}
+</script>
+
+<template>
+  <ElfLineChart
+    class="w-full max-w-2xl"
+    :data="data"
+    index="event"
+    :categories="['points', 'rank']"
+    :config="config"
+    title="Match points and rank by event"
+    description="Points rise from 42 to 74 while the rank improves from 18th to 6th."
+  />
+</template>
+```
+
+#### Donut
+
+```vue
+<script setup lang="ts">
+import { ElfDonutChart } from '@xouyi/elfui'
+
+const data = [
+  { subteam: 'Mechanical', members: 14 },
+  { subteam: 'Programming', members: 9 },
+  { subteam: 'Electrical', members: 6 },
+  { subteam: 'Design', members: 5 },
+  { subteam: 'Outreach', members: 4 },
+]
+</script>
+
+<template>
+  <ElfDonutChart
+    class="w-full max-w-md"
+    :data="data"
+    index="subteam"
+    :categories="['members']"
+    index-label="Subteam"
+    center-label="38"
+    center-sub-label="members"
+    title="Members per subteam"
+    description="Mechanical is the largest subteam with 14 of 38 members."
+  />
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfAreaChart } from '@xouyi/elfui'
+
+const data = [
+  { day: 'Mon', scans: 12 },
+  { day: 'Tue', scans: 30 },
+  { day: 'Wed', scans: 22 },
+  { day: 'Thu', scans: 41 },
+  { day: 'Fri', scans: 36 },
+]
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfAreaChart
+      glass
+      :data="data"
+      index="day"
+      :categories="['scans']"
+      :config="{ scans: { label: 'Scans' } }"
+      :height="200"
+      :show-legend="false"
+      title="Scouting scans per day"
+      description="Scans peak on Thursday with 41."
+    />
+  </div>
+</template>
+```
+
+#### Line
+
+```vue
+<script setup lang="ts">
+import { ElfLineChart } from '@xouyi/elfui'
+
+const data = [
+  { event: 'Q1', auto: 18, teleop: 32, endgame: 12 },
+  { event: 'Q2', auto: 22, teleop: 35, endgame: 15 },
+  { event: 'Q3', auto: 20, teleop: 41, endgame: 18 },
+  { event: 'Q4', auto: 26, teleop: 44, endgame: 21 },
+  { event: 'Q5', auto: 30, teleop: 47, endgame: 24 },
+  { event: 'Final', auto: 33, teleop: 52, endgame: 27 },
+]
+const config = {
+  auto: { label: 'Autonomous' },
+  teleop: { label: 'Teleop' },
+  endgame: { label: 'Endgame' },
+}
+</script>
+
+<template>
+  <ElfLineChart
+    class="w-full max-w-2xl"
+    :data="data"
+    index="event"
+    :categories="['auto', 'teleop', 'endgame']"
+    :config="config"
+    show-markers
+    curve="linear"
+    title="Average points per match phase"
+    description="Teleop scores the most points at every event."
+  />
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart, ElfConfigProvider } from '@xouyi/elfui'
+
+const data = [
+  { etkinlik: 'Hafta 1', puan: 1250.5, hedef: 1500 },
+  { etkinlik: 'Hafta 2', puan: 1830.25, hedef: 1500 },
+  { etkinlik: 'Hafta 3', puan: 2410, hedef: 2000 },
+]
+const config = { puan: { label: 'Puan' }, hedef: { label: 'Hedef' } }
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <ElfBarChart
+      class="w-full max-w-2xl"
+      :data="data"
+      index="etkinlik"
+      :categories="['puan', 'hedef']"
+      :config="config"
+      index-label="Etkinlik"
+      title="Etkinliklere göre puan"
+      description="Puanlar her hafta artıyor."
+    />
+  </ElfConfigProvider>
+</template>
+```
+
+#### With Data Table
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const visible = ref(true)
+const data = [
+  { event: 'Week 1', wins: 3, losses: 2 },
+  { event: 'Week 2', wins: 4, losses: 1 },
+  { event: 'Week 3', wins: 2, losses: 3 },
+]
+const config = { wins: { label: 'Wins' }, losses: { label: 'Losses' } }
+</script>
+
+<template>
+  <ElfBarChart
+    v-model:table-visible="visible"
+    class="w-full max-w-2xl"
+    :data="data"
+    index="event"
+    :categories="['wins', 'losses']"
+    :config="config"
+    :height="220"
+    title="Wins and losses by event"
+    description="Week 2 was the best event with 4 wins."
+  />
+</template>
+```
+
+### Carousel
+
+Swipeable slides on Embla Carousel (optional peer: bun add embla-carousel-vue; add embla-carousel-autoplay for autoplay). Parts: ElfCarousel root (region), ElfCarouselContent (clipping viewport and track), ElfCarouselItem (one slide, width with basis-* classes), ElfCarouselPrevious / ElfCarouselNext (disabled at the ends unless loop), ElfCarouselDots. The Embla API arrives with @init-api and useCarousel(). Embla is loaded lazily, only when a carousel renders.
+
+Components: `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselItem`, `ElfCarouselPrevious`, `ElfCarouselNext`, `ElfCarouselDots`
+
+Props:
+
+- `ElfCarousel opts` (EmblaOptionsType): Embla options: loop, align, slidesToScroll, dragFree, startIndex ...
+- `ElfCarousel plugins` (EmblaPluginType[]): Embla plugins such as Autoplay().
+- `ElfCarousel orientation` ('horizontal' | 'vertical', default horizontal): Scroll axis. Give ElfCarouselContent a height (class="h-48") when vertical.
+- `ElfCarousel label` (string): Accessible name of the region; defaults to the locale message carousel. Name it after its content.
+- `ElfCarousel glass` (boolean, default false): Frosted-glass buttons and dots.
+- `init-api` (event): Emitted with the Embla API once ready.
+- `ElfCarouselItem label` (string): Slide name; defaults to "Slide n of N" from the locale.
+- `ElfCarouselPrevious / ElfCarouselNext label` (string): Button name; defaults to the locale messages previousSlide and nextSlide.
+
+Slots:
+
+- ElfCarousel default: ElfCarouselContent and the controls (scope: api, canScrollPrev, canScrollNext, selectedIndex)
+
+Accessibility:
+
+- The root is role=region with aria-roledescription=carousel and a name; every slide is role=group with aria-roledescription=slide and "Slide n of N".
+- ArrowLeft/ArrowRight (ArrowUp/ArrowDown when vertical, mirrored in RTL) move the carousel while focus is inside it.
+- Autoplay needs a visible pause button (WCAG 2.2.2) and must not start under prefers-reduced-motion; the slide track is aria-live=polite unless autoplay is running.
+- Reduced motion removes the scroll animation.
+
+Examples:
+
+#### Autoplay
+
+```vue
+<script setup lang="ts">
+import type { CarouselApi } from '@xouyi/elfui'
+import { Pause, Play } from '@lucide/vue'
+import { ElfButton, ElfCarousel, ElfCarouselContent, ElfCarouselDots, ElfCarouselItem } from '@xouyi/elfui'
+import Autoplay from 'embla-carousel-autoplay'
+import { ref } from 'vue'
+
+const slides = ['Welcome', 'Sponsors', 'Schedule', 'Awards']
+const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+
+// Autoplay never starts for people who prefer reduced motion; a visible button always pauses and resumes it (WCAG 2.2.2).
+const autoplay = Autoplay({ delay: 3000, playOnInit: !reduceMotion, stopOnInteraction: false, stopOnMouseEnter: true })
+const playing = ref(!reduceMotion)
+const api = ref<CarouselApi>()
+
+function onInitApi(instance: CarouselApi) {
+  api.value = instance
+  playing.value = Boolean(instance.plugins().autoplay?.isPlaying())
+  instance.on('autoplay:play', () => (playing.value = true))
+  instance.on('autoplay:stop', () => (playing.value = false))
+}
+
+function toggle() {
+  const plugin = api.value?.plugins().autoplay
+  if (!plugin)
+    return
+  if (plugin.isPlaying())
+    plugin.stop()
+  else
+    plugin.play()
+}
+</script>
+
+<template>
+  <div class="grid w-full max-w-xs gap-3">
+    <ElfCarousel label="Event highlights" :opts="{ loop: true }" :plugins="[autoplay]" @init-api="onInitApi">
+      <ElfCarouselContent>
+        <ElfCarouselItem v-for="slide in slides" :key="slide">
+          <div class="flex aspect-video items-center justify-center rounded-md border bg-card text-2xl font-semibold text-card-foreground">
+            {{ slide }}
+          </div>
+        </ElfCarouselItem>
+      </ElfCarouselContent>
+      <ElfCarouselDots />
+    </ElfCarousel>
+    <ElfButton
+      variant="outline"
+      size="sm"
+      class="justify-self-start"
+      :aria-label="playing ? 'Pause slideshow' : 'Play slideshow'"
+      @click="toggle"
+    >
+      <Pause v-if="playing" aria-hidden="true" />
+      <Play v-else aria-hidden="true" />
+      {{ playing ? 'Pause' : 'Play' }}
+    </ElfButton>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const slides = ['Chassis', 'Drivetrain', 'Intake', 'Arm', 'Climber']
+</script>
+
+<template>
+  <ElfCarousel class="w-full max-w-xs" label="Robot subsystems">
+    <ElfCarouselContent>
+      <ElfCarouselItem v-for="slide in slides" :key="slide">
+        <div class="flex aspect-square items-center justify-center rounded-md border bg-card p-6 text-2xl font-semibold text-card-foreground">
+          {{ slide }}
+        </div>
+      </ElfCarouselItem>
+    </ElfCarouselContent>
+    <ElfCarouselPrevious />
+    <ElfCarouselNext />
+  </ElfCarousel>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselDots, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const slides = ['Pit', 'Field', 'Stands']
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfCarousel glass class="mx-auto max-w-xs" label="Event photos">
+      <ElfCarouselContent>
+        <ElfCarouselItem v-for="slide in slides" :key="slide">
+          <div class="flex aspect-video items-center justify-center rounded-md bg-card text-2xl font-semibold text-card-foreground">
+            {{ slide }}
+          </div>
+        </ElfCarouselItem>
+      </ElfCarouselContent>
+      <ElfCarouselPrevious />
+      <ElfCarouselNext />
+      <ElfCarouselDots />
+    </ElfCarousel>
+  </div>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const matches = Array.from({ length: 8 }, (_, i) => `Match ${i + 1}`)
+</script>
+
+<template>
+  <ElfCarousel class="w-full max-w-md" label="Qualification matches" :opts="{ align: 'start' }">
+    <ElfCarouselContent>
+      <ElfCarouselItem v-for="match in matches" :key="match" class="basis-1/2 sm:basis-1/3">
+        <div class="flex aspect-square items-center justify-center rounded-md border bg-card p-2 text-center text-lg font-semibold text-card-foreground">
+          {{ match }}
+        </div>
+      </ElfCarouselItem>
+    </ElfCarouselContent>
+    <ElfCarouselPrevious />
+    <ElfCarouselNext />
+  </ElfCarousel>
+</template>
+```
+
+#### Vertical
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const notes = ['Pit crew briefing', 'Drive team practice', 'Inspection checklist', 'Scouting meeting']
+</script>
+
+<template>
+  <ElfCarousel orientation="vertical" class="w-full max-w-xs" label="Event schedule" :opts="{ align: 'start' }">
+    <ElfCarouselContent class="h-48">
+      <ElfCarouselItem v-for="note in notes" :key="note" class="basis-1/2">
+        <div class="flex h-full items-center justify-center rounded-md border bg-card p-4 text-center font-semibold text-card-foreground">
+          {{ note }}
+        </div>
+      </ElfCarouselItem>
+    </ElfCarouselContent>
+    <ElfCarouselPrevious />
+    <ElfCarouselNext />
+  </ElfCarousel>
+</template>
+```
+
+#### With Dots
+
+```vue
+<script setup lang="ts">
+import { ElfCarousel, ElfCarouselContent, ElfCarouselDots, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
+
+const slides = ['Design', 'Build', 'Wire', 'Program']
+</script>
+
+<template>
+  <ElfCarousel class="w-full max-w-xs" label="Build season phases" :opts="{ loop: true }">
+    <ElfCarouselContent>
+      <ElfCarouselItem v-for="slide in slides" :key="slide">
+        <div class="flex aspect-video items-center justify-center rounded-md border bg-card text-2xl font-semibold text-card-foreground">
+          {{ slide }}
+        </div>
+      </ElfCarouselItem>
+    </ElfCarouselContent>
+    <ElfCarouselPrevious />
+    <ElfCarouselNext />
+    <ElfCarouselDots />
+  </ElfCarousel>
+</template>
+```
+
+### File Upload
+
+File picker composed from a native input type=file (no Reka primitive): a dropzone with a browse button or a button-only variant, drag and drop, accept / maxSize / maxFiles validation with visible, live-announced messages, a file list with size in the locale, image thumbnails, optional per-file progress and remove buttons. Uploading is up to you: bind v-model (File[]) and send the files yourself.
+
+Components: `ElfFileUpload`
+
+Props:
+
+- `modelValue` (File[]): Selected files, bound with v-model.
+- `variant` ('dropzone' | 'button', default dropzone): Drop area with browse button, or only a button.
+- `accept / multiple / capture / name / disabled` (native input attributes): accept also validates dropped files; without multiple a new file replaces the old one.
+- `maxSize` (number (bytes)): Larger files are rejected.
+- `maxFiles` (number): Total number of files; the rest are rejected.
+- `progress` (Record<string, number> | (file: File) => number | undefined): Progress in percent per file, shown as a bar on its row.
+- `preview` (boolean, default true): Image thumbnails (object URLs, revoked on unmount).
+- `label / dropLabel / browseLabel / chooseLabel` (string): Override the locale texts.
+- `glass` (boolean, default false): Frosted-glass dropzone or button.
+- `reject` (event): Emitted with { file, reason: size | type | count, message }[] for files that were not added.
+
+Slots:
+
+- default: hint inside the dropzone ("PNG up to 5 MB")
+- item: replaces a row (file, index, progress, previewUrl, remove)
+
+Accessibility:
+
+- The browse control is a real button (Enter and Space open the picker); the drop area is an extra convenience, never the only way.
+- Rejection messages are visible text in a polite live region.
+- Remove buttons are named "Remove <file name>"; give the button variant an aria-label when the surrounding text does not name it.
+
+Examples:
+
+#### Button Only
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+</script>
+
+<template>
+  <div class="w-full max-w-md">
+    <ElfFileUpload v-model="files" variant="button" accept=".pdf,.docx">
+      PDF or Word
+    </ElfFileUpload>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+</script>
+
+<template>
+  <div class="w-full max-w-md">
+    <ElfFileUpload v-model="files" multiple>
+      Any file type, as many as you need
+    </ElfFileUpload>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="grid w-full max-w-sm gap-3 rounded-md bg-card p-3">
+      <ElfFileUpload v-model="files" glass multiple>
+        Glass dropzone
+      </ElfFileUpload>
+      <ElfFileUpload variant="button" glass>
+        Glass button
+      </ElfFileUpload>
+    </div>
+  </div>
+</template>
+```
+
+#### Images
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const photos = ref<File[]>([])
+</script>
+
+<template>
+  <div class="w-full max-w-md">
+    <ElfFileUpload v-model="photos" accept="image/*" multiple>
+      Robot photos: PNG, JPG or WebP
+    </ElfFileUpload>
+  </div>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfConfigProvider, ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <div class="w-full max-w-md">
+      <ElfFileUpload v-model="files" multiple :max-size="1024 * 1024">
+        En fazla 1 MB
+      </ElfFileUpload>
+    </div>
+  </ElfConfigProvider>
+</template>
+```
+
+#### Validation
+
+```vue
+<script setup lang="ts">
+import type { FileRejection } from '@xouyi/elfui'
+import { ElfFileUpload } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+const rejected = ref(0)
+
+function onReject(rejections: FileRejection[]) {
+  rejected.value += rejections.length
+}
+</script>
+
+<template>
+  <div class="grid w-full max-w-md gap-2">
+    <ElfFileUpload
+      v-model="files"
+      multiple
+      accept="image/*,.pdf"
+      :max-size="2 * 1024 * 1024"
+      :max-files="3"
+      @reject="onReject"
+    >
+      Images or PDF, up to 2 MB each, at most 3 files
+    </ElfFileUpload>
+    <p class="text-sm text-muted-foreground">
+      {{ files.length }} added, {{ rejected }} rejected.
+    </p>
+  </div>
+</template>
+```
+
+#### With Progress
+
+```vue
+<script setup lang="ts">
+import { ElfFileUpload } from '@xouyi/elfui'
+import { onBeforeUnmount, reactive, ref } from 'vue'
+
+const files = ref<File[]>([])
+const progress = reactive(new Map<File, number>())
+const timers = new Map<File, ReturnType<typeof setInterval>>()
+
+// Simulated upload: ElfFileUpload only shows the progress you give it. Replace this with your own request.
+function upload(file: File) {
+  progress.set(file, 0)
+  const timer = setInterval(() => {
+    const next = Math.min(100, (progress.get(file) ?? 0) + 25)
+    progress.set(file, next)
+    if (next === 100) {
+      clearInterval(timer)
+      timers.delete(file)
+    }
+  }, 400)
+  timers.set(file, timer)
+}
+
+function onUpdate(next: File[]) {
+  files.value = next
+  for (const file of next) {
+    if (!progress.has(file))
+      upload(file)
+  }
+}
+
+onBeforeUnmount(() => timers.forEach(timer => clearInterval(timer)))
+</script>
+
+<template>
+  <div class="w-full max-w-md">
+    <ElfFileUpload
+      :model-value="files"
+      multiple
+      :progress="file => progress.get(file)"
+      @update:model-value="onUpdate"
+    >
+      Progress is simulated in this example
+    </ElfFileUpload>
+  </div>
+</template>
+```
+
+### Autocomplete
+
+Free-text input with suggestions on the Reka UI Autocomplete primitive: the value is always the typed text (picking a suggestion copies its text into the input). Suggestions are strings or objects (getLabel, getGroup, disabled), filtered by contains unless ignore-filter is set (async or server search). Reuses the ElfCombobox surfaces. Use ElfCombobox instead when the value must be one of the options.
+
+Components: `ElfAutocomplete`
+
+Props:
+
+- `modelValue` (string): The text, bound with v-model.
+- `suggestions` ((string | object)[]): Rows of the list; objects use label (or getLabel), group (or getGroup) and disabled.
+- `loading` (boolean, default false): Spinner in the field and a loading row while there are no suggestions yet.
+- `ignoreFilter` (boolean, default false): Do not filter the suggestions (they are already filtered).
+- `openOnFocus` (boolean, default false): Open the list on focus.
+- `placeholder / noResultsText / disabled / name / required / invalid` (mixed): noResultsText defaults to the locale message noResults.
+- `glass` (boolean, default false): Frosted-glass field and list.
+- `select` (event): Emitted with the original suggestion when one is picked.
+
+Slots:
+
+- item: row content (suggestion, label)
+- empty: replaces the empty state
+
+Accessibility:
+
+- Give the input an aria-label (attributes are forwarded to it) or a visible label; it is role=combobox with aria-autocomplete=list.
+- ArrowDown and ArrowUp open and move through the list, Enter picks, Escape closes; typing never requires picking.
+
+Examples:
+
+#### Async
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete } from '@xouyi/elfui'
+import { onBeforeUnmount, ref, watch } from 'vue'
+
+const teams = ['Novatron Robotics', 'Nova Gears', 'Northern Lights', 'Neon Wrench', 'Night Owls', 'Nuts and Bolts']
+
+let debounceTimer: ReturnType<typeof setTimeout> | undefined
+let searchTimer: ReturnType<typeof setTimeout> | undefined
+
+// A pretend search API that answers after 300 ms. Replace it with your own fetch.
+function search(query: string): Promise<string[]> {
+  return new Promise((resolve) => {
+    searchTimer = setTimeout(() => resolve(teams.filter(name => name.toLowerCase().includes(query.toLowerCase()))), 300)
+  })
+}
+
+const query = ref('')
+const results = ref<string[]>([])
+const loading = ref(false)
+let latest = 0
+
+// Debounce the typing, then ignore answers that arrive after a newer request.
+watch(query, (value) => {
+  clearTimeout(debounceTimer)
+  const id = ++latest
+  if (!value.trim()) {
+    results.value = []
+    loading.value = false
+    return
+  }
+  loading.value = true
+  debounceTimer = setTimeout(async () => {
+    const found = await search(value)
+    if (id === latest) {
+      results.value = found
+      loading.value = false
+    }
+  }, 250)
+})
+
+onBeforeUnmount(() => {
+  clearTimeout(debounceTimer)
+  clearTimeout(searchTimer)
+})
+</script>
+
+<template>
+  <div class="w-full max-w-xs">
+    <ElfAutocomplete
+      v-model="query"
+      :suggestions="results"
+      :loading="loading"
+      ignore-filter
+      placeholder="Search teams"
+      aria-label="Search teams"
+    />
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const cities = ['Istanbul', 'Ankara', 'Izmir', 'Bursa', 'Antalya', 'Adana', 'Konya']
+const city = ref('')
+</script>
+
+<template>
+  <div class="grid w-full max-w-xs gap-2">
+    <ElfAutocomplete v-model="city" :suggestions="cities" placeholder="Home city" aria-label="Home city" />
+    <p class="text-sm text-muted-foreground">
+      {{ city ? `You typed: ${city}` : 'Type anything or pick a suggestion.' }}
+    </p>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const members = ['Ada Yilmaz', 'Deniz Kaya', 'Elif Demir', 'Mert Aydin']
+const member = ref('')
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl min-h-60 overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="grid w-64 gap-2 rounded-md bg-card p-3">
+      <ElfAutocomplete v-model="member" glass :suggestions="members" placeholder="Team member" aria-label="Team member" />
+    </div>
+  </div>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete, ElfConfigProvider } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const cities = ['İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya']
+const city = ref('')
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <div class="w-full max-w-xs">
+      <ElfAutocomplete v-model="city" :suggestions="cities" placeholder="Şehir" aria-label="Şehir" />
+    </div>
+  </ElfConfigProvider>
+</template>
+```
+
+#### With Groups
+
+```vue
+<script setup lang="ts">
+import { ElfAutocomplete } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const tools = [
+  { label: 'Drill', group: 'Power tools' },
+  { label: 'Impact driver', group: 'Power tools' },
+  { label: 'Band saw', group: 'Power tools' },
+  { label: 'Hex keys', group: 'Hand tools' },
+  { label: 'Wire strippers', group: 'Hand tools' },
+  { label: 'Crimper', group: 'Hand tools', disabled: true },
+  { label: 'Safety glasses', group: 'Safety' },
+]
+const tool = ref('')
+</script>
+
+<template>
+  <div class="w-full max-w-xs">
+    <ElfAutocomplete v-model="tool" :suggestions="tools" placeholder="Tool" aria-label="Tool" />
+  </div>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`

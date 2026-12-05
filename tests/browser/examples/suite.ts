@@ -55,8 +55,13 @@ export function describeExamples(theme: ThemeName) {
         await expect.poll(() => document.querySelector('[role="tooltip"], [data-slot="hover-card-content"]'), { message: 'focus did not open the floating content' }).not.toBeNull()
       }
 
+      // Charts load their library on demand: wait until every graphic has been drawn before axe samples it.
+      for (const graphic of mounted.el.querySelectorAll('[data-slot="chart-graphic"]')) {
+        await expect.poll(() => graphic.querySelector('svg'), { timeout: 30000, message: 'the chart was not drawn' }).not.toBeNull()
+      }
+
       // axeViolations waits for open/close animations to finish before it samples any colour.
       expect(await axeViolations(document, { menuOpen: document.querySelector('[role="menu"]') !== null })).toEqual([])
-    })
+    }, 40_000)
   })
 }

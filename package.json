@@ -1,6 +1,6 @@
 {
   "name": "@xouyi/elfui",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "ElfUI: a Vue 3 / Nuxt 4 design system built on Reka UI and Tailwind CSS v4.",
   "keywords": [
     "vue",
@@ -103,13 +103,41 @@
   },
   "peerDependencies": {
     "@tailwindcss/vite": "^4.3.0",
+    "dompurify": "^3.0.0",
+    "markdown-it": "^14.0.0 || ^15.0.0",
+    "@unovis/ts": "^1.8.0",
+    "@unovis/vue": "^1.8.0",
     "nuxt": ">=4.0.0",
+    "shiki": "^3.0.0 || ^4.0.0",
     "tailwindcss": "^4.0.0",
     "typescript": ">=5.0.0 <7.0.0",
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "embla-carousel-vue": "^8.6.0",
+    "embla-carousel-autoplay": "^8.6.0"
   },
   "peerDependenciesMeta": {
+    "dompurify": {
+      "optional": true
+    },
+    "markdown-it": {
+      "optional": true
+    },
+    "@unovis/ts": {
+      "optional": true
+    },
+    "@unovis/vue": {
+      "optional": true
+    },
     "nuxt": {
+      "optional": true
+    },
+    "shiki": {
+      "optional": true
+    },
+    "embla-carousel-vue": {
+      "optional": true
+    },
+    "embla-carousel-autoplay": {
       "optional": true
     }
   },
@@ -118,17 +146,25 @@
     "@playwright/test": "1.64.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/bun": "1.4.5",
+    "@types/markdown-it": "14.2.0",
     "@types/node": "22.10.0",
+    "@unovis/ts": "^1.8.1",
+    "@unovis/vue": "^1.8.1",
     "@vitejs/plugin-vue": "6.0.11",
     "@vitest/browser": "5.1.1",
     "@vitest/browser-playwright": "5.1.1",
     "@vue/test-utils": "2.6.0",
     "axe-core": "^4.14.1",
+    "dompurify": "3.5.1",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-vue": "^8.6.0",
     "eslint": "10.15.0",
     "happy-dom": "21.0.4",
+    "markdown-it": "15.0.3",
     "nuxt": "4.7.0",
     "playwright": "1.64.0",
     "shadcn-vue": "2.9.0",
+    "shiki": "4.6.0",
     "simple-git-hooks": "2.14.0",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
