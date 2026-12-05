@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '.'
 
 const Harness = {
@@ -75,5 +75,34 @@ describe('Dialog', () => {
     await wrapper.get('[data-slot="dialog-trigger"]').trigger('click')
     await nextTick()
     expect(document.body.querySelector('[data-slot="dialog-footer"] button')?.textContent).toContain('Close')
+  })
+})
+
+describe('Dialog glass', () => {
+  async function open(props: Record<string, unknown> = {}) {
+    wrapper = mount({
+      render: () => h(Dialog, { defaultOpen: true }, () => [
+        h(DialogTrigger, null, () => 'Open'),
+        h(DialogContent, props, () => [h(DialogTitle, null, () => 'T'), h('p', 'Body')]),
+      ]),
+    }, { attachTo: document.body })
+    await nextTick()
+    return document.body.querySelector('[data-slot="dialog-content"]')!
+  }
+
+  it('is opaque by default', async () => {
+    const el = await open()
+    expect(el.hasAttribute('data-glass')).toBe(false)
+    expect(el.className).toContain('bg-popover')
+  })
+
+  it('glass renders data-glass, replaces the opaque surface and does not leak an attribute', async () => {
+    const el = await open({ glass: true })
+    expect(el.getAttribute('data-glass')).toBe('')
+    expect(el.hasAttribute('glass')).toBe(false)
+    const classes = el.className.split(/\s+/)
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)', 'text-foreground'])
+      expect(classes, cls).toContain(cls)
+    expect(classes.filter(c => /^bg-(?!\()/.test(c))).toEqual([])
   })
 })

@@ -107,4 +107,23 @@ describe('ToggleGroup', () => {
     expect(wrapper.get('[data-slot="toggle-group"]').classes()).toContain('gap-0')
     expect(wrapper.findAll('[data-slot="toggle-group-item"]')[1]!.classes()).toEqual(expect.arrayContaining(['rounded-none', 'not-first:-ms-px']))
   })
+
+  it('is opaque by default', () => {
+    const w = mount(Toggle).get('button')
+    expect(w.attributes('data-glass')).toBeUndefined()
+    expect(w.classes()).not.toContain('bg-(color:--elf-glass-bg)')
+  })
+
+  it.each(['default', 'outline'] as const)('glass %s variant uses the glass surface and a visible pressed state, without leaking', (variant) => {
+    const w = mount(Toggle, { props: { glass: true, variant, defaultValue: true } }).get('button')
+    expect(w.attributes('data-glass')).toBe('')
+    expect(w.attributes('glass')).toBeUndefined()
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'border-(color:--elf-glass-border)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(w.classes(), cls).toContain(cls)
+    expect(w.classes()).toContain('data-[state=on]:bg-foreground/20')
+    expect(w.classes()).toContain('data-[state=on]:text-foreground')
+    expect(w.classes()).not.toContain('data-[state=on]:bg-accent')
+    expect(w.classes()).not.toContain('bg-transparent')
+    expect(w.attributes('data-state')).toBe('on')
+  })
 })

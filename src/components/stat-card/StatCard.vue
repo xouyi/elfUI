@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<StatCardProps>(), {
   tone: 'default',
   trendDirection: 'flat',
   loadingLabel: 'Loading',
+  glass: false,
 })
 
 const labelId = useId()
@@ -22,10 +23,11 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
     data-slot="stat-card"
     :data-tone="props.tone"
     :data-loading="props.loading ? 'true' : undefined"
+    :data-glass="props.glass ? '' : undefined"
     role="group"
     :aria-labelledby="labelId"
     :aria-busy="props.loading ? 'true' : undefined"
-    :class="cn(statCardVariants({ tone: props.tone }), props.class)"
+    :class="cn(statCardVariants({ tone: props.tone, glass: props.glass }), props.class)"
   >
     <p :id="labelId" data-slot="stat-card-label" class="text-sm font-medium text-muted-foreground">
       <slot name="label">

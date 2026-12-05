@@ -1,6 +1,7 @@
 import type { VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes } from 'vue'
 import { cva } from 'class-variance-authority'
+import { glassClasses } from '../../lib/glass'
 
 export { default as Alert } from './Alert.vue'
 export { default as AlertDescription } from './AlertDescription.vue'
@@ -16,9 +17,20 @@ export const alertVariants = cva(
         success: 'border-success/40 bg-success/10',
         warning: 'border-warning/40 bg-warning/10',
       },
+      glass: {
+        true: glassClasses,
+        false: '',
+      },
     },
+    compoundVariants: [
+      // The glass edge is replaced by the variant's tinted edge so the meaning survives.
+      { variant: 'destructive', glass: true, class: 'border-destructive/50' },
+      { variant: 'success', glass: true, class: 'border-success/40' },
+      { variant: 'warning', glass: true, class: 'border-warning/40' },
+    ],
     defaultVariants: {
       variant: 'default',
+      glass: false,
     },
   },
 )
@@ -28,6 +40,13 @@ export type AlertVariants = VariantProps<typeof alertVariants>
 export interface AlertProps {
   /** Visual style and default icon. */
   variant?: AlertVariants['variant']
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. The variant stays visible as a tinted edge and icon. It falls back to the
+   * opaque card surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in
+   * forced-colors mode. The element renders `data-glass`.
+   */
+  glass?: boolean
   /**
    * Live region role. `alert` interrupts assistive technology (assertive), `status` is announced politely and `none`
    * renders no role, for messages that are already on the page when it loads. Defaults to `alert` for the

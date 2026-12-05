@@ -10,10 +10,11 @@ const props = withDefaults(defineProps<ToggleProps>(), {
   variant: 'default',
   size: 'default',
   disabled: false,
+  glass: false,
 })
 const emits = defineEmits<ToggleEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'variant', 'size')
+const delegatedProps = reactiveOmit(props, 'class', 'variant', 'size', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
@@ -23,8 +24,9 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     data-slot="toggle"
     :data-variant="props.variant"
     :data-size="props.size"
+    :data-glass="props.glass ? '' : undefined"
     v-bind="forwarded"
-    :class="cn(toggleVariants({ variant: props.variant, size: props.size }), props.class)"
+    :class="cn(toggleVariants({ variant: props.variant, size: props.size, glass: props.glass }), props.class)"
   >
     <slot v-bind="slotProps" />
   </Toggle>

@@ -4,6 +4,7 @@ import type { SheetContentExtraProps } from './index'
 import { X } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, useForwardPropsEmits } from 'reka-ui'
+import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { dialogOverlayClass } from '../dialog'
 import { sheetVariants } from './index'
@@ -16,10 +17,11 @@ const props = withDefaults(defineProps<DialogContentProps & SheetContentExtraPro
   side: 'right',
   size: 'default',
   showCloseButton: true,
+  glass: false,
 })
 const emits = defineEmits<DialogContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'side', 'size', 'showCloseButton')
+const delegatedProps = reactiveOmit(props, 'class', 'side', 'size', 'showCloseButton', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
@@ -32,8 +34,9 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     <DialogContent
       data-slot="sheet-content"
       :data-side="props.side"
+      :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
-      :class="cn(sheetVariants({ side: props.side, size: props.size }), props.class)"
+      :class="cn(sheetVariants({ side: props.side, size: props.size }), props.glass && [glassClasses, 'text-foreground'], props.class)"
     >
       <slot />
       <DialogClose

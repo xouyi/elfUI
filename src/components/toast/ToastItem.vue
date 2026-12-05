@@ -14,9 +14,12 @@ const props = defineProps<{
   closeButton: boolean
   /** Accessible name of the dismiss button. */
   closeLabel: string
+  /** Glass surface unless the toast sets its own. */
+  glass?: boolean
 }>()
 
 const variant = computed(() => props.toast.data?.variant ?? 'default')
+const glass = computed(() => props.toast.data?.glass ?? props.glass ?? false)
 const loading = computed(() => props.toast.status === 'loading')
 const icons = { success: CircleCheck, warning: TriangleAlert, destructive: CircleAlert }
 const icon = computed(() => (loading.value ? LoaderCircle : variant.value === 'default' ? undefined : icons[variant.value]))
@@ -26,8 +29,9 @@ const icon = computed(() => (loading.value ? LoaderCircle : variant.value === 'd
   <ToastRoot
     data-slot="toast"
     :data-variant="variant"
+    :data-glass="glass ? '' : undefined"
     :toast="props.toast"
-    :class="toastVariants({ variant })"
+    :class="cn(toastVariants({ variant, glass }))"
   >
     <span
       v-if="icon"
@@ -42,13 +46,13 @@ const icon = computed(() => (loading.value ? LoaderCircle : variant.value === 'd
       <ToastDescription data-slot="toast-description" class="text-sm leading-snug text-muted-foreground" />
       <ToastAction
         data-slot="toast-action"
-        :class="cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'mt-2 justify-self-start max-sm:h-10')"
+        :class="cn(buttonVariants({ variant: 'outline', size: 'sm', glass }), 'mt-2 justify-self-start max-sm:h-10')"
       />
     </div>
     <ToastClose
       v-if="props.closeButton"
       data-slot="toast-close"
-      class="absolute top-2 right-2 inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:size-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4"
+      :class="cn('absolute top-2 right-2 inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:size-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4', glass && 'hover:bg-foreground/10 hover:text-foreground')"
     >
       <X />
       <span class="sr-only">{{ props.closeLabel }}</span>

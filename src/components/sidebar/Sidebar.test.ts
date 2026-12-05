@@ -208,4 +208,19 @@ describe('useSidebar', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     expect(() => mount(Bad)).toThrow('inside <ElfSidebarProvider>')
   })
+
+  it('glass renders data-glass on the panel, merges the glass classes and does not leak', () => {
+    wrapper = mount(SidebarProvider, {
+      slots: { default: () => h(Sidebar, { glass: true, label: 'Main', variant: 'floating' }, () => h(SidebarContent)) },
+    })
+    const panel = wrapper.get('[data-slot="sidebar-panel"]')
+    expect(panel.attributes('data-glass')).toBe('')
+    expect(panel.attributes('glass')).toBeUndefined()
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'border-(color:--elf-glass-border)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(panel.classes(), cls).toContain(cls)
+    expect(panel.classes()).not.toContain('bg-card')
+    wrapper.unmount()
+    wrapper = mount(SidebarProvider, { slots: { default: () => h(Sidebar, { label: 'Main' }, () => h(SidebarContent)) } })
+    expect(wrapper.get('[data-slot="sidebar-panel"]').attributes('data-glass')).toBeUndefined()
+  })
 })

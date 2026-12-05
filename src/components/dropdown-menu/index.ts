@@ -20,11 +20,25 @@ export { menuContentClass, menuItemVariants, menuLabelClass, menuSeparatorClass,
 export type { MenuItemVariants } from './styles'
 
 export interface DropdownMenuContentProps extends RekaContentProps {
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Text uses `text-foreground`. It falls back to the opaque popover surface when
+   * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The
+   * element renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
 export interface DropdownMenuSubContentProps extends RekaSubContentProps {
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Text uses `text-foreground`. It falls back to the opaque popover surface when
+   * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The
+   * element renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

@@ -1,4 +1,5 @@
 export { cn } from './lib/utils'
+export { glassClasses } from './lib/glass'
 
 export { Button as ElfButton, buttonVariants } from './components/button'
 export type { ButtonProps, ButtonVariants } from './components/button'
@@ -374,3 +375,6 @@ export {
 
 export { createDataTableColumnHelper, DataTable as ElfDataTable, dataTableFeatures } from './components/data-table'
 export type { DataTableColumn, DataTableColumnInstance, DataTableColumnVisibility, DataTableFeatures, DataTableLabels, DataTablePagination, DataTableProps, DataTableRow, DataTableSelection, DataTableSorting } from './components/data-table'
+
+export { Slider as ElfSlider, SliderRange as ElfSliderRange, SliderThumb as ElfSliderThumb, SliderTrack as ElfSliderTrack, sliderVariants } from './components/slider'
+export type { SliderProps, SliderRangeProps, SliderThumbProps, SliderTrackProps, SliderVariants } from './components/slider'

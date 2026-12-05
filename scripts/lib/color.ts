@@ -81,10 +81,51 @@ export const textPairs: Array<[string, string]> = [
 export const uiPairs: Array<[string, string]> = [
   ['input', 'background'],
   ['ring', 'background'],
+  ['primary', 'secondary'], // slider range and thumb border on the unfilled track
 ]
 
-/** Tokens whose value is not a color: geometry and the glow strength (a percentage used by `color-mix`). */
-export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg'])
+/** Tokens whose value is not a plain color: geometry, the glow strength and the glass tokens (percentage, blur, translucent values). */
+export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg', 'glass', 'glass-bg', 'glass-border', 'glass-blur', 'glass-highlight', 'glass-sheen', 'glass-muted-foreground'])
+
+/** Text tokens that must stay readable on the glass surface (`--elf-glass-bg`). */
+export const glassTextTokens = ['foreground', 'card-foreground', 'muted-foreground']
+
+/** Worst-case backdrops behind a glass surface: pure black and pure white. */
+export const glassBackdrops: Array<[string, RGB]> = [['black', [0, 0, 0]], ['white', [1, 1, 1]]]
+
+/**
+ * Resolves the glass surface of a theme composited over an opaque backdrop. `--elf-glass-bg` must be
+ * `color-mix(in oklab, var(--elf-<base>) var(--elf-glass), transparent)`: the base color at the `--elf-glass` percentage
+ * as alpha. Compositing is a plain sRGB alpha blend, which is what browsers do for a translucent background.
+ */
+/**
+ * Resolves `--elf-glass-muted-foreground`, the secondary text colour inside glass surfaces. It must be
+ * `color-mix(in srgb, var(--elf-foreground) N%, var(--elf-muted-foreground))`; without it, `muted-foreground` is used.
+ */
+export function glassMutedForeground(theme: ThemeTokens): RGB {
+  const raw = theme.raw['glass-muted-foreground']
+  if (!raw) return theme.colors['muted-foreground']!
+  const m = raw.match(/^color-mix\(in srgb,\s*var\(--elf-foreground\)\s+([\d.]+)%,\s*var\(--elf-muted-foreground\)\)$/)
+  if (!m) throw new Error(`${theme.name}: --elf-glass-muted-foreground must be color-mix(in srgb, var(--elf-foreground) N%, var(--elf-muted-foreground))`)
+  const w = Number(m[1]) / 100
+  const fg = theme.colors.foreground!
+  const mf = theme.colors['muted-foreground']!
+  return fg.map((c, i) => c * w + mf[i]! * (1 - w)) as RGB
+}
+
+export function glassSurface(theme: ThemeTokens, backdrop: RGB, withSheen = true): RGB {
+  const m = theme.raw['glass-bg']?.match(/^color-mix\(in oklab,\s*var\(--elf-([a-z-]+)\)\s+var\(--elf-glass\),\s*transparent\)$/)
+  const alpha = Number.parseFloat(theme.raw.glass ?? '') / 100
+  const base = m && theme.colors[m[1]!]
+  if (!base || !(alpha > 0 && alpha <= 1)) throw new Error(`${theme.name}: --elf-glass-bg must be color-mix(in oklab, var(--elf-<token>) var(--elf-glass), transparent) with --elf-glass a percentage`)
+  const surface = base.map((c, i) => c * alpha + backdrop[i]! * (1 - alpha)) as RGB
+  // The sheen gradient is painted over the colour; check its strongest stop (the first rgb(... / a) in the token).
+  const sheen = theme.raw['glass-sheen']?.match(/rgb\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\/\s*([\d.]+)\s*\)/)
+  if (!sheen || !withSheen) return surface
+  const tint = [sheen[1], sheen[2], sheen[3]].map(v => Number(v) / 255)
+  const a = Number(sheen[4])
+  return surface.map((c, i) => tint[i]! * a + c * (1 - a)) as RGB
+}
 
 export interface ThemeTokens {
   /** Theme name (file name without extension). */

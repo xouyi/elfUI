@@ -21,6 +21,19 @@
       ]
     },
     {
+      "name": "glass",
+      "type": "registry:lib",
+      "title": "Glass classes",
+      "description": "glassClasses: the frosted-glass utility string used by the glass prop of ElfUI components (cards, buttons, overlays, menus, fields and more).",
+      "files": [
+        {
+          "path": "registry/_generated/lib/glass.ts",
+          "type": "registry:lib",
+          "target": "lib/glass.ts"
+        }
+      ]
+    },
+    {
       "name": "elf-themes",
       "type": "registry:lib",
       "title": "Theme names",
@@ -62,7 +75,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -84,7 +98,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -108,7 +123,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -128,7 +144,8 @@
       "description": "Card with header, title, description, action, content and footer.",
       "dependencies": [],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -177,7 +194,8 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
-        "https://xouyi.github.io/elfUI/r/button.json"
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -232,7 +250,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -379,7 +398,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -526,6 +546,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/field.json"
       ],
       "files": [
@@ -585,7 +606,8 @@
         "@lucide/vue"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -727,6 +749,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/dropdown-menu.json"
       ],
       "files": [
@@ -804,7 +827,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -884,7 +908,8 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
-        "https://xouyi.github.io/elfUI/r/popover.json"
+        "https://xouyi.github.io/elfUI/r/popover.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -915,7 +940,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -958,7 +984,8 @@
         "@vueuse/core"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -998,7 +1025,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1076,7 +1104,8 @@
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
         "https://xouyi.github.io/elfUI/r/button.json",
-        "https://xouyi.github.io/elfUI/r/dialog.json"
+        "https://xouyi.github.io/elfUI/r/dialog.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1134,7 +1163,8 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
-        "https://xouyi.github.io/elfUI/r/dialog.json"
+        "https://xouyi.github.io/elfUI/r/dialog.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1188,6 +1218,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/button.json"
       ],
       "files": [
@@ -1256,6 +1287,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/collapsible.json"
       ],
       "files": [
@@ -1518,7 +1550,8 @@
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
         "https://xouyi.github.io/elfUI/r/skeleton.json",
-        "https://xouyi.github.io/elfUI/r/visually-hidden.json"
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1547,7 +1580,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://xouyi.github.io/elfUI/r/utils.json"
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
         {
@@ -1583,6 +1617,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/_generated/ui/navigation-menu/context.ts",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/_generated/ui/navigation-menu/index.ts",
           "type": "registry:ui"
         },
@@ -1604,6 +1642,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/dropdown-menu.json"
       ],
       "files": [
@@ -1686,6 +1725,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/button.json",
         "https://xouyi.github.io/elfUI/r/sheet.json",
         "https://xouyi.github.io/elfUI/r/tooltip.json",
@@ -1775,6 +1815,43 @@
         },
         {
           "path": "registry/_generated/ui/sidebar/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Single or range value slider with sizes, color variants and a vertical orientation, built on Reka UI.",
+      "dependencies": [
+        "reka-ui",
+        "@vueuse/core",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/slider/Slider.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/slider/SliderRange.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/slider/SliderThumb.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/slider/SliderTrack.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/slider/index.ts",
           "type": "registry:ui"
         }
       ]

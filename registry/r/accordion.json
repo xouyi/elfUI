@@ -10,12 +10,13 @@
   ],
   "registryDependencies": [
     "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/glass.json",
     "https://xouyi.github.io/elfUI/r/collapsible.json"
   ],
   "files": [
     {
       "path": "registry/_generated/ui/accordion/Accordion.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { AccordionRootEmits, AccordionRootProps } from 'reka-ui'\nimport { AccordionRoot, useForwardPropsEmits } from 'reka-ui'\n\nconst props = defineProps<AccordionRootProps>()\nconst emits = defineEmits<AccordionRootEmits>()\n\nconst forwarded = useForwardPropsEmits(props, emits)\n</script>\n\n<template>\n  <AccordionRoot\n    v-slot=\"slotProps\"\n    data-slot=\"accordion\"\n    v-bind=\"forwarded\"\n  >\n    <slot v-bind=\"slotProps\" />\n  </AccordionRoot>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { AccordionRootEmits, AccordionRootProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\nimport { reactiveOmit } from '@vueuse/core'\nimport { AccordionRoot, useForwardPropsEmits } from 'reka-ui'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<AccordionRootProps & {\n  /**\n   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn\n   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the\n   * opaque surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in\n   * forced-colors mode. The accordion renders `data-glass`.\n   */\n  glass?: boolean\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}>()\nconst emits = defineEmits<AccordionRootEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'class', 'glass')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <AccordionRoot\n    v-slot=\"slotProps\"\n    data-slot=\"accordion\"\n    :data-glass=\"props.glass ? '' : undefined\"\n    v-bind=\"forwarded\"\n    :class=\"cn(props.glass && [glassClasses, 'rounded-lg px-4'], props.class)\"\n  >\n    <slot v-bind=\"slotProps\" />\n  </AccordionRoot>\n</template>\n",
       "type": "registry:ui"
     },
     {

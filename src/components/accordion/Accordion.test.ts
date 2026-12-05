@@ -62,4 +62,17 @@ describe('Accordion', () => {
     expect(content.attributes('role')).toBe('region')
     expect(content.attributes('aria-labelledby')).toBe(triggers()[0]!.attributes('id'))
   })
+
+  it('glass renders data-glass on the root, merges the glass classes and does not leak', () => {
+    wrapper = mount(Accordion, { props: { type: 'single', glass: true, class: 'mt-2' } })
+    expect(wrapper.attributes('data-glass')).toBe('')
+    expect(wrapper.attributes('glass')).toBeUndefined()
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'border-(color:--elf-glass-border)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(wrapper.classes(), cls).toContain(cls)
+    expect(wrapper.classes()).toContain('mt-2')
+    wrapper.unmount()
+    wrapper = mount(Accordion, { props: { type: 'single' } })
+    expect(wrapper.attributes('data-glass')).toBeUndefined()
+    expect(wrapper.classes()).not.toContain('bg-(color:--elf-glass-bg)')
+  })
 })

@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger, sheetVariants } from '.'
 
 const Harness = {
@@ -85,5 +85,34 @@ describe('Sheet', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     await new Promise(r => setTimeout(r, 20))
     expect(content()).toBeNull()
+  })
+})
+
+describe('Sheet glass', () => {
+  async function open(props: Record<string, unknown> = {}) {
+    wrapper = mount({
+      render: () => h(Sheet, { defaultOpen: true }, () => [
+        h(SheetTrigger, null, () => 'Open'),
+        h(SheetContent, props, () => [h(SheetTitle, null, () => 'T'), h('p', 'Body')]),
+      ]),
+    }, { attachTo: document.body })
+    await nextTick()
+    return document.body.querySelector('[data-slot="sheet-content"]')!
+  }
+
+  it('is opaque by default', async () => {
+    const el = await open()
+    expect(el.hasAttribute('data-glass')).toBe(false)
+    expect(el.className).toContain('bg-popover')
+  })
+
+  it('glass renders data-glass, replaces the opaque surface and does not leak an attribute', async () => {
+    const el = await open({ glass: true })
+    expect(el.getAttribute('data-glass')).toBe('')
+    expect(el.hasAttribute('glass')).toBe(false)
+    const classes = el.className.split(/\s+/)
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)', 'text-foreground'])
+      expect(classes, cls).toContain(cls)
+    expect(classes.filter(c => /^bg-(?!\()/.test(c))).toEqual([])
   })
 })

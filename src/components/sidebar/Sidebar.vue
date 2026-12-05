@@ -2,6 +2,7 @@
 import type { SidebarProps } from './index'
 import { Primitive } from 'reka-ui'
 import { computed, provide } from 'vue'
+import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '../sheet'
 import { sidebarPanelKey, useSidebar } from './context'
@@ -17,6 +18,7 @@ const props = withDefaults(defineProps<SidebarProps>(), {
   label: 'Sidebar',
   description: 'Application navigation.',
   as: 'nav',
+  glass: false,
 })
 
 const sidebar = useSidebar()
@@ -42,8 +44,9 @@ const floating = computed(() => props.variant !== 'sidebar')
       side="left"
       :show-close-button="false"
       data-slot="sidebar-sheet"
+      :data-glass="props.glass ? '' : undefined"
       v-bind="$attrs"
-      :class="cn('group w-[min(18rem,calc(100%-2.5rem))] gap-0 overflow-hidden bg-card p-0 text-card-foreground sm:max-w-none sm:p-0', props.class)"
+      :class="cn('group w-[min(18rem,calc(100%-2.5rem))] gap-0 overflow-hidden bg-card p-0 text-card-foreground sm:max-w-none sm:p-0', props.glass && glassClasses, props.class)"
     >
       <SheetTitle class="sr-only">
         {{ props.label }}
@@ -82,6 +85,7 @@ const floating = computed(() => props.variant !== 'sidebar')
       :aria-label="props.label"
       v-bind="$attrs"
       data-slot="sidebar-panel"
+      :data-glass="props.glass ? '' : undefined"
       :class="cn(
         'flex h-full min-w-0 flex-col transition-[transform,visibility] duration-200 ease-linear motion-reduce:transition-none',
         props.collapsible === 'offcanvas' ? 'w-(--sidebar-width)' : 'w-full',
@@ -89,6 +93,9 @@ const floating = computed(() => props.variant !== 'sidebar')
         props.variant === 'sidebar' && (props.side === 'left' ? 'border-r' : 'border-l'),
         props.variant === 'floating' && 'rounded-lg border bg-card shadow-sm',
         props.variant === 'inset' && 'bg-transparent',
+        props.glass && glassClasses,
+        // The flush sidebar keeps a single edge on the content side.
+        props.glass && props.variant === 'sidebar' && (props.side === 'left' ? 'border-y-0 border-l-0' : 'border-y-0 border-r-0'),
         props.collapsible === 'offcanvas' && 'group-data-[collapsible=offcanvas]:invisible',
         props.collapsible === 'offcanvas' && (props.side === 'left' ? 'group-data-[collapsible=offcanvas]:-translate-x-full' : 'group-data-[collapsible=offcanvas]:translate-x-full'),
         props.class,

@@ -76,4 +76,29 @@ describe('NavigationMenu', () => {
     expect(link.classes()).toContain('flex-col')
     expect(navigationMenuTriggerStyle()).toContain('h-10')
   })
+
+  it('glass puts the glass surface on the viewport, or on the content when viewport is off', async () => {
+    wrapper = nav({ modelValue: 'a', glass: true })
+    await new Promise(r => setTimeout(r, 30))
+    const viewport = document.body.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]')!
+    expect(viewport.getAttribute('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)', 'text-foreground'])
+      expect(viewport.classList.contains(cls), cls).toBe(true)
+    expect(viewport.classList.contains('bg-popover')).toBe(false)
+    expect(document.body.querySelector('[data-slot="navigation-menu-content"]')!.hasAttribute('data-glass')).toBe(false)
+    expect(document.body.querySelector('[data-slot="navigation-menu"]')!.hasAttribute('glass')).toBe(false)
+    wrapper.unmount()
+    wrapper = nav({ modelValue: 'a', glass: true, viewport: false })
+    await new Promise(r => setTimeout(r, 30))
+    const content = document.body.querySelector<HTMLElement>('[data-slot="navigation-menu-content"]')!
+    expect(content.getAttribute('data-glass')).toBe('')
+    expect(content.className).toContain('group-data-[viewport=false]/navigation-menu:bg-(color:--elf-glass-bg)')
+    expect(content.className).not.toContain('group-data-[viewport=false]/navigation-menu:bg-popover')
+  })
+
+  it('is opaque by default', async () => {
+    wrapper = nav({ modelValue: 'a' })
+    await new Promise(r => setTimeout(r, 30))
+    expect(document.body.querySelector('[data-slot="navigation-menu-viewport"]')!.hasAttribute('data-glass')).toBe(false)
+  })
 })

@@ -10,6 +10,7 @@
 
 /* Make Tailwind scan the Elf component sources for utility classes. */
 @source "./components";
+@source "./lib/glass.ts";
 
 @theme inline {
   --color-background: var(--elf-background);
@@ -71,6 +72,36 @@
 [data-slot='button'][data-glow] {
   --elf-glow-rest: 0 0 0.875rem -0.125rem color-mix(in oklab, var(--elf-glow-color, var(--elf-primary)) var(--elf-glow, 40%), transparent);
   --elf-glow-lift: 0 0 1.5rem 0 color-mix(in oklab, var(--elf-glow-color, var(--elf-primary)) calc(var(--elf-glow, 40%) * 1.6), transparent);
+}
+
+/*
+ * Glass fallback. Components render `data-glass` and use the glassClasses helper (src/lib/glass.ts), which reads the
+ * --elf-glass-* tokens. Without backdrop-filter support, with prefers-reduced-transparency: reduce, or in forced-colors
+ * mode the surface becomes the opaque card colour with the normal border and no blur. The tokens (not the utilities) are
+ * redefined here, so a consumer's own bg-* / border-* classes still win.
+ */
+/* Secondary text on glass is lifted halfway towards the foreground so it stays readable over any backdrop. */
+[data-glass] {
+  --elf-muted-foreground: var(--elf-glass-muted-foreground, var(--elf-muted-foreground));
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  [data-glass] {
+    --elf-glass-bg: var(--elf-card);
+    --elf-glass-border: var(--elf-border);
+    --elf-glass-highlight: 0 0 #0000;
+    --elf-glass-sheen: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-glass] {
+    --elf-glass-bg: var(--elf-card);
+    --elf-glass-border: var(--elf-border);
+    --elf-glass-highlight: 0 0 #0000;
+    --elf-glass-sheen: none;
+  }
 }
 
 @keyframes elf-fade-in {
