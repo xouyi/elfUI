@@ -139,6 +139,12 @@ import NavigationMenuLinksOnly from '../../src/components/navigation-menu/exampl
 import NavigationMenuWithoutViewport from '../../src/components/navigation-menu/examples/WithoutViewport.vue'
 import MenubarDefault from '../../src/components/menubar/examples/Default.vue'
 import MenubarOptions from '../../src/components/menubar/examples/Options.vue'
+import ComboboxDefault from '../../src/components/combobox/examples/Default.vue'
+import ComboboxMultiple from '../../src/components/combobox/examples/Multiple.vue'
+import ComboboxWithClear from '../../src/components/combobox/examples/WithClear.vue'
+import ComboboxDisabled from '../../src/components/combobox/examples/Disabled.vue'
+import CommandDefault from '../../src/components/command/examples/Default.vue'
+import CommandDialogExample from '../../src/components/command/examples/Dialog.vue'
 
 let unmount: (() => void) | undefined
 afterEach(() => {
@@ -3287,6 +3293,144 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await expect.poll(() => icon()).toContain('volume-1')
       await userEvent.keyboard('{Home}')
       await expect.poll(() => icon()).toContain('volume-x')
+    })
+  })
+
+  describe('Combobox', () => {
+    const input = (el: Element) => el.querySelector<HTMLInputElement>('input[role="combobox"]')!
+    const options = () => [...document.querySelectorAll<HTMLElement>('[role="option"]')]
+    const labels = () => options().map(o => o.textContent?.trim())
+
+    it('filters while typing, shows the empty state, selects with arrows and Enter and closes on Escape', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxDefault)
+      const field = input(el)
+      expect(field.getAttribute('aria-expanded')).toBe('false')
+      expect(field.getAttribute('aria-autocomplete')).toBe('list')
+      await userEvent.click(field)
+      await userEvent.keyboard('el')
+      await expect.poll(() => labels()).toEqual(['Elif Demir', 'Selin Arslan'])
+      expect(field.getAttribute('aria-expanded')).toBe('true')
+      expect(document.querySelector('[role="listbox"]')).not.toBeNull()
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => field.getAttribute('aria-activedescendant') ?? options().find(o => o.hasAttribute('data-highlighted'))?.id).toBeTruthy()
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.textContent).toMatch(/(Elif Demir|Selin Arslan), /)
+      await expect.poll(() => document.querySelector('[role="listbox"]')).toBeNull()
+      await userEvent.clear(field)
+      await userEvent.keyboard('zzz')
+      await expect.poll(() => document.querySelector('[data-slot="combobox-empty"]')?.textContent?.trim()).toBe('No results')
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => document.querySelector('[role="listbox"]')).toBeNull()
+    })
+
+    it('opens from the toggle and selects an item with a click', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxDefault)
+      await userEvent.click(el.querySelector<HTMLElement>('[data-slot="combobox-trigger"]')!)
+      await expect.poll(() => options().length).toBe(5)
+      await userEvent.click(options()[1]!)
+      await expect.poll(() => input(el).value).toBe('Deniz Kaya')
+      expect(el.textContent).toContain('Deniz Kaya, Mechanical')
+    })
+
+    it('selects several values and keeps the list open', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxMultiple)
+      expect(el.textContent).toContain('1 selected')
+      await userEvent.click(input(el))
+      await expect.poll(() => options().length).toBe(5)
+      expect(document.querySelector('[role="listbox"]')!.getAttribute('aria-multiselectable')).toBe('true')
+      await userEvent.click(options()[2]!)
+      await expect.poll(() => el.textContent).toContain('2 selected')
+      expect(document.querySelector('[role="listbox"]')).not.toBeNull()
+      await userEvent.click(el.querySelector<HTMLElement>('[aria-label="Remove Ada Yilmaz"]')!)
+      await expect.poll(() => el.textContent).toContain('1 selected')
+    })
+
+    it('clears the value with the clear button', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxWithClear)
+      expect(input(el).value).toBe('Marmara Event')
+      await userEvent.click(el.querySelector<HTMLElement>('[data-slot="combobox-cancel"]')!)
+      await expect.poll(() => input(el).value).toBe('')
+      await expect.poll(() => el.querySelector('[data-slot="combobox-cancel"]')).toBeNull()
+    })
+
+    it('skips disabled options and disables the whole field', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxDisabled)
+      const [locked, other] = [...el.querySelectorAll<HTMLInputElement>('input[role="combobox"]')]
+      expect(locked!.disabled).toBe(true)
+      await userEvent.click(other!)
+      await expect.poll(() => options().length).toBe(3)
+      expect(options()[1]!.hasAttribute('data-disabled')).toBe(true)
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => options().findIndex(o => o.hasAttribute('data-highlighted'))).toBe(2)
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => other!.value).toBe('Electrical')
+    })
+
+    it('has no axe violations while open', async () => {
+      setTheme(theme)
+      const { el } = await show(ComboboxDefault)
+      await userEvent.click(input(el))
+      await expect.poll(() => options().length).toBe(5)
+      await settle(150)
+      expect(await axeViolations(document)).toEqual([])
+    })
+  })
+
+  describe('Command', () => {
+    const input = () => document.querySelector<HTMLInputElement>('[data-slot="command-input"]')!
+    const items = () => [...document.querySelectorAll<HTMLElement>('[data-slot="command-item"]')]
+
+    it('filters while typing, moves the highlight with arrows and selects with Enter', async () => {
+      setTheme(theme)
+      const { el } = await show(CommandDefault)
+      expect(input().getAttribute('role')).toBe('combobox')
+      expect(items().length).toBe(5)
+      await userEvent.click(input())
+      await userEvent.keyboard('s')
+      await expect.poll(() => items().map(i => i.textContent?.trim())).toEqual(['Schedule', 'Roster', 'Pit checklist', 'Scouting reports'])
+      await userEvent.keyboard('c')
+      await expect.poll(() => items().map(i => i.textContent?.trim())).toEqual(['Schedule', 'Scouting reports'])
+      await expect.poll(() => items()[0]!.hasAttribute('data-highlighted')).toBe(true)
+      expect(input().getAttribute('aria-activedescendant')).toBe(items()[0]!.id)
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => items()[1]!.hasAttribute('data-highlighted')).toBe(true)
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.textContent).toContain('Opened Scouting reports.')
+      await userEvent.keyboard('zzz')
+      await expect.poll(() => document.querySelector('[data-slot="command-empty"]')?.textContent?.trim()).toBe('No results found.')
+    })
+
+    it('opens the dialog with Ctrl K, filters, runs a command with Enter and closes on Escape', async () => {
+      setTheme(theme)
+      const { el } = await show(CommandDialogExample)
+      expect(document.querySelector('[role="dialog"]')).toBeNull()
+      await userEvent.keyboard('{Control>}k{/Control}')
+      await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull()
+      await expect.poll(() => document.activeElement).toBe(input())
+      expect(document.querySelector('[role="dialog"]')!.getAttribute('aria-labelledby')).toBeTruthy()
+      await userEvent.keyboard('ros')
+      await expect.poll(() => items().map(i => i.textContent?.trim().replace(/\s+/g, ' '))).toEqual(['Roster G R'])
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(() => el.textContent).toContain('Ran: Roster.')
+      await expect.poll(() => document.querySelector('[role="dialog"]')).toBeNull()
+      await userEvent.keyboard('{Control>}k{/Control}')
+      await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull()
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => document.querySelector('[role="dialog"]')).toBeNull()
+    })
+
+    it('has no axe violations in the open dialog', async () => {
+      setTheme(theme)
+      const { el } = await show(CommandDialogExample)
+      await userEvent.click(el.querySelector<HTMLElement>('[aria-haspopup="dialog"]')!)
+      await expect.poll(() => document.querySelector('[role="dialog"]')).not.toBeNull()
+      await settle(150)
+      expect(await axeViolations(document)).toEqual([])
     })
   })
 })
