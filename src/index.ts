@@ -382,3 +382,8 @@ export type { DataTableColumn, DataTableColumnInstance, DataTableColumnVisibilit
 
 export { Slider as ElfSlider, SliderRange as ElfSliderRange, SliderThumb as ElfSliderThumb, SliderTrack as ElfSliderTrack, sliderVariants } from './components/slider'
 export type { SliderProps, SliderRangeProps, SliderThumbProps, SliderTrackProps, SliderVariants } from './components/slider'
+
+export { Calendar as ElfCalendar, RangeCalendar as ElfRangeCalendar, calendarCellClass, calendarDayClass, calendarGridClass, calendarHeadCellClass, calendarMonthsClass, calendarRangeClass, calendarSelectedClass } from './components/calendar'
+export type { CalendarProps, RangeCalendarProps } from './components/calendar'
+export { DatePicker as ElfDatePicker, DateRangePicker as ElfDateRangePicker, formatDate, formatDateRange } from './components/date-picker'
+export type { DatePickerProps, DatePickerRange, DateRangePickerProps } from './components/date-picker'

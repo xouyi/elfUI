@@ -5,6 +5,7 @@
     "": {
       "name": "@elf/ui",
       "dependencies": {
+        "@internationalized/date": "3.12.4",
         "@lucide/vue": "1.79.0",
         "@nuxt/kit": "4.7.0",
         "@tanstack/vue-table": "^9.3.1",
