@@ -3318,6 +3318,8 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await userEvent.keyboard('{ArrowLeft}{ArrowUp}')
       expect(document.activeElement).toBe(day(el, '15'))
       await userEvent.keyboard('{Enter}')
+      await expect.poll(value).toBe('none')
+      await userEvent.keyboard('{Enter}')
       await expect.poll(value).toBe('2026-12-15')
       await userEvent.keyboard('{ArrowRight}{Space}')
       await expect.poll(value).toBe('2026-12-16')
@@ -3370,7 +3372,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(el.querySelector('button[aria-label="Önceki ay"]')).not.toBeNull()
       await userEvent.click(el.querySelector('button[aria-label="Sonraki ay"]')!)
       await expect.poll(() => el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('Ocak 2027')
-      expect(el.querySelector('thead th')!.textContent!.trim()).toBe('Pt')
+      expect(el.querySelector('thead th')!.textContent!.trim()).toBe('P')
     })
   })
 
