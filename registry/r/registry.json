@@ -2365,6 +2365,144 @@
       ]
     },
     {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "Hierarchical list with expand and collapse, single or multiple selection, indentation guides, folder and file icons and keyboard navigation, built on Reka UI Tree.",
+      "dependencies": [
+        "reka-ui",
+        "@vueuse/core",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/tree/Tree.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/tree/TreeItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/tree/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "splitter",
+      "type": "registry:ui",
+      "title": "Splitter",
+      "description": "Resizable panel groups with a keyboard-operable handle, nested groups, collapsible panels and saved layouts, built on Reka UI Splitter.",
+      "dependencies": [
+        "reka-ui",
+        "@vueuse/core",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/splitter/SplitterGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/splitter/SplitterHandle.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/splitter/SplitterPanel.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/splitter/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Star rating input with half stars, a read-only display mode, sizes and a custom icon, built on Reka UI Rating.",
+      "dependencies": [
+        "reka-ui",
+        "@vueuse/core",
+        "@lucide/vue",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/rating/Rating.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/rating/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Ordered list of events with markers, connectors, titles and times, vertical, horizontal or alternating, composed from native elements.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/timeline/Timeline.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/timeline/TimelineConnector.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/timeline/TimelineContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/timeline/TimelineItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/timeline/TimelineMarker.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/timeline/TimelineTime.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/timeline/TimelineTitle.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/timeline/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",

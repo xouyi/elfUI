@@ -426,3 +426,15 @@ export { Calendar as ElfCalendar, RangeCalendar as ElfRangeCalendar, calendarCel
 export type { CalendarProps, RangeCalendarProps } from './components/calendar'
 export { DatePicker as ElfDatePicker, DateRangePicker as ElfDateRangePicker, formatDate, formatDateRange } from './components/date-picker'
 export type { DatePickerProps, DatePickerRange, DateRangePickerProps } from './components/date-picker'
+
+export { Tree as ElfTree, TreeItem as ElfTreeItem, treeItemClass } from './components/tree'
+export type { TreeItemProps, TreeNode, TreeProps } from './components/tree'
+
+export { SplitterGroup as ElfSplitterGroup, SplitterHandle as ElfSplitterHandle, SplitterPanel as ElfSplitterPanel, splitterHandleClass } from './components/splitter'
+export type { SplitterGroupProps, SplitterHandleProps, SplitterPanelProps } from './components/splitter'
+
+export { Rating as ElfRating, ratingVariants } from './components/rating'
+export type { RatingProps, RatingVariants } from './components/rating'
+
+export { Timeline as ElfTimeline, TimelineConnector as ElfTimelineConnector, TimelineContent as ElfTimelineContent, TimelineItem as ElfTimelineItem, TimelineMarker as ElfTimelineMarker, TimelineTime as ElfTimelineTime, TimelineTitle as ElfTimelineTitle, timelineConnectorClass, timelineContentClass, timelineItemClass, timelineMarkerVariants, timelineVariants } from './components/timeline'
+export type { TimelineConnectorProps, TimelineContentProps, TimelineItemProps, TimelineMarkerProps, TimelineMarkerVariants, TimelineProps, TimelineTimeProps, TimelineTitleProps, TimelineVariants } from './components/timeline'
