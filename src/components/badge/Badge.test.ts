@@ -16,6 +16,7 @@ describe('Badge', () => {
     ['destructive', 'bg-destructive'],
     ['success', 'bg-success'],
     ['warning', 'bg-warning'],
+    ['info', 'bg-info'],
   ] as const)('applies the %s variant', (variant, cls) => {
     const w = mount(Badge, { props: { variant } })
     expect(w.classes()).toContain(cls)
@@ -32,7 +33,7 @@ describe('Badge', () => {
     expect(w.classes()).toContain('bg-primary')
   })
 
-  it.each(['default', 'secondary', 'outline', 'destructive', 'success', 'warning'] as const)('glass replaces the opaque surface of the %s variant', (variant) => {
+  it.each(['default', 'secondary', 'outline', 'destructive', 'success', 'warning', 'info'] as const)('glass replaces the opaque surface of the %s variant', (variant) => {
     const w = mount(Badge, { props: { variant, glass: true } })
     expect(w.attributes('data-glass')).toBe('')
     expect(w.attributes('glass')).toBeUndefined()

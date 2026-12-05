@@ -27,8 +27,8 @@ describe('Alert', () => {
   })
 
   it('uses a different icon per variant', () => {
-    const icons = (['default', 'destructive', 'success', 'warning'] as const).map(variant => mount(Alert, { props: { variant } }).get('svg').html())
-    expect(new Set(icons).size).toBe(4)
+    const icons = (['default', 'destructive', 'success', 'warning', 'info'] as const).map(variant => mount(Alert, { props: { variant } }).get('svg').html())
+    expect(new Set(icons).size).toBe(5)
   })
 
   it('hides the icon from assistive technology and can remove it', () => {
@@ -56,7 +56,7 @@ describe('Alert', () => {
     expect(w.classes()).toContain('bg-card')
   })
 
-  it.each(['default', 'destructive', 'success', 'warning'] as const)('glass replaces the opaque surface of the %s variant', (variant) => {
+  it.each(['default', 'destructive', 'success', 'warning', 'info'] as const)('glass replaces the opaque surface of the %s variant', (variant) => {
     const w = mount(Alert, { props: { variant, glass: true } })
     expect(w.attributes('data-glass')).toBe('')
     for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])

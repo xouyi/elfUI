@@ -25,6 +25,9 @@
   --elf-warning: oklch(0.82 0.15 85);
   --elf-warning-foreground: oklch(0.2 0.04 85);
   --elf-warning-text: oklch(0.82 0.15 85);
+  --elf-info: oklch(0.72 0.14 235);
+  --elf-info-foreground: oklch(0.15 0.03 235);
+  --elf-info-text: oklch(0.72 0.14 235);
   --elf-border: #262626;
   --elf-input: oklch(0.47 0.04 293);
   --elf-field: #363636;

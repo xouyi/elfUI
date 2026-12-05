@@ -24,6 +24,9 @@
   --elf-warning: #f59e0b;
   --elf-warning-foreground: #050505;
   --elf-warning-text: #f59e0b;
+  --elf-info: #38bdf8;
+  --elf-info-foreground: #050505;
+  --elf-info-text: #38bdf8;
   --elf-border: #27272a;
   --elf-input: #5c5c66;
   --elf-outline: #363636;
