@@ -4,7 +4,7 @@
  * Usage: bun scripts/contrast.ts [--json]
  */
 import { join } from 'node:path'
-import { glassBackdrops, glassSurface, glassTextTokens, ratio, readThemes, textPairs, toHex, uiPairs } from './lib/color'
+import { glassBackdrops, glassMutedForeground, glassSurface, glassTextTokens, ratio, readThemes, textPairs, toHex, uiPairs } from './lib/color'
 
 let failed = 0
 const results: Record<string, unknown[]> = {}
@@ -33,11 +33,13 @@ for (const theme of readThemes(join(import.meta.dirname, '..'))) {
       const surface = glassSurface(theme, backdrop, withSheen)
       const where = `${name}${withSheen ? ' + sheen' : ''}`
       for (const fg of glassTextTokens) {
-        const r = ratio(tokens[fg]!, surface)
+        // Inside glass, muted text is --elf-glass-muted-foreground (styles.css remaps the token on [data-glass]).
+        const color = fg === 'muted-foreground' ? glassMutedForeground(theme) : tokens[fg]!
+        const r = ratio(color, surface)
         const pass = r >= 4.5
         if (!pass) failed++
         rows.push({ fg, bg: `glass-bg over ${where}`, ratio: Number(r.toFixed(2)), min: 4.5, pass })
-        console.log(`  ${pass ? 'PASS' : 'FAIL'} text ${fg.padEnd(22)} on glass over ${where.padEnd(13)} ${r.toFixed(2)}:1 (min 4.5)  ${toHex(tokens[fg]!)} / ${toHex(surface)}`)
+        console.log(`  ${pass ? 'PASS' : 'FAIL'} text ${fg.padEnd(22)} on glass over ${where.padEnd(13)} ${r.toFixed(2)}:1 (min 4.5)  ${toHex(color)} / ${toHex(surface)}`)
       }
     }
   }

@@ -80,6 +80,11 @@
  * mode the surface becomes the opaque card colour with the normal border and no blur. The tokens (not the utilities) are
  * redefined here, so a consumer's own bg-* / border-* classes still win.
  */
+/* Secondary text on glass is lifted halfway towards the foreground so it stays readable over any backdrop. */
+[data-glass] {
+  --elf-muted-foreground: var(--elf-glass-muted-foreground, var(--elf-muted-foreground));
+}
+
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   [data-glass] {
     --elf-glass-bg: var(--elf-card);

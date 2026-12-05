@@ -85,7 +85,7 @@ export const uiPairs: Array<[string, string]> = [
 ]
 
 /** Tokens whose value is not a plain color: geometry, the glow strength and the glass tokens (percentage, blur, translucent values). */
-export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg', 'glass', 'glass-bg', 'glass-border', 'glass-blur', 'glass-highlight', 'glass-sheen'])
+export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg', 'glass', 'glass-bg', 'glass-border', 'glass-blur', 'glass-highlight', 'glass-sheen', 'glass-muted-foreground'])
 
 /** Text tokens that must stay readable on the glass surface (`--elf-glass-bg`). */
 export const glassTextTokens = ['foreground', 'card-foreground', 'muted-foreground']
@@ -98,6 +98,21 @@ export const glassBackdrops: Array<[string, RGB]> = [['black', [0, 0, 0]], ['whi
  * `color-mix(in oklab, var(--elf-<base>) var(--elf-glass), transparent)`: the base color at the `--elf-glass` percentage
  * as alpha. Compositing is a plain sRGB alpha blend, which is what browsers do for a translucent background.
  */
+/**
+ * Resolves `--elf-glass-muted-foreground`, the secondary text colour inside glass surfaces. It must be
+ * `color-mix(in srgb, var(--elf-foreground) N%, var(--elf-muted-foreground))`; without it, `muted-foreground` is used.
+ */
+export function glassMutedForeground(theme: ThemeTokens): RGB {
+  const raw = theme.raw['glass-muted-foreground']
+  if (!raw) return theme.colors['muted-foreground']!
+  const m = raw.match(/^color-mix\(in srgb,\s*var\(--elf-foreground\)\s+([\d.]+)%,\s*var\(--elf-muted-foreground\)\)$/)
+  if (!m) throw new Error(`${theme.name}: --elf-glass-muted-foreground must be color-mix(in srgb, var(--elf-foreground) N%, var(--elf-muted-foreground))`)
+  const w = Number(m[1]) / 100
+  const fg = theme.colors.foreground!
+  const mf = theme.colors['muted-foreground']!
+  return fg.map((c, i) => c * w + mf[i]! * (1 - w)) as RGB
+}
+
 export function glassSurface(theme: ThemeTokens, backdrop: RGB, withSheen = true): RGB {
   const m = theme.raw['glass-bg']?.match(/^color-mix\(in oklab,\s*var\(--elf-([a-z-]+)\)\s+var\(--elf-glass\),\s*transparent\)$/)
   const alpha = Number.parseFloat(theme.raw.glass ?? '') / 100
