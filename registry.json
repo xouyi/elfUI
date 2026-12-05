@@ -2637,6 +2637,121 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Swipeable slides with previous and next buttons, dots, sizes, vertical orientation, autoplay support and keyboard control, composed on Embla Carousel (optional peer).",
+      "dependencies": [
+        "embla-carousel-vue",
+        "@vueuse/core",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/carousel/Carousel.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/carousel/CarouselContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/carousel/CarouselDots.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/carousel/CarouselItem.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/carousel/CarouselNext.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/carousel/CarouselPrevious.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/carousel/carousel-engine.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/carousel/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/carousel/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Dropzone or button file picker with drag and drop, type, size and count validation, image thumbnails, per-file progress and remove buttons. Composed from a native file input.",
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/progress.json",
+        "https://xouyi.github.io/elfUI/r/glass.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/file-upload/FileUpload.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/file-upload/file-upload.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/file-upload/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "Free-text input with suggestions where the value is what the user typed, with groups, async loading state and empty state, built on Reka UI.",
+      "dependencies": [
+        "reka-ui",
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/combobox.json",
+        "https://xouyi.github.io/elfUI/r/spinner.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/autocomplete/Autocomplete.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/autocomplete/autocomplete.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/autocomplete/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",

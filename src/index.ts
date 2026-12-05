@@ -447,3 +447,12 @@ export type { TimelineConnectorProps, TimelineContentProps, TimelineItemProps, T
 
 export { AreaChart as ElfAreaChart, BarChart as ElfBarChart, ChartContainer as ElfChartContainer, ChartDataTable as ElfChartDataTable, ChartLegend as ElfChartLegend, ChartTooltip as ElfChartTooltip, DonutChart as ElfDonutChart, LineChart as ElfLineChart, buildChartTable, chartColorCount, chartDashes, createChartFormatter, resolveChartColor, resolveChartSeries } from './components/chart'
 export type { AreaChartProps, BarChartProps, ChartConfig, ChartContainerProps, ChartCurve, ChartDataTableProps, ChartDatum, ChartFormatter, ChartLabels, ChartLegendProps, ChartProps, ChartSeries, ChartSeriesConfig, ChartTableRow, ChartTooltipItem, ChartTooltipProps, ChartXYProps, DonutChartProps, LineChartProps } from './components/chart'
+
+export { Carousel as ElfCarousel, CarouselContent as ElfCarouselContent, CarouselDots as ElfCarouselDots, CarouselItem as ElfCarouselItem, CarouselNext as ElfCarouselNext, CarouselPrevious as ElfCarouselPrevious, carouselContextKey, useCarousel } from './components/carousel'
+export type { CarouselApi, CarouselContext, CarouselOptions, CarouselPlugin } from './components/carousel'
+
+export { FileUpload as ElfFileUpload, fileKey, formatFileSize, matchesAccept } from './components/file-upload'
+export type { FileRejection, FileRejectionReason } from './components/file-upload'
+
+export { Autocomplete as ElfAutocomplete, suggestionGroup, suggestionLabel } from './components/autocomplete'
+export type { AutocompleteSuggestion } from './components/autocomplete'

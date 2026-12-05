@@ -199,6 +199,16 @@ import ChartDonut from '../../src/components/chart/examples/Donut.vue'
 import ChartBarHorizontal from '../../src/components/chart/examples/BarHorizontal.vue'
 import ChartTurkish from '../../src/components/chart/examples/Turkish.vue'
 import ChartWithDataTable from '../../src/components/chart/examples/WithDataTable.vue'
+import CarouselDefault from '../../src/components/carousel/examples/Default.vue'
+import CarouselWithDots from '../../src/components/carousel/examples/WithDots.vue'
+import CarouselVertical from '../../src/components/carousel/examples/Vertical.vue'
+import CarouselAutoplay from '../../src/components/carousel/examples/Autoplay.vue'
+import FileUploadDefault from '../../src/components/file-upload/examples/Default.vue'
+import FileUploadValidation from '../../src/components/file-upload/examples/Validation.vue'
+import FileUploadImages from '../../src/components/file-upload/examples/Images.vue'
+import FileUploadTurkish from '../../src/components/file-upload/examples/Turkish.vue'
+import AutocompleteDefault from '../../src/components/autocomplete/examples/Default.vue'
+import AutocompleteAsync from '../../src/components/autocomplete/examples/Async.vue'
 
 let unmount: (() => void) | undefined
 afterEach(() => {
@@ -4345,6 +4355,221 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(el.querySelector('[data-slot="chart-data-toggle"]')!.textContent?.trim()).toBe('Veri tablosunu gizle')
       expect(table.querySelector('caption')!.textContent).toContain('Grafik verileri')
       expect(table.textContent).toContain('1.830,25')
+    })
+  })
+
+  describe('Carousel', () => {
+    const track = (el: HTMLElement) => el.querySelector<HTMLElement>('[data-slot="carousel-content"]')!
+    const position = (el: HTMLElement) => getComputedStyle(track(el)).transform
+
+    it('is a named carousel region with numbered slides and moves with the buttons', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselDefault)
+      const region = el.querySelector('[role="region"]')!
+      expect(region.getAttribute('aria-roledescription')).toBe('carousel')
+      expect(region.getAttribute('aria-label')).toBe('Robot subsystems')
+      expect(el.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(5)
+      expect(el.querySelector('[aria-roledescription="slide"]')!.getAttribute('aria-label')).toBe('Slide 1 of 5')
+      const prev = el.querySelector<HTMLButtonElement>('[data-slot="carousel-previous"]')!
+      const next = el.querySelector<HTMLButtonElement>('[data-slot="carousel-next"]')!
+      await expect.poll(() => next.disabled).toBe(false)
+      expect(prev.disabled).toBe(true)
+      expect(prev.getAttribute('aria-label')).toBe('Previous slide')
+      const before = position(el)
+      await userEvent.click(next)
+      await expect.poll(() => prev.disabled).toBe(false)
+      await expect.poll(() => position(el)).not.toBe(before)
+      await userEvent.click(prev)
+      await expect.poll(() => prev.disabled).toBe(true)
+    })
+
+    it('moves with the arrow keys while focus is inside and disables next at the end', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselDefault)
+      const prev = el.querySelector<HTMLButtonElement>('[data-slot="carousel-previous"]')!
+      const next = el.querySelector<HTMLButtonElement>('[data-slot="carousel-next"]')!
+      await expect.poll(() => next.disabled).toBe(false)
+      next.focus()
+      await userEvent.keyboard('{ArrowRight}')
+      await expect.poll(() => prev.disabled).toBe(false)
+      await userEvent.keyboard('{ArrowLeft}')
+      await expect.poll(() => prev.disabled).toBe(true)
+      for (let i = 0; i < 4; i++) {
+        await userEvent.keyboard('{ArrowRight}')
+        await settle(100)
+      }
+      await expect.poll(() => next.disabled).toBe(true)
+    })
+
+    it('marks the selected dot and jumps to a slide from a dot', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselWithDots)
+      await expect.poll(() => el.querySelectorAll('[data-slot="carousel-dot"]').length).toBe(4)
+      const dots = [...el.querySelectorAll<HTMLElement>('[data-slot="carousel-dot"]')]
+      expect(dots[0]!.getAttribute('aria-current')).toBe('true')
+      expect(dots[2]!.getAttribute('aria-label')).toBe('Slide 3 of 4')
+      await userEvent.click(dots[2]!)
+      await expect.poll(() => dots[2]!.getAttribute('aria-current')).toBe('true')
+      expect(dots[0]!.hasAttribute('aria-current')).toBe(false)
+    })
+
+    it('scrolls vertically with ArrowDown', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselVertical)
+      const next = el.querySelector<HTMLButtonElement>('[data-slot="carousel-next"]')!
+      const prev = el.querySelector<HTMLButtonElement>('[data-slot="carousel-previous"]')!
+      await expect.poll(() => next.disabled).toBe(false)
+      next.focus()
+      await userEvent.keyboard('{ArrowDown}')
+      await expect.poll(() => prev.disabled).toBe(false)
+      await userEvent.keyboard('{ArrowUp}')
+      await expect.poll(() => prev.disabled).toBe(true)
+    })
+
+    it('pauses and resumes autoplay with a visible button', async () => {
+      setTheme(theme)
+      const { el } = await show(CarouselAutoplay)
+      const button = el.querySelector<HTMLButtonElement>('button[aria-label$="slideshow"]')!
+      await expect.poll(() => button.getAttribute('aria-label')).toBe('Pause slideshow')
+      expect(track(el).getAttribute('aria-live')).toBe('off')
+      await userEvent.click(button)
+      await expect.poll(() => button.getAttribute('aria-label')).toBe('Play slideshow')
+      expect(track(el).getAttribute('aria-live')).toBe('polite')
+      const paused = position(el)
+      await settle(150)
+      expect(position(el)).toBe(paused)
+      await userEvent.click(button)
+      await expect.poll(() => button.getAttribute('aria-label')).toBe('Pause slideshow')
+      await expect.poll(() => position(el), { timeout: 8000 }).not.toBe(paused)
+    })
+  })
+
+  describe('FileUpload', () => {
+    function pick(el: HTMLElement, files: File[]) {
+      const input = el.querySelector<HTMLInputElement>('input[type="file"]')!
+      const data = new DataTransfer()
+      files.forEach(file => data.items.add(file))
+      input.files = data.files
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+    const names = (el: HTMLElement) => [...el.querySelectorAll('[data-slot="file-upload-name"]')].map(n => n.textContent)
+
+    it('has a keyboard reachable browse button that names the whole prompt', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadDefault)
+      const trigger = el.querySelector<HTMLButtonElement>('[data-slot="file-upload-trigger"]')!
+      await userEvent.tab()
+      expect(document.activeElement).toBe(trigger)
+      expect(trigger.getAttribute('aria-label')).toBe('Drop files here or browse')
+    })
+
+    it('adds picked files with name and size and removes them with the remove button', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadDefault)
+      pick(el, [new File(['hello world'], 'notes.txt', { type: 'text/plain' }), new File([new Uint8Array(2048)], 'data.bin')])
+      await expect.poll(() => names(el)).toEqual(['notes.txt', 'data.bin'])
+      expect(el.querySelectorAll('[data-slot="file-upload-size"]')[1]!.textContent).toMatch(/2\s?kB/)
+      const remove = el.querySelector<HTMLElement>('button[aria-label="Remove notes.txt"]')!
+      await userEvent.click(remove)
+      await expect.poll(() => names(el)).toEqual(['data.bin'])
+    })
+
+    it('adds files dropped on the dropzone and styles the drag over state', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadDefault)
+      const zone = el.querySelector<HTMLElement>('[data-slot="file-upload-dropzone"]')!
+      const data = new DataTransfer()
+      data.items.add(new File(['x'], 'dropped.txt', { type: 'text/plain' }))
+      zone.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: data }))
+      await expect.poll(() => zone.hasAttribute('data-dragging')).toBe(true)
+      zone.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data }))
+      await expect.poll(() => names(el)).toEqual(['dropped.txt'])
+      expect(zone.hasAttribute('data-dragging')).toBe(false)
+    })
+
+    it('shows validation messages for size, type and count in a live region', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadValidation)
+      const live = el.querySelector('[data-slot="file-upload-messages"]')!
+      expect(live.getAttribute('aria-live')).toBe('polite')
+      pick(el, [
+        new File([new Uint8Array(3 * 1024 * 1024)], 'huge.pdf', { type: 'application/pdf' }),
+        new File(['x'], 'notes.txt', { type: 'text/plain' }),
+        new File(['x'], 'a.pdf', { type: 'application/pdf' }),
+      ])
+      await expect.poll(() => live.textContent).toContain('huge.pdf is larger than 2 MB')
+      expect(live.textContent).toContain('notes.txt is not an allowed file type')
+      expect(names(el)).toEqual(['a.pdf'])
+      expect(el.textContent).toContain('1 added, 2 rejected.')
+      pick(el, ['b.pdf', 'c.pdf', 'd.pdf'].map(name => new File(['x'], name, { type: 'application/pdf' })))
+      await expect.poll(() => live.textContent).toContain('You can add at most 3 files')
+      expect(names(el)).toEqual(['a.pdf', 'b.pdf', 'c.pdf'])
+    })
+
+    it('renders image thumbnails for image files only', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadImages)
+      const png = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0))
+      pick(el, [new File([png], 'robot.png', { type: 'image/png' })])
+      await expect.poll(() => el.querySelector<HTMLImageElement>('li img')?.src ?? '').toMatch(/^blob:/)
+      expect(el.querySelector('li img')!.getAttribute('alt')).toBe('')
+    })
+
+    it('shows Turkish texts and sizes', async () => {
+      setTheme(theme)
+      const { el } = await show(FileUploadTurkish)
+      expect(el.textContent).toContain('Dosyaları buraya bırakın veya')
+      pick(el, [new File([new Uint8Array(1536)], 'rapor.bin'), new File([new Uint8Array(2 * 1024 * 1024)], 'cok-buyuk.bin')])
+      await expect.poll(() => names(el)).toEqual(['rapor.bin'])
+      expect(el.querySelector('[data-slot="file-upload-size"]')!.textContent).toMatch(/1,5/)
+      expect(el.querySelector('[data-slot="file-upload-messages"]')!.textContent).toContain('cok-buyuk.bin, 1 MB sınırını aşıyor')
+      expect(el.querySelector('button[aria-label="rapor.bin dosyasını kaldır"]')).not.toBeNull()
+    })
+  })
+
+  describe('Autocomplete', () => {
+    const list = () => document.querySelector('[data-slot="combobox-list"]')
+
+    it('opens while typing, filters, and picking a suggestion puts its text in the input', async () => {
+      setTheme(theme)
+      const { el } = await show(AutocompleteDefault)
+      const input = el.querySelector<HTMLInputElement>('input')!
+      await userEvent.click(input)
+      await userEvent.keyboard('Is')
+      await expect.poll(list).not.toBeNull()
+      expect(input.getAttribute('aria-expanded')).toBe('true')
+      await expect.poll(() => [...document.querySelectorAll('[data-slot="autocomplete-item"]')].map(i => i.textContent!.trim())).toEqual(['Istanbul'])
+      await userEvent.keyboard('{ArrowDown}{Enter}')
+      await expect.poll(() => input.value).toBe('Istanbul')
+      expect(el.textContent).toContain('You typed: Istanbul')
+      await expect.poll(list).toBeNull()
+    })
+
+    it('keeps free text that matches no suggestion, shows the empty state and keeps it on Escape', async () => {
+      setTheme(theme)
+      const { el } = await show(AutocompleteDefault)
+      const input = el.querySelector<HTMLInputElement>('input')!
+      await userEvent.click(input)
+      await userEvent.keyboard('Zonguldak')
+      await expect.poll(() => document.querySelector('[data-slot="combobox-empty"]')?.textContent).toContain('No results')
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(list).toBeNull()
+      expect(input.value).toBe('Zonguldak')
+      expect(el.textContent).toContain('You typed: Zonguldak')
+      await userEvent.tab()
+      expect(input.value).toBe('Zonguldak')
+    })
+
+    it('shows the spinner while a debounced search is loading and then the results', async () => {
+      setTheme(theme)
+      const { el } = await show(AutocompleteAsync)
+      const input = el.querySelector<HTMLInputElement>('input')!
+      await userEvent.click(input)
+      await userEvent.keyboard('no')
+      await expect.poll(() => el.querySelector('[data-slot="spinner"]')).not.toBeNull()
+      expect(input.getAttribute('aria-busy')).toBe('true')
+      await expect.poll(() => document.querySelectorAll('[data-slot="autocomplete-item"]').length).toBeGreaterThan(1)
+      expect(el.querySelector('[data-slot="spinner"]')).toBeNull()
     })
   })
 })
