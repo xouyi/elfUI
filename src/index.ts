@@ -426,3 +426,9 @@ export { Calendar as ElfCalendar, RangeCalendar as ElfRangeCalendar, calendarCel
 export type { CalendarProps, RangeCalendarProps } from './components/calendar'
 export { DatePicker as ElfDatePicker, DateRangePicker as ElfDateRangePicker, formatDate, formatDateRange } from './components/date-picker'
 export type { DatePickerProps, DatePickerRange, DateRangePickerProps } from './components/date-picker'
+
+export { CodeBlock as ElfCodeBlock, CodeBlockTabs as ElfCodeBlockTabs, highlightCode, parseLineRanges, plainLines } from './components/code-block'
+export type { CodeBlockFile, CodeBlockProps, CodeBlockTabsProps, CodeLine, CodeLineRanges, CodeToken } from './components/code-block'
+
+export { Markdown as ElfMarkdown, loadMarkdownRenderer, renderMarkdown } from './components/markdown'
+export type { MarkdownProps, MarkdownRenderer, MarkdownRenderOptions, MarkdownSegment } from './components/markdown'

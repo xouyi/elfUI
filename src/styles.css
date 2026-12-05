@@ -194,3 +194,110 @@
     animation: none !important;
   }
 }
+
+/*
+ * Syntax colours for ElfCodeBlock. Shiki's CSS-variables theme (prefix --elf-code-) is mapped to theme tokens that already
+ * pass the text contrast checks on the card surface, so code follows every theme, light or dark, without re-highlighting.
+ */
+[data-slot='code-block'],
+[data-slot='markdown'] {
+  --elf-code-foreground: var(--elf-card-foreground);
+  --elf-code-background: transparent;
+  --elf-code-token-keyword: var(--elf-primary);
+  --elf-code-token-string: var(--elf-success-text);
+  --elf-code-token-string-expression: var(--elf-success-text);
+  --elf-code-token-constant: var(--elf-warning-text);
+  --elf-code-token-parameter: var(--elf-card-foreground);
+  --elf-code-token-function: var(--elf-destructive-text);
+  --elf-code-token-comment: var(--elf-muted-foreground);
+  --elf-code-token-punctuation: var(--elf-muted-foreground);
+  --elf-code-token-link: var(--elf-primary);
+}
+
+/*
+ * Prose styles for ElfMarkdown (.elf-prose). Token-based, so they follow every theme. They live in the components layer
+ * and use :where() selectors, so utilities and consumer classes always win.
+ */
+@layer components {
+  .elf-prose {
+    color: var(--elf-foreground);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    display: flow-root;
+  }
+  .elf-prose :where(p, ul, ol, blockquote, pre, table, hr, figure, dl) {
+    margin-block: 1em;
+  }
+  .elf-prose :where(h1, h2, h3, h4, h5, h6) {
+    color: var(--elf-foreground);
+    font-weight: 600;
+    line-height: 1.3;
+    margin-block: 1.75em 0.6em;
+  }
+  .elf-prose :where(h1) { font-size: 1.875rem; margin-top: 0; }
+  .elf-prose :where(h2) { font-size: 1.5rem; padding-bottom: 0.3em; border-bottom: 1px solid var(--elf-border); }
+  .elf-prose :where(h3) { font-size: 1.25rem; }
+  .elf-prose :where(h4) { font-size: 1.0625rem; }
+  .elf-prose :where(h5, h6) { font-size: 0.9375rem; }
+  .elf-prose :where(ul) { list-style: disc; padding-inline-start: 1.5em; }
+  .elf-prose :where(ol) { list-style: decimal; padding-inline-start: 1.5em; }
+  .elf-prose :where(li) { margin-block: 0.25em; }
+  .elf-prose :where(li)::marker { color: var(--elf-muted-foreground); }
+  .elf-prose :where(li > ul, li > ol) { margin-block: 0.25em; }
+  .elf-prose :where(li.task-list-item) { list-style: none; margin-inline-start: -1.5em; }
+  .elf-prose :where(.elf-md-task) { display: inline-flex; align-items: baseline; gap: 0.5em; }
+  .elf-prose :where(.elf-md-task input) { accent-color: var(--elf-primary); }
+  .elf-prose :where(a) {
+    color: var(--elf-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border-radius: max(0px, calc(var(--elf-radius) - 4px));
+  }
+  .elf-prose :where(a):hover { text-decoration-thickness: 2px; }
+  .elf-prose :where(a):focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--elf-ring) 50%, transparent); }
+  .elf-prose :where(strong) { font-weight: 600; }
+  .elf-prose :where(blockquote) {
+    border-inline-start: 3px solid var(--elf-border);
+    padding-inline-start: 1em;
+    color: var(--elf-muted-foreground);
+  }
+  .elf-prose :where(hr) { border: 0; border-top: 1px solid var(--elf-border); }
+  .elf-prose :where(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: max(0px, calc(var(--elf-radius) - 2px));
+  }
+  .elf-prose :where(code):not(:where(pre code)) {
+    background: var(--elf-muted);
+    border: 1px solid var(--elf-border);
+    border-radius: max(0px, calc(var(--elf-radius) - 4px));
+    padding: 0.1em 0.35em;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.875em;
+  }
+  .elf-prose :where(pre):not([data-slot='code-block'] pre) {
+    background: var(--elf-card);
+    color: var(--elf-card-foreground);
+    border: 1px solid var(--elf-border);
+    border-radius: var(--elf-radius);
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  .elf-prose .elf-md-table {
+    margin-block: 1em;
+    overflow-x: auto;
+    border: 1px solid var(--elf-border);
+    border-radius: var(--elf-radius);
+  }
+  .elf-prose .elf-md-table:focus-visible { outline: none; border-color: var(--elf-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--elf-ring) 50%, transparent); }
+  .elf-prose :where(table) { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.875rem; }
+  .elf-prose :where(th) { background: var(--elf-muted); font-weight: 500; text-align: start; }
+  .elf-prose :where(th, td) { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--elf-border); }
+  .elf-prose :where(tbody tr:last-child td) { border-bottom: 0; }
+  .elf-prose :where([data-slot='markdown-html'] > :first-child) { margin-top: 0; }
+  .elf-prose :where([data-slot='markdown-html'] > :last-child) { margin-bottom: 0; }
+}
