@@ -456,3 +456,6 @@ export type { FileRejection, FileRejectionReason } from './components/file-uploa
 
 export { Autocomplete as ElfAutocomplete, suggestionGroup, suggestionLabel } from './components/autocomplete'
 export type { AutocompleteSuggestion } from './components/autocomplete'
+
+export { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfOptionalTokens, elfRequiredTokens, elfThemeToCss, parseElfThemeCss } from './lib/theme-kit'
+export type { DefineElfThemeOptions, ElfContrastResult, ElfOptionalTokenName, ElfRequiredTokenName, ElfThemeDefinition, ElfThemeReport, ElfThemeTokens, ElfTokenName } from './lib/theme-kit'
