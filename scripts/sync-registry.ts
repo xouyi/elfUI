@@ -90,6 +90,7 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   'input-group': { title: 'Input Group', description: 'Composes an input or textarea with addons (icons, text, kbd) and compact buttons inside one bordered field. No Reka primitive.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('button'), dep('glass')] },
   calendar: { title: 'Calendar', description: 'Single date calendar and range calendar with locale-aware month names, min and max dates, unavailable dates and several months, built on Reka UI and @internationalized/date.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', '@internationalized/date'], registryDependencies: [dep('button'), dep('glass'), dep('use-elf-locale')] },
   'date-picker': { title: 'Date Picker', description: 'Button trigger that opens a popover with a calendar to pick a date or a date range, with clear button, presets slots and a glass option.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', '@internationalized/date'], registryDependencies: [dep('calendar'), dep('popover'), dep('button'), dep('glass'), dep('use-elf-locale')] },
+  chart: { title: 'Chart', description: 'Themed line, area, bar and donut charts drawn with Unovis (loaded on demand), with a legend, tooltip, an accessible data table, locale formatting and a glass option.', dependencies: ['@vueuse/core', '@unovis/vue', '@unovis/ts'], registryDependencies: [dep('use-elf-locale'), dep('button'), dep('glass')] },
 }
 
 const items: unknown[] = [

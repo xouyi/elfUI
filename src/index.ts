@@ -426,3 +426,6 @@ export { Calendar as ElfCalendar, RangeCalendar as ElfRangeCalendar, calendarCel
 export type { CalendarProps, RangeCalendarProps } from './components/calendar'
 export { DatePicker as ElfDatePicker, DateRangePicker as ElfDateRangePicker, formatDate, formatDateRange } from './components/date-picker'
 export type { DatePickerProps, DatePickerRange, DateRangePickerProps } from './components/date-picker'
+
+export { AreaChart as ElfAreaChart, BarChart as ElfBarChart, ChartContainer as ElfChartContainer, ChartDataTable as ElfChartDataTable, ChartLegend as ElfChartLegend, ChartTooltip as ElfChartTooltip, DonutChart as ElfDonutChart, LineChart as ElfLineChart, buildChartTable, chartColorCount, chartDashes, createChartFormatter, resolveChartColor, resolveChartSeries } from './components/chart'
+export type { AreaChartProps, BarChartProps, ChartConfig, ChartContainerProps, ChartCurve, ChartDataTableProps, ChartDatum, ChartFormatter, ChartLabels, ChartLegendProps, ChartProps, ChartSeries, ChartSeriesConfig, ChartTableRow, ChartTooltipItem, ChartTooltipProps, ChartXYProps, DonutChartProps, LineChartProps } from './components/chart'

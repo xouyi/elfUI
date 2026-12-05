@@ -172,6 +172,11 @@ import InputGroupTextarea from '../../src/components/input-group/examples/Textar
 import InputGroupWithButton from '../../src/components/input-group/examples/WithButton.vue'
 import InputGroupWithIcon from '../../src/components/input-group/examples/WithIcon.vue'
 import InputGroupWithText from '../../src/components/input-group/examples/WithText.vue'
+import ChartDefault from '../../src/components/chart/examples/Default.vue'
+import ChartDonut from '../../src/components/chart/examples/Donut.vue'
+import ChartBarHorizontal from '../../src/components/chart/examples/BarHorizontal.vue'
+import ChartTurkish from '../../src/components/chart/examples/Turkish.vue'
+import ChartWithDataTable from '../../src/components/chart/examples/WithDataTable.vue'
 
 let unmount: (() => void) | undefined
 afterEach(() => {
@@ -3918,6 +3923,83 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await userEvent.click(calendarDay('12'))
       await expect.poll(popover).toBeNull()
       expect(trigger.textContent).toMatch(/9 \p{L}+ \d{4} – 12 \p{L}+ \d{4}/u)
+    })
+  })
+  describe('Chart', () => {
+    const drawn = (el: HTMLElement) => expect.poll(() => el.querySelector('[data-slot="chart-graphic"] svg'), { timeout: 15000 }).not.toBeNull()
+
+    it('draws the graphic as a named image and keeps the data table hidden until toggled', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartDefault)
+      await drawn(el)
+      const graphic = el.querySelector<HTMLElement>('[data-slot="chart-graphic"]')!
+      expect(graphic.getAttribute('role')).toBe('img')
+      expect(graphic.getAttribute('aria-label')).toContain('Match points and rank by event')
+      const table = el.querySelector<HTMLElement>('[data-slot="chart-data-table"]')!
+      expect(table.getAttribute('data-visible')).toBe('false')
+      expect(table.getBoundingClientRect().width).toBeLessThanOrEqual(1)
+      const toggle = el.querySelector<HTMLElement>('[data-slot="chart-data-toggle"]')!
+      expect(toggle.textContent?.trim()).toBe('Show data table')
+      expect(toggle.getAttribute('aria-expanded')).toBe('false')
+      await userEvent.click(toggle)
+      await expect.poll(() => table.getAttribute('data-visible')).toBe('true')
+      expect(toggle.textContent?.trim()).toBe('Hide data table')
+      expect(toggle.getAttribute('aria-expanded')).toBe('true')
+      expect(table.getBoundingClientRect().width).toBeGreaterThan(100)
+      expect(table.querySelectorAll('tbody tr')).toHaveLength(5)
+    })
+
+    it('shows the table opened from the start with tableVisible', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartWithDataTable)
+      const table = el.querySelector<HTMLElement>('[data-slot="chart-data-table"]')!
+      expect(table.getAttribute('data-visible')).toBe('true')
+      expect(table.querySelector('caption')!.textContent).toContain('Chart data')
+      await userEvent.click(el.querySelector('[data-slot="chart-data-toggle"]')!)
+      await expect.poll(() => table.getAttribute('data-visible')).toBe('false')
+    })
+
+    it('shows a tooltip with the values of the hovered point', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartDefault)
+      await drawn(el)
+      const svg = el.querySelector<HTMLElement>('[data-slot="chart-graphic"] svg')!
+      const box = svg.getBoundingClientRect()
+      await userEvent.hover(svg, { position: { x: box.width * 0.5, y: box.height * 0.5 } })
+      await expect.poll(() => document.querySelector('[data-slot="chart-tooltip"]')?.textContent).toContain('Week 3')
+      expect(document.querySelector('[data-slot="chart-tooltip"]')!.textContent).toContain('Match points')
+    })
+
+    it('shows a tooltip when hovering a bar', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartBarHorizontal)
+      await drawn(el)
+      await userEvent.hover(el.querySelector<HTMLElement>('[data-vis-xy-container] svg path[class*="-bar"]')!)
+      await expect.poll(() => document.querySelector('[data-slot="chart-tooltip"]')?.textContent).toContain('Build hours')
+    })
+
+    it('shows a tooltip when hovering a donut segment', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartDonut)
+      await drawn(el)
+      // Hover the ring 30 degrees clockwise from the top, which lies inside the first (largest) segment.
+      const svg = el.querySelector<HTMLElement>('[data-slot="chart-graphic"] svg')!
+      const box = svg.getBoundingClientRect()
+      const mid = 288 / 2 - 8 - 18
+      await userEvent.hover(svg, { position: { x: box.width / 2 + mid * Math.sin(Math.PI / 6), y: box.height / 2 - mid * Math.cos(Math.PI / 6) } })
+      await expect.poll(() => document.querySelector('[data-slot="chart-tooltip"]')?.textContent).toContain('Mechanical')
+    })
+
+    it('formats numbers and texts with the Turkish locale', async () => {
+      setTheme(theme)
+      const { el } = await show(ChartTurkish)
+      await drawn(el)
+      await userEvent.click(el.querySelector('[data-slot="chart-data-toggle"]')!)
+      const table = el.querySelector<HTMLElement>('[data-slot="chart-data-table"]')!
+      await expect.poll(() => table.getAttribute('data-visible')).toBe('true')
+      expect(el.querySelector('[data-slot="chart-data-toggle"]')!.textContent?.trim()).toBe('Veri tablosunu gizle')
+      expect(table.querySelector('caption')!.textContent).toContain('Grafik verileri')
+      expect(table.textContent).toContain('1.830,25')
     })
   })
 })

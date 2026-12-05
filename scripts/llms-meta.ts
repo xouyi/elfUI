@@ -961,6 +961,29 @@ export const components: ComponentMeta[] = [
     slots: ['header: content above the calendar (slot prop close)', 'footer: content below the calendar, for example presets (slot prop close)'],
     a11y: ['The trigger is a button with aria-haspopup=dialog; focus returns to it when the popover closes. Give it a name through ElfField, a label for= or aria-label (attributes fall through to the trigger).', 'Escape closes the popover; the calendar keyboard model applies inside.'],
   },
+  {
+    dir: 'chart',
+    name: 'Chart',
+    summary: 'Themed, accessible charts for dashboards, drawn with Unovis (@unovis/vue and @unovis/ts, optional peer dependencies loaded on demand in the browser). ElfLineChart, ElfAreaChart, ElfBarChart and ElfDonutChart take data (rows), index (the x key or slice name) and categories (the series keys). Series colours are the theme tokens chart-1 to chart-5. Every chart names its graphic (role img, from title and description) and carries a data table with the same data, visually hidden until toggled.',
+    parts: ['ElfLineChart', 'ElfAreaChart', 'ElfBarChart', 'ElfDonutChart', 'ElfChartContainer', 'ElfChartLegend', 'ElfChartTooltip', 'ElfChartDataTable'],
+    props: [
+      { name: 'data / index / categories', type: 'object[] / string / string[]', description: 'Rows, the key of the x value, and the keys of the numeric series. A donut has one slice per row: index names the slice, categories[0] (or category) is the value.' },
+      { name: 'config', type: 'Record<string, { label?: string, color?: string }>', description: 'Label and colour of each series key (a donut keys by slice name). color is chart-1..chart-5 or any CSS colour.' },
+      { name: 'colors', type: 'string[]', description: 'Colours in categories order; wins over config.' },
+      { name: 'title / description', type: 'string', description: 'Accessible name of the graphic. Always set them.' },
+      { name: 'height', type: 'number', default: '288', description: 'Graphic height in pixels; the width fills the parent.' },
+      { name: 'showLegend / showTooltip / showGrid', type: 'boolean', default: 'true', description: 'Legend, hover tooltip and grid lines (attributes: show-legend, show-tooltip, show-grid).' },
+      { name: 'xFormatter / yFormatter', type: '(value) => string', description: 'Tick, tooltip and table formatters. Default: Intl.NumberFormat for the active locale.' },
+      { name: 'v-model:tableVisible / showDataToggle', type: 'boolean', default: 'false / true', description: 'Show the data table; the toggle button is labelled by the locale (showData, hideData).' },
+      { name: 'ElfLineChart curve / showMarkers', type: '\'linear\' | \'monotone\' | \'step\' / boolean', default: 'monotone / false', description: 'Line shape and per-series marker shapes.' },
+      { name: 'ElfAreaChart stacked', type: 'boolean', default: 'false', description: 'Stack the series.' },
+      { name: 'ElfBarChart orientation / type', type: '\'vertical\' | \'horizontal\' / \'grouped\' | \'stacked\'', default: 'vertical / grouped', description: 'Bar direction and arrangement.' },
+      { name: 'ElfDonutChart centerLabel / centerSubLabel / arcWidth', type: 'string / string / number', description: 'Text in the ring and ring thickness.' },
+      { name: 'glass', type: 'boolean', default: 'false', description: 'Frosted-glass surface behind the chart.' },
+    ],
+    slots: ['ElfChartContainer default: a custom graphic'],
+    a11y: ['Set title and description: they are the accessible name of the graphic (role img).', 'The data table holds the same numbers as the graphic; keep it available.', 'Series are told apart by dash patterns (lines), markers and the legend, not by colour alone.', 'Transitions are off by default and never run under prefers-reduced-motion.', 'Install the optional peers with `bun add @unovis/vue @unovis/ts`.'],
+  },
 ]
 
 export const rules = [
