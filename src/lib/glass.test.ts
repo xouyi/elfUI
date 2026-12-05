@@ -3,8 +3,8 @@ import { glassClasses } from './glass'
 import { cn } from './utils'
 
 describe('glassClasses', () => {
-  it('reads the four glass theme tokens', () => {
-    for (const token of ['--elf-glass-bg', '--elf-glass-border', '--elf-glass-blur', '--elf-glass-highlight'])
+  it('reads the glass theme tokens', () => {
+    for (const token of ['--elf-glass-bg', '--elf-glass-border', '--elf-glass-blur', '--elf-glass-highlight', '--elf-glass-sheen'])
       expect(glassClasses).toContain(token)
   })
 

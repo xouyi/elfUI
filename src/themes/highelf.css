@@ -36,8 +36,9 @@
   --elf-glow: 60%;
   --elf-glass: 78%;
   --elf-glass-bg: color-mix(in oklab, var(--elf-card) var(--elf-glass), transparent);
-  --elf-glass-border: rgb(244 114 182 / 0.35);
-  --elf-glass-blur: 22px;
-  --elf-glass-highlight: inset 0 1px 0 0 rgb(45 212 191 / 0.30);
+  --elf-glass-border: rgb(244 114 182 / 0.50);
+  --elf-glass-blur: 26px;
+  --elf-glass-highlight: inset 0 1px 0 0 rgb(45 212 191 / 0.40), 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  --elf-glass-sheen: linear-gradient(135deg, rgb(45 212 191 / 0.05), rgb(244 114 182 / 0.06) 45%, rgb(244 114 182 / 0) 70%);
   --elf-overlay: rgb(13 8 32 / 0.8);
 }

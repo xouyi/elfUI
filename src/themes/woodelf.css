@@ -32,10 +32,11 @@
   --elf-radius: 0.5rem;
   --elf-radius-pill: 9999px;
   --elf-glow: 22%;
-  --elf-glass: 90%;
+  --elf-glass: 85%;
   --elf-glass-bg: color-mix(in oklab, var(--elf-card) var(--elf-glass), transparent);
-  --elf-glass-border: rgb(11 26 16 / 0.14);
-  --elf-glass-blur: 16px;
-  --elf-glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.7);
+  --elf-glass-border: rgb(255 255 255 / 0.75);
+  --elf-glass-blur: 22px;
+  --elf-glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.95), 0 10px 30px -12px rgb(11 26 16 / 0.28);
+  --elf-glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 55%);
   --elf-overlay: rgb(11 26 16 / 0.38);
 }

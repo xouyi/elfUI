@@ -85,6 +85,7 @@
     --elf-glass-bg: var(--elf-card);
     --elf-glass-border: var(--elf-border);
     --elf-glass-highlight: 0 0 #0000;
+    --elf-glass-sheen: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -94,6 +95,7 @@
     --elf-glass-bg: var(--elf-card);
     --elf-glass-border: var(--elf-border);
     --elf-glass-highlight: 0 0 #0000;
+    --elf-glass-sheen: none;
   }
 }
 

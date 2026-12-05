@@ -85,7 +85,7 @@ export const uiPairs: Array<[string, string]> = [
 ]
 
 /** Tokens whose value is not a plain color: geometry, the glow strength and the glass tokens (percentage, blur, translucent values). */
-export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg', 'glass', 'glass-bg', 'glass-border', 'glass-blur', 'glass-highlight'])
+export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg', 'glass', 'glass-bg', 'glass-border', 'glass-blur', 'glass-highlight', 'glass-sheen'])
 
 /** Text tokens that must stay readable on the glass surface (`--elf-glass-bg`). */
 export const glassTextTokens = ['foreground', 'card-foreground', 'muted-foreground']
@@ -98,12 +98,18 @@ export const glassBackdrops: Array<[string, RGB]> = [['black', [0, 0, 0]], ['whi
  * `color-mix(in oklab, var(--elf-<base>) var(--elf-glass), transparent)`: the base color at the `--elf-glass` percentage
  * as alpha. Compositing is a plain sRGB alpha blend, which is what browsers do for a translucent background.
  */
-export function glassSurface(theme: ThemeTokens, backdrop: RGB): RGB {
+export function glassSurface(theme: ThemeTokens, backdrop: RGB, withSheen = true): RGB {
   const m = theme.raw['glass-bg']?.match(/^color-mix\(in oklab,\s*var\(--elf-([a-z-]+)\)\s+var\(--elf-glass\),\s*transparent\)$/)
   const alpha = Number.parseFloat(theme.raw.glass ?? '') / 100
   const base = m && theme.colors[m[1]!]
   if (!base || !(alpha > 0 && alpha <= 1)) throw new Error(`${theme.name}: --elf-glass-bg must be color-mix(in oklab, var(--elf-<token>) var(--elf-glass), transparent) with --elf-glass a percentage`)
-  return base.map((c, i) => c * alpha + backdrop[i]! * (1 - alpha)) as RGB
+  const surface = base.map((c, i) => c * alpha + backdrop[i]! * (1 - alpha)) as RGB
+  // The sheen gradient is painted over the colour; check its strongest stop (the first rgb(... / a) in the token).
+  const sheen = theme.raw['glass-sheen']?.match(/rgb\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\/\s*([\d.]+)\s*\)/)
+  if (!sheen || !withSheen) return surface
+  const tint = [sheen[1], sheen[2], sheen[3]].map(v => Number(v) / 255)
+  const a = Number(sheen[4])
+  return surface.map((c, i) => tint[i]! * a + c * (1 - a)) as RGB
 }
 
 export interface ThemeTokens {
