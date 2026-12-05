@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useElfLocale } from '../../composables/use-elf-locale'
 import type { ThemeSwitcherProps } from './index'
 import { Palette } from '@lucide/vue'
 import { RadioGroupItem, RadioGroupRoot } from 'reka-ui'
@@ -12,7 +13,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<ThemeSwitcherProps>(), {
   variant: 'select',
-  label: 'Theme',
+  label: undefined,
 })
 
 // The app-wide theme state. Only when `themes` names a theme the app does not know does the switcher keep a state of its own.
@@ -23,6 +24,8 @@ const { theme, setTheme } = own ?? shared
 const names = computed(() => (props.themes ?? shared.themes) as readonly string[])
 // Shipped themes whose display name is not just the capitalised theme name.
 const builtInLabels: Record<string, string> = { vampirelf: 'Vampire elf' }
+const { t } = useElfLocale()
+const label = computed(() => props.label ?? t('theme'))
 const nameOf = (value: string) => props.labels?.[value] ?? builtInLabels[value] ?? `${value.charAt(0).toUpperCase()}${value.slice(1)}`
 const current = computed(() => nameOf(theme.value))
 const next = computed(() => nameOf(names.value[(names.value.indexOf(theme.value) + 1) % names.value.length] ?? theme.value))
@@ -43,7 +46,7 @@ function choose(value: unknown) {
     <SelectTrigger
       data-slot="theme-switcher"
       data-variant="select"
-      :aria-label="props.label"
+      :aria-label="label"
       v-bind="$attrs"
       :class="cn('w-40', props.class)"
     >
@@ -62,7 +65,7 @@ function choose(value: unknown) {
     data-slot="theme-switcher"
     data-variant="buttons"
     :model-value="theme"
-    :aria-label="props.label"
+    :aria-label="label"
     loop
     v-bind="$attrs"
     :class="cn('inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-md border border-border bg-muted p-0.5', props.class)"
@@ -87,8 +90,8 @@ function choose(value: unknown) {
     variant="ghost"
     size="icon"
     type="button"
-    :aria-label="`${props.label}: ${current}`"
-    :title="`${props.label}: ${current}. Switch to ${next}.`"
+    :aria-label="`${label}: ${current}`"
+    :title="t('switchTheme', { label, current, next })"
     v-bind="$attrs"
     :class="props.class"
     @click="toggle"

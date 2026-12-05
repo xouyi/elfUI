@@ -33,7 +33,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     </PaginationPrev>
     <p data-slot="simple-pagination-status" class="text-sm text-muted-foreground" aria-live="polite">
       <slot name="status" :page="page" :page-count="pageCount">
-        Page {{ page }} of {{ pageCount }}
+        {{ t('pageOf', { page, pageCount }) }}
       </slot>
     </p>
     <PaginationNext

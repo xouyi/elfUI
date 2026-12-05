@@ -34,12 +34,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
 const baseId = useId(undefined, 'elf-slider')
 
 // Several thumbs need distinct names: an explicit `thumbLabels` entry wins, otherwise the shared label is combined with
-// "Minimum" / "Maximum" (two thumbs) or "Value i of n" (more).
+// "Minimum" / "Maximum" (two thumbs) or "Value i of n" (more), from the locale.
 function thumbAttrs(index: number, count: number) {
   const shared = attrs['aria-label'] as string | undefined
   const labelledby = attrs['aria-labelledby'] as string | undefined
   const explicit = props.thumbLabels?.[index]
-  const fallback = count === 2 ? [t('minimum'), t('maximum')][index] : count > 2 ? `Value ${index + 1} of ${count}` : undefined
+  const fallback = count === 2 ? [t('minimum'), t('maximum')][index] : count > 2 ? t('thumbValue', { index: index + 1, count }) : undefined
   const result: Record<string, string | undefined> = { 'aria-describedby': attrs['aria-describedby'] as string | undefined }
   if (explicit) {
     result['aria-label'] = explicit

@@ -41,6 +41,18 @@ export interface ElfMessages {
   addTag: string
   minimum: string
   maximum: string
+  thumbValue: string
+  columns: string
+  selectAll: string
+  selectRow: string
+  noRowsDescription: string
+  rowsSelected: string
+  pageOf: string
+  sidebar: string
+  sidebarDescription: string
+  notification: string
+  theme: string
+  switchTheme: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -90,6 +102,18 @@ export const elfLocaleEn: ElfLocale = {
     addTag: 'Add a tag',
     minimum: 'Minimum',
     maximum: 'Maximum',
+    thumbValue: 'Value {index} of {count}',
+    columns: 'Columns',
+    selectAll: 'Select all rows',
+    selectRow: 'Select row',
+    noRowsDescription: 'There are no rows to show.',
+    rowsSelected: '{selected} of {total} row(s) selected',
+    pageOf: 'Page {page} of {pageCount}',
+    sidebar: 'Sidebar',
+    sidebarDescription: 'Application navigation.',
+    notification: 'Notification',
+    theme: 'Theme',
+    switchTheme: '{label}: {current}. Switch to {next}.',
   },
 }
 
@@ -131,6 +155,18 @@ export const elfLocaleTr: ElfLocale = {
     addTag: 'Etiket ekle',
     minimum: 'En az',
     maximum: 'En çok',
+    thumbValue: 'Değer {index} / {count}',
+    columns: 'Sütunlar',
+    selectAll: 'Tüm satırları seç',
+    selectRow: 'Satırı seç',
+    noRowsDescription: 'Gösterilecek satır yok.',
+    rowsSelected: '{total} satırdan {selected} tanesi seçili',
+    pageOf: 'Sayfa {page} / {pageCount}',
+    sidebar: 'Kenar çubuğu',
+    sidebarDescription: 'Uygulama gezinmesi.',
+    notification: 'Bildirim',
+    theme: 'Tema',
+    switchTheme: '{label}: {current}. {next} temasına geç.',
   },
 }
 

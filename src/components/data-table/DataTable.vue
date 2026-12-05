@@ -46,21 +46,20 @@ const pagination = defineModel<PaginationState>('pagination')
 const globalFilter = defineModel<string>('globalFilter', { default: '' })
 
 const { t } = useElfLocale()
-// Texts with a locale key follow the active locale; `columns`, `selectAll`, `selectRow`, `emptyDescription`, `selected` and
-// `status` have no key yet, so they stay English unless the `labels` prop translates them.
+// Every built-in text follows the active locale; the `labels` prop overrides single texts.
 const defaultLabels = computed<DataTableLabels>(() => ({
   search: t('search'),
-  columns: 'Columns',
-  selectAll: 'Select all rows',
-  selectRow: 'Select row',
+  columns: t('columns'),
+  selectAll: t('selectAll'),
+  selectRow: t('selectRow'),
   loading: t('loading'),
   emptyTitle: t('noResults'),
-  emptyDescription: 'There are no rows to show.',
+  emptyDescription: t('noRowsDescription'),
   pagination: t('pagination'),
   previous: t('previous'),
   next: t('next'),
-  selected: (selected, total) => `${selected} of ${total} row(s) selected`,
-  status: (page, pageCount) => `Page ${page} of ${pageCount}`,
+  selected: (selected, total) => t('rowsSelected', { selected, total }),
+  status: (page, pageCount) => t('pageOf', { page, pageCount }),
 }))
 const text = computed<DataTableLabels>(() => ({ ...defaultLabels.value, ...props.labels }))
 

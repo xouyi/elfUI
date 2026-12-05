@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<ToasterProps>(), {
   position: 'bottom-right',
   limit: 3,
   duration: 5000,
-  announceLabel: 'Notification',
+  announceLabel: undefined,
   hotkey: () => ['F8'],
   closeButton: true,
   glass: false,
@@ -45,7 +45,7 @@ const swipeDirection = computed(() => swipeDirections[props.position])
     :toast-manager="toastManager"
     :limit="props.limit"
     :duration="props.duration"
-    :label="props.announceLabel"
+    :label="props.announceLabel ?? t('notification')"
     :swipe-direction="swipeDirection"
   >
     <ToastList :close-button="props.closeButton" :close-label="props.closeLabel ?? t('close')" :glass="props.glass" />

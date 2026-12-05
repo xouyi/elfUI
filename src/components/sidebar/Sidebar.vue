@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useElfLocale } from '../../composables/use-elf-locale'
 import type { SidebarProps } from './index'
 import { Primitive } from 'reka-ui'
 import { computed, provide } from 'vue'
@@ -15,12 +16,12 @@ const props = withDefaults(defineProps<SidebarProps>(), {
   side: 'left',
   variant: 'sidebar',
   collapsible: 'offcanvas',
-  label: 'Sidebar',
-  description: 'Application navigation.',
+  label: undefined,
+  description: undefined,
   as: 'nav',
   glass: false,
 })
-
+const { t } = useElfLocale()
 const sidebar = useSidebar()
 
 // Parts read this to show tooltips and to place them on the correct side. On a phone the sheet is always expanded.
@@ -49,14 +50,14 @@ const floating = computed(() => props.variant !== 'sidebar')
       :class="cn('group w-[min(18rem,calc(100%-2.5rem))] gap-0 overflow-hidden bg-card p-0 text-card-foreground sm:max-w-none sm:p-0', props.glass && glassClasses, props.class)"
     >
       <SheetTitle class="sr-only">
-        {{ props.label }}
+        {{ props.label ?? t('sidebar') }}
       </SheetTitle>
       <SheetDescription class="sr-only">
-        {{ props.description }}
+        {{ props.description ?? t('sidebarDescription') }}
       </SheetDescription>
       <Primitive
         :as="props.as"
-        :aria-label="props.label"
+        :aria-label="props.label ?? t('sidebar')"
         class="flex h-full w-full min-w-0 flex-col"
       >
         <slot />
@@ -82,7 +83,7 @@ const floating = computed(() => props.variant !== 'sidebar')
   >
     <Primitive
       :as="props.as"
-      :aria-label="props.label"
+      :aria-label="props.label ?? t('sidebar')"
       v-bind="$attrs"
       data-slot="sidebar-panel"
       :data-glass="props.glass ? '' : undefined"
