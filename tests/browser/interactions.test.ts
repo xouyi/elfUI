@@ -1593,11 +1593,11 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       setTheme(theme)
       const { el } = await show(AlertVariants)
       const alerts = [...el.querySelectorAll<HTMLElement>('[data-slot="alert"]')]
-      expect(alerts.map(a => a.dataset.variant)).toEqual(['default', 'success', 'warning', 'destructive'])
-      expect(alerts.map(a => a.getAttribute('role'))).toEqual(['status', 'status', 'status', 'alert'])
+      expect(alerts.map(a => a.dataset.variant)).toEqual(['default', 'success', 'warning', 'info', 'destructive'])
+      expect(alerts.map(a => a.getAttribute('role'))).toEqual(['status', 'status', 'status', 'status', 'alert'])
       await expect.element(page.getByRole('alert')).toBeInTheDocument()
       expect(el.querySelector('[role="alert"]')?.textContent).toContain('Could not save the schedule')
-      expect(el.querySelectorAll('[data-slot="alert-icon"][aria-hidden="true"] svg')).toHaveLength(4)
+      expect(el.querySelectorAll('[data-slot="alert-icon"][aria-hidden="true"] svg')).toHaveLength(5)
     })
 
     it('draws variant-specific colors from the theme tokens', async () => {
@@ -1607,7 +1607,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       const colors = alerts.map(a => getComputedStyle(a.querySelector('[data-slot="alert-title"]')!).color)
       expect(new Set(colors).size, 'title colors differ per variant').toBe(colors.length)
       const borders = alerts.map(a => getComputedStyle(a).borderTopColor)
-      expect(new Set(borders).size, 'every variant has its own border color').toBe(4)
+      expect(new Set(borders).size, 'every variant has its own border color').toBe(5)
     })
 
     it('renders a custom icon, and role none and no icon when asked', async () => {
@@ -4571,5 +4571,34 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await expect.poll(() => document.querySelectorAll('[data-slot="autocomplete-item"]').length).toBeGreaterThan(1)
       expect(el.querySelector('[data-slot="spinner"]')).toBeNull()
     })
+  })
+})
+
+describe.each(behaviorThemes)('ConfigProvider portalTo in the %s theme', (theme) => {
+  it('renders a Dialog inside a scrolling container target and still traps focus', async () => {
+    setTheme(theme)
+    const Scrolling = defineComponent({
+      setup: () => () => h('div', { id: 'scroll-host', style: 'height: 240px; overflow: auto; position: relative' }, [
+        h('div', { id: 'scroll-portal' }),
+        h(ElfConfigProvider, { portalTo: '#scroll-portal' }, () => h(DialogDefault)),
+      ]),
+    })
+    const { el } = await show(Scrolling)
+    const trigger = el.querySelector<HTMLElement>('[aria-haspopup="dialog"]')!
+    await userEvent.click(trigger)
+    await settle(150)
+
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+    expect(dialog).not.toBeNull()
+    expect(el.querySelector('#scroll-portal')!.contains(dialog), 'dialog rendered inside the configured target').toBe(true)
+    expect(dialog.contains(document.activeElement), 'focus moved into the dialog').toBe(true)
+    for (let i = 0; i < 8; i++) {
+      await userEvent.tab()
+      expect(dialog.contains(document.activeElement), `focus stayed inside after Tab #${i + 1}`).toBe(true)
+    }
+    await userEvent.keyboard('{Escape}')
+    await settle(150)
+    expect(document.querySelector('[role="dialog"]')).toBeNull()
+    expect(document.activeElement, 'focus returned to the trigger').toBe(trigger)
   })
 })

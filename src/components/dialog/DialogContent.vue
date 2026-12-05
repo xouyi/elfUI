@@ -2,6 +2,7 @@
 import type { DialogContentEmits, DialogContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { X } from '@lucide/vue'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { DialogClose, DialogContent, DialogPortal, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -14,7 +15,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<DialogContentProps & {
+const props = withDefaults(defineProps<DialogContentProps & ElfPortalProps & {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
   /** Render the built-in close button in the top-right corner. */
@@ -31,12 +32,12 @@ const props = withDefaults(defineProps<DialogContentProps & {
 })
 const emits = defineEmits<DialogContentEmits>()
 const { t } = useElfLocale()
-const delegatedProps = reactiveOmit(props, 'class', 'showCloseButton', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'showCloseButton', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <DialogPortal>
+  <DialogPortal :to="props.portalTo">
     <DialogOverlay />
     <DialogContent
       data-slot="dialog-content"

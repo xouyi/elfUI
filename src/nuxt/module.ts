@@ -2,14 +2,18 @@ import type { ElfTheme } from '../lib/themes'
 import type { ElfThemePersist } from '../composables/use-elf-theme'
 import { addComponentsDir, addImports, addPlugin, createResolver, defineNuxtModule } from '@nuxt/kit'
 import { elfThemeBootScript } from '../composables/use-elf-theme'
+import { isElfTheme } from '../lib/themes'
 
 export type { ElfTheme, ElfThemePersist }
 
 export interface ModuleOptions {
   /** Default theme, applied through `data-theme` on `<html>` until a visitor chooses another. */
-  theme: ElfTheme
-  /** Further themes to bundle and let `useElfTheme()` / `<ElfThemeSwitcher>` switch to. Defaults to the selected theme only. */
-  themes?: ElfTheme[]
+  theme: ElfTheme | (string & {})
+  /**
+   * Further themes to bundle and let `useElfTheme()` / `<ElfThemeSwitcher>` switch to. Defaults to the selected theme only.
+   * A name that is not a shipped theme is a custom theme: its CSS (see `elfThemeToCss()`) is yours to add to `css`; the module only registers the name.
+   */
+  themes?: Array<ElfTheme | (string & {})>
   /**
    * Where the visitor's choice is remembered: `'cookie'` (default; the server reads it, so the first HTML already has the
    * right theme), `'localStorage'` (applied by a small inline script before the first paint) or `false`.
@@ -59,13 +63,14 @@ export default defineNuxtModule<ModuleOptions>({
       { name: 'useToast', from: resolve('../components/toast/use-toast') },
       { name: 'useElfLocale', from: resolve('../composables/use-elf-locale') },
       { name: 'defineElfLocale', from: resolve('../composables/use-elf-locale') },
+      { name: 'useElfConfig', from: resolve('../composables/use-elf-config') },
     ])
 
     // Theme tokens are plain CSS variables; Tailwind mappings live in styles.css,
     // which the app imports after `@import "tailwindcss"`.
-    const themes = new Set<ElfTheme>([options.theme, ...(options.themes ?? [])])
+    const themes = new Set<string>([options.theme, ...(options.themes ?? [])])
     for (const theme of themes) {
-      nuxt.options.css.push(resolve(`../themes/${theme}.css`))
+      if (isElfTheme(theme)) nuxt.options.css.push(resolve(`../themes/${theme}.css`))
     }
 
     // The themes useElfTheme() accepts: the bundled ones, in the order given (the default first unless `themes` lists it).

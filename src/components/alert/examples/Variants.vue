@@ -16,6 +16,10 @@ import { ElfAlert, ElfAlertDescription, ElfAlertTitle } from '@xouyi/elfui'
       <ElfAlertTitle>Battery 3 is below 12 V</ElfAlertTitle>
       <ElfAlertDescription>Swap it for a charged battery before the next match.</ElfAlertDescription>
     </ElfAlert>
+    <ElfAlert variant="info">
+      <ElfAlertTitle>Scouting data syncs at 18:00</ElfAlertTitle>
+      <ElfAlertDescription>Entries made offline are uploaded automatically.</ElfAlertDescription>
+    </ElfAlert>
     <ElfAlert variant="destructive">
       <ElfAlertTitle>Could not save the schedule</ElfAlertTitle>
       <ElfAlertDescription>Check your connection and try again.</ElfAlertDescription>

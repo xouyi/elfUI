@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import type { TooltipProviderProps } from 'reka-ui'
 import { TooltipProvider, useForwardProps } from 'reka-ui'
-import { provide } from 'vue'
+import { computed, provide } from 'vue'
+import { useElfConfig } from '../../composables/use-elf-config'
 import { tooltipProviderKey } from './context'
 
-const props = withDefaults(defineProps<TooltipProviderProps>(), {
-  delayDuration: 400,
-})
-const forwarded = useForwardProps(props)
+const props = defineProps<TooltipProviderProps>()
+const { tooltipDelay } = useElfConfig()
+// An explicit `delayDuration` wins; otherwise the `tooltipDelay` of ElfConfigProvider (400 ms by default).
+const forwarded = useForwardProps(computed(() => ({ ...props, delayDuration: props.delayDuration ?? tooltipDelay.value })))
 
 provide(tooltipProviderKey, true)
 </script>

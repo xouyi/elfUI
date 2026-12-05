@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-Version 0.8.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
+Version 0.9.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
 ## Rules for AI assistants
 
@@ -139,6 +139,9 @@ Tokens (CSS variables `--elf-<name>`, Tailwind utilities `bg-<name>`, `text-<nam
 | warning | `#f59e0b` | `oklch(0.82 0.15 85)` | `#fbbf24` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` | `#f59e0b` |
 | warning-foreground | `#0a0a0a` | `oklch(0.2 0.04 85)` | `#0d0820` | `#050505` | `#050505` | `#1c1200` | `#1c1200` | `#1c1200` | `#050505` | `#1c1200` |
 | warning-text | `#f59e0b` | `oklch(0.82 0.15 85)` | `#fbbf24` | `#f59e0b` | `#f59e0b` | `#92400e` | `#92400e` | `#92400e` | `#f59e0b` | `#92400e` |
+| info | `#38bdf8` | `oklch(0.72 0.14 235)` | `#60a5fa` | `#22d3ee` | `#38bdf8` | `#0e7490` | `#0e7490` | `#0369a1` | `#38bdf8` | `#0369a1` |
+| info-foreground | `#0a0a0a` | `oklch(0.15 0.03 235)` | `#0d0820` | `#050505` | `#050505` | `#ffffff` | `#ffffff` | `#ffffff` | `#050505` | `#ffffff` |
+| info-text | `#38bdf8` | `oklch(0.72 0.14 235)` | `#60a5fa` | `#22d3ee` | `#38bdf8` | `#155e75` | `#155e75` | `#075985` | `#38bdf8` | `#075985` |
 | border | `#262626` | `#262626` | `#3b2566` | `#1a2540` | `#27272a` | `#cddcf0` | `#d3e6f1` | `#f1dcb0` | `#2d1013` | `#c8dbcc` |
 | input | `#5c5c5c` | `oklch(0.47 0.04 293)` | `#8b6fd6` | `#4a5f8a` | `#5c5c66` | `#6b84a6` | `#6d8a9b` | `#a07a45` | `#94464d` | `#6f8a77` |
 | field | `#363636` | `#363636` | `#4c2f80` | `#263352` | `#363636` | `#a9bdd8` | `#aecbdc` | `#e2c38c` | `#3a1a1d` | `#6f8a77` |
@@ -450,7 +453,7 @@ Small pill for status and labels. Static text unless rendered as a link or butto
 
 Components: `ElfBadge`
 
-- variant options: `default`, `secondary`, `outline`, `destructive`, `success`, `warning` (default `default`)
+- variant options: `default`, `secondary`, `outline`, `destructive`, `success`, `warning`, `info` (default `default`)
 - glass options: `true`, `false` (default `undefined`)
 
 Props:
@@ -511,7 +514,7 @@ const variants = ['default', 'secondary', 'outline', 'destructive', 'success', '
 <script setup lang="ts">
 import { ElfBadge } from '@xouyi/elfui'
 
-const variants = ['default', 'secondary', 'outline', 'destructive', 'success', 'warning'] as const
+const variants = ['default', 'secondary', 'outline', 'destructive', 'success', 'warning', 'info'] as const
 </script>
 
 <template>
@@ -2779,11 +2782,11 @@ import { ElfThemeSwitcher } from '@xouyi/elfui'
 
 ### Alert
 
-Static message with an icon, a title and a description. Variants: default, destructive, success, warning. Composed from native elements (no Reka primitive): ElfAlert with ElfAlertTitle and ElfAlertDescription.
+Static message with an icon, a title and a description. Variants: default, destructive, success, warning, info. Composed from native elements (no Reka primitive): ElfAlert with ElfAlertTitle and ElfAlertDescription.
 
 Components: `ElfAlert`, `ElfAlertTitle`, `ElfAlertDescription`
 
-- variant options: `default`, `destructive`, `success`, `warning` (default `default`)
+- variant options: `default`, `destructive`, `success`, `warning`, `info` (default `default`)
 - glass options: `true`, `false` (default `undefined`)
 
 Props:
@@ -2939,6 +2942,10 @@ import { ElfAlert, ElfAlertDescription, ElfAlertTitle } from '@xouyi/elfui'
     <ElfAlert variant="warning">
       <ElfAlertTitle>Battery 3 is below 12 V</ElfAlertTitle>
       <ElfAlertDescription>Swap it for a charged battery before the next match.</ElfAlertDescription>
+    </ElfAlert>
+    <ElfAlert variant="info">
+      <ElfAlertTitle>Scouting data syncs at 18:00</ElfAlertTitle>
+      <ElfAlertDescription>Entries made offline are uploaded automatically.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="destructive">
       <ElfAlertTitle>Could not save the schedule</ElfAlertTitle>
@@ -5218,12 +5225,12 @@ const sizes = ['sm', 'default', 'lg', 'full'] as const
 
 ### Toast
 
-Transient notifications. Mount one ElfToaster per app and call useToast() (or import toast) from anywhere: toast(message, options), toast.success/warning/error, toast.promise, toast.update, toast.dismiss. Built on the Reka UI Toast viewport and manager; the queue is a module singleton that is a no-op on the server.
+Transient notifications. Mount one ElfToaster per app and call useToast() (or import toast) from anywhere: toast(message, options), toast.success/warning/info/error, toast.promise, toast.update, toast.dismiss. Built on the Reka UI Toast viewport and manager; the queue is a module singleton that is a no-op on the server.
 
 Components: `ElfToaster`
 
 - glass options: `true`, `false` (default `undefined`)
-- variant options: `default`, `success`, `warning`, `destructive` (default `default`)
+- variant options: `default`, `success`, `warning`, `info`, `destructive` (default `default`)
 
 Props:
 
@@ -5233,7 +5240,7 @@ Props:
 - `ElfToaster hotkey` (string[], default ['F8']): Keys that focus the notification region.
 - `ElfToaster closeButton / closeLabel` (boolean / string, default true / locale: Close): Dismiss button and its accessible name (attributes: close-button, close-label).
 - `ElfToaster label / announceLabel` (string): Region landmark label ({hotkey} is replaced) and the name read before each toast.
-- `toast(message, options)` (ToastOptions): options: description, variant (default | success | warning | destructive), duration, action ({ label, onClick, altText }), id, onClose. Returns the id.
+- `toast(message, options)` (ToastOptions): options: description, variant (default | success | warning | info | destructive), duration, action ({ label, onClick, altText }), id, onClose. Returns the id.
 - `toast.promise(promise, { loading, success, error })` (Promise<T>): Loading toast that becomes success or destructive; returns and rethrows the promise.
 
 Slots:
@@ -5343,6 +5350,9 @@ const { toast } = useToast()
     </ElfButton>
     <ElfButton variant="outline" @click="toast.warning('Battery 3 is low', { description: 'Swap it before the next match.' })">
       Warning
+    </ElfButton>
+    <ElfButton variant="outline" @click="toast.info('Scouting data syncs at 18:00')">
+      Info
     </ElfButton>
     <ElfButton variant="outline" @click="toast.error('Save failed', { description: 'The roster could not be saved.' })">
       Destructive

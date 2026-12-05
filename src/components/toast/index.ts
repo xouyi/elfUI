@@ -19,6 +19,7 @@ export const toastVariants = cva(
         default: '',
         success: 'border-success/40 bg-[color-mix(in_oklab,var(--elf-success)_10%,var(--elf-popover))]',
         warning: 'border-warning/40 bg-[color-mix(in_oklab,var(--elf-warning)_10%,var(--elf-popover))]',
+        info: 'border-info/40 bg-[color-mix(in_oklab,var(--elf-info)_10%,var(--elf-popover))]',
         destructive: 'border-destructive/50 bg-[color-mix(in_oklab,var(--elf-destructive)_10%,var(--elf-popover))]',
       },
     },
@@ -27,6 +28,7 @@ export const toastVariants = cva(
       { glass: true, variant: 'default', class: [glassClasses, 'text-foreground'] },
       { glass: true, variant: 'success', class: [glassClasses, 'text-foreground border-success/50'] },
       { glass: true, variant: 'warning', class: [glassClasses, 'text-foreground border-warning/50'] },
+      { glass: true, variant: 'info', class: [glassClasses, 'text-foreground border-info/50'] },
       { glass: true, variant: 'destructive', class: [glassClasses, 'text-foreground border-destructive/60'] },
     ],
     defaultVariants: {
@@ -41,6 +43,8 @@ export type ToastVariants = VariantProps<typeof toastVariants>
 export type ToasterPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
 
 export interface ToasterProps {
+  /** Teleport target of the toast viewport: a CSS selector or an element. Overrides `portalTo` of `ElfConfigProvider`; defaults to `body`. */
+  portalTo?: string | HTMLElement
   /** Where the stack sits. On small screens toasts always span the width. */
   position?: ToasterPosition
   /** Maximum number of toasts shown at once; older ones stay queued, hidden, until a slot frees up. */

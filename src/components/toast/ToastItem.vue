@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ElfToastObject } from './use-toast'
-import { CircleAlert, CircleCheck, LoaderCircle, TriangleAlert, X } from '@lucide/vue'
+import { BadgeInfo, CircleAlert, CircleCheck, LoaderCircle, TriangleAlert, X } from '@lucide/vue'
 import { ToastAction, ToastClose, ToastDescription, ToastRoot, ToastTitle } from 'reka-ui'
 import { computed } from 'vue'
 import { cn } from '../../lib/utils'
@@ -21,7 +21,7 @@ const props = defineProps<{
 const variant = computed(() => props.toast.data?.variant ?? 'default')
 const glass = computed(() => props.toast.data?.glass ?? props.glass ?? false)
 const loading = computed(() => props.toast.status === 'loading')
-const icons = { success: CircleCheck, warning: TriangleAlert, destructive: CircleAlert }
+const icons = { success: CircleCheck, warning: TriangleAlert, info: BadgeInfo, destructive: CircleAlert }
 const icon = computed(() => (loading.value ? LoaderCircle : variant.value === 'default' ? undefined : icons[variant.value]))
 </script>
 
@@ -37,7 +37,7 @@ const icon = computed(() => (loading.value ? LoaderCircle : variant.value === 'd
       v-if="icon"
       data-slot="toast-icon"
       aria-hidden="true"
-      :class="cn('mt-0.5 shrink-0 [&_svg]:size-4', variant === 'destructive' && 'text-destructive-text', variant === 'success' && 'text-success-text', variant === 'warning' && 'text-warning-text')"
+      :class="cn('mt-0.5 shrink-0 [&_svg]:size-4', variant === 'destructive' && 'text-destructive-text', variant === 'success' && 'text-success-text', variant === 'warning' && 'text-warning-text', variant === 'info' && 'text-info-text')"
     >
       <component :is="icon" :class="loading && 'animate-spin motion-reduce:animate-none'" />
     </span>

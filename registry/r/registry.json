@@ -82,6 +82,22 @@
       ]
     },
     {
+      "name": "use-elf-config",
+      "type": "registry:lib",
+      "title": "useElfConfig",
+      "description": "Global defaults read by every overlay: the teleport target (portalTo) and the tooltip delay, provided by ElfConfigProvider.",
+      "dependencies": [
+        "vue"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/lib/use-elf-config.ts",
+          "type": "registry:lib",
+          "target": "lib/use-elf-config.ts"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -210,6 +226,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/button.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
@@ -564,6 +581,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/field.json"
       ],
@@ -767,6 +785,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/dropdown-menu.json"
       ],
@@ -846,6 +865,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
@@ -926,6 +946,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/popover.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
       ],
@@ -959,6 +980,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
@@ -1003,6 +1025,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
       ],
       "files": [
@@ -1121,6 +1144,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/button.json",
         "https://xouyi.github.io/elfUI/r/dialog.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
@@ -1181,6 +1205,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/dialog.json",
         "https://xouyi.github.io/elfUI/r/glass.json"
@@ -1237,6 +1262,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
         "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/button.json"
@@ -1665,6 +1691,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/dropdown-menu.json"
       ],
@@ -1976,6 +2003,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
       ],
       "files": [
@@ -2001,6 +2029,7 @@
       ],
       "registryDependencies": [
         "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-config.json",
         "https://xouyi.github.io/elfUI/r/glass.json",
         "https://xouyi.github.io/elfUI/r/field.json",
         "https://xouyi.github.io/elfUI/r/use-elf-locale.json"

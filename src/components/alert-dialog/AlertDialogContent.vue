@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { AlertDialogContentEmits, AlertDialogContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { AlertDialogContent, AlertDialogOverlay, AlertDialogPortal, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -11,7 +12,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<AlertDialogContentProps & {
+const props = withDefaults(defineProps<AlertDialogContentProps & ElfPortalProps & {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
   /**
@@ -25,12 +26,12 @@ const props = withDefaults(defineProps<AlertDialogContentProps & {
 })
 const emits = defineEmits<AlertDialogContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <AlertDialogPortal>
+  <AlertDialogPortal :to="props.portalTo">
     <AlertDialogOverlay
       data-slot="alert-dialog-overlay"
       :class="dialogOverlayClass"

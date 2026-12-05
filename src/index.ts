@@ -116,6 +116,8 @@ export type { ElfTheme } from './lib/themes'
 export { createElfTheme, elfThemeBootScript, provideElfTheme, useElfTheme } from './composables/use-elf-theme'
 export { defineElfLocale, elfLocaleEn, elfLocales, elfLocaleTr, ElfLocaleKey, provideElfLocale, resolveElfLocale, useElfLocale } from './composables/use-elf-locale'
 export type { ElfLocale, ElfLocaleCode, ElfMessageKey, ElfMessages, UseElfLocaleReturn } from './composables/use-elf-locale'
+export { ElfConfigKey, elfDefaultTooltipDelay, provideElfConfig, useElfConfig } from './composables/use-elf-config'
+export type { ElfConfig, ElfPortalProps, ElfPortalTarget, UseElfConfigReturn } from './composables/use-elf-config'
 export { ConfigProvider as ElfConfigProvider } from './components/config-provider'
 export type { ConfigProviderProps } from './components/config-provider'
 export type { ElfThemeBootScriptOptions, ElfThemeConfig, ElfThemePersist, ElfThemeStorage, UseElfThemeOptions, UseElfThemeReturn } from './composables/use-elf-theme'
@@ -456,3 +458,6 @@ export type { FileRejection, FileRejectionReason } from './components/file-uploa
 
 export { Autocomplete as ElfAutocomplete, suggestionGroup, suggestionLabel } from './components/autocomplete'
 export type { AutocompleteSuggestion } from './components/autocomplete'
+
+export { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfOptionalTokens, elfRequiredTokens, elfThemeToCss, parseElfThemeCss } from './lib/theme-kit'
+export type { DefineElfThemeOptions, ElfContrastResult, ElfOptionalTokenName, ElfRequiredTokenName, ElfThemeDefinition, ElfThemeReport, ElfThemeTokens, ElfTokenName } from './lib/theme-kit'

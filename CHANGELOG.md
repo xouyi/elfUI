@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0
+
+Layout and utilities: global configuration for overlays, layout recipes, a theme toolkit with an interactive theme builder, and a new `info` colour.
+
+- **Configuration**: `ElfConfigProvider` gains `portalTo` (default teleport target of every overlay), `tooltipDelay` (default 400 ms), `scrollBody` and `useId`. New `useElfConfig()` and `provideElfConfig()` (auto-imported in Nuxt). Every overlay content part (Dialog, AlertDialog, Sheet, Popover, HoverCard, Tooltip, DropdownMenu, ContextMenu, Menubar, Select, Combobox) and `ElfToaster` accept their own `portalTo`. `ElfTooltip` and `ElfTooltipProvider` use `tooltipDelay` unless `delayDuration` is set.
+- **Theme toolkit**: `defineElfTheme()`, `elfThemeToCss()`, `parseElfThemeCss()` and `checkElfTheme()` (missing tokens, unreadable values and WCAG contrast with the same rules as `bun run contrast`), plus `elfRequiredTokens`, `elfOptionalTokens`, `colorToHex()` and `elfContrastRatio()`. The colour maths now lives in `src/lib/color.ts` and is shared by CI and the runtime checker.
+- Theme: new `--elf-info`, `--elf-info-foreground` and `--elf-info-text` tokens (`bg-info`, `text-info-text`) in all ten themes, and an `info` variant for `ElfAlert`, `ElfBadge` and `ElfToast` (`toast.info()`). Custom themes must define the three new tokens.
+- Nuxt module: `elfui.theme` and `elfui.themes` accept custom theme names; the module only adds the CSS of shipped themes, so include your own theme file in `css`.
+- Docs: new Configuration guide (the `#elf-portal` contract, SSR, scroll containers), Layout recipes guide (page shell, page header, card grid, responsive form, settings page, dashboard, sign-in card, empty and error pages, all live with copyable code) and an interactive **Create a theme** builder (start from any theme, edit tokens, preview real components, live contrast report, copy the CSS).
+- Registry: new `use-elf-config` item.
+
 ## 0.8.0
 
 Rich display and media: charts, code and Markdown, trees, resizable panels, ratings, timelines, carousels, file uploads and autocomplete. Heavy libraries are optional peer dependencies loaded on demand, so apps that do not use these components install and ship nothing extra.

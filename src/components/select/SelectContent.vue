@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { SelectContentEmits, SelectContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { SelectContent, SelectPortal, SelectViewport, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -12,7 +13,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<SelectContentProps & {
+const props = withDefaults(defineProps<SelectContentProps & ElfPortalProps & {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
   /**
@@ -29,12 +30,12 @@ const props = withDefaults(defineProps<SelectContentProps & {
 })
 const emits = defineEmits<SelectContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'glass')
+const delegatedProps = reactiveOmit(props, 'portalTo', 'class', 'glass')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
 <template>
-  <SelectPortal>
+  <SelectPortal :to="props.portalTo">
     <SelectContent
       data-slot="select-content"
       :data-glass="props.glass ? '' : undefined"
