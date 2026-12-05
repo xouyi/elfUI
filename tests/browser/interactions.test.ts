@@ -178,6 +178,22 @@ import CodeBlockTabsExample from '../../src/components/code-block/examples/Tabs.
 import CodeBlockTurkish from '../../src/components/code-block/examples/Turkish.vue'
 import MarkdownCodeFences from '../../src/components/markdown/examples/CodeFences.vue'
 import MarkdownUnsafe from '../../src/components/markdown/examples/Unsafe.vue'
+import TreeDefault from '../../src/components/tree/examples/Default.vue'
+import TreeSelection from '../../src/components/tree/examples/Selection.vue'
+import TreeMultiple from '../../src/components/tree/examples/Multiple.vue'
+import SplitterHorizontal from '../../src/components/splitter/examples/Horizontal.vue'
+import SplitterVertical from '../../src/components/splitter/examples/Vertical.vue'
+import SplitterWithHandle from '../../src/components/splitter/examples/WithHandle.vue'
+import SplitterCollapsible from '../../src/components/splitter/examples/Collapsible.vue'
+import SplitterNested from '../../src/components/splitter/examples/Nested.vue'
+import RatingDefault from '../../src/components/rating/examples/Default.vue'
+import RatingHalf from '../../src/components/rating/examples/Half.vue'
+import RatingReadonly from '../../src/components/rating/examples/Readonly.vue'
+import RatingDisabled from '../../src/components/rating/examples/Disabled.vue'
+import RatingTurkish from '../../src/components/rating/examples/Turkish.vue'
+import TimelineDefault from '../../src/components/timeline/examples/Default.vue'
+import TimelineAlternate from '../../src/components/timeline/examples/Alternate.vue'
+import TimelineHorizontal from '../../src/components/timeline/examples/Horizontal.vue'
 
 let unmount: (() => void) | undefined
 afterEach(() => {
@@ -3995,6 +4011,257 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(el.querySelector('img[onerror]')).toBeNull()
       expect(el.querySelector('a[href^="javascript:"]')).toBeNull()
       for (const link of el.querySelectorAll<HTMLAnchorElement>('a[href^="https://"]')) expect(link.rel).toBe('noopener noreferrer')
+    })
+  })
+
+  describe('Tree', () => {
+    const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="treeitem"]')]
+    const label = (row: HTMLElement) => row.querySelector('[data-slot="tree-label"]')!.textContent
+
+    it('navigates with the arrow keys, Home and End, expands and collapses, and selects with Enter', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeDefault)
+      expect(el.querySelector('[role="tree"]')!.getAttribute('aria-label')).toBe('Robot project files')
+      expect(rows(el).map(label)).toEqual(['src', 'subsystems', 'Robot.java', 'Constants.java', 'vendordeps', 'build.gradle'])
+      rows(el)[0]!.focus()
+      await userEvent.keyboard('{ArrowDown}')
+      expect(document.activeElement).toBe(rows(el)[1])
+      await userEvent.keyboard('{ArrowRight}')
+      await expect.poll(() => rows(el)[1]!.getAttribute('aria-expanded')).toBe('true')
+      expect(rows(el).map(label)).toContain('Drive.java')
+      await userEvent.keyboard('{ArrowRight}')
+      expect(label(document.activeElement as HTMLElement)).toBe('Drive.java')
+      await userEvent.keyboard('{ArrowLeft}')
+      expect(label(document.activeElement as HTMLElement)).toBe('subsystems')
+      await userEvent.keyboard('{ArrowLeft}')
+      await expect.poll(() => rows(el)[1]!.getAttribute('aria-expanded')).toBe('false')
+      await userEvent.keyboard('{End}')
+      expect(label(document.activeElement as HTMLElement)).toBe('build.gradle')
+      await userEvent.keyboard('{Home}')
+      expect(label(document.activeElement as HTMLElement)).toBe('src')
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
+      await expect.poll(() => rows(el)[2]!.getAttribute('aria-selected')).toBe('true')
+      expect(rows(el)[2]!.hasAttribute('data-selected')).toBe(true)
+    })
+
+    it('jumps to a node by typing its first letters', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeDefault)
+      rows(el)[0]!.focus()
+      await userEvent.keyboard('v')
+      await expect.poll(() => label(document.activeElement as HTMLElement)).toBe('vendordeps')
+    })
+
+    it('toggles on a click and only toggles when the chevron is clicked', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeDefault)
+      const vendor = () => rows(el).find(r => label(r) === 'vendordeps')!
+      expect(vendor().getAttribute('aria-expanded')).toBe('false')
+      await userEvent.click(vendor().querySelector('[data-slot="tree-chevron"]')!)
+      await expect.poll(() => vendor().getAttribute('aria-expanded')).toBe('true')
+      expect(vendor().getAttribute('aria-selected')).toBe('false')
+      await userEvent.click(vendor())
+      await expect.poll(() => vendor().getAttribute('aria-expanded')).toBe('false')
+      expect(vendor().getAttribute('aria-selected')).toBe('true')
+    })
+
+    it('reflects the selection in v-model', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeSelection)
+      expect(el.textContent).toContain('Selected: Istanbul Regional')
+      await userEvent.click(rows(el).find(r => label(r) === 'Izmir Regional')!)
+      await expect.poll(() => el.textContent).toContain('Selected: Izmir Regional')
+    })
+
+    it('selects several nodes with multiple', async () => {
+      setTheme(theme)
+      const { el } = await show(TreeMultiple)
+      expect(el.querySelector('[role="tree"]')!.getAttribute('aria-multiselectable')).toBe('true')
+      await userEvent.click(rows(el).find(r => label(r) === 'Vision')!)
+      await userEvent.click(rows(el).find(r => label(r) === 'Intake')!)
+      await expect.poll(() => el.textContent).toContain('2 selected')
+      await userEvent.click(rows(el).find(r => label(r) === 'Intake')!)
+      await expect.poll(() => el.textContent).toContain('1 selected')
+    })
+  })
+
+  describe('Splitter', () => {
+    const handle = (el: Element, index = 0) => [...el.querySelectorAll<HTMLElement>('[role="separator"]')][index]!
+    const size = (el: Element, index = 0) => Number([...el.querySelectorAll<HTMLElement>('[data-panel]')][index]!.getAttribute('data-panel-size'))
+
+    it('has a named, focusable handle that resizes with the arrow keys and shows a focus ring', async () => {
+      setTheme(theme)
+      const { el } = await show(SplitterHorizontal)
+      expect(handle(el).getAttribute('aria-label')).toBe('Resize')
+      expect(size(el)).toBe(35)
+      await userEvent.tab()
+      expect(document.activeElement).toBe(handle(el))
+      expect(getComputedStyle(handle(el)).boxShadow).not.toBe('none')
+      await userEvent.keyboard('{ArrowRight}')
+      await expect.poll(() => size(el)).toBe(45)
+      await userEvent.keyboard('{ArrowLeft}{ArrowLeft}')
+      await expect.poll(() => size(el)).toBe(25)
+      await userEvent.keyboard('{ArrowLeft}{ArrowLeft}')
+      await expect.poll(() => size(el), { message: 'minSize 20 stops the first panel' }).toBe(20)
+      await userEvent.keyboard('{Home}')
+      await expect.poll(() => size(el)).toBe(20)
+      await userEvent.keyboard('{End}')
+      await expect.poll(() => size(el)).toBe(70)
+    })
+
+    it('resizes a vertical group with the Up and Down keys', async () => {
+      setTheme(theme)
+      const { el } = await show(SplitterVertical)
+      expect(handle(el).getAttribute('data-orientation')).toBe('vertical')
+      handle(el).focus()
+      await userEvent.keyboard('{ArrowUp}')
+      await expect.poll(() => size(el)).toBe(50)
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+      await expect.poll(() => size(el)).toBe(70)
+    })
+
+    it('names every handle of a nested group and shows the grip', async () => {
+      setTheme(theme)
+      const { el } = await show(SplitterNested)
+      const handles = [...el.querySelectorAll('[role="separator"]')]
+      expect(handles.map(h => h.getAttribute('aria-label'))).toEqual(['Resize', 'Resize schedule and notes'])
+      expect(el.querySelectorAll('[data-slot="splitter-grip"]')).toHaveLength(2)
+    })
+
+    it('saves the layout with autoSaveId and restores it on the next mount', async () => {
+      setTheme(theme)
+      localStorage.clear()
+      const first = await mountComponent(SplitterWithHandle)
+      handle(first.el).focus()
+      await userEvent.keyboard('{ArrowRight}')
+      await expect.poll(() => size(first.el)).toBe(60)
+      await expect.poll(() => Object.keys(localStorage).some(k => k.includes('elf-splitter-with-handle'))).toBe(true)
+      first.unmount()
+      const { el } = await show(SplitterWithHandle)
+      await expect.poll(() => size(el)).toBe(60)
+      localStorage.clear()
+    })
+
+    it('collapses a collapsible panel when it is pushed below its minimum', async () => {
+      setTheme(theme)
+      const { el } = await show(SplitterCollapsible)
+      expect(el.querySelector('[data-testid="collapsed-state"]')!.textContent).toContain('open')
+      handle(el).focus()
+      await userEvent.keyboard('{ArrowLeft}{ArrowLeft}{ArrowLeft}')
+      await expect.poll(() => size(el)).toBe(0)
+      await expect.poll(() => el.querySelector('[data-testid="collapsed-state"]')!.textContent).toContain('collapsed')
+    })
+  })
+
+  describe('Rating', () => {
+    const radios = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="radio"]')]
+    const checked = (el: Element) => radios(el).find(r => r.getAttribute('aria-checked') === 'true')?.getAttribute('aria-label')
+    // Reka checks a radio from a 0ms timeout that requires the arrow key to still be down, so hold the key briefly like a person does.
+    const arrow = async (key: string) => {
+      await userEvent.keyboard(`{${key}>}`)
+      await settle(30)
+      await userEvent.keyboard(`{/${key}}`)
+      await settle()
+    }
+
+    it('moves and selects with the arrow keys and enters the group with Tab on the current value', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingDefault)
+      expect(el.querySelector('[role="radiogroup"]')!.getAttribute('aria-label')).toBe('Match experience')
+      expect(checked(el)).toBe('3 of 5')
+      await userEvent.tab()
+      expect(document.activeElement).toBe(radios(el)[2])
+      await arrow('ArrowRight')
+      await expect.poll(() => checked(el)).toBe('4 of 5')
+      expect(el.textContent).toContain('rated this event 4 out of 5')
+      await arrow('ArrowLeft')
+      await arrow('ArrowLeft')
+      await expect.poll(() => checked(el)).toBe('2 of 5')
+      expect(getComputedStyle(document.activeElement!).boxShadow).not.toBe('none')
+    })
+
+    it('selects a star with a click and fills the stars up to it', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingDefault)
+      await userEvent.click(radios(el)[4]!)
+      await expect.poll(() => checked(el)).toBe('5 of 5')
+      expect(el.textContent).toContain('rated this event 5 out of 5')
+      expect(el.querySelectorAll('[role="radio"] svg.fill-current')).toHaveLength(5)
+    })
+
+    it('steps by half a star with allowHalf', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingHalf)
+      expect(radios(el)).toHaveLength(10)
+      await userEvent.tab()
+      await arrow('ArrowRight')
+      await expect.poll(() => el.textContent).toContain('Score: 4')
+      await arrow('ArrowLeft')
+      await arrow('ArrowLeft')
+      await expect.poll(() => el.textContent).toContain('Score: 3')
+      await userEvent.click(radios(el).find(r => r.getAttribute('aria-label') === '2.5 of 5')!, { force: true })
+      await expect.poll(() => el.textContent).toContain('Score: 2.5')
+    })
+
+    it('shows a readonly value as an image', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingReadonly)
+      const img = el.querySelector('[role="img"]')!
+      expect(img.getAttribute('aria-label')).toBe('Average rating: 3.7 of 5')
+      expect(el.querySelectorAll('[role="radio"]')).toHaveLength(0)
+    })
+
+    it('does not change a disabled rating', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingDisabled)
+      expect(radios(el).every(r => r.hasAttribute('disabled') || r.hasAttribute('data-disabled'))).toBe(true)
+      await userEvent.click(radios(el)[4]!, { force: true })
+      expect(checked(el)).toBe('2 of 5')
+    })
+
+    it('names the stars in Turkish', async () => {
+      setTheme(theme)
+      const { el } = await show(RatingTurkish)
+      expect(el.querySelector('[role="radiogroup"]')!.getAttribute('aria-label')).toBe('Puan')
+      expect(checked(el)).toBe('5 üzerinden 4')
+      expect(el.querySelector('[role="img"]')!.getAttribute('aria-label')).toBe('Puan: 5 üzerinden 3,5')
+    })
+  })
+
+  describe('Timeline', () => {
+    const items = (el: Element) => [...el.querySelectorAll<HTMLElement>('[data-slot="timeline-item"]')]
+
+    it('renders an ordered list of events with machine-readable times and no connector after the last event', async () => {
+      setTheme(theme)
+      const { el } = await show(TimelineDefault)
+      expect(el.querySelector('ol')!.getAttribute('aria-label')).toBe('Season events')
+      expect(items(el)).toHaveLength(3)
+      expect([...el.querySelectorAll('time')].map(t => t.getAttribute('datetime'))).toEqual(['2026-01-10', '2026-02-01', '2026-03-20'])
+      const connectors = [...el.querySelectorAll<HTMLElement>('[data-slot="timeline-connector"]')]
+      expect(getComputedStyle(connectors[0]!).display).not.toBe('none')
+      expect(getComputedStyle(connectors[2]!).display).toBe('none')
+    })
+
+    it('puts the content of alternate entries on both sides of the line', async () => {
+      setTheme(theme)
+      const { el } = await show(TimelineAlternate)
+      const centres = items(el).map((item) => {
+        const marker = item.querySelector('[data-slot="timeline-marker"]')!.getBoundingClientRect()
+        const content = item.querySelector('[data-slot="timeline-content"]')!.getBoundingClientRect()
+        return content.left + content.width / 2 < marker.left + marker.width / 2 ? 'left' : 'right'
+      })
+      expect(centres).toEqual(['left', 'right', 'left', 'right'])
+    })
+
+    it('lays the entries out side by side when horizontal', async () => {
+      setTheme(theme)
+      const { el } = await show(TimelineHorizontal)
+      const rects = items(el).map(i => i.getBoundingClientRect())
+      expect(rects[1]!.left).toBeGreaterThan(rects[0]!.left + 20)
+      expect(Math.abs(rects[1]!.top - rects[0]!.top)).toBeLessThan(2)
+      const content = el.querySelector('[data-slot="timeline-content"]')!.getBoundingClientRect()
+      const marker = el.querySelector('[data-slot="timeline-marker"]')!.getBoundingClientRect()
+      expect(content.top).toBeGreaterThan(marker.bottom)
     })
   })
 })

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "splitter",
+  "title": "Splitter",
+  "description": "Resizable panel groups with a keyboard-operable handle, nested groups, collapsible panels and saved layouts, built on Reka UI Splitter.",
+  "dependencies": [
+    "reka-ui",
+    "@vueuse/core",
+    "@lucide/vue"
+  ],
+  "registryDependencies": [
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/glass.json",
+    "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/ui/splitter/SplitterGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { SplitterGroupEmits } from 'reka-ui'\nimport type { SplitterGroupProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { SplitterGroup, useForwardPropsEmits } from 'reka-ui'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<SplitterGroupProps>(), {\n  glass: false,\n})\nconst emits = defineEmits<SplitterGroupEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'class', 'glass')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <SplitterGroup\n    v-slot=\"slotProps\"\n    data-slot=\"splitter-group\"\n    :data-glass=\"props.glass ? '' : undefined\"\n    v-bind=\"forwarded\"\n    :class=\"cn('rounded-md border border-border', props.glass && glassClasses, props.class)\"\n  >\n    <slot v-bind=\"slotProps\" />\n  </SplitterGroup>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/splitter/SplitterHandle.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { SplitterHandleProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { GripVertical } from '@lucide/vue'\nimport { SplitterResizeHandle, useForwardProps } from 'reka-ui'\nimport { useElfLocale } from '@/lib/use-elf-locale'\nimport { cn } from '@/lib/utils'\nimport { splitterHandleClass } from './index'\n\nconst props = withDefaults(defineProps<SplitterHandleProps>(), {\n  withHandle: false,\n})\nconst { t } = useElfLocale()\n\nconst delegatedProps = reactiveOmit(props, 'class', 'withHandle', 'label')\nconst forwarded = useForwardProps(delegatedProps)\n</script>\n\n<template>\n  <SplitterResizeHandle\n    data-slot=\"splitter-handle\"\n    v-bind=\"forwarded\"\n    :aria-label=\"props.label ?? t('resize')\"\n    :class=\"cn(splitterHandleClass, props.class)\"\n  >\n    <slot>\n      <span\n        v-if=\"props.withHandle\"\n        aria-hidden=\"true\"\n        data-slot=\"splitter-grip\"\n        class=\"z-10 flex h-6 w-3.5 items-center justify-center rounded-sm border border-border bg-background text-muted-foreground in-data-[orientation=vertical]:h-3.5 in-data-[orientation=vertical]:w-6\"\n      >\n        <GripVertical class=\"size-3 in-data-[orientation=vertical]:rotate-90\" />\n      </span>\n    </slot>\n  </SplitterResizeHandle>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/splitter/SplitterPanel.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { SplitterPanelEmits } from 'reka-ui'\nimport type { SplitterPanelProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { SplitterPanel, useForwardPropsEmits } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<SplitterPanelProps>()\nconst emits = defineEmits<SplitterPanelEmits>()\n\nconst delegatedProps = reactiveOmit(props, 'class')\nconst forwarded = useForwardPropsEmits(delegatedProps, emits)\n</script>\n\n<template>\n  <SplitterPanel\n    v-slot=\"slotProps\"\n    data-slot=\"splitter-panel\"\n    v-bind=\"forwarded\"\n    :class=\"cn('min-h-0 min-w-0 overflow-auto', props.class)\"\n  >\n    <slot v-bind=\"slotProps\" />\n  </SplitterPanel>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/splitter/index.ts",
+      "content": "import type { SplitterGroupProps as RekaSplitterGroupProps, SplitterPanelProps as RekaSplitterPanelProps, SplitterResizeHandleProps as RekaSplitterResizeHandleProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { default as SplitterGroup } from './SplitterGroup.vue'\nexport { default as SplitterHandle } from './SplitterHandle.vue'\nexport { default as SplitterPanel } from './SplitterPanel.vue'\n\n/** Classes of the resize handle: a 1px divider with a larger hit area, a visible keyboard focus ring and a drag highlight. */\nexport const splitterHandleClass = 'relative flex shrink-0 items-center justify-center bg-border outline-none after:absolute after:content-[\\'\\'] hover:bg-ring/60 focus-visible:bg-ring focus-visible:ring-2 focus-visible:ring-ring data-[state=drag]:bg-ring data-[disabled]:pointer-events-none data-[disabled]:opacity-50 motion-safe:transition-colors data-[orientation=horizontal]:w-px data-[orientation=horizontal]:cursor-col-resize data-[orientation=horizontal]:after:inset-y-0 data-[orientation=horizontal]:after:-left-1.5 data-[orientation=horizontal]:after:w-3 data-[orientation=vertical]:h-px data-[orientation=vertical]:cursor-row-resize data-[orientation=vertical]:after:inset-x-0 data-[orientation=vertical]:after:-top-1.5 data-[orientation=vertical]:after:h-3'\n\nexport interface SplitterGroupProps extends RekaSplitterGroupProps {\n  /**\n   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn\n   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,\n   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The group renders `data-glass`.\n   */\n  glass?: boolean\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface SplitterPanelProps extends RekaSplitterPanelProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface SplitterHandleProps extends RekaSplitterResizeHandleProps {\n  /** Show a small grip in the middle of the handle, a visual hint that the divider can be dragged. */\n  withHandle?: boolean\n  /** Accessible name of the handle. Defaults to the locale text `resize`. */\n  label?: string\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
