@@ -56,7 +56,7 @@ describe('DatePicker', () => {
     wrapper = mount(DatePicker, { attrs: { id: 'x', 'aria-label': 'Deadline' }, attachTo: document.body })
     const trigger = wrapper.get('[data-slot="date-picker-trigger"]')
     expect(trigger.attributes('id')).toBe('x')
-    expect(trigger.attributes('aria-label')).toBe('Deadline')
+    expect(trigger.attributes('aria-label')).toBe('Deadline: Pick a date')
     expect(wrapper.attributes('id')).toBeUndefined()
   })
 

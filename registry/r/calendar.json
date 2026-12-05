@@ -12,7 +12,8 @@
   "registryDependencies": [
     "https://xouyi.github.io/elfUI/r/utils.json",
     "https://xouyi.github.io/elfUI/r/button.json",
-    "https://xouyi.github.io/elfUI/r/glass.json"
+    "https://xouyi.github.io/elfUI/r/glass.json",
+    "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
   ],
   "files": [
     {
