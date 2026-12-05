@@ -421,3 +421,8 @@ export type { PinInputContext, PinInputGroupProps, PinInputProps, PinInputSepara
 
 export { InputGroup as ElfInputGroup, InputGroupAddon as ElfInputGroupAddon, InputGroupButton as ElfInputGroupButton, InputGroupText as ElfInputGroupText, inputGroupAddonVariants, inputGroupButtonVariants, inputGroupClass } from './components/input-group'
 export type { InputGroupAddonProps, InputGroupAddonVariants, InputGroupButtonProps, InputGroupButtonVariants, InputGroupProps, InputGroupTextProps } from './components/input-group'
+
+export { Calendar as ElfCalendar, RangeCalendar as ElfRangeCalendar, calendarCellClass, calendarDayClass, calendarGridClass, calendarHeadCellClass, calendarMonthsClass, calendarRangeClass, calendarSelectedClass } from './components/calendar'
+export type { CalendarProps, RangeCalendarProps } from './components/calendar'
+export { DatePicker as ElfDatePicker, DateRangePicker as ElfDateRangePicker, formatDate, formatDateRange } from './components/date-picker'
+export type { DatePickerProps, DatePickerRange, DateRangePickerProps } from './components/date-picker'

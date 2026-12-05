@@ -93,7 +93,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -9751,8 +9751,349 @@ import { ElfInput, ElfInputGroup, ElfInputGroupAddon, ElfInputGroupText } from '
 </template>
 ```
 
+### Calendar
+
+Month calendar built on Reka UI Calendar and RangeCalendar with @internationalized/date values (CalendarDate, parseDate, today). ElfCalendar selects one date, ElfRangeCalendar a start and end. Month names and weekdays follow the active locale (ElfConfigProvider locale="tr" gives "Aralık 2026"). Grid semantics with arrow, PageUp/PageDown, Home/End and Enter/Space keys.
+
+Components: `ElfCalendar`, `ElfRangeCalendar`
+
+Props:
+
+- `modelValue` (DateValue | undefined (ElfRangeCalendar: { start, end })): Selected date or range, bound with v-model. Use default-value when uncontrolled.
+- `placeholder` (DateValue): Date that decides which month is shown (v-model:placeholder).
+- `minValue / maxValue` (DateValue): Earliest and latest selectable dates.
+- `isDateDisabled / isDateUnavailable` ((date: DateValue) => boolean): Disabled dates are skipped; unavailable dates stay visible, struck through and announced as unavailable.
+- `numberOfMonths` (number, default 1): Months shown side by side.
+- `weekStartsOn` (0-6, default 0): First day of the week (1 = Monday).
+- `locale` (string): BCP 47 code; defaults to the active ElfUI locale.
+- `fixedWeeks` (boolean, default false): Always render six weeks.
+- `disabled / readonly` (boolean, default false): Disables or freezes the calendar.
+- `glass` (boolean, default false): Frosted-glass surface; use it over imagery or gradients.
+- `previousLabel / nextLabel` (string): Names of the month buttons; default to the locale messages previousMonth and nextMonth.
+- `class` (string | array | object): Merged with base classes.
+
+Accessibility:
+
+- The grid is a role=grid with the month as its heading; days are buttons named with the full date.
+- Arrow keys move by day and week, PageUp/PageDown by month (Shift for year), Home/End to the week start and end, Enter or Space selects.
+- Show a unavailable date reason in text when it matters; the strikethrough is not the only cue (the cell is announced as unavailable).
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import type { DateValue } from '@internationalized/date'
+import { CalendarDate } from '@internationalized/date'
+import { ElfCalendar } from '@xouyi/elfui'
+import { shallowRef } from 'vue'
+
+const date = shallowRef<DateValue | undefined>(new CalendarDate(2026, 12, 10))
+</script>
+
+<template>
+  <div class="flex flex-col items-start gap-3">
+    <ElfCalendar v-model="date" class="rounded-md border" />
+    <p class="text-sm text-muted-foreground">
+      Selected: <output data-testid="calendar-value">{{ date?.toString() ?? 'none' }}</output>
+    </p>
+  </div>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { CalendarDate } from '@internationalized/date'
+import { ElfCalendar } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate flex w-full max-w-xl items-center justify-center overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfCalendar glass :default-value="new CalendarDate(2026, 12, 10)" />
+  </div>
+</template>
+```
+
+#### Min Max
+
+```vue
+<script setup lang="ts">
+import { CalendarDate } from '@internationalized/date'
+import { ElfCalendar } from '@xouyi/elfui'
+
+// Only the second half of December 2026 can be picked.
+const min = new CalendarDate(2026, 12, 15)
+const max = new CalendarDate(2026, 12, 31)
+</script>
+
+<template>
+  <ElfCalendar :default-value="new CalendarDate(2026, 12, 20)" :min-value="min" :max-value="max" class="rounded-md border" />
+</template>
+```
+
+#### Range
+
+```vue
+<script setup lang="ts">
+import type { DateValue } from '@internationalized/date'
+import { CalendarDate } from '@internationalized/date'
+import { ElfRangeCalendar } from '@xouyi/elfui'
+import { shallowRef } from 'vue'
+
+const range = shallowRef<{ start: DateValue | undefined, end: DateValue | undefined }>({ start: new CalendarDate(2026, 12, 7), end: new CalendarDate(2026, 12, 12) })
+</script>
+
+<template>
+  <div class="flex flex-col items-start gap-3">
+    <ElfRangeCalendar v-model="range" class="rounded-md border" />
+    <p class="text-sm text-muted-foreground">
+      Selected: <output data-testid="range-value">{{ range.start?.toString() ?? '…' }} to {{ range.end?.toString() ?? '…' }}</output>
+    </p>
+  </div>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { CalendarDate } from '@internationalized/date'
+import { ElfCalendar, ElfConfigProvider } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <ElfCalendar :default-value="new CalendarDate(2026, 12, 10)" :week-starts-on="1" class="rounded-md border" />
+  </ElfConfigProvider>
+</template>
+```
+
+#### Two Months
+
+```vue
+<script setup lang="ts">
+import { CalendarDate } from '@internationalized/date'
+import { ElfRangeCalendar } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfRangeCalendar
+    :number-of-months="2"
+    :default-placeholder="new CalendarDate(2026, 12, 1)"
+    :default-value="{ start: new CalendarDate(2026, 12, 28), end: new CalendarDate(2027, 1, 4) }"
+    class="max-w-full overflow-x-auto rounded-md border"
+  />
+</template>
+```
+
+#### Unavailable
+
+```vue
+<script setup lang="ts">
+import type { DateValue } from '@internationalized/date'
+import { CalendarDate, getDayOfWeek } from '@internationalized/date'
+import { ElfCalendar } from '@xouyi/elfui'
+
+// Weekends and the 24th are unavailable: they stay visible but cannot be selected.
+function isUnavailable(date: DateValue) {
+  const day = getDayOfWeek(date, 'en')
+  return day === 0 || day === 6 || date.day === 24
+}
+</script>
+
+<template>
+  <ElfCalendar :default-placeholder="new CalendarDate(2026, 12, 1)" :is-date-unavailable="isUnavailable" class="rounded-md border" />
+</template>
+```
+
+### Date Picker
+
+Button trigger showing the formatted date (or the localized "Pick a date" placeholder) that opens an ElfPopover with an ElfCalendar. ElfDatePicker binds a DateValue, ElfDateRangePicker a { start, end } range. Dates are formatted with Intl.DateTimeFormat (dateStyle medium) in the active locale unless a format function is given. Works inside ElfField through ElfFieldControl.
+
+Components: `ElfDatePicker`, `ElfDateRangePicker`
+
+Props:
+
+- `modelValue` (DateValue | undefined (range: { start, end })): Selected value, bound with v-model.
+- `open` (boolean): Controlled popover state (v-model:open).
+- `placeholder` (string): Trigger text while empty; defaults to the locale message pickDate (pickDateRange).
+- `format` ((date: DateValue) => string): Custom formatter for the trigger text (range: used for each end).
+- `clearable / clearLabel` (boolean / string, default false): Shows a clear button while a value is selected; the name defaults to the locale message clear.
+- `minValue / maxValue / isDateDisabled / isDateUnavailable / weekStartsOn / numberOfMonths / locale` (see ElfCalendar): Passed to the calendar.
+- `closeOnSelect` (boolean, default true): Close after a date (or a complete range) is picked.
+- `disabled` (boolean, default false): Disables the trigger.
+- `glass` (boolean, default false): Glass surface on the trigger and the popover content.
+- `class / contentClass` (string | array | object): Merged onto the trigger and the popover content.
+
+Slots:
+
+- header: content above the calendar (slot prop close)
+- footer: content below the calendar, for example presets (slot prop close)
+
+Accessibility:
+
+- The trigger is a button with aria-haspopup=dialog; focus returns to it when the popover closes. Give it a name through ElfField, a label for= or aria-label (attributes fall through to the trigger).
+- Escape closes the popover; the calendar keyboard model applies inside.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import type { DateValue } from '@internationalized/date'
+import { ElfDatePicker } from '@xouyi/elfui'
+import { shallowRef } from 'vue'
+
+const date = shallowRef<DateValue>()
+</script>
+
+<template>
+  <ElfDatePicker v-model="date" clearable aria-label="Match date" />
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { CalendarDate } from '@internationalized/date'
+import { ElfDatePicker } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex flex-wrap gap-3">
+    <ElfDatePicker disabled aria-label="Locked date" />
+    <ElfDatePicker disabled :model-value="new CalendarDate(2026, 12, 10)" aria-label="Locked date with value" />
+  </div>
+</template>
+```
+
+#### Form
+
+```vue
+<script setup lang="ts">
+import type { DateValue } from '@internationalized/date'
+import { CalendarDate } from '@internationalized/date'
+import { ElfButton, ElfDatePicker, ElfField, ElfFieldControl } from '@xouyi/elfui'
+import { computed, ref, shallowRef } from 'vue'
+
+const date = shallowRef<DateValue>()
+const submitted = ref(false)
+const error = computed(() => (submitted.value && !date.value ? 'Choose the date of the event.' : undefined))
+// Registration closes on the last day of the year.
+const max = new CalendarDate(2026, 12, 31)
+</script>
+
+<template>
+  <form class="flex w-72 max-w-full flex-col gap-4" novalidate @submit.prevent="submitted = true">
+    <ElfField label="Event date" description="Registration closes on 31 December 2026." required :error="error">
+      <ElfFieldControl>
+        <ElfDatePicker v-model="date" :max-value="max" class="w-full" />
+      </ElfFieldControl>
+    </ElfField>
+    <ElfButton type="submit" class="self-start">
+      Register
+    </ElfButton>
+  </form>
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { CalendarDate } from '@internationalized/date'
+import { ElfDatePicker } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate flex min-h-64 w-full max-w-xl items-start justify-center overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfDatePicker glass :model-value="new CalendarDate(2026, 12, 10)" aria-label="Glass date" />
+  </div>
+</template>
+```
+
+#### Range
+
+```vue
+<script setup lang="ts">
+import type { DatePickerRange } from '@xouyi/elfui'
+import { ElfDateRangePicker } from '@xouyi/elfui'
+import { shallowRef } from 'vue'
+
+const range = shallowRef<DatePickerRange>()
+</script>
+
+<template>
+  <ElfDateRangePicker v-model="range" clearable :number-of-months="1" aria-label="Event dates" />
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import type { DatePickerRange } from '@xouyi/elfui'
+import { ElfConfigProvider, ElfDateRangePicker } from '@xouyi/elfui'
+import { shallowRef } from 'vue'
+
+const range = shallowRef<DatePickerRange>()
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <ElfDateRangePicker v-model="range" clearable :week-starts-on="1" aria-label="Etkinlik tarihleri" />
+  </ElfConfigProvider>
+</template>
+```
+
+#### With Presets
+
+```vue
+<script setup lang="ts">
+import type { DateValue } from '@internationalized/date'
+import { getLocalTimeZone, today } from '@internationalized/date'
+import { ElfButton, ElfDatePicker } from '@xouyi/elfui'
+import { shallowRef } from 'vue'
+
+const date = shallowRef<DateValue>()
+const presets = [
+  { label: 'Today', days: 0 },
+  { label: 'In 7 days', days: 7 },
+  { label: 'In 30 days', days: 30 },
+]
+
+function pick(days: number, close: () => void) {
+  date.value = today(getLocalTimeZone()).add({ days })
+  close()
+}
+</script>
+
+<template>
+  <ElfDatePicker v-model="date" aria-label="Deadline">
+    <template #footer="{ close }">
+      <div class="flex flex-wrap gap-2 border-t p-3">
+        <ElfButton v-for="preset in presets" :key="preset.days" size="sm" variant="outline" @click="pick(preset.days, close)">
+          {{ preset.label }}
+        </ElfButton>
+      </div>
+    </template>
+  </ElfDatePicker>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`
