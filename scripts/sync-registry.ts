@@ -78,6 +78,8 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   slider: { title: 'Slider', description: 'Single or range value slider with sizes, color variants and a vertical orientation, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', 'class-variance-authority'], registryDependencies: [dep('glass')] },
   stepper: { title: 'Stepper', description: 'Multi-step progress and wizard header, linear or free, horizontal or vertical, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'] },
   'data-table': { title: 'Data Table', description: 'Table with sorting, global search, column visibility, row selection, pagination, loading and empty states and a server-driven mode, composed on Table with TanStack Table Vue.', dependencies: ['@tanstack/vue-table', '@lucide/vue'], registryDependencies: [dep('button'), dep('checkbox'), dep('dropdown-menu'), dep('empty'), dep('input'), dep('pagination'), dep('skeleton'), dep('table')] },
+  combobox: { title: 'Combobox', description: 'Input with a filterable list of options for single or multiple selection, with groups, clear button and empty state, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass'), dep('field'), dep('use-elf-locale')] },
+  command: { title: 'Command', description: 'Searchable command menu with groups, shortcuts and a dialog for a Ctrl K palette, composed on Reka UI Listbox.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'vue'], registryDependencies: [dep('dialog'), dep('glass'), dep('use-elf-locale')] },
 }
 
 const items: unknown[] = [
