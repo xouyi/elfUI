@@ -3,11 +3,11 @@ import type { PaginationEllipsisProps } from './index'
 import { Ellipsis } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { PaginationEllipsis, useForwardProps } from 'reka-ui'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 
-const props = withDefaults(defineProps<PaginationEllipsisProps>(), {
-  label: 'More pages',
-})
+const props = defineProps<PaginationEllipsisProps>()
+const { t } = useElfLocale()
 const delegatedProps = reactiveOmit(props, 'class', 'label')
 const forwarded = useForwardProps(delegatedProps)
 </script>
@@ -22,7 +22,7 @@ const forwarded = useForwardProps(delegatedProps)
       <slot>
         <Ellipsis class="size-4" aria-hidden="true" />
       </slot>
-      <span class="sr-only">{{ props.label }}</span>
+      <span class="sr-only">{{ props.label ?? t('morePages') }}</span>
     </PaginationEllipsis>
   </li>
 </template>

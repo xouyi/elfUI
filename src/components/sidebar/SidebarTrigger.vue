@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { SidebarTriggerProps } from './index'
 import { PanelLeft } from '@lucide/vue'
+import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { Button } from '../button'
 import { useSidebar } from './context'
 
-const props = withDefaults(defineProps<SidebarTriggerProps>(), {
-  label: 'Toggle sidebar',
-})
+const props = defineProps<SidebarTriggerProps>()
+const { t } = useElfLocale()
 
 const sidebar = useSidebar()
 </script>
@@ -26,6 +26,6 @@ const sidebar = useSidebar()
     <slot>
       <PanelLeft />
     </slot>
-    <span class="sr-only">{{ props.label }}</span>
+    <span class="sr-only">{{ props.label ?? t('toggleSidebar') }}</span>
   </Button>
 </template>
