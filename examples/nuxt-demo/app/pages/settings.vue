@@ -50,7 +50,7 @@ const saved = ref(false)
           <ElfCardContent class="flex flex-wrap gap-2">
             <ElfButton :variant="theme === 'nova' ? 'default' : 'outline'" @click="theme = 'nova'">Nova</ElfButton>
             <ElfButton :variant="theme === 'elf' ? 'default' : 'outline'" @click="theme = 'elf'">Elf</ElfButton>
-            <ElfButton :variant="theme === 'elfwood' ? 'default' : 'outline'" @click="theme = 'elfwood'">Elfwood</ElfButton>
+            <ElfButton :variant="theme === 'woodelf' ? 'default' : 'outline'" @click="theme = 'woodelf'">Woodelf</ElfButton>
           </ElfCardContent>
         </ElfCard>
       </ElfTabsContent>

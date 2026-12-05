@@ -6,7 +6,7 @@
       "name": "elf-nuxt-demo",
       "dependencies": {
         "@lucide/vue": "1.79.0",
-        "@xouyi/elfui": "^0.5.0",
+        "@xouyi/elfui": "^0.6.0",
         "nuxt": "4.7.0",
         "vue": "3.5.46",
         "vue-router": "5.5.1",
@@ -421,7 +421,7 @@
 
     "@vueuse/shared": ["@vueuse/shared@15.1.0", "", { "peerDependencies": { "vue": "^3.5.0" } }, "sha512-JAbQLO+vOULt8MPR4oRbvstBuztTTMIX4LOfCGeBvp9JSgj5OppZDing3gKDrmlyUQvYYFSPIX4dxkfJgdsxWQ=="],
 
-    "@xouyi/elfui": ["@xouyi/elfui@0.5.0", "", { "dependencies": { "@lucide/vue": "1.79.0", "@nuxt/kit": "4.7.0", "@tanstack/vue-table": "^9.3.1", "@vueuse/core": "15.1.0", "class-variance-authority": "0.7.1", "clsx": "2.1.1", "reka-ui": "2.11.0", "tailwind-merge": "3.7.1" }, "peerDependencies": { "@tailwindcss/vite": "^4.3.0", "nuxt": ">=4.0.0", "tailwindcss": "^4.0.0", "typescript": ">=5.0.0 <7.0.0", "vue": "^3.5.0" }, "optionalPeers": ["nuxt"], "bin": { "elfui": "dist/cli.mjs" } }, "sha512-p/LjgRU2lj3V51QvbawEL7EXxYD4l80OAaEGerRTIDVLsjYY1ZGKYAByCrOSXJjn2+wZvLJQqj4MVvdlT7RI2Q=="],
+    "@xouyi/elfui": ["@xouyi/elfui@0.6.0", "", { "dependencies": { "@lucide/vue": "1.79.0", "@nuxt/kit": "4.7.0", "@tanstack/vue-table": "^9.3.1", "@vueuse/core": "15.1.0", "class-variance-authority": "0.7.1", "clsx": "2.1.1", "reka-ui": "2.11.0", "tailwind-merge": "3.7.1" }, "peerDependencies": { "@tailwindcss/vite": "^4.3.0", "nuxt": ">=4.0.0", "tailwindcss": "^4.0.0", "typescript": ">=5.0.0 <7.0.0", "vue": "^3.5.0" }, "optionalPeers": ["nuxt"], "bin": { "elfui": "dist/cli.mjs" } }, "sha512-gy5pamfCXT5mphCRfN37CRxQVSMuIvfCbNCZQbqwJIeK8ckjHow/T++Mu4zY5jlRgpFYrPlwA09z5c/+hJD6cQ=="],
 
     "abbrev": ["abbrev@3.0.1", "", {}, "sha512-AO2ac6pjRB3SJmGJo+v5/aK6Omggp6fsLrs6wN9bd35ulu4cCwaAU9+7ZhXjeqHVkaHThLuzH0nZr0YpCDhygg=="],
 
