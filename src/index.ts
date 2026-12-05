@@ -382,3 +382,15 @@ export type { DataTableColumn, DataTableColumnInstance, DataTableColumnVisibilit
 
 export { Slider as ElfSlider, SliderRange as ElfSliderRange, SliderThumb as ElfSliderThumb, SliderTrack as ElfSliderTrack, sliderVariants } from './components/slider'
 export type { SliderProps, SliderRangeProps, SliderThumbProps, SliderTrackProps, SliderVariants } from './components/slider'
+
+export { NumberField as ElfNumberField, NumberFieldDecrement as ElfNumberFieldDecrement, NumberFieldIncrement as ElfNumberFieldIncrement, NumberFieldInput as ElfNumberFieldInput, numberFieldClass } from './components/number-field'
+export type { NumberFieldDecrementProps, NumberFieldIncrementProps, NumberFieldInputProps, NumberFieldProps } from './components/number-field'
+
+export { TagsInput as ElfTagsInput, TagsInputClear as ElfTagsInputClear, TagsInputInput as ElfTagsInputInput, TagsInputItem as ElfTagsInputItem, TagsInputItemDelete as ElfTagsInputItemDelete, TagsInputItemText as ElfTagsInputItemText, tagsInputClass } from './components/tags-input'
+export type { TagsInputClearProps, TagsInputInputProps, TagsInputItemDeleteProps, TagsInputItemProps, TagsInputItemTextProps, TagsInputProps } from './components/tags-input'
+
+export { PinInput as ElfPinInput, PinInputGroup as ElfPinInputGroup, PinInputSeparator as ElfPinInputSeparator, PinInputSlot as ElfPinInputSlot, pinInputContextKey, usePinInputContext } from './components/pin-input'
+export type { PinInputContext, PinInputGroupProps, PinInputProps, PinInputSeparatorProps, PinInputSlotProps } from './components/pin-input'
+
+export { InputGroup as ElfInputGroup, InputGroupAddon as ElfInputGroupAddon, InputGroupButton as ElfInputGroupButton, InputGroupText as ElfInputGroupText, inputGroupAddonVariants, inputGroupButtonVariants, inputGroupClass } from './components/input-group'
+export type { InputGroupAddonProps, InputGroupAddonVariants, InputGroupButtonProps, InputGroupButtonVariants, InputGroupProps, InputGroupTextProps } from './components/input-group'
