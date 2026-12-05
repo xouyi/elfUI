@@ -6,7 +6,7 @@ import Autoplay from 'embla-carousel-autoplay'
 import { ref } from 'vue'
 
 const slides = ['Welcome', 'Sponsors', 'Schedule', 'Awards']
-const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
 // Autoplay never starts for people who prefer reduced motion; a visible button always pauses and resumes it (WCAG 2.2.2).
 const autoplay = Autoplay({ delay: 3000, playOnInit: !reduceMotion, stopOnInteraction: false, stopOnMouseEnter: true })
