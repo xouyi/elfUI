@@ -22,7 +22,7 @@ export function describeExamples(theme: ThemeName) {
       unmount = mounted.unmount
       expect(mounted.el.children.length, 'the example rendered nothing').toBeGreaterThan(0)
 
-      const trigger = mounted.el.querySelector<HTMLElement>('[aria-haspopup="dialog"]')
+      const trigger = mounted.el.querySelector<HTMLElement>('[aria-haspopup="dialog"]:not(:disabled)')
       if (trigger) {
         await userEvent.click(trigger)
         await expect.poll(() => document.querySelector('[role="dialog"], [role="alertdialog"]'), { message: 'trigger did not open the dialog' }).not.toBeNull()

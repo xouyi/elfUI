@@ -101,7 +101,7 @@ describe('RangeCalendar', () => {
   it('emits the start of a range on the first click', async () => {
     wrapper = mount(RangeCalendar, { props: { defaultPlaceholder: dec }, attachTo: document.body })
     const eight = wrapper.findAll('[data-slot="range-calendar-day"]').find(d => d.text() === '8' && !d.attributes('data-outside-view'))!
-    eight.element.click()
+    ;(eight.element as HTMLElement).click()
     await nextTick()
     const last = wrapper.emitted('update:modelValue')!.at(-1)![0] as { start: CalendarDate, end?: CalendarDate }
     expect(last.start.toString()).toBe('2026-12-08')

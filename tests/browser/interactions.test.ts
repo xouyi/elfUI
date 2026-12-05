@@ -133,6 +133,15 @@ import SliderDisabled from '../../src/components/slider/examples/Disabled.vue'
 import SliderRange from '../../src/components/slider/examples/Range.vue'
 import SliderVertical from '../../src/components/slider/examples/Vertical.vue'
 import SliderVolume from '../../src/components/slider/examples/Volume.vue'
+import CalendarDefault from '../../src/components/calendar/examples/Default.vue'
+import CalendarRange from '../../src/components/calendar/examples/Range.vue'
+import CalendarMinMax from '../../src/components/calendar/examples/MinMax.vue'
+import CalendarTurkish from '../../src/components/calendar/examples/Turkish.vue'
+import DatePickerDefault from '../../src/components/date-picker/examples/Default.vue'
+import DatePickerRangeExample from '../../src/components/date-picker/examples/Range.vue'
+import DatePickerForm from '../../src/components/date-picker/examples/Form.vue'
+import DatePickerPresets from '../../src/components/date-picker/examples/WithPresets.vue'
+import DatePickerTurkish from '../../src/components/date-picker/examples/Turkish.vue'
 import { axeViolations, behaviorThemes, mountComponent, settle, setTheme, themes } from './support'
 import NavigationMenuDefault from '../../src/components/navigation-menu/examples/Default.vue'
 import NavigationMenuLinksOnly from '../../src/components/navigation-menu/examples/LinksOnly.vue'
@@ -3287,6 +3296,178 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await expect.poll(() => icon()).toContain('volume-1')
       await userEvent.keyboard('{Home}')
       await expect.poll(() => icon()).toContain('volume-x')
+    })
+  })
+
+  describe('Calendar', () => {
+    const day = (root: ParentNode, n: string) => [...root.querySelectorAll<HTMLElement>('[data-slot$="calendar-day"]')].find(d => d.textContent!.trim() === n && !d.hasAttribute('data-outside-view'))!
+
+    it('selects a date by click and by keyboard, and moves by day, week, month and week edges', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarDefault)
+      const value = () => el.querySelector('[data-testid="calendar-value"]')!.textContent
+      expect(value()).toBe('2026-12-10')
+      expect(day(el, '10').getAttribute('data-selected')).not.toBeNull()
+      await userEvent.click(day(el, '15'))
+      await expect.poll(value).toBe('2026-12-15')
+      day(el, '15').focus()
+      await userEvent.keyboard('{ArrowRight}')
+      expect(document.activeElement).toBe(day(el, '16'))
+      await userEvent.keyboard('{ArrowDown}')
+      expect(document.activeElement).toBe(day(el, '23'))
+      await userEvent.keyboard('{ArrowLeft}{ArrowUp}')
+      expect(document.activeElement).toBe(day(el, '15'))
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(value).toBe('2026-12-15')
+      await userEvent.keyboard('{ArrowRight}{Space}')
+      await expect.poll(value).toBe('2026-12-16')
+      await userEvent.keyboard('{PageDown}')
+      await expect.poll(() => el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('January 2027')
+      await userEvent.keyboard('{PageUp}')
+      await expect.poll(() => el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('December 2026')
+    })
+
+    it('navigates months with the labelled buttons', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarDefault)
+      const heading = () => el.querySelector('[data-slot="calendar-heading"]')!.textContent
+      await userEvent.click(el.querySelector('button[aria-label="Next month"]')!)
+      await expect.poll(heading).toBe('January 2027')
+      await userEvent.click(el.querySelector('button[aria-label="Previous month"]')!)
+      await userEvent.click(el.querySelector('button[aria-label="Previous month"]')!)
+      await expect.poll(heading).toBe('November 2026')
+    })
+
+    it('selects a range with two clicks and tints the days between', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarRange)
+      const value = () => el.querySelector('[data-testid="range-value"]')!.textContent
+      expect(value()).toBe('2026-12-07 to 2026-12-12')
+      await userEvent.click(day(el, '14'))
+      await userEvent.click(day(el, '18'))
+      await expect.poll(value).toBe('2026-12-14 to 2026-12-18')
+      expect([...el.querySelectorAll('[data-selected]')].map(d => d.textContent!.trim())).toEqual(['14', '15', '16', '17', '18'])
+      expect(el.querySelector('[data-selection-start]')!.textContent!.trim()).toBe('14')
+      expect(el.querySelector('[data-selection-end]')!.textContent!.trim()).toBe('18')
+      expect(getComputedStyle(day(el, '16')).backgroundColor).not.toBe(getComputedStyle(day(el, '14')).backgroundColor)
+    })
+
+    it('does not select days outside min and max', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarMinMax)
+      expect(day(el, '10').hasAttribute('data-disabled')).toBe(true)
+      expect(day(el, '20').getAttribute('data-selected')).not.toBeNull()
+      expect(day(el, '10').getAttribute('aria-disabled')).toBe('true')
+      expect(day(el, '16').hasAttribute('data-disabled')).toBe(false)
+      await userEvent.click(day(el, '16'))
+      await expect.poll(() => day(el, '16').getAttribute('data-selected')).not.toBeNull()
+    })
+
+    it('shows Turkish month names and button labels inside the config provider', async () => {
+      setTheme(theme)
+      const { el } = await show(CalendarTurkish)
+      expect(el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('Aralık 2026')
+      expect(el.querySelector('button[aria-label="Önceki ay"]')).not.toBeNull()
+      await userEvent.click(el.querySelector('button[aria-label="Sonraki ay"]')!)
+      await expect.poll(() => el.querySelector('[data-slot="calendar-heading"]')!.textContent).toBe('Ocak 2027')
+      expect(el.querySelector('thead th')!.textContent!.trim()).toBe('Pt')
+    })
+  })
+
+  describe('DatePicker', () => {
+    const popover = () => document.querySelector<HTMLElement>('[data-slot="popover-content"]')
+    const calendarDay = (n: string) => [...document.querySelectorAll<HTMLElement>('[data-slot$="calendar-day"]')].find(d => d.textContent!.trim() === n && !d.hasAttribute('data-outside-view'))!
+
+    it('opens with Enter, selects a date with the keyboard, updates the trigger and returns focus', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerDefault)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      expect(trigger.textContent).toContain('Pick a date')
+      trigger.focus()
+      await userEvent.keyboard('{Enter}')
+      await expect.poll(popover).not.toBeNull()
+      await settle(150)
+      expect(popover()!.contains(document.activeElement)).toBe(true)
+      await userEvent.keyboard('{ArrowRight}{Enter}')
+      await expect.poll(popover).toBeNull()
+      expect(trigger.textContent).toMatch(/\w{3} \d{1,2}, \d{4}/)
+      await expect.poll(() => document.activeElement).toBe(trigger)
+    })
+
+    it('closes with Escape and returns focus to the trigger', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerDefault)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(popover).toBeNull()
+      await expect.poll(() => document.activeElement).toBe(trigger)
+    })
+
+    it('shows the picked date in the trigger after a click and clears it', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerDefault)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      await userEvent.click(calendarDay('20'))
+      await expect.poll(() => trigger.textContent).toContain('20,')
+      await userEvent.click(el.querySelector('[data-slot="date-picker-clear"]')!)
+      await expect.poll(() => trigger.textContent).toContain('Pick a date')
+      expect(el.querySelector('[data-slot="date-picker-clear"]')).toBeNull()
+    })
+
+    it('picks a range with two clicks and closes after the second', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerRangeExample)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-range-picker-trigger"]')!
+      expect(trigger.textContent).toContain('Pick a date range')
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      await userEvent.click(calendarDay('9'))
+      await userEvent.click(calendarDay('12'))
+      await expect.poll(popover).toBeNull()
+      expect(trigger.textContent).toMatch(/9, \d{4} – .* 12, \d{4}/)
+    })
+
+    it('uses the preset buttons to set the date and close', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerPresets)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      const today = [...popover()!.querySelectorAll('button')].find(b => b.textContent!.trim() === 'Today')!
+      await userEvent.click(today)
+      await expect.poll(popover).toBeNull()
+      const formatted = new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date())
+      expect(trigger.textContent).toContain(formatted)
+    })
+
+    it('is labelled by the field and shows the validation message', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerForm)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-picker-trigger"]')!
+      expect(el.querySelector('label')!.getAttribute('for')).toBe(trigger.id)
+      await userEvent.click(el.querySelector('button[type="submit"]')!)
+      await expect.poll(() => el.textContent).toContain('Choose the date of the event.')
+      expect(trigger.getAttribute('aria-invalid')).toBe('true')
+      expect(trigger.getAttribute('aria-describedby')).toContain('error')
+    })
+
+    it('shows Turkish texts, month names and the formatted range', async () => {
+      setTheme(theme)
+      const { el } = await show(DatePickerTurkish)
+      const trigger = el.querySelector<HTMLElement>('[data-slot="date-range-picker-trigger"]')!
+      expect(trigger.textContent).toContain('Tarih aralığı seçin')
+      await userEvent.click(trigger)
+      await expect.poll(popover).not.toBeNull()
+      expect(popover()!.querySelector('[data-slot="range-calendar-heading"]')!.textContent).toMatch(/^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ \d{4}$/)
+      expect(popover()!.querySelector('button[aria-label="Önceki ay"]')).not.toBeNull()
+      await userEvent.click(calendarDay('9'))
+      await userEvent.click(calendarDay('12'))
+      await expect.poll(popover).toBeNull()
+      expect(trigger.textContent).toMatch(/9 \p{L}+ \d{4} – 12 \p{L}+ \d{4}/u)
     })
   })
 })

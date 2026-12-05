@@ -35,7 +35,7 @@ for (const theme of visualThemes) {
           await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
 
           // Overlay examples (Dialog, Sheet, Popover) show their trigger first; open the first one so the portalled content is captured.
-          const trigger = page.locator('#example-frame [aria-haspopup="dialog"]').first()
+          const trigger = page.locator('#example-frame [aria-haspopup="dialog"]:not(:disabled)').first()
           const overlay = (await trigger.count()) > 0
           if (overlay) {
             await trigger.click()

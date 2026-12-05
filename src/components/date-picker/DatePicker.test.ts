@@ -1,3 +1,4 @@
+import type { DateValue } from '@internationalized/date'
 import { CalendarDate } from '@internationalized/date'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -21,7 +22,7 @@ describe('formatDate', () => {
   })
 
   it('formats a range and a half-open range', () => {
-    const f = (d: CalendarDate) => formatDate(d, 'en')
+    const f = (d: DateValue) => formatDate(d, 'en')
     expect(formatDateRange({ start: dec, end: new CalendarDate(2026, 12, 12) }, f)).toBe('Dec 10, 2026 – Dec 12, 2026')
     expect(formatDateRange({ start: dec, end: undefined }, f)).toBe('Dec 10, 2026 –')
     expect(formatDateRange({ start: undefined, end: undefined }, f)).toBe('')
@@ -45,7 +46,7 @@ describe('DatePicker', () => {
   it('formats the value in the active locale, with a format prop and with a placeholder prop', async () => {
     wrapper = mount(DatePicker, { props: { modelValue: dec }, attachTo: document.body })
     expect(wrapper.get('[data-slot="date-picker-trigger"]').text()).toBe('Dec 10, 2026')
-    await wrapper.setProps({ format: (d: CalendarDate) => `day ${d.day}` })
+    await wrapper.setProps({ format: (d: DateValue) => `day ${d.day}` })
     expect(wrapper.get('[data-slot="date-picker-trigger"]').text()).toBe('day 10')
     await wrapper.setProps({ modelValue: undefined, placeholder: 'Choose' })
     expect(wrapper.get('[data-slot="date-picker-trigger"]').text()).toBe('Choose')

@@ -53,6 +53,14 @@ const label = computed(() => {
   return formatDateRange(range, props.format ?? (date => formatDate(date, activeLocale.value)))
 })
 
+// An aria-label replaces the visible text in the accessible name, so the current value is appended to keep the visible text part of the name.
+// aria-required is not allowed on a button and is dropped (a Field passes it to its control).
+const triggerAttrs = computed(() => {
+  const { 'aria-required': _required, ...rest } = attrs
+  const name = rest['aria-label'] as string | undefined
+  return name ? { ...rest, 'aria-label': `${name}: ${label.value}` } : rest
+})
+
 function onSelect(value: DatePickerRange) {
   model.value = value
   if (props.closeOnSelect && value.start && value.end)
@@ -69,7 +77,7 @@ function clear() {
     <Popover v-model:open="open">
       <PopoverTrigger as-child>
         <Button
-          v-bind="attrs"
+          v-bind="triggerAttrs"
           variant="outline"
           :glass="props.glass"
           :disabled="props.disabled"
@@ -81,7 +89,7 @@ function clear() {
           <span class="truncate">{{ label }}</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent :glass="props.glass" :side="props.side" :align="props.align" :class="cn('w-auto p-0', props.contentClass)">
+      <PopoverContent :aria-label="t('calendar')" :glass="props.glass" :side="props.side" :align="props.align" :class="cn('w-auto p-0', props.contentClass)">
         <slot name="header" :close="() => (open = false)" />
         <RangeCalendar
           :model-value="model ?? undefined"
