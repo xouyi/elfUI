@@ -30,6 +30,11 @@
   --elf-field: #363636;
   --elf-field-bg: rgb(255 255 255 / 0.045);
   --elf-ring: #a1a1a1;
+  --elf-chart-1: oklch(0.72 0.12 260);
+  --elf-chart-2: oklch(0.72 0.12 160);
+  --elf-chart-3: oklch(0.72 0.12 80);
+  --elf-chart-4: oklch(0.72 0.12 20);
+  --elf-chart-5: oklch(0.72 0.12 320);
   --elf-radius: 0.625rem;
   --elf-radius-pill: 9999px;
   --elf-glow: 25%;

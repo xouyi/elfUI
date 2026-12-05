@@ -2570,6 +2570,73 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Themed line, area, bar and donut charts drawn with Unovis (loaded on demand), with a legend, tooltip, an accessible data table, locale formatting and a glass option.",
+      "dependencies": [
+        "@vueuse/core",
+        "@unovis/vue",
+        "@unovis/ts"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/glass.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/chart/AreaChart.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/BarChart.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/ChartContainer.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/ChartDataTable.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/ChartLegend.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/ChartTooltip.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/ChartXY.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/DonutChart.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/LineChart.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/chart.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/chart/load.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",

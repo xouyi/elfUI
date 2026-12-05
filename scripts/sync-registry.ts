@@ -96,6 +96,7 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   splitter: { title: 'Splitter', description: 'Resizable panel groups with a keyboard-operable handle, nested groups, collapsible panels and saved layouts, built on Reka UI Splitter.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('glass'), dep('use-elf-locale')] },
   rating: { title: 'Rating', description: 'Star rating input with half stars, a read-only display mode, sizes and a custom icon, built on Reka UI Rating.', dependencies: ['reka-ui', '@vueuse/core', '@lucide/vue', 'class-variance-authority'], registryDependencies: [dep('use-elf-locale')] },
   timeline: { title: 'Timeline', description: 'Ordered list of events with markers, connectors, titles and times, vertical, horizontal or alternating, composed from native elements.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('glass'), dep('use-elf-locale')] },
+  chart: { title: 'Chart', description: 'Themed line, area, bar and donut charts drawn with Unovis (loaded on demand), with a legend, tooltip, an accessible data table, locale formatting and a glass option.', dependencies: ['@vueuse/core', '@unovis/vue', '@unovis/ts'], registryDependencies: [dep('use-elf-locale'), dep('button'), dep('glass')] },
 }
 
 const items: unknown[] = [

@@ -93,7 +93,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -144,6 +144,11 @@ Tokens (CSS variables `--elf-<name>`, Tailwind utilities `bg-<name>`, `text-<nam
 | field | `#363636` | `#363636` | `#4c2f80` | `#263352` | `#363636` | `#a9bdd8` | `#aecbdc` | `#e2c38c` | `#3a1a1d` | `#6f8a77` |
 | field-bg | `rgb(255 255 255 / 0.045)` | `rgb(255 255 255 / 0.045)` | `rgb(196 181 253 / 0.06)` | `rgb(120 160 255 / 0.05)` | `rgb(255 255 255 / 0.045)` | `` | `` | `` | `rgb(255 80 80 / 0.04)` | `` |
 | ring | `#a1a1a1` | `oklch(0.7 0.16 293)` | `#f472b6` | `#60a5fa` | `#ffcc00` | `#1d4ed8` | `#0284c7` | `#ea580c` | `#ef4444` | `#15803d` |
+| chart-1 | `oklch(0.72 0.12 260)` | `oklch(0.72 0.17 293)` | `oklch(0.72 0.15 185)` | `oklch(0.72 0.15 255)` | `oklch(0.72 0.16 90)` | `oklch(0.55 0.15 260)` | `oklch(0.55 0.14 235)` | `oklch(0.55 0.15 45)` | `oklch(0.72 0.17 25)` | `oklch(0.55 0.15 150)` |
+| chart-2 | `oklch(0.72 0.12 160)` | `oklch(0.72 0.17 200)` | `oklch(0.72 0.15 305)` | `oklch(0.72 0.15 190)` | `oklch(0.72 0.16 245)` | `oklch(0.55 0.15 195)` | `oklch(0.55 0.14 305)` | `oklch(0.55 0.15 255)` | `oklch(0.72 0.17 70)` | `oklch(0.55 0.15 255)` |
+| chart-3 | `oklch(0.72 0.12 80)` | `oklch(0.72 0.17 150)` | `oklch(0.72 0.15 85)` | `oklch(0.72 0.15 305)` | `oklch(0.72 0.16 150)` | `oklch(0.55 0.15 150)` | `oklch(0.55 0.14 150)` | `oklch(0.55 0.15 150)` | `oklch(0.72 0.17 350)` | `oklch(0.55 0.15 65)` |
+| chart-4 | `oklch(0.72 0.12 20)` | `oklch(0.72 0.17 75)` | `oklch(0.72 0.15 350)` | `oklch(0.72 0.15 150)` | `oklch(0.72 0.16 325)` | `oklch(0.55 0.15 60)` | `oklch(0.55 0.14 55)` | `oklch(0.55 0.15 330)` | `oklch(0.72 0.17 300)` | `oklch(0.55 0.15 20)` |
+| chart-5 | `oklch(0.72 0.12 320)` | `oklch(0.72 0.17 350)` | `oklch(0.72 0.15 255)` | `oklch(0.72 0.15 80)` | `oklch(0.72 0.16 30)` | `oklch(0.55 0.15 330)` | `oklch(0.55 0.14 350)` | `oklch(0.55 0.15 200)` | `oklch(0.72 0.17 205)` | `oklch(0.55 0.15 315)` |
 | radius | `0.625rem` | `0.625rem` | `1rem` | `0.625rem` | `0px` | `0.75rem` | `1rem` | `0.5rem` | `0.375rem` | `0.5rem` |
 | radius-pill | `9999px` | `9999px` | `9999px` | `9999px` | `0px` | `9999px` | `9999px` | `9999px` | `9999px` | `9999px` |
 | glow | `25%` | `40%` | `60%` | `40%` | `45%` | `22%` | `22%` | `25%` | `50%` | `22%` |
@@ -11273,8 +11278,369 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
 </template>
 ```
 
+### Chart
+
+Themed, accessible charts for dashboards, drawn with Unovis (@unovis/vue and @unovis/ts, optional peer dependencies loaded on demand in the browser). ElfLineChart, ElfAreaChart, ElfBarChart and ElfDonutChart take data (rows), index (the x key or slice name) and categories (the series keys). Series colours are the theme tokens chart-1 to chart-5. Every chart names its graphic (role img, from title and description) and carries a data table with the same data, visually hidden until toggled.
+
+Components: `ElfLineChart`, `ElfAreaChart`, `ElfBarChart`, `ElfDonutChart`, `ElfChartContainer`, `ElfChartLegend`, `ElfChartTooltip`, `ElfChartDataTable`
+
+Props:
+
+- `data / index / categories` (object[] / string / string[]): Rows, the key of the x value, and the keys of the numeric series. A donut has one slice per row: index names the slice, categories[0] (or category) is the value.
+- `config` (Record<string, { label?: string, color?: string }>): Label and colour of each series key (a donut keys by slice name). color is chart-1..chart-5 or any CSS colour.
+- `colors` (string[]): Colours in categories order; wins over config.
+- `title / description` (string): Accessible name of the graphic. Always set them.
+- `height` (number, default 288): Graphic height in pixels; the width fills the parent.
+- `showLegend / showTooltip / showGrid` (boolean, default true): Legend, hover tooltip and grid lines (attributes: show-legend, show-tooltip, show-grid).
+- `xFormatter / yFormatter` ((value) => string): Tick, tooltip and table formatters. Default: Intl.NumberFormat for the active locale.
+- `v-model:tableVisible / showDataToggle` (boolean, default false / true): Show the data table; the toggle button is labelled by the locale (showData, hideData).
+- `ElfLineChart curve / showMarkers` ('linear' | 'monotone' | 'step' / boolean, default monotone / false): Line shape and per-series marker shapes.
+- `ElfAreaChart stacked` (boolean, default false): Stack the series.
+- `ElfBarChart orientation / type` ('vertical' | 'horizontal' / 'grouped' | 'stacked', default vertical / grouped): Bar direction and arrangement.
+- `ElfDonutChart centerLabel / centerSubLabel / arcWidth` (string / string / number): Text in the ring and ring thickness.
+- `glass` (boolean, default false): Frosted-glass surface behind the chart.
+
+Slots:
+
+- ElfChartContainer default: a custom graphic
+
+Accessibility:
+
+- Set title and description: they are the accessible name of the graphic (role img).
+- The data table holds the same numbers as the graphic; keep it available.
+- Series are told apart by dash patterns (lines), markers and the legend, not by colour alone.
+- Transitions are off by default and never run under prefers-reduced-motion.
+- Install the optional peers with `bun add @unovis/vue @unovis/ts`.
+
+Examples:
+
+#### Area
+
+```vue
+<script setup lang="ts">
+import { ElfAreaChart } from '@xouyi/elfui'
+
+const data = [
+  { month: 'Sep', cubes: 120, cones: 80 },
+  { month: 'Oct', cubes: 150, cones: 95 },
+  { month: 'Nov', cubes: 135, cones: 110 },
+  { month: 'Dec', cubes: 180, cones: 120 },
+  { month: 'Jan', cubes: 210, cones: 160 },
+]
+const config = {
+  cubes: { label: 'Cubes' },
+  cones: { label: 'Cones' },
+}
+</script>
+
+<template>
+  <ElfAreaChart
+    class="w-full max-w-2xl"
+    :data="data"
+    index="month"
+    :categories="['cubes', 'cones']"
+    :config="config"
+    stacked
+    title="Game piece stock by month"
+    description="Cube and cone stock grows every month, stacked."
+  />
+</template>
+```
+
+#### Bar
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart } from '@xouyi/elfui'
+
+const data = [
+  { team: '10202', auto: 24, teleop: 41 },
+  { team: '254', auto: 31, teleop: 55 },
+  { team: '1678', auto: 28, teleop: 52 },
+  { team: '118', auto: 22, teleop: 47 },
+]
+const config = {
+  auto: { label: 'Autonomous' },
+  teleop: { label: 'Teleop' },
+}
+</script>
+
+<template>
+  <ElfBarChart
+    class="w-full max-w-2xl"
+    :data="data"
+    index="team"
+    :categories="['auto', 'teleop']"
+    :config="config"
+    index-label="Team"
+    title="Average points by team"
+    description="Teleop points exceed autonomous points for every team."
+  />
+</template>
+```
+
+#### Bar Horizontal
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart } from '@xouyi/elfui'
+
+const data = [
+  { subteam: 'Mechanical', hours: 320 },
+  { subteam: 'Programming', hours: 280 },
+  { subteam: 'Electrical', hours: 190 },
+  { subteam: 'Design', hours: 150 },
+  { subteam: 'Outreach', hours: 120 },
+]
+const config = { hours: { label: 'Build hours', color: 'chart-1' } }
+</script>
+
+<template>
+  <ElfBarChart
+    class="w-full max-w-2xl"
+    orientation="horizontal"
+    :data="data"
+    index="subteam"
+    :categories="['hours']"
+    :config="config"
+    :show-legend="false"
+    index-label="Subteam"
+    title="Build hours by subteam"
+    description="Mechanical logged the most hours, outreach the fewest."
+  />
+</template>
+```
+
+#### Bar Stacked
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart } from '@xouyi/elfui'
+
+const data = [
+  { shelf: 'A', motors: 12, sensors: 20, cables: 35 },
+  { shelf: 'B', motors: 8, sensors: 14, cables: 22 },
+  { shelf: 'C', motors: 15, sensors: 9, cables: 18 },
+  { shelf: 'D', motors: 6, sensors: 25, cables: 30 },
+]
+const config = {
+  motors: { label: 'Motors' },
+  sensors: { label: 'Sensors' },
+  cables: { label: 'Cables' },
+}
+</script>
+
+<template>
+  <ElfBarChart
+    class="w-full max-w-2xl"
+    type="stacked"
+    :data="data"
+    index="shelf"
+    :categories="['motors', 'sensors', 'cables']"
+    :config="config"
+    index-label="Shelf"
+    title="Parts in stock by shelf"
+    description="Cables make up the largest share on shelves A, B and D."
+  />
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfLineChart } from '@xouyi/elfui'
+
+const data = [
+  { event: 'Week 1', points: 42, rank: 18 },
+  { event: 'Week 2', points: 55, rank: 14 },
+  { event: 'Week 3', points: 48, rank: 15 },
+  { event: 'Week 4', points: 67, rank: 9 },
+  { event: 'Regional', points: 74, rank: 6 },
+]
+const config = {
+  points: { label: 'Match points', color: 'chart-1' },
+  rank: { label: 'Rank', color: 'chart-2' },
+}
+</script>
+
+<template>
+  <ElfLineChart
+    class="w-full max-w-2xl"
+    :data="data"
+    index="event"
+    :categories="['points', 'rank']"
+    :config="config"
+    title="Match points and rank by event"
+    description="Points rise from 42 to 74 while the rank improves from 18th to 6th."
+  />
+</template>
+```
+
+#### Donut
+
+```vue
+<script setup lang="ts">
+import { ElfDonutChart } from '@xouyi/elfui'
+
+const data = [
+  { subteam: 'Mechanical', members: 14 },
+  { subteam: 'Programming', members: 9 },
+  { subteam: 'Electrical', members: 6 },
+  { subteam: 'Design', members: 5 },
+  { subteam: 'Outreach', members: 4 },
+]
+</script>
+
+<template>
+  <ElfDonutChart
+    class="w-full max-w-md"
+    :data="data"
+    index="subteam"
+    :categories="['members']"
+    index-label="Subteam"
+    center-label="38"
+    center-sub-label="members"
+    title="Members per subteam"
+    description="Mechanical is the largest subteam with 14 of 38 members."
+  />
+</template>
+```
+
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfAreaChart } from '@xouyi/elfui'
+
+const data = [
+  { day: 'Mon', scans: 12 },
+  { day: 'Tue', scans: 30 },
+  { day: 'Wed', scans: 22 },
+  { day: 'Thu', scans: 41 },
+  { day: 'Fri', scans: 36 },
+]
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <ElfAreaChart
+      glass
+      :data="data"
+      index="day"
+      :categories="['scans']"
+      :config="{ scans: { label: 'Scans' } }"
+      :height="200"
+      :show-legend="false"
+      title="Scouting scans per day"
+      description="Scans peak on Thursday with 41."
+    />
+  </div>
+</template>
+```
+
+#### Line
+
+```vue
+<script setup lang="ts">
+import { ElfLineChart } from '@xouyi/elfui'
+
+const data = [
+  { event: 'Q1', auto: 18, teleop: 32, endgame: 12 },
+  { event: 'Q2', auto: 22, teleop: 35, endgame: 15 },
+  { event: 'Q3', auto: 20, teleop: 41, endgame: 18 },
+  { event: 'Q4', auto: 26, teleop: 44, endgame: 21 },
+  { event: 'Q5', auto: 30, teleop: 47, endgame: 24 },
+  { event: 'Final', auto: 33, teleop: 52, endgame: 27 },
+]
+const config = {
+  auto: { label: 'Autonomous' },
+  teleop: { label: 'Teleop' },
+  endgame: { label: 'Endgame' },
+}
+</script>
+
+<template>
+  <ElfLineChart
+    class="w-full max-w-2xl"
+    :data="data"
+    index="event"
+    :categories="['auto', 'teleop', 'endgame']"
+    :config="config"
+    show-markers
+    curve="linear"
+    title="Average points per match phase"
+    description="Teleop scores the most points at every event."
+  />
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart, ElfConfigProvider } from '@xouyi/elfui'
+
+const data = [
+  { etkinlik: 'Hafta 1', puan: 1250.5, hedef: 1500 },
+  { etkinlik: 'Hafta 2', puan: 1830.25, hedef: 1500 },
+  { etkinlik: 'Hafta 3', puan: 2410, hedef: 2000 },
+]
+const config = { puan: { label: 'Puan' }, hedef: { label: 'Hedef' } }
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <ElfBarChart
+      class="w-full max-w-2xl"
+      :data="data"
+      index="etkinlik"
+      :categories="['puan', 'hedef']"
+      :config="config"
+      index-label="Etkinlik"
+      title="Etkinliklere göre puan"
+      description="Puanlar her hafta artıyor."
+    />
+  </ElfConfigProvider>
+</template>
+```
+
+#### With Data Table
+
+```vue
+<script setup lang="ts">
+import { ElfBarChart } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const visible = ref(true)
+const data = [
+  { event: 'Week 1', wins: 3, losses: 2 },
+  { event: 'Week 2', wins: 4, losses: 1 },
+  { event: 'Week 3', wins: 2, losses: 3 },
+]
+const config = { wins: { label: 'Wins' }, losses: { label: 'Losses' } }
+</script>
+
+<template>
+  <ElfBarChart
+    v-model:table-visible="visible"
+    class="w-full max-w-2xl"
+    :data="data"
+    index="event"
+    :categories="['wins', 'losses']"
+    :config="config"
+    :height="220"
+    title="Wins and losses by event"
+    description="Week 2 was the best event with 4 wins."
+  />
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`
