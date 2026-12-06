@@ -68,6 +68,14 @@ export interface StatCardProps {
    * mode. The element renders `data-glass`.
    */
   glass?: boolean
+  /**
+   * Marks the value as sample data: the card gets a dashed edge and a visible "Sample" marker, and screen readers are told
+   * the value is sample data. Use it for design, demo and empty-state screens so an invented figure is never read as a
+   * measurement. The marker text follows the locale; `placeholderLabel` replaces it.
+   */
+  placeholder?: boolean
+  /** Visible text of the sample marker. Defaults to the locale's "Sample". */
+  placeholderLabel?: string
   /** Show skeletons instead of the value, hint and trend and set `aria-busy`. */
   loading?: boolean
   /** Text announced while loading. */

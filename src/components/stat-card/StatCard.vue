@@ -12,10 +12,12 @@ const props = withDefaults(defineProps<StatCardProps>(), {
   variant: 'default',
   trendDirection: 'flat',
   glass: false,
+  placeholder: false,
 })
 
 const { t } = useElfLocale()
 const labelId = useId()
+const placeholderId = useId()
 const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
 </script>
 
@@ -25,16 +27,32 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
     :data-variant="props.variant"
     :data-loading="props.loading ? 'true' : undefined"
     :data-glass="props.glass ? '' : undefined"
+    :data-placeholder="props.placeholder ? '' : undefined"
     role="group"
     :aria-labelledby="labelId"
+    :aria-describedby="props.placeholder ? placeholderId : undefined"
     :aria-busy="props.loading ? 'true' : undefined"
-    :class="cn(statCardVariants({ variant: props.variant, glass: props.glass }), props.class)"
+    :class="cn(statCardVariants({ variant: props.variant, glass: props.glass }), props.placeholder && 'border-dashed', props.class)"
   >
-    <p :id="labelId" data-slot="stat-card-label" class="text-sm font-medium text-muted-foreground">
-      <slot name="label">
-        {{ props.label }}
-      </slot>
-    </p>
+    <div :class="props.placeholder ? 'flex items-start justify-between gap-2' : 'contents'">
+      <p :id="labelId" data-slot="stat-card-label" class="text-sm font-medium text-muted-foreground">
+        <slot name="label">
+          {{ props.label }}
+        </slot>
+      </p>
+      <template v-if="props.placeholder">
+        <span
+          data-slot="stat-card-placeholder"
+          aria-hidden="true"
+          class="shrink-0 rounded-badge border border-dashed px-1.5 py-0.5 text-xs font-medium text-muted-foreground"
+        >
+          {{ props.placeholderLabel ?? t('samplePlaceholder') }}
+        </span>
+        <VisuallyHidden :id="placeholderId">
+          {{ t('samplePlaceholderDescription') }}
+        </VisuallyHidden>
+      </template>
+    </div>
     <template v-if="props.loading">
       <VisuallyHidden role="status">
         {{ props.loadingLabel ?? t('loading') }}
