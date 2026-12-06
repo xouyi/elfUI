@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const source = readFileSync(fileURLToPath(new URL('../index.ts', import.meta.url)), 'utf8')
+const source = readFileSync(resolve(process.cwd(), 'src/index.ts'), 'utf8')
 
 const components = [...source.matchAll(/\b(\w+) as Elf(\w+)\b/g)].map(m => m[2])
 const typeExports = new Set(
