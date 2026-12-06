@@ -27,7 +27,7 @@ Stabilisation: the public API is frozen and follows semantic versioning from her
 - `ElfSelectValue` shows the localized `selectPlaceholder` ("Select an option") when no placeholder is given.
 - Nuxt module: `toast` is auto-imported.
 - Docs: an **Examples** gallery with twelve complete screens (admin dashboard, authentication, settings, mail, video streaming, music player, team chat, social feed, e-commerce store, landing page, project board, blog), each working in all ten themes.
-- Docs: the new ElfUI logo (eye symbol and wordmark) in the header, favicons, web manifest and social image; brand assets in `brand/`.
+- Docs: the new ElfUI logo (eye symbol and wordmark) in the header, favicons, web manifest and social image, and a 3D version of the eye (Three.js) in the landing page hero that follows the pointer and the active theme; brand assets in `brand/`.
 - Docs: Upgrading to 1.0, Migrating from hand-rolled components, Accessibility (APG pattern per component, manual screen-reader checklist) and Versioning and stability pages.
 
 ## 0.9.0
