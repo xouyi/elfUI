@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CommandEmptyProps } from './index'
 import { computed } from 'vue'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { useCommandContext } from './context'
 
-const props = defineProps<{
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CommandEmptyProps>()
 const { t } = useElfLocale()
 const command = useCommandContext()
 const show = computed(() => !command || command.visibleCount.value === 0)

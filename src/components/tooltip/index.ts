@@ -1,4 +1,4 @@
-import type { TooltipContentProps as RekaTooltipContentProps } from 'reka-ui'
+import type { TooltipTriggerProps as RekaTooltipTriggerProps, TooltipProviderProps as RekaTooltipProviderProps, TooltipRootProps, TooltipContentProps as RekaTooltipContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 
 export { tooltipProviderKey } from './context'
@@ -17,3 +17,9 @@ export interface TooltipContentProps extends RekaTooltipContentProps {
    */
   glass?: boolean
 }
+
+export type TooltipProps = TooltipRootProps
+
+export type TooltipProviderProps = RekaTooltipProviderProps
+
+export type TooltipTriggerProps = RekaTooltipTriggerProps

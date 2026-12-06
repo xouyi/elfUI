@@ -1,4 +1,4 @@
-import type { HoverCardContentProps as RekaHoverCardContentProps } from 'reka-ui'
+import type { HoverCardTriggerProps as RekaHoverCardTriggerProps, HoverCardRootProps, HoverCardContentProps as RekaHoverCardContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 
 export { default as HoverCard } from './HoverCard.vue'
@@ -15,3 +15,7 @@ export interface HoverCardContentProps extends RekaHoverCardContentProps {
    */
   glass?: boolean
 }
+
+export type HoverCardProps = HoverCardRootProps
+
+export type HoverCardTriggerProps = RekaHoverCardTriggerProps

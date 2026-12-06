@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { ContextMenuRootEmits, ContextMenuRootProps } from 'reka-ui'
+import type { ContextMenuProps } from './index'
+import type { ContextMenuRootEmits } from 'reka-ui'
 import { ContextMenuRoot, useForwardPropsEmits } from 'reka-ui'
 
-const props = defineProps<ContextMenuRootProps>()
+const props = defineProps<ContextMenuProps>()
 const emits = defineEmits<ContextMenuRootEmits>()
 
 const forwarded = useForwardPropsEmits(props, emits)

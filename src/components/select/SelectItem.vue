@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { SelectItemProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { SelectItemProps } from './index'
 import { Check } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { SelectItem, SelectItemIndicator, SelectItemText, useForwardProps } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<SelectItemProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<SelectItemProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 const forwardedProps = useForwardProps(delegatedProps)
 </script>

@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { ComboboxEmptyProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { ComboboxEmptyProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxEmpty, useForwardProps } from 'reka-ui'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<ComboboxEmptyProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<ComboboxEmptyProps>()
 const { t } = useElfLocale()
 const delegatedProps = reactiveOmit(props, 'class')
 const forwardedProps = useForwardProps(delegatedProps)

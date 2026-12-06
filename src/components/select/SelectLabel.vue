@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import type { SelectLabelProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { SelectLabelProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { SelectLabel } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<SelectLabelProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<SelectLabelProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 </script>
 

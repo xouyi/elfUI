@@ -1,19 +1,9 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CardProps } from './index'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<{
-  /**
-   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
-   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
-   * opaque card surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in
-   * forced-colors mode. The card renders `data-glass`.
-   */
-  glass?: boolean
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CardProps>()
 </script>
 
 <template>

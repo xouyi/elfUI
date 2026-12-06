@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { ComboboxItemIndicatorProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { ComboboxItemIndicatorProps } from './index'
 import { Check } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxItemIndicator, useForwardProps } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<ComboboxItemIndicatorProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<ComboboxItemIndicatorProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 const forwardedProps = useForwardProps(delegatedProps)
 </script>

@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { TableSectionProps } from './index'
+import type { TableHeaderProps } from './index'
 import { inject } from 'vue'
 import { cn } from '../../lib/utils'
 import { tableContextKey } from './index'
 
-const props = defineProps<TableSectionProps>()
+const props = defineProps<TableHeaderProps>()
 const context = inject(tableContextKey, { stack: false })
 </script>
 

@@ -81,3 +81,9 @@ export interface TableSectionProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
+
+export type TableBodyProps = TableSectionProps
+
+export type TableFooterProps = TableSectionProps
+
+export type TableHeaderProps = TableSectionProps

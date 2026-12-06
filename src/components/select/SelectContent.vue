@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { SelectContentEmits, SelectContentProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import type { ElfPortalProps } from '../../composables/use-elf-config'
+import type { SelectContentProps } from './index'
+import type { SelectContentEmits } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import { SelectContent, SelectPortal, SelectViewport, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -13,17 +12,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<SelectContentProps & ElfPortalProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-  /**
-   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
-   * from the theme tokens `--elf-glass-*`. Text uses `text-foreground`. It falls back to the opaque popover surface when
-   * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The
-   * element renders `data-glass`.
-   */
-  glass?: boolean
-}>(), {
+const props = withDefaults(defineProps<SelectContentProps>(), {
   position: 'popper',
   sideOffset: 4,
   glass: false,

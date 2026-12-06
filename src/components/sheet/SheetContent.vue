@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import type { DialogContentEmits, DialogContentProps } from 'reka-ui'
-import type { SheetContentExtraProps } from './index'
+import type { SheetContentProps } from './index'
+import type { DialogContentEmits } from 'reka-ui'
 import { X } from '@lucide/vue'
-import type { ElfPortalProps } from '../../composables/use-elf-config'
 import { reactiveOmit } from '@vueuse/core'
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -15,7 +14,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<DialogContentProps & ElfPortalProps & SheetContentExtraProps>(), {
+const props = withDefaults(defineProps<SheetContentProps>(), {
   side: 'right',
   size: 'default',
   showCloseButton: true,

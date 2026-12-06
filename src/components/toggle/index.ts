@@ -1,5 +1,5 @@
 import type { VariantProps } from 'class-variance-authority'
-import type { ToggleGroupItemProps, ToggleGroupRootProps, ToggleProps as RekaToggleProps } from 'reka-ui'
+import type { ToggleGroupItemProps as RekaToggleGroupItemProps, ToggleGroupRootProps, ToggleProps as RekaToggleProps } from 'reka-ui'
 import type { HTMLAttributes, InjectionKey } from 'vue'
 import { cva } from 'class-variance-authority'
 import { glassClasses } from '../../lib/glass'
@@ -67,7 +67,7 @@ export interface ToggleGroupProps extends ToggleGroupRootProps {
   class?: HTMLAttributes['class']
 }
 
-export interface ToggleGroupItemExtraProps extends ToggleGroupItemProps {
+export interface ToggleGroupItemExtraProps extends RekaToggleGroupItemProps {
   /** Overrides the group variant for this item. */
   variant?: ToggleVariants['variant']
   /** Overrides the group size for this item. */
@@ -75,6 +75,9 @@ export interface ToggleGroupItemExtraProps extends ToggleGroupItemProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
+
+/** Props of `ElfToggleGroupItem`. */
+export type ToggleGroupItemProps = ToggleGroupItemExtraProps
 
 export interface ToggleGroupContext {
   variant?: ToggleVariants['variant']

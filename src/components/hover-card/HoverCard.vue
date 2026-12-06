@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { HoverCardRootEmits, HoverCardRootProps } from 'reka-ui'
+import type { HoverCardProps } from './index'
+import type { HoverCardRootEmits } from 'reka-ui'
 import { HoverCardRoot, useForwardPropsEmits } from 'reka-ui'
 
-const props = defineProps<HoverCardRootProps>()
+const props = defineProps<HoverCardProps>()
 const emits = defineEmits<HoverCardRootEmits>()
 
 const forwarded = useForwardPropsEmits(props, emits)

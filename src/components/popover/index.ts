@@ -1,4 +1,4 @@
-import type { PopoverContentProps as RekaPopoverContentProps } from 'reka-ui'
+import type { PopoverTriggerProps as RekaPopoverTriggerProps, PopoverCloseProps as RekaPopoverCloseProps, PopoverAnchorProps as RekaPopoverAnchorProps, PopoverRootProps, PopoverContentProps as RekaPopoverContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 
 export { popoverPanelClass } from './styles'
@@ -18,3 +18,11 @@ export interface PopoverContentProps extends RekaPopoverContentProps {
    */
   glass?: boolean
 }
+
+export type PopoverProps = PopoverRootProps
+
+export type PopoverAnchorProps = RekaPopoverAnchorProps
+
+export type PopoverCloseProps = RekaPopoverCloseProps
+
+export type PopoverTriggerProps = RekaPopoverTriggerProps

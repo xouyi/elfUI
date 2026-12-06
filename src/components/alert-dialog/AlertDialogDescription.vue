@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import type { AlertDialogDescriptionProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { AlertDialogDescriptionProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { AlertDialogDescription, useForwardProps } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<AlertDialogDescriptionProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<AlertDialogDescriptionProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 const forwardedProps = useForwardProps(delegatedProps)
 </script>

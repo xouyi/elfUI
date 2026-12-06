@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import type { TabsRootEmits, TabsRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { TabsProps } from './index'
+import type { TabsRootEmits } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import { TabsRoot, useForwardPropsEmits } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<TabsRootProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<TabsProps>()
 const emits = defineEmits<TabsRootEmits>()
 
 const delegatedProps = reactiveOmit(props, 'class')

@@ -1,24 +1,10 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { InputProps } from './index'
 import { useVModel } from '@vueuse/core'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<{
-  /** Initial value when the input is uncontrolled. */
-  defaultValue?: string | number
-  /** Current value, bound with `v-model`. */
-  modelValue?: string | number
-  /**
-   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
-   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
-   * opaque surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in
-   * forced-colors mode. The input renders `data-glass`.
-   */
-  glass?: boolean
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<InputProps>()
 
 const emits = defineEmits<{
   /** Emitted with the new value whenever the user edits the input. */

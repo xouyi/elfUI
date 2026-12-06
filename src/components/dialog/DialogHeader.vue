@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { DialogHeaderProps } from './index'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<{
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<DialogHeaderProps>()
 </script>
 
 <template>

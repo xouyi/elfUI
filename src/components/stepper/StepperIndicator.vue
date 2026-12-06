@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { StepperIndicatorProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { StepperIndicatorProps } from './index'
 import { Check } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { injectStepperItemContext, StepperIndicator, useForwardProps } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<StepperIndicatorProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<StepperIndicatorProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 const forwardedProps = useForwardProps(delegatedProps)
 const item = injectStepperItemContext()

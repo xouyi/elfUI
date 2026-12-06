@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { DialogOverlayProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { DialogOverlayProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { DialogOverlay } from 'reka-ui'
 import { cn } from '../../lib/utils'
 import { dialogOverlayClass } from './index'
 
-const props = defineProps<DialogOverlayProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<DialogOverlayProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 </script>
 

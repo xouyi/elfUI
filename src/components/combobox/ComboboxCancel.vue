@@ -1,18 +1,12 @@
 <script setup lang="ts">
-import type { ComboboxCancelProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { ComboboxCancelProps } from './index'
 import { X } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxCancel, useForwardProps } from 'reka-ui'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<ComboboxCancelProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-  /** Accessible name of the clear button. Defaults to the locale message `clear`. */
-  label?: string
-}>()
+const props = defineProps<ComboboxCancelProps>()
 const { t } = useElfLocale()
 const delegatedProps = reactiveOmit(props, 'class', 'label')
 const forwardedProps = useForwardProps(delegatedProps)

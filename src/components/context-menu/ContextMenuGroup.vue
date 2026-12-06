@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ContextMenuGroupProps } from 'reka-ui'
+import type { ContextMenuGroupProps } from './index'
 import { ContextMenuGroup, useForwardProps } from 'reka-ui'
 
 const props = defineProps<ContextMenuGroupProps>()

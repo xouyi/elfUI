@@ -1,5 +1,7 @@
-import type { VariantProps } from 'class-variance-authority'
+import type { DialogTriggerProps, DialogTitleProps, DialogDescriptionProps, DialogContentProps, DialogCloseProps, DialogRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
+import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
 export { default as Sheet } from './Sheet.vue'
@@ -63,3 +65,31 @@ export interface SheetContentExtraProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
+
+export type SheetProps = DialogRootProps
+
+export type SheetCloseProps = DialogCloseProps
+
+export type SheetContentProps = DialogContentProps & ElfPortalProps & SheetContentExtraProps
+
+export interface SheetDescriptionProps extends DialogDescriptionProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SheetFooterProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SheetHeaderProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SheetTitleProps extends DialogTitleProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export type SheetTriggerProps = DialogTriggerProps

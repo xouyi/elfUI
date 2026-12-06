@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CarouselDotsProps } from './index'
 import { computed } from 'vue'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { useCarousel } from './context'
 
-const props = defineProps<{
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CarouselDotsProps>()
 
 const carousel = useCarousel()
 const { t } = useElfLocale()

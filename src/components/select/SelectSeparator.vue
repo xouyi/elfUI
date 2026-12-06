@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import type { SelectSeparatorProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { SelectSeparatorProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { SelectSeparator } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<SelectSeparatorProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<SelectSeparatorProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 </script>
 

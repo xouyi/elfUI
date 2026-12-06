@@ -1,4 +1,6 @@
+import type { AlertDialogTriggerProps as RekaAlertDialogTriggerProps, AlertDialogTitleProps as RekaAlertDialogTitleProps, AlertDialogDescriptionProps as RekaAlertDialogDescriptionProps, AlertDialogContentProps as RekaAlertDialogContentProps, AlertDialogProps as RekaAlertDialogProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
 import type { ButtonVariants } from '../button'
 
 export { default as AlertDialog } from './AlertDialog.vue'
@@ -36,3 +38,38 @@ export interface AlertDialogCancelProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
+
+export type AlertDialogProps = RekaAlertDialogProps
+
+export interface AlertDialogContentProps extends RekaAlertDialogContentProps, ElfPortalProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,
+   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.
+   */
+  glass?: boolean
+}
+
+export interface AlertDialogDescriptionProps extends RekaAlertDialogDescriptionProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface AlertDialogFooterProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface AlertDialogHeaderProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface AlertDialogTitleProps extends RekaAlertDialogTitleProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export type AlertDialogTriggerProps = RekaAlertDialogTriggerProps

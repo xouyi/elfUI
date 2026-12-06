@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import type { TooltipRootEmits, TooltipRootProps } from 'reka-ui'
+import type { TooltipProps } from './index'
+import type { TooltipRootEmits } from 'reka-ui'
 import { TooltipProvider, TooltipRoot, useForwardPropsEmits } from 'reka-ui'
 import { inject } from 'vue'
 import { useElfConfig } from '../../composables/use-elf-config'
 import { tooltipProviderKey } from './context'
 
-const props = defineProps<TooltipRootProps>()
+const props = defineProps<TooltipProps>()
 const emits = defineEmits<TooltipRootEmits>()
 
 const forwarded = useForwardPropsEmits(props, emits)

@@ -1,16 +1,13 @@
 <script setup lang="ts">
-import type { ComboboxRootEmits, ComboboxRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { ComboboxProps } from './index'
+import type { ComboboxRootEmits } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxRoot, useForwardPropsEmits } from 'reka-ui'
 import { computed } from 'vue'
 import { useFieldContext } from '../field'
 import { cn } from '../../lib/utils'
 
-const props = withDefaults(defineProps<ComboboxRootProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>(), {
+const props = withDefaults(defineProps<ComboboxProps>(), {
   open: undefined,
   openOnClick: true,
   resetModelValueOnClear: true,

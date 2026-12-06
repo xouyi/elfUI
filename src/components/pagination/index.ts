@@ -1,4 +1,4 @@
-import type { PaginationEllipsisProps as RekaEllipsisProps, PaginationFirstProps as RekaFirstProps, PaginationLastProps as RekaLastProps, PaginationListItemProps as RekaListItemProps, PaginationNextProps as RekaNextProps, PaginationPrevProps as RekaPrevProps, PaginationRootProps as RekaRootProps } from 'reka-ui'
+import type { PaginationListProps, PaginationEllipsisProps as RekaEllipsisProps, PaginationFirstProps as RekaFirstProps, PaginationLastProps as RekaLastProps, PaginationListItemProps as RekaListItemProps, PaginationNextProps as RekaNextProps, PaginationPrevProps as RekaPrevProps, PaginationRootProps as RekaRootProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import type { ButtonVariants } from '../button'
 
@@ -68,6 +68,11 @@ export interface PaginationFirstProps extends RekaFirstProps {
 export interface PaginationLastProps extends RekaLastProps {
   /** Button size. */
   size?: ButtonVariants['size']
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface PaginationContentProps extends PaginationListProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
