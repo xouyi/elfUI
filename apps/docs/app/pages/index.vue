@@ -65,6 +65,11 @@ const themeNotes: Record<string, string> = {
             Get started <ArrowRight />
           </NuxtLink>
         </ElfButton>
+        <ElfButton as-child size="lg" variant="secondary">
+          <NuxtLink to="/examples">
+            See examples
+          </NuxtLink>
+        </ElfButton>
         <ElfButton as-child size="lg" variant="outline">
           <a :href="site.repo" target="_blank" rel="noopener"><GithubIcon /> GitHub</a>
         </ElfButton>
