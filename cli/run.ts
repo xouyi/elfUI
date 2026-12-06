@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import { add } from './commands/add'
+import { design } from './commands/design'
 import { diff } from './commands/diff'
 import { init } from './commands/init'
 import { list } from './commands/list'
@@ -18,11 +19,16 @@ ${c.bold('Usage')}
 ${c.bold('Commands')}
   init                  Install @xouyi/elfui + Tailwind CSS v4, patch your Nuxt or Vite config and main CSS (safe to re-run)
   add <component...>    Copy components (and what they depend on) from the registry into your project
+  design                Write a DESIGN.md (product, audience, theme and three dials) that people and AI agents read before building
   list                  Show every component in the registry
   diff <component...>   Compare your local copy of a component with the registry version
 
 ${c.bold('Options')}
-  --theme <name>  init: theme to configure (default: elf; see elfui docs for the list)
+  --theme <name>  init, design: theme to configure (default: elf; see elfui docs for the list)
+  --product <text>         design: what the product is ("a match-scouting tool")
+  --audience <text>        design: who uses it and where ("students in the stands, on phones")
+  --energy|--rhythm|--motion <1-3>  design: the three dials (default 1)
+  --force                  design: replace an existing DESIGN.md
   --path <dir>             add/diff: components directory below src (default: components/ui)
   --overwrite              add: replace files that differ from the registry
   --registry <url|dir>     Registry base URL or local directory (env: ELFUI_REGISTRY)
@@ -37,6 +43,7 @@ ${c.bold('Options')}
 
 ${c.bold('Examples')}
   bunx @xouyi/elfui@latest init --theme nova --yes
+  bunx @xouyi/elfui design --product "a match-scouting tool" --audience "students in the stands" --theme nova --yes
   bunx @xouyi/elfui add button dialog
   bunx @xouyi/elfui add field --path components/ui --overwrite
   bunx @xouyi/elfui diff button
@@ -48,6 +55,7 @@ ${c.bold('Docs')}  https://xouyi.github.io/elfUI/docs/getting-started/cli`
 export const COMMAND_FLAGS: Record<string, readonly string[]> = {
   init: ['theme', 'yes', 'no-install', 'dry-run', 'cwd'],
   add: ['path', 'overwrite', 'registry', 'no-install', 'dry-run', 'yes', 'cwd'],
+  design: ['product', 'audience', 'theme', 'energy', 'rhythm', 'motion', 'yes', 'force', 'dry-run', 'cwd'],
   list: ['registry', 'json', 'cwd'],
   diff: ['path', 'registry', 'dry-run', 'cwd'],
 }
@@ -76,6 +84,7 @@ export async function run(argv: string[]): Promise<number> {
   switch (args.command) {
     case 'init': return init(args, ctx)
     case 'add': return add(args, ctx)
+    case 'design': return design(args, ctx)
     case 'list': return list(args)
     case 'diff': return diff(args, ctx)
     default:

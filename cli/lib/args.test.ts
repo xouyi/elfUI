@@ -15,6 +15,11 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['-z'])).toThrow('Unknown flag')
   })
 
+  it('reads the design value flags and --force as a boolean', () => {
+    const a = parseArgs(['design', '--product', 'a scouting tool', '--energy=2', '--force'])
+    expect(a.flags).toEqual({ product: 'a scouting tool', energy: '2', force: true })
+  })
+
   it('maps --version and -h', () => {
     expect(parseArgs(['--version']).flags.version).toBe(true)
     expect(parseArgs(['-h']).flags.help).toBe(true)

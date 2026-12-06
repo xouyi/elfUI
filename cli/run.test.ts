@@ -19,7 +19,7 @@ describe('run: flag validation', () => {
     expect(await run(['add', '--help'])).toBe(0)
     expect(await run(['list', '--version'])).toBe(0)
     log.mockRestore()
-    const documented = ['theme', 'path', 'overwrite', 'registry', 'no-install', 'dry-run', 'cwd', 'json', 'yes']
+    const documented = ['theme', 'path', 'overwrite', 'registry', 'no-install', 'dry-run', 'cwd', 'json', 'yes', 'product', 'audience', 'energy', 'rhythm', 'motion', 'force']
     const allowed = new Set(Object.values(COMMAND_FLAGS).flat())
     for (const flag of documented) expect(allowed.has(flag)).toBe(true)
   })
