@@ -20,6 +20,8 @@ interface DatePickerBaseProps {
   placeholder?: string
   /** Disables the trigger and the calendar. */
   disabled?: boolean
+  /** Marks the trigger as invalid: sets `aria-invalid="true"` and the destructive border and ring. Inside an `ElfField` the field's own invalid state applies too. */
+  invalid?: boolean
   /** Shows a clear button while a value is selected. Its name defaults to the locale message `clear`. */
   clearable?: boolean
   /** Accessible name of the clear button. Defaults to the locale message `clear`. */

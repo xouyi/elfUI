@@ -14,6 +14,8 @@ export interface InputProps {
    * forced-colors mode. The input renders `data-glass`.
    */
   glass?: boolean
+  /** Marks the control as invalid: sets `aria-invalid="true"` and the destructive border and ring. Inside an `ElfField` the field's own invalid state applies too. */
+  invalid?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

@@ -12,6 +12,8 @@ export { default as TagsInputItemText } from './TagsInputItemText.vue'
 export const tagsInputClass = 'flex min-h-9 w-full min-w-0 flex-wrap items-center gap-1.5 rounded-md border border-field bg-field-bg px-2 py-1 text-base text-foreground transition-[color,box-shadow] md:text-sm has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-destructive/30 data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-transparent'
 
 export interface TagsInputProps extends TagsInputRootProps {
+  /** Marks the control as invalid: sets `aria-invalid="true"` and the destructive border and ring. Inside an `ElfField` the field's own invalid state applies too. */
+  invalid?: boolean
   /** Current tags, bound with `v-model`. */
   modelValue?: string[] | null
   /** Initial tags when uncontrolled. */
