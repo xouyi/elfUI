@@ -33,12 +33,14 @@ const style = computed(() => ({
   <Primitive
     data-slot="gradient-text"
     :data-variant="props.variant"
+    :data-animate="props.animate === 'once' ? 'once' : props.animate ? 'loop' : undefined"
     :as="props.as"
     :as-child="props.asChild"
     :style="style"
     :class="cn(
       'bg-clip-text text-transparent [box-decoration-break:clone]',
-      props.animate && 'animate-[elf-gradient-shimmer_6s_ease-in-out_infinite_alternate] motion-reduce:animate-none',
+      props.animate === 'once' && 'animate-[elf-gradient-shimmer_2.4s_ease-in-out_1_forwards] motion-reduce:animate-none',
+      props.animate === true && 'animate-[elf-gradient-shimmer_6s_ease-in-out_infinite_alternate] motion-reduce:animate-none',
       props.class,
     )"
   >
