@@ -2,11 +2,12 @@
 import { Search } from '@lucide/vue'
 
 const site = useSite()
+const route = useRoute()
 const { open: searchOpen, shortcut } = useSearchState()
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+  <header class="hairline-b sticky top-0 z-40 border-b border-b-transparent bg-background/75 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/60">
     <div class="mx-auto flex h-14 w-full max-w-[90rem] items-center gap-2 px-4 sm:gap-3 sm:px-6">
       <MobileNav />
       <NuxtLink to="/" class="flex items-center gap-2 rounded-md" aria-label="ElfUI home">
@@ -16,22 +17,22 @@ const { open: searchOpen, shortcut } = useSearchState()
         v{{ site.version }}
       </ElfBadge>
       <nav aria-label="Main" class="ml-4 hidden items-center gap-1 text-sm lg:flex">
-        <ElfButton as-child variant="ghost" size="sm">
+        <ElfButton as-child variant="ghost" size="sm" class="text-muted-foreground has-[[aria-current=page]]:bg-accent has-[[aria-current=page]]:text-foreground">
           <NuxtLink to="/docs/getting-started/introduction">
             Docs
           </NuxtLink>
         </ElfButton>
-        <ElfButton as-child variant="ghost" size="sm">
-          <NuxtLink to="/docs/components/button">
+        <ElfButton as-child variant="ghost" size="sm" class="text-muted-foreground has-[[aria-current=page]]:bg-accent has-[[aria-current=page]]:text-foreground">
+          <NuxtLink to="/docs/components/button" :aria-current="route.path.startsWith('/docs/components') ? 'page' : undefined">
             Components
           </NuxtLink>
         </ElfButton>
-        <ElfButton as-child variant="ghost" size="sm">
+        <ElfButton as-child variant="ghost" size="sm" class="text-muted-foreground has-[[aria-current=page]]:bg-accent has-[[aria-current=page]]:text-foreground">
           <NuxtLink to="/examples">
             Examples
           </NuxtLink>
         </ElfButton>
-        <ElfButton as-child variant="ghost" size="sm">
+        <ElfButton as-child variant="ghost" size="sm" class="text-muted-foreground has-[[aria-current=page]]:bg-accent has-[[aria-current=page]]:text-foreground">
           <NuxtLink to="/docs/resources/roadmap">
             Roadmap
           </NuxtLink>

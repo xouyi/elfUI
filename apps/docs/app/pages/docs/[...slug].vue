@@ -33,7 +33,8 @@ const links = computed(() => (page.value as unknown as { links?: { label: string
       <DocsSidebar :groups="groups" />
     </aside>
 
-    <article class="min-w-0 py-8 lg:py-10">
+    <article class="relative isolate min-w-0 py-8 lg:py-10">
+      <div aria-hidden="true" class="doc-title-glow" />
       <nav aria-label="Breadcrumb" class="mb-4 text-xs text-muted-foreground">
         <NuxtLink to="/docs/getting-started/introduction" class="hover:text-foreground">
           Docs
@@ -41,7 +42,7 @@ const links = computed(() => (page.value as unknown as { links?: { label: string
         <span aria-hidden="true"> / </span>
         <span>{{ groups.find(g => route.path.startsWith(`${g.path}/`))?.title }}</span>
       </nav>
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
         {{ page.title }}
       </h1>
       <p v-if="page.description" class="mt-3 text-lg text-muted-foreground">
@@ -62,7 +63,7 @@ const links = computed(() => (page.value as unknown as { links?: { label: string
       <DocsPager :prev="surround?.[0]" :next="surround?.[1]" />
     </article>
 
-    <aside class="sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto py-10 xl:block" aria-label="On this page">
+    <aside class="sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto py-10 xl:block" aria-label="Page outline">
       <DocsToc :key="route.path" :links="toc" />
     </aside>
   </div>

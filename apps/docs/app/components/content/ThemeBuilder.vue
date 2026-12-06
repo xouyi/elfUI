@@ -367,7 +367,7 @@ const alertText: Record<string, [string, string]> = {
           Show failing checks only
         </ElfLabel>
       </div>
-      <div class="table-wrap border">
+      <div class="table-wrap border" tabindex="0">
         <table>
           <caption class="sr-only">
             Contrast checks of the generated theme

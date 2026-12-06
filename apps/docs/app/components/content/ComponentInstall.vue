@@ -29,14 +29,14 @@ const shortCommand = `bunx shadcn-vue@latest add @elf/${data.registry.name}`
         </ElfTabsTrigger>
       </ElfTabsList>
       <ElfTabsContent value="package" class="doc-content">
-        <p>Installed with <code>{{ site.name }}</code> (see <NuxtLink class="text-primary underline-offset-4 hover:underline" to="/docs/getting-started/installation-nuxt">Installation</NuxtLink>). In Nuxt the module auto-imports every part, so no import is needed. Elsewhere:</p>
+        <p>Installed with <code>{{ site.name }}</code> (see <NuxtLink class="text-primary underline decoration-[color-mix(in_oklab,var(--elf-primary)_40%,transparent)] underline-offset-4 hover:decoration-primary" to="/docs/getting-started/installation-nuxt">Installation</NuxtLink>). In Nuxt the module auto-imports every part, so no import is needed. Elsewhere:</p>
         <CodeSnippet :code="importSnippet" lang="ts" />
       </ElfTabsContent>
       <ElfTabsContent value="registry" class="doc-content">
         <p>Copy the source into your project with the elfui CLI. Dependencies and registry items are installed for you.</p>
         <CodeSnippet :code="registryCommand" lang="bash" />
         <p>
-          The shadcn-vue CLI reads the same registry (<NuxtLink class="text-primary underline-offset-4 hover:underline" to="/docs/getting-started/registry">Registry</NuxtLink>):
+          The shadcn-vue CLI reads the same registry (<NuxtLink class="text-primary underline decoration-[color-mix(in_oklab,var(--elf-primary)_40%,transparent)] underline-offset-4 hover:decoration-primary" to="/docs/getting-started/registry">Registry</NuxtLink>):
         </p>
         <CodeSnippet :code="shadcnCommand" lang="bash" />
         <CodeSnippet :code="shortCommand" lang="bash" />

@@ -22,7 +22,7 @@ const typeText = (t: string) => t.replace(/\s+/g, ' ')
         <a class="underline underline-offset-4 hover:text-foreground" :href="`${site.repo}/blob/main/${part.file}`" target="_blank" rel="noopener">{{ part.file }}</a>
       </p>
 
-      <div v-if="part.props.length" class="table-wrap border">
+      <div v-if="part.props.length" class="table-wrap border" tabindex="0">
         <table>
           <caption class="sr-only">
             {{ part.name }} props
@@ -48,7 +48,7 @@ const typeText = (t: string) => t.replace(/\s+/g, ' ')
         No props. Attributes fall through to the root element.
       </p>
 
-      <div v-if="part.emits.length" class="table-wrap mt-4 border">
+      <div v-if="part.emits.length" class="table-wrap mt-4 border" tabindex="0">
         <table>
           <caption class="sr-only">
             {{ part.name }} events
@@ -68,7 +68,7 @@ const typeText = (t: string) => t.replace(/\s+/g, ' ')
         </table>
       </div>
 
-      <div v-if="part.slots.length" class="table-wrap mt-4 border">
+      <div v-if="part.slots.length" class="table-wrap mt-4 border" tabindex="0">
         <table>
           <caption class="sr-only">
             {{ part.name }} slots
