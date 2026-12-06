@@ -67,8 +67,9 @@ theme with `ElfThemeSwitcher`.
 
 Expressive features in ElfUI are opt-in props. Use them only with a one-line reason, within these limits per screen:
 
-- `glass` (Card, Badge, StatCard, SelectTrigger, overlays): at most 2 surfaces, only over imagery, video or maps. Never
-  on header, sidebar, cards and dialogs together.
+- `glass` is ElfUI's signature material (like iOS translucency), not slop. Use it for the floating layer: headers,
+  toolbars, tab bars, media controls, menus, dialogs and cards over imagery, video or maps. It needs real content
+  behind it, never glass on glass, and long reading surfaces (articles, tables, forms) stay solid.
 - Button `glow`: at most 1, on the action the screen exists for.
 - `ElfGradientText`: at most 1 phrase (a product or brand name). Do not use `animate` in apps: it loops.
 - Primary colour: the key action and links. Not icons, borders, backgrounds and badges all at once.
@@ -114,7 +115,7 @@ Check every item and report any you could not meet:
 
 - [ ] Direction stated (theme, dials) and taken from `DESIGN.md` or the user.
 - [ ] One focal point per screen; primary colour only at the key moment.
-- [ ] Glass ≤ 2, glow ≤ 1, Gradient Text ≤ 1, each with a reason.
+- [ ] Glass only as the floating layer over real content, no glass on glass; glow ≤ 1, Gradient Text ≤ 1, each with a reason.
 - [ ] No invented data; placeholders are labelled.
 - [ ] Empty, loading and error states name the cause and the next action.
 - [ ] No decorative background patterns, eyebrow pills, stock AI icons, emoji or endless animation.

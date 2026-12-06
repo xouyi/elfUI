@@ -1189,7 +1189,7 @@ export const rules = [
 export const antiSlopRules = [
   'Every visual technique needs a one-line reason (hierarchy, identity or readability). "It looks modern" is not a reason. Read DESIGN.md first; without a direction, ask one question or use calm defaults (ENERGY 1 / RHYTHM 1 / MOTION 1).',
   'Choose the theme from the product and its users. elf (violet on black) is the ElfUI brand and the most common AI default: prefer another theme or a custom primary for other products. Dark needs a reason; otherwise ship a light and a dark theme.',
-  'Dose limits per screen: glass on at most 2 surfaces (only over imagery, video or maps), Button glow on at most 1 action, GradientText on at most 1 phrase and never animate in apps.',
+  'Glass is ElfUI\'s signature material, not slop: use it for the floating layer (headers, toolbars, media controls, menus, dialogs, cards over imagery) with real content behind it, never glass on glass, and keep long reading surfaces solid. Button glow on at most 1 action per screen, GradientText on at most 1 phrase and never animate in apps.',
   'No background grids, dot patterns or blurred colour orbs behind content, no pill badge above the h1 that repeats it, no bento grid or four-column footer by default.',
   'Never invent numbers, trends, testimonials, logos, people or activity. StatCard trend only with a real, named comparison period; chart titles state the question; Empty says why and offers one action; placeholders describe the format, never fake people.',
   'Build each screen around the decision the user makes there, not sidebar + four stat cards + chart + table. Group Sidebar links and mark the current page with isActive.',

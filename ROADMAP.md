@@ -846,8 +846,8 @@ work that the big libraries leave out. All 1.x releases are minor releases: addi
 The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resources/anti-slop), the agent skill
 `skills/elfui/SKILL.md` and the anti-slop rules in `llms.txt` are the reference. Every 1.x entry is checked against them:
 
-1. **Purpose over decoration.** Expressive features (glass, glow, gradients, motion) stay opt-in props with documented dose
-   limits. No component exists only to decorate.
+1. **Purpose over decoration.** Expressive features (glow, gradients, motion) stay opt-in props with documented dose
+   limits. Glass is ElfUI's material, used as the floating layer over real content. No component exists only to decorate.
 2. **Honest data.** Components that show figures make it easy to say where a value comes from and when, and hard to show an
    invented trend.
 3. **A theme is a direction.** Themes differ in shape language and motif, not only in colour, and each theme documents what
@@ -873,8 +873,8 @@ Foundation work first, so that the new components and our own site follow the ru
 
 - **Docs site and Examples against the guide.** The landing page drops the background grid, the colour orbs, the eyebrow pill
   that repeats the headline, the stats strip and the bento grid; sections vary on purpose; the footer carries only real link
-  groups. The 3D elf eye stays as the identity motif (it is the logo) with a written reason, settles after its intro and
-  pauses off screen. Example screens label their sample data, name the period of every trend and are rebuilt around the one
+  groups; glass stays as the site's material for the floating layer. The 3D elf eye stays unchanged: it is the logo and
+  the site's identity motif. Example screens label their sample data, name the period of every trend and are rebuilt around the one
   decision each screen supports.
 - **`elfui design`** (CLI): asks for the product, audience, theme and the three dials (or takes flags) and writes a
   `DESIGN.md` that agents and antislop read before building.
@@ -1055,7 +1055,7 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Theme signature tokens.** `--elf-corner` (`round`, `cut`, `square`) adds a cut corner taken from the notch in the logo as
   an opt-in shape for Card, Button and Badge; `--elf-rule` sets the hairline style of separators; `--elf-focus-style` lets
   a theme choose an offset ring or an inset bar. Each theme declares its motif so themes differ in shape, not only in hue.
-- **`elfui audit`.** A CLI that scans `.vue` files for slop tells and prints a PASS/FAIL report: glass and glow counts per
+- **`elfui audit`.** A CLI that scans `.vue` files for slop tells and prints a PASS/FAIL report: glass on glass and glow counts per
   file, looping Gradient Text, hard-coded colours and `dark:` variants, emoji in templates, stock AI icons, fake-person
   placeholders, stat cards with a `trend` but no `hint`. Runs in CI with `--strict`.
 - **Theme metadata.** `themeMeta` exports each theme's character, intended use and default dials for tools and agents.
