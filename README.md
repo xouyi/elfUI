@@ -1,4 +1,9 @@
-# ElfUI
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/color/elfui-horizontal-color-dark-1200.png">
+    <img src="brand/color/elfui-horizontal-color-light-1200.png" alt="ElfUI" width="320">
+  </picture>
+</h1>
 
 [![CI](https://github.com/xouyi/elfUI/actions/workflows/ci.yml/badge.svg)](https://github.com/xouyi/elfUI/actions/workflows/ci.yml)
 [![Docs](https://github.com/xouyi/elfUI/actions/workflows/pages.yml/badge.svg)](https://xouyi.github.io/elfUI/)

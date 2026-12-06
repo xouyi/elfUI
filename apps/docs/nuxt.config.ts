@@ -61,9 +61,15 @@ export default defineNuxtConfig({
     baseURL,
     head: {
       htmlAttrs: { lang: 'en' },
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` }],
+      // Icon set from brand/symbol (see brand/README.md).
+      link: [
+        { rel: 'icon', href: `${baseURL}favicon.ico`, sizes: '48x48' },
+        { rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
+        { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon.png` },
+        { rel: 'manifest', href: `${baseURL}site.webmanifest` },
+      ],
       meta: [
-        { name: 'theme-color', content: '#0f0d14' },
+        { name: 'theme-color', content: '#000000' },
         { name: 'color-scheme', content: 'light dark' },
       ],
     },
