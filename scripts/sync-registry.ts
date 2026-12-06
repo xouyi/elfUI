@@ -103,6 +103,8 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   carousel: { title: 'Carousel', description: 'Swipeable slides with previous and next buttons, dots, sizes, vertical orientation, autoplay support and keyboard control, composed on Embla Carousel (optional peer).', dependencies: ['embla-carousel-vue', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('button'), dep('glass'), dep('use-elf-locale')] },
   'file-upload': { title: 'File Upload', description: 'Dropzone or button file picker with drag and drop, type, size and count validation, image thumbnails, per-file progress and remove buttons. Composed from a native file input.', dependencies: ['@lucide/vue'], registryDependencies: [dep('button'), dep('progress'), dep('glass'), dep('use-elf-locale')] },
   autocomplete: { title: 'Autocomplete', description: 'Free-text input with suggestions where the value is what the user typed, with groups, async loading state and empty state, built on Reka UI.', dependencies: ['reka-ui', '@vueuse/core'], registryDependencies: [dep('combobox'), dep('spinner'), dep('use-elf-locale')] },
+  'bullet-chart': { title: 'Bullet Chart', description: 'One measure against a target and qualitative ranges in a single plain SVG bar, with a generated text alternative and no chart dependency.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
+  sparkline: { title: 'Sparkline', description: 'Word-sized trend as a line, bar or win-loss graphic in plain SVG, with marked last, lowest and highest points, a generated summary sentence and an optional data table.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
 }
 
 const items: unknown[] = [

@@ -2781,6 +2781,58 @@
       ]
     },
     {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "Bullet Chart",
+      "description": "One measure against a target and qualitative ranges in a single plain SVG bar, with a generated text alternative and no chart dependency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/bullet-chart/BulletChart.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/bullet-chart/bullet-chart.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/bullet-chart/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "Word-sized trend as a line, bar or win-loss graphic in plain SVG, with marked last, lowest and highest points, a generated summary sentence and an optional data table.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/sparkline/Sparkline.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/sparkline/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/sparkline/sparkline.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",

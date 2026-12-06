@@ -483,3 +483,9 @@ export type { AutocompleteSuggestion } from './components/autocomplete'
 
 export { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfOptionalTokens, elfRequiredTokens, elfThemeToCss, parseElfThemeCss } from './lib/theme-kit'
 export type { DefineElfThemeOptions, ElfContrastResult, ElfOptionalTokenName, ElfRequiredTokenName, ElfThemeDefinition, ElfThemeReport, ElfThemeTokens, ElfTokenName } from './lib/theme-kit'
+
+export { BulletChart as ElfBulletChart } from './components/bullet-chart'
+export type { BulletChartDirection, BulletChartOrientation, BulletChartProps, BulletChartRange } from './components/bullet-chart'
+
+export { Sparkline as ElfSparkline } from './components/sparkline'
+export type { SparklineMark, SparklineProps, SparklineVariant } from './components/sparkline'

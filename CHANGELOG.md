@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- `ElfBulletChart`: one measure against a target and neutral qualitative bands in plain SVG (no chart dependency), with a generated text alternative, `direction`, vertical orientation and an optional data table.
+- `ElfSparkline`: a word-sized trend in plain SVG (`line`, `bar` or `win-loss`) with marked last, lowest and highest points, a generated summary sentence and an optional data table.
+- CLI: `elfui design` writes a `DESIGN.md` (product, audience, theme and the three dials) from prompts or flags; it refuses to overwrite without `--force`.
+- Locale: new messages for the bullet chart and sparkline sentences (English and Turkish).
+
 ### Docs
 
 - New guide: **Designing without AI slop** (Resources). The purpose test, a design direction per theme, dose limits for glass, glow and Gradient Text, honest data, layout, motion, icons and copy, and a checklist. Adapted to ElfUI from antislop (MIT).
