@@ -163,10 +163,10 @@ const activeLine = computed(() => Math.min(current.value.lyrics.length - 1, Math
           <span class="font-bold tracking-tight">Elfwave</span>
         </div>
 
-        <header class="flex flex-col gap-5 border-b bg-linear-to-b from-primary/15 to-transparent p-4 sm:flex-row sm:items-end sm:p-8">
+        <header class="flex flex-col gap-5 border-b p-4 sm:flex-row sm:items-end sm:p-8">
           <div class="aspect-square w-36 shrink-0 rounded-lg border shadow-lg sm:w-44" :class="playlist.gradient" aria-hidden="true" />
           <div class="grid gap-2">
-            <p class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <p class="text-xs font-semibold text-muted-foreground">
               Playlist
             </p>
             <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">
@@ -284,7 +284,7 @@ const activeLine = computed(() => Math.min(current.value.lyrics.length - 1, Math
         </ElfSheetHeader>
         <div class="grid gap-4 overflow-y-auto px-4 pb-4">
           <section aria-labelledby="queue-now" class="grid gap-2">
-            <h3 id="queue-now" class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <h3 id="queue-now" class="text-xs font-semibold text-muted-foreground">
               Now playing
             </h3>
             <div class="flex items-center gap-3">
@@ -300,7 +300,7 @@ const activeLine = computed(() => Math.min(current.value.lyrics.length - 1, Math
             </div>
           </section>
           <section aria-labelledby="queue-next" class="grid gap-2">
-            <h3 id="queue-next" class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <h3 id="queue-next" class="text-xs font-semibold text-muted-foreground">
               Next up
             </h3>
             <p v-if="!queue.length" class="text-sm text-muted-foreground">

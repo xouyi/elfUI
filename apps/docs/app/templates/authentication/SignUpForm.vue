@@ -48,7 +48,7 @@ async function submit() {
     <form class="grid gap-5" novalidate @submit.prevent="submit">
       <ElfField label="Full name" required :error="submitted ? errors.name : ''">
         <ElfFieldControl>
-          <ElfInput v-model="form.name" autocomplete="name" placeholder="Jane Cooper" />
+          <ElfInput v-model="form.name" autocomplete="name" placeholder="Your name" />
         </ElfFieldControl>
       </ElfField>
       <ElfField label="Work email" required :error="submitted ? errors.email : ''">

@@ -16,7 +16,7 @@ defineEmits<{ select: [id: string], search: [] }>()
     </ElfButton>
 
     <section aria-labelledby="channels-title" class="grid gap-1">
-      <h2 id="channels-title" class="px-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+      <h2 id="channels-title" class="px-2 text-xs font-semibold text-muted-foreground">
         Channels
       </h2>
       <ul class="grid gap-0.5" role="list">
@@ -33,7 +33,7 @@ defineEmits<{ select: [id: string], search: [] }>()
     </section>
 
     <section aria-labelledby="dm-title" class="grid gap-1">
-      <h2 id="dm-title" class="px-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+      <h2 id="dm-title" class="px-2 text-xs font-semibold text-muted-foreground">
         Direct messages
       </h2>
       <ul class="grid gap-0.5" role="list">

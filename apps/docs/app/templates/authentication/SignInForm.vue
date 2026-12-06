@@ -45,7 +45,7 @@ async function submit() {
       </ElfButton>
     </div>
 
-    <div class="flex items-center gap-3 text-xs text-muted-foreground uppercase">
+    <div class="flex items-center gap-3 text-xs text-muted-foreground">
       <ElfSeparator class="flex-1" />
       <span>or with email</span>
       <ElfSeparator class="flex-1" />

@@ -113,9 +113,16 @@ function bulk(action: 'read' | 'archive' | 'trash') {
       </ul>
       <ElfEmpty v-else class="border-0 py-16">
         <ElfEmptyHeader>
-          <ElfEmptyTitle>No messages</ElfEmptyTitle>
-          <ElfEmptyDescription>Nothing matches here. Try another folder or clear the search.</ElfEmptyDescription>
+          <ElfEmptyTitle>{{ search || filter === 'unread' ? 'No messages match' : `${title} is empty` }}</ElfEmptyTitle>
+          <ElfEmptyDescription>
+            {{ search ? `Nothing in ${title} contains "${search}".` : filter === 'unread' ? `You have read everything in ${title}.` : 'Messages you move here show up in this list.' }}
+          </ElfEmptyDescription>
         </ElfEmptyHeader>
+        <ElfEmptyContent v-if="search || filter === 'unread'">
+          <ElfButton variant="outline" size="sm" @click="search = ''; filter = 'all'">
+            Show all messages
+          </ElfButton>
+        </ElfEmptyContent>
       </ElfEmpty>
     </ElfScrollArea>
   </section>

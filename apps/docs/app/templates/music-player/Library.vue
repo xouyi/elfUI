@@ -8,7 +8,7 @@ defineEmits<{ select: [id: string] }>()
 
 <template>
   <div class="grid gap-3 p-3">
-    <h2 class="flex items-center gap-2 px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+    <h2 class="flex items-center gap-2 px-3 text-xs font-semibold text-muted-foreground">
       <ListMusic class="size-4" aria-hidden="true" /> Your library
     </h2>
     <ul class="grid gap-1" role="list">
