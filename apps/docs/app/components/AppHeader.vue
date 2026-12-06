@@ -27,6 +27,11 @@ const { open: searchOpen, shortcut } = useSearchState()
           </NuxtLink>
         </ElfButton>
         <ElfButton as-child variant="ghost" size="sm">
+          <NuxtLink to="/examples">
+            Examples
+          </NuxtLink>
+        </ElfButton>
+        <ElfButton as-child variant="ghost" size="sm">
           <NuxtLink to="/docs/resources/roadmap">
             Roadmap
           </NuxtLink>

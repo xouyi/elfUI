@@ -15,7 +15,8 @@ useSeoMeta({
 })
 
 // The isolated example harness (/__examples/**) renders without site chrome so screenshots contain only the example.
-const bare = computed(() => route.path.includes('/__examples/'))
+// Example screens (/examples/<slug>) also own the whole viewport and bring their own landmarks.
+const bare = computed(() => route.path.includes('/__examples/') || /^\/examples\/[^/]+\/?$/.test(route.path))
 </script>
 
 <template>
