@@ -1589,7 +1589,7 @@
       "name": "stat-card",
       "type": "registry:ui",
       "title": "Stat Card",
-      "description": "KPI tile with label, value, hint, trend, tone, loading state and an optional stretched link.",
+      "description": "KPI tile with label, value, hint, trend, variant, loading state and an optional stretched link.",
       "dependencies": [
         "reka-ui",
         "@lucide/vue",

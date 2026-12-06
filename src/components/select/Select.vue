@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import type { SelectRootEmits, SelectRootProps } from 'reka-ui'
+import type { SelectProps } from './index'
+import type { SelectRootEmits } from 'reka-ui'
 import { SelectRoot, useForwardPropsEmits } from 'reka-ui'
 import { computed } from 'vue'
 import { useFieldContext } from '../field'
 
-const props = defineProps<SelectRootProps>()
+const props = defineProps<SelectProps>()
 const emits = defineEmits<SelectRootEmits>()
 
 // Inside an ElfField the select also reports the field's required state (aria-required on the trigger).

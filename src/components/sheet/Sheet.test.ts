@@ -57,6 +57,14 @@ describe('Sheet', () => {
     expect(content()!.className).toContain(`${side}-0`)
   })
 
+  it('reflects the size as data-size', async () => {
+    await open()
+    expect(content()!.getAttribute('data-size')).toBe('default')
+    document.body.innerHTML = ''
+    await open({ size: 'lg' })
+    expect(content()!.getAttribute('data-size')).toBe('lg')
+  })
+
   it('pads the bottom sheet by the safe area', () => {
     expect(sheetVariants({ side: 'bottom' })).toContain('env(safe-area-inset-bottom)')
   })

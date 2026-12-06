@@ -6,6 +6,7 @@ import { computed, useAttrs } from 'vue'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
+import { useFieldContext } from '../field'
 import { tagsInputClass } from './index'
 import TagsInputClear from './TagsInputClear.vue'
 import TagsInputInput from './TagsInputInput.vue'
@@ -29,24 +30,35 @@ const props = withDefaults(defineProps<TagsInputProps>(), {
   max: 0,
   required: false,
 })
+// Reka emits `invalid` for a rejected tag; it is re-emitted as `reject` (the same word FileUpload uses).
 const emits = defineEmits<{
   /** Emitted with the new list whenever a tag is added or removed. */
   'update:modelValue': [payload: string[]]
   /** Emitted with the rejected text when a tag is a duplicate or the `max` is reached. */
-  'invalid': [payload: string]
+  'reject': [payload: string]
   /** Emitted with the tag that was added. */
   'addTag': [payload: string]
   /** Emitted with the tag that was removed. */
   'removeTag': [payload: string]
 }>()
 
+function onReject(tag: unknown) {
+  emits('reject', String(tag))
+}
+
 const attrs = useAttrs()
 const INPUT_ATTRS = ['aria-label', 'aria-labelledby', 'aria-describedby', 'aria-invalid', 'aria-required', 'aria-errormessage', 'autofocus']
-const inputAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => INPUT_ATTRS.includes(key))))
+// Inside an ElfField the field also reports its invalid state (an explicit `aria-invalid` attribute wins).
+const field = useFieldContext()
+const invalid = computed(() => props.invalid || Boolean(field?.invalid.value))
+const inputAttrs = computed(() => ({
+  ...(invalid.value && { 'aria-invalid': 'true' }),
+  ...Object.fromEntries(Object.entries(attrs).filter(([key]) => INPUT_ATTRS.includes(key))),
+}))
 const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => !INPUT_ATTRS.includes(key))))
 
 const { t } = useElfLocale()
-const delegatedProps = reactiveOmit(props, 'class', 'glass', 'clearable', 'clearLabel', 'placeholder')
+const delegatedProps = reactiveOmit(props, 'class', 'glass', 'clearable', 'clearLabel', 'placeholder', 'invalid')
 const forwarded = useForwardPropsEmits(delegatedProps, emits as never)
 </script>
 
@@ -57,6 +69,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits as never)
     :data-glass="props.glass ? '' : undefined"
     v-bind="{ ...rootAttrs, ...forwarded }"
     :class="cn(tagsInputClass, props.glass && glassClasses, props.class)"
+    @invalid="onReject"
   >
     <slot v-bind="slotProps">
       <TagsInputItem v-for="tag in slotProps.modelValue" :key="String(tag)" :value="tag">

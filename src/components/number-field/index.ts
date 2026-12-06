@@ -10,6 +10,8 @@ export { default as NumberFieldInput } from './NumberFieldInput.vue'
 export const numberFieldClass = 'group/number-field flex h-9 w-full min-w-0 items-stretch overflow-hidden rounded-md border border-field bg-field-bg text-base text-foreground transition-[color,box-shadow] md:text-sm has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-destructive/30 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50'
 
 export interface NumberFieldProps extends NumberFieldRootProps {
+  /** Marks the control as invalid: sets `aria-invalid="true"` and the destructive border and ring. Inside an `ElfField` the field's own invalid state applies too. */
+  invalid?: boolean
   /**
    * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
    * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients. It falls back to the opaque surface when
@@ -17,8 +19,8 @@ export interface NumberFieldProps extends NumberFieldRootProps {
    * The field renders `data-glass`.
    */
   glass?: boolean
-  /** Hide the increase and decrease buttons (the keyboard and the mouse wheel still work). Only applies to the automatic layout. */
-  hideButtons?: boolean
+  /** Show the increase and decrease buttons (the keyboard and the mouse wheel still work). Only applies to the automatic layout. */
+  showButtons?: boolean
   /** Accessible name of the increase button. Defaults to the locale text `increment`. */
   incrementLabel?: string
   /** Accessible name of the decrease button. Defaults to the locale text `decrement`. */

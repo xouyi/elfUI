@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CheckboxRootEmits, CheckboxRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { CheckboxProps } from './index'
+import type { CheckboxRootEmits } from 'reka-ui'
 import { Check, Minus } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { CheckboxIndicator, CheckboxRoot, useForwardPropsEmits } from 'reka-ui'
@@ -8,12 +8,7 @@ import { computed } from 'vue'
 import { cn } from '../../lib/utils'
 import { useFieldContext } from '../field'
 
-const props = defineProps<CheckboxRootProps & {
-  /** Marks the checkbox as invalid: sets `aria-invalid="true"` and the destructive border and ring. */
-  invalid?: boolean
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CheckboxProps>()
 const emits = defineEmits<CheckboxRootEmits>()
 
 const delegatedProps = reactiveOmit(props, 'class', 'invalid')

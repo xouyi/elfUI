@@ -11,7 +11,7 @@ import { buttonVariants } from '../button'
 const props = defineProps<SimplePaginationProps>()
 const emits = defineEmits<PaginationRootEmits>()
 const { t } = useElfLocale()
-const delegatedProps = reactiveOmit(props, 'class', 'ariaLabel', 'prevLabel', 'nextLabel')
+const delegatedProps = reactiveOmit(props, 'class', 'label', 'previousLabel', 'nextLabel')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
@@ -19,17 +19,17 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <PaginationRoot
     v-slot="{ page, pageCount }"
     data-slot="simple-pagination"
-    :aria-label="props.ariaLabel ?? t('pagination')"
+    :aria-label="props.label ?? t('pagination')"
     v-bind="forwarded"
     :class="cn('flex w-full items-center justify-between gap-2', props.class)"
   >
     <PaginationPrev
       data-slot="simple-pagination-prev"
-      :aria-label="props.prevLabel ?? t('previous')"
+      :aria-label="props.previousLabel ?? t('previous')"
       :class="buttonVariants({ variant: 'outline', size: 'default' })"
     >
       <ChevronLeft aria-hidden="true" />
-      <span class="hidden sm:inline">{{ props.prevLabel ?? t('previous') }}</span>
+      <span class="hidden sm:inline">{{ props.previousLabel ?? t('previous') }}</span>
     </PaginationPrev>
     <p data-slot="simple-pagination-status" class="text-sm text-muted-foreground" aria-live="polite">
       <slot name="status" :page="page" :page-count="pageCount">

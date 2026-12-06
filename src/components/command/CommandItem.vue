@@ -1,22 +1,11 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CommandItemProps } from './index'
 import { ListboxItem } from 'reka-ui'
 import { computed, inject, onBeforeUnmount, useId } from 'vue'
 import { cn } from '../../lib/utils'
 import { commandGroupContextKey, useCommandContext } from './context'
 
-const props = defineProps<{
-  /** Value of the item, passed to the `select` event. A string value is also searched. */
-  value: string | number | Record<string, unknown>
-  /** Text searched in addition to the value. Use it when the visible label differs from the value. */
-  textValue?: string
-  /** Extra search terms that match the item without being shown. */
-  keywords?: string[]
-  /** The item cannot be highlighted or selected. */
-  disabled?: boolean
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CommandItemProps>()
 const emits = defineEmits<{
   /** Emitted when the item is chosen with Enter or a click. Call `event.preventDefault()` to keep the command open state untouched. */
   (e: 'select', event: CustomEvent<{ originalEvent: PointerEvent | KeyboardEvent, value?: unknown }>): void

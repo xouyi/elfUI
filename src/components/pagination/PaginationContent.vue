@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import type { PaginationListProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { PaginationContentProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { PaginationList, useForwardProps } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = withDefaults(defineProps<PaginationListProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>(), {
+const props = withDefaults(defineProps<PaginationContentProps>(), {
   as: 'ul',
 })
 const delegatedProps = reactiveOmit(props, 'class')

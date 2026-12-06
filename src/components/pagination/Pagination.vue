@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<PaginationProps>(), {
 })
 const emits = defineEmits<PaginationRootEmits>()
 const { t } = useElfLocale()
-const delegatedProps = reactiveOmit(props, 'class', 'ariaLabel')
+const delegatedProps = reactiveOmit(props, 'class', 'label')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
@@ -20,7 +20,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <PaginationRoot
     v-slot="slotProps"
     data-slot="pagination"
-    :aria-label="props.ariaLabel ?? t('pagination')"
+    :aria-label="props.label ?? t('pagination')"
     v-bind="forwarded"
     :class="cn('mx-auto flex w-full justify-center', props.class)"
   >

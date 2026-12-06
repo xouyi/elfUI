@@ -15,17 +15,17 @@
   "files": [
     {
       "path": "registry/_generated/ui/popover/Popover.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { PopoverRootEmits, PopoverRootProps } from 'reka-ui'\nimport { PopoverRoot, useForwardPropsEmits } from 'reka-ui'\n\nconst props = defineProps<PopoverRootProps>()\nconst emits = defineEmits<PopoverRootEmits>()\n\nconst forwarded = useForwardPropsEmits(props, emits)\n</script>\n\n<template>\n  <PopoverRoot\n    v-slot=\"slotProps\"\n    data-slot=\"popover\"\n    v-bind=\"forwarded\"\n  >\n    <slot v-bind=\"slotProps\" />\n  </PopoverRoot>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { PopoverProps } from './index'\nimport type { PopoverRootEmits } from 'reka-ui'\nimport { PopoverRoot, useForwardPropsEmits } from 'reka-ui'\n\nconst props = defineProps<PopoverProps>()\nconst emits = defineEmits<PopoverRootEmits>()\n\nconst forwarded = useForwardPropsEmits(props, emits)\n</script>\n\n<template>\n  <PopoverRoot\n    v-slot=\"slotProps\"\n    data-slot=\"popover\"\n    v-bind=\"forwarded\"\n  >\n    <slot v-bind=\"slotProps\" />\n  </PopoverRoot>\n</template>\n",
       "type": "registry:ui"
     },
     {
       "path": "registry/_generated/ui/popover/PopoverAnchor.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { PopoverAnchorProps } from 'reka-ui'\nimport { PopoverAnchor, useForwardProps } from 'reka-ui'\n\nconst props = defineProps<PopoverAnchorProps>()\nconst forwarded = useForwardProps(props)\n</script>\n\n<template>\n  <PopoverAnchor data-slot=\"popover-anchor\" v-bind=\"forwarded\">\n    <slot />\n  </PopoverAnchor>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { PopoverAnchorProps } from './index'\nimport { PopoverAnchor, useForwardProps } from 'reka-ui'\n\nconst props = defineProps<PopoverAnchorProps>()\nconst forwarded = useForwardProps(props)\n</script>\n\n<template>\n  <PopoverAnchor data-slot=\"popover-anchor\" v-bind=\"forwarded\">\n    <slot />\n  </PopoverAnchor>\n</template>\n",
       "type": "registry:ui"
     },
     {
       "path": "registry/_generated/ui/popover/PopoverClose.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { PopoverCloseProps } from 'reka-ui'\nimport { PopoverClose, useForwardProps } from 'reka-ui'\n\nconst props = defineProps<PopoverCloseProps>()\nconst forwarded = useForwardProps(props)\n</script>\n\n<template>\n  <PopoverClose data-slot=\"popover-close\" v-bind=\"forwarded\">\n    <slot />\n  </PopoverClose>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { PopoverCloseProps } from './index'\nimport { PopoverClose, useForwardProps } from 'reka-ui'\n\nconst props = defineProps<PopoverCloseProps>()\nconst forwarded = useForwardProps(props)\n</script>\n\n<template>\n  <PopoverClose data-slot=\"popover-close\" v-bind=\"forwarded\">\n    <slot />\n  </PopoverClose>\n</template>\n",
       "type": "registry:ui"
     },
     {
@@ -35,12 +35,12 @@
     },
     {
       "path": "registry/_generated/ui/popover/PopoverTrigger.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { PopoverTriggerProps } from 'reka-ui'\nimport { PopoverTrigger, useForwardProps } from 'reka-ui'\n\nconst props = defineProps<PopoverTriggerProps>()\nconst forwarded = useForwardProps(props)\n</script>\n\n<template>\n  <PopoverTrigger data-slot=\"popover-trigger\" v-bind=\"forwarded\">\n    <slot />\n  </PopoverTrigger>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { PopoverTriggerProps } from './index'\nimport { PopoverTrigger, useForwardProps } from 'reka-ui'\n\nconst props = defineProps<PopoverTriggerProps>()\nconst forwarded = useForwardProps(props)\n</script>\n\n<template>\n  <PopoverTrigger data-slot=\"popover-trigger\" v-bind=\"forwarded\">\n    <slot />\n  </PopoverTrigger>\n</template>\n",
       "type": "registry:ui"
     },
     {
       "path": "registry/_generated/ui/popover/index.ts",
-      "content": "import type { PopoverContentProps as RekaPopoverContentProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { popoverPanelClass } from './styles'\nexport { default as Popover } from './Popover.vue'\nexport { default as PopoverAnchor } from './PopoverAnchor.vue'\nexport { default as PopoverClose } from './PopoverClose.vue'\nexport { default as PopoverContent } from './PopoverContent.vue'\nexport { default as PopoverTrigger } from './PopoverTrigger.vue'\n\nexport interface PopoverContentProps extends RekaPopoverContentProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n  /**\n   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn\n   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,\n   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.\n   */\n  glass?: boolean\n}\n",
+      "content": "import type { PopoverTriggerProps as RekaPopoverTriggerProps, PopoverCloseProps as RekaPopoverCloseProps, PopoverAnchorProps as RekaPopoverAnchorProps, PopoverRootProps, PopoverContentProps as RekaPopoverContentProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { popoverPanelClass } from './styles'\nexport { default as Popover } from './Popover.vue'\nexport { default as PopoverAnchor } from './PopoverAnchor.vue'\nexport { default as PopoverClose } from './PopoverClose.vue'\nexport { default as PopoverContent } from './PopoverContent.vue'\nexport { default as PopoverTrigger } from './PopoverTrigger.vue'\n\nexport interface PopoverContentProps extends RekaPopoverContentProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n  /**\n   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn\n   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,\n   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.\n   */\n  glass?: boolean\n}\n\nexport type PopoverProps = PopoverRootProps\n\nexport type PopoverAnchorProps = RekaPopoverAnchorProps\n\nexport type PopoverCloseProps = RekaPopoverCloseProps\n\nexport type PopoverTriggerProps = RekaPopoverTriggerProps\n",
       "type": "registry:ui"
     },
     {

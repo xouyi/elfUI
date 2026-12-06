@@ -1,3 +1,4 @@
+import type { PrimitiveProps } from 'reka-ui'
 import type { VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes } from 'vue'
 import { cva } from 'class-variance-authority'
@@ -53,12 +54,12 @@ export interface FieldLabelProps {
   class?: HTMLAttributes['class']
 }
 
-export interface FieldDescriptionProps {
+export interface FieldDescriptionProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface FieldErrorProps {
+export interface FieldErrorProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

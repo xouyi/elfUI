@@ -1,18 +1,13 @@
 <script setup lang="ts">
-import type { RadioGroupRootEmits, RadioGroupRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { RadioGroupProps } from './index'
+import type { RadioGroupRootEmits } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import { RadioGroupRoot, useForwardPropsEmits } from 'reka-ui'
 import { computed } from 'vue'
 import { cn } from '../../lib/utils'
 import { useFieldContext } from '../field'
 
-const props = withDefaults(defineProps<RadioGroupRootProps & {
-  /** Marks the group as invalid: sets `aria-invalid="true"` and the destructive border on every item. */
-  invalid?: boolean
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>(), {
+const props = withDefaults(defineProps<RadioGroupProps>(), {
   // Reka defaults to true; without this Vue's boolean casting would forward `false`.
   loop: true,
 })

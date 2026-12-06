@@ -10,7 +10,7 @@ const { t } = useElfLocale()
 <template>
   <nav
     data-slot="breadcrumb"
-    :aria-label="props.ariaLabel ?? t('breadcrumb')"
+    :aria-label="props.label ?? t('breadcrumb')"
     :class="cn(props.class)"
   >
     <slot />

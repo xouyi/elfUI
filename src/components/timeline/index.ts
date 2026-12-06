@@ -18,9 +18,9 @@ export { default as TimelineTitle } from './TimelineTitle.vue'
 export const timelineVariants = cva('group/timeline flex list-none p-0 data-[orientation=horizontal]:flex-row data-[orientation=vertical]:flex-col', {
   variants: {
     orientation: { vertical: '', horizontal: '' },
-    align: { left: '', alternate: '' },
+    align: { start: '', alternate: '' },
   },
-  defaultVariants: { orientation: 'vertical', align: 'left' },
+  defaultVariants: { orientation: 'vertical', align: 'start' },
 })
 
 /** One entry. A two-row grid: the marker and connector on the first row (or column), the content next to or below them. */
@@ -28,14 +28,14 @@ export const timelineItemClass = 'group/timeline-item relative grid min-w-0 grou
 
 export const timelineMarkerVariants = cva('relative z-10 flex size-6 shrink-0 items-center justify-center rounded-(--elf-radius-pill) border-2 bg-background text-sm [&_svg]:size-3.5 row-start-1 group-data-[orientation=vertical]/timeline:col-start-1 group-data-[align=alternate]/timeline:group-data-[orientation=vertical]/timeline:col-start-2 group-data-[orientation=horizontal]/timeline:col-start-1', {
   variants: {
-    tone: {
+    variant: {
       default: 'border-primary text-primary',
       success: 'border-success-text text-success-text',
       warning: 'border-warning-text text-warning-text',
       destructive: 'border-destructive-text text-destructive-text',
     },
   },
-  defaultVariants: { tone: 'default' },
+  defaultVariants: { variant: 'default' },
 })
 
 /** The line that joins a marker to the next one. Hidden on the last item. */
@@ -49,7 +49,7 @@ export type TimelineMarkerVariants = VariantProps<typeof timelineMarkerVariants>
 export interface TimelineProps extends PrimitiveProps {
   /** Direction of the list. */
   orientation?: TimelineVariants['orientation']
-  /** `left` keeps every entry on one side of the line; `alternate` puts entries on both sides (vertical only). */
+  /** `start` keeps every entry on one side of the line; `alternate` puts entries on both sides (vertical only). */
   align?: TimelineVariants['align']
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
@@ -62,7 +62,7 @@ export interface TimelineItemProps extends PrimitiveProps {
 
 export interface TimelineMarkerProps extends PrimitiveProps {
   /** Colour of the ring and the icon. The marker is decorative: say the status in the text too. */
-  tone?: TimelineMarkerVariants['tone']
+  variant?: TimelineMarkerVariants['variant']
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

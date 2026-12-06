@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { EmptyPartProps } from './index'
+import type { EmptyHeaderProps } from './index'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<EmptyPartProps>()
+const props = defineProps<EmptyHeaderProps>()
 </script>
 
 <template>

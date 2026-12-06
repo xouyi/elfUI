@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CommandInputProps } from './index'
 import { Search } from '@lucide/vue'
 import { ListboxFilter } from 'reka-ui'
 import { nextTick, onMounted, watch } from 'vue'
@@ -11,14 +11,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = defineProps<{
-  /** Placeholder text. Defaults to the locale message `commandPlaceholder`. */
-  placeholder?: string
-  /** Focus the input when it mounts. */
-  autoFocus?: boolean
-  /** Extra classes for the input, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CommandInputProps>()
 
 const { t } = useElfLocale()
 const command = useCommandContext()

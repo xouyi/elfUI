@@ -9,7 +9,7 @@ import VisuallyHidden from '../visually-hidden/VisuallyHidden.vue'
 import { statCardVariants } from './index'
 
 const props = withDefaults(defineProps<StatCardProps>(), {
-  tone: 'default',
+  variant: 'default',
   trendDirection: 'flat',
   glass: false,
 })
@@ -22,13 +22,13 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
 <template>
   <div
     data-slot="stat-card"
-    :data-tone="props.tone"
+    :data-variant="props.variant"
     :data-loading="props.loading ? 'true' : undefined"
     :data-glass="props.glass ? '' : undefined"
     role="group"
     :aria-labelledby="labelId"
     :aria-busy="props.loading ? 'true' : undefined"
-    :class="cn(statCardVariants({ tone: props.tone, glass: props.glass }), props.class)"
+    :class="cn(statCardVariants({ variant: props.variant, glass: props.glass }), props.class)"
   >
     <p :id="labelId" data-slot="stat-card-label" class="text-sm font-medium text-muted-foreground">
       <slot name="label">
@@ -53,7 +53,7 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
           v-if="props.trend"
           data-slot="stat-card-trend"
           :data-direction="props.trendDirection"
-          class="inline-flex items-center gap-1 font-medium group-data-[tone=destructive]/stat:text-destructive-text group-data-[tone=success]/stat:text-success-text group-data-[tone=warning]/stat:text-warning-text"
+          class="inline-flex items-center gap-1 font-medium group-data-[variant=destructive]/stat:text-destructive-text group-data-[variant=success]/stat:text-success-text group-data-[variant=warning]/stat:text-warning-text"
         >
           <component :is="icons[props.trendDirection]" aria-hidden="true" class="size-4" />
           <VisuallyHidden v-if="props.trendLabel">{{ props.trendLabel }}</VisuallyHidden>

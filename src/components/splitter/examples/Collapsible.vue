@@ -21,7 +21,7 @@ const collapsed = ref(false)
           Sidebar
         </p>
       </ElfSplitterPanel>
-      <ElfSplitterHandle with-handle />
+      <ElfSplitterHandle show-handle />
       <ElfSplitterPanel :default-size="70" :min-size="30" class="p-4">
         <p class="text-sm font-medium">
           Content

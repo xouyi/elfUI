@@ -30,7 +30,7 @@ const columns = [
   <!-- Stat row (1, 2, then 3 columns), then the chart and the table stacked full width. -->
   <div class="flex w-full flex-col gap-4">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <ElfStatCard label="Active members" value="48" trend="+6" trend-direction="up" trend-label="up 6 since last month" tone="success" hint="since last month" />
+      <ElfStatCard label="Active members" value="48" trend="+6" trend-direction="up" trend-label="up 6 since last month" variant="success" hint="since last month" />
       <ElfStatCard label="Open issues" value="17" trend="-3" trend-direction="down" trend-label="down 3 since last week" hint="since last week" />
       <ElfStatCard label="Parts in stock" value="1,284" hint="across 6 shelves" class="sm:col-span-2 lg:col-span-1" />
     </div>

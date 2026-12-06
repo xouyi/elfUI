@@ -1,6 +1,7 @@
-import type { VariantProps } from 'class-variance-authority'
-import type { SelectTriggerProps as RekaSelectTriggerProps } from 'reka-ui'
+import type { SelectValueProps as RekaSelectValueProps, SelectSeparatorProps as RekaSelectSeparatorProps, SelectScrollUpButtonProps as RekaSelectScrollUpButtonProps, SelectScrollDownButtonProps as RekaSelectScrollDownButtonProps, SelectLabelProps as RekaSelectLabelProps, SelectItemProps as RekaSelectItemProps, SelectGroupProps as RekaSelectGroupProps, SelectContentProps as RekaSelectContentProps, SelectRootProps, SelectTriggerProps as RekaSelectTriggerProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
+import type { ElfPortalProps } from '../../composables/use-elf-config'
+import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
 export { default as Select } from './Select.vue'
@@ -36,6 +37,56 @@ export interface SelectTriggerProps extends RekaSelectTriggerProps {
   size?: SelectTriggerVariants['size']
   /** Marks the select as invalid: sets `aria-invalid="true"` and the destructive border and ring. */
   invalid?: boolean
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
+   * opaque surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors
+   * mode. The trigger renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
+
+export type SelectProps = SelectRootProps
+
+export interface SelectContentProps extends RekaSelectContentProps, ElfPortalProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Text uses `text-foreground`. It falls back to the opaque popover surface when
+   * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The
+   * element renders `data-glass`.
+   */
+  glass?: boolean
+}
+
+export type SelectGroupProps = RekaSelectGroupProps
+
+export interface SelectItemProps extends RekaSelectItemProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SelectLabelProps extends RekaSelectLabelProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SelectScrollDownButtonProps extends RekaSelectScrollDownButtonProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SelectScrollUpButtonProps extends RekaSelectScrollUpButtonProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SelectSeparatorProps extends RekaSelectSeparatorProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export type SelectValueProps = RekaSelectValueProps

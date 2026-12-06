@@ -1,4 +1,4 @@
-import type { MenubarCheckboxItemProps as RekaCheckboxItemProps, MenubarContentProps as RekaContentProps, MenubarItemProps as RekaItemProps, MenubarLabelProps as RekaLabelProps, MenubarRadioItemProps as RekaRadioItemProps, MenubarRootProps as RekaRootProps, MenubarTriggerProps as RekaTriggerProps, MenubarSeparatorProps as RekaSeparatorProps, MenubarSubContentProps as RekaSubContentProps, MenubarSubTriggerProps as RekaSubTriggerProps } from 'reka-ui'
+import type { MenubarSubProps as RekaMenubarSubProps, MenubarRadioGroupProps as RekaMenubarRadioGroupProps, MenubarMenuProps as RekaMenubarMenuProps, MenubarGroupProps as RekaMenubarGroupProps, MenubarCheckboxItemProps as RekaCheckboxItemProps, MenubarContentProps as RekaContentProps, MenubarItemProps as RekaItemProps, MenubarLabelProps as RekaLabelProps, MenubarRadioItemProps as RekaRadioItemProps, MenubarRootProps as RekaRootProps, MenubarTriggerProps as RekaTriggerProps, MenubarSeparatorProps as RekaSeparatorProps, MenubarSubContentProps as RekaSubContentProps, MenubarSubTriggerProps as RekaSubTriggerProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import type { MenuItemVariants } from '../dropdown-menu'
 
@@ -101,3 +101,11 @@ export interface MenubarShortcutProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
+
+export type MenubarGroupProps = RekaMenubarGroupProps
+
+export type MenubarMenuProps = RekaMenubarMenuProps
+
+export type MenubarRadioGroupProps = RekaMenubarRadioGroupProps
+
+export type MenubarSubProps = RekaMenubarSubProps

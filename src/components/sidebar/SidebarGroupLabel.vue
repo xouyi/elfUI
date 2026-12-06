@@ -1,13 +1,9 @@
 <script setup lang="ts">
-import type { PrimitiveProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { SidebarGroupLabelProps } from './index'
 import { Primitive } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = withDefaults(defineProps<PrimitiveProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>(), {
+const props = withDefaults(defineProps<SidebarGroupLabelProps>(), {
   as: 'div',
 })
 </script>

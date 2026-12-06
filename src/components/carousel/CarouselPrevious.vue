@@ -1,22 +1,12 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
-import type { ButtonProps } from '../button'
+import type { CarouselPreviousProps } from './index'
 import { ChevronLeft, ChevronUp } from '@lucide/vue'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { Button } from '../button'
 import { useCarousel } from './context'
 
-const props = withDefaults(defineProps<{
-  /** Accessible name. Defaults to the locale message `previousSlide`. */
-  label?: string
-  /** Button style. */
-  variant?: ButtonProps['variant']
-  /** Button size. */
-  size?: ButtonProps['size']
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>(), {
+const props = withDefaults(defineProps<CarouselPreviousProps>(), {
   variant: 'outline',
   size: 'icon',
 })

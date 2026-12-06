@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { HTMLAttributes, Ref } from 'vue'
+import type { CommandProps } from './index'
+import type { Ref } from 'vue'
 import { useVModel } from '@vueuse/core'
 import { ListboxRoot } from 'reka-ui'
 import { computed, provide, ref, toRef, useId } from 'vue'
@@ -7,26 +8,7 @@ import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { commandContextKey, createItemRegistry, defaultCommandFilter } from './context'
 
-const props = withDefaults(defineProps<{
-  /** Current search text, bound with `v-model:search`. */
-  search?: string
-  /** Hide items that do not match the search text. Turn it off to filter on the server or with your own logic. */
-  shouldFilter?: boolean
-  /** Custom matcher: receives the item's searchable text (value, `textValue` and keywords) and the search text. */
-  filter?: (searchable: string, search: string) => boolean
-  /** Wrap the highlight from the last item to the first and the other way round. */
-  loop?: boolean
-  /** Disables every item. */
-  disabled?: boolean
-  /**
-   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
-   * from the theme tokens `--elf-glass-*`. It falls back to the opaque popover surface when `backdrop-filter` is
-   * unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.
-   */
-  glass?: boolean
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>(), {
+const props = withDefaults(defineProps<CommandProps>(), {
   search: undefined,
   shouldFilter: true,
   filter: defaultCommandFilter,

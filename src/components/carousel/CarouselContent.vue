@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CarouselContentProps } from './index'
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import { cn } from '../../lib/utils'
 import { useCarousel } from './context'
 
-const props = defineProps<{
-  /** Classes for the slide track. Use them for the gap (`-ml-4` with `pl-4` on items) and, in a vertical carousel, the height (`h-72`). */
-  class?: HTMLAttributes['class']
-  /** Classes for the clipping viewport element. */
-  viewportClass?: HTMLAttributes['class']
-}>()
+const props = defineProps<CarouselContentProps>()
 
 const carousel = useCarousel()
 const viewport = useTemplateRef<HTMLElement>('viewport')

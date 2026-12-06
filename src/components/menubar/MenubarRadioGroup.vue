@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { MenubarRadioGroupEmits, MenubarRadioGroupProps } from 'reka-ui'
+import type { MenubarRadioGroupProps } from './index'
+import type { MenubarRadioGroupEmits } from 'reka-ui'
 import { MenubarRadioGroup, useForwardPropsEmits } from 'reka-ui'
 
 const props = defineProps<MenubarRadioGroupProps>()

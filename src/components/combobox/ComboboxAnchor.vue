@@ -1,24 +1,11 @@
 <script setup lang="ts">
-import type { ComboboxAnchorProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { ComboboxAnchorProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxAnchor, useForwardProps } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<ComboboxAnchorProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-  /** Marks the field as invalid: sets `aria-invalid="true"` and the destructive border and ring. */
-  invalid?: boolean
-  /**
-   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
-   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients. It falls back to the opaque field surface
-   * when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The
-   * element renders `data-glass`.
-   */
-  glass?: boolean
-}>()
+const props = defineProps<ComboboxAnchorProps>()
 const delegatedProps = reactiveOmit(props, 'class', 'invalid', 'glass')
 const forwardedProps = useForwardProps(delegatedProps)
 </script>

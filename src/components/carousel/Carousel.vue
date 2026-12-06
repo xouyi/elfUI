@@ -1,25 +1,12 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
-import type { CarouselApi, CarouselOptions, CarouselPlugin } from './context'
+import type { CarouselProps } from './index'
+import type { CarouselApi, CarouselOptions } from './context'
 import { computed, defineAsyncComponent, onBeforeUnmount, provide, ref, shallowRef, watch } from 'vue'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { carouselContextKey } from './context'
 
-const props = withDefaults(defineProps<{
-  /** Embla options: `loop`, `align`, `slidesToScroll`, `dragFree`, `startIndex`, `duration` ... The axis and text direction are set from `orientation` and the locale. */
-  opts?: CarouselOptions
-  /** Embla plugins, for example `Autoplay()` from `embla-carousel-autoplay`. */
-  plugins?: CarouselPlugin[]
-  /** Scroll axis. A vertical carousel needs a height on `ElfCarouselContent`. */
-  orientation?: 'horizontal' | 'vertical'
-  /** Accessible name of the region. Defaults to the locale message `carousel`; name it after its content ("Photos from the event"). */
-  label?: string
-  /** Frosted-glass previous and next buttons and dots. Use it over imagery. */
-  glass?: boolean
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>(), {
+const props = withDefaults(defineProps<CarouselProps>(), {
   orientation: 'horizontal',
   glass: false,
 })

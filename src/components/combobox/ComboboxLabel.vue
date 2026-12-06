@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import type { ComboboxLabelProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { ComboboxLabelProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxLabel, useForwardProps } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<ComboboxLabelProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<ComboboxLabelProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 const forwardedProps = useForwardProps(delegatedProps)
 </script>

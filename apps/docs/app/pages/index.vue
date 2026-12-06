@@ -49,27 +49,35 @@ const themeNotes: Record<string, string> = {
 
 <template>
   <div>
-    <section class="mx-auto grid w-full max-w-[90rem] justify-items-start gap-6 px-4 pt-16 pb-12 sm:px-6 lg:pt-24 lg:pb-16">
-      <ElfBadge variant="outline">
-        v{{ site.version }} - Vue 3, Nuxt 4, Tailwind CSS v4
-      </ElfBadge>
-      <h1 class="max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-        Accessible components for <ElfGradientText variant="brand">Vue and Nuxt</ElfGradientText>
-      </h1>
-      <p class="max-w-2xl text-lg text-muted-foreground">
-        ElfUI is a set of accessible components built on Reka UI and styled with Tailwind CSS v4. Pick one of ten themes, then install the package or copy the source into your project.
-      </p>
-      <div class="flex flex-wrap items-center gap-3">
-        <ElfButton as-child size="lg" glow>
-          <NuxtLink to="/docs/getting-started/introduction">
-            Get started <ArrowRight />
-          </NuxtLink>
-        </ElfButton>
-        <ElfButton as-child size="lg" variant="outline">
-          <a :href="site.repo" target="_blank" rel="noopener"><GithubIcon /> GitHub</a>
-        </ElfButton>
+    <section class="mx-auto grid w-full max-w-[90rem] items-center gap-8 px-4 pt-16 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:pt-20 lg:pb-14">
+      <div class="grid min-w-0 justify-items-start gap-6">
+        <ElfBadge variant="outline">
+          v{{ site.version }} - Vue 3, Nuxt 4, Tailwind CSS v4
+        </ElfBadge>
+        <h1 class="max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          Accessible components for <ElfGradientText variant="brand">Vue and Nuxt</ElfGradientText>
+        </h1>
+        <p class="max-w-2xl text-lg text-muted-foreground">
+          ElfUI is a set of accessible components built on Reka UI and styled with Tailwind CSS v4. Pick one of ten themes, then install the package or copy the source into your project.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <ElfButton as-child size="lg" glow>
+            <NuxtLink to="/docs/getting-started/introduction">
+              Get started <ArrowRight />
+            </NuxtLink>
+          </ElfButton>
+          <ElfButton as-child size="lg" variant="secondary">
+            <NuxtLink to="/examples">
+              See examples
+            </NuxtLink>
+          </ElfButton>
+          <ElfButton as-child size="lg" variant="outline">
+            <a :href="site.repo" target="_blank" rel="noopener"><GithubIcon /> GitHub</a>
+          </ElfButton>
+        </div>
+        <CodeSnippet :code="install" lang="bash" class="w-full max-w-xl" />
       </div>
-      <CodeSnippet :code="install" lang="bash" class="w-full max-w-xl" />
+      <HeroEye class="mx-auto hidden max-w-[32rem] lg:block" />
     </section>
 
     <section class="border-y bg-card/50" aria-labelledby="themes-heading">

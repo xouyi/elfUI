@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CardFooterProps } from './index'
 import { cn } from '../../lib/utils'
+import { Primitive } from 'reka-ui'
 
-const props = defineProps<{
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = withDefaults(defineProps<CardFooterProps>(), { as: 'div' })
 </script>
 
 <template>
-  <div
+  <Primitive
+    :as="props.as"
+    :as-child="props.asChild"
     data-slot="card-footer"
     :class="cn('flex items-center px-6 [.border-t]:pt-6', props.class)"
   >
     <slot />
-  </div>
+  </Primitive>
 </template>

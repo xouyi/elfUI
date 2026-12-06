@@ -3,13 +3,16 @@ import type { TableHeadProps } from './index'
 import { inject } from 'vue'
 import { cn } from '../../lib/utils'
 import { tableContextKey } from './index'
+import { Primitive } from 'reka-ui'
 
-const props = defineProps<TableHeadProps>()
+const props = withDefaults(defineProps<TableHeadProps>(), { as: 'th' })
 const context = inject(tableContextKey, { stack: false })
 </script>
 
 <template>
-  <th
+  <Primitive
+    :as="props.as"
+    :as-child="props.asChild"
     data-slot="table-head"
     scope="col"
     :aria-sort="props.sort"
@@ -22,5 +25,5 @@ const context = inject(tableContextKey, { stack: false })
     )"
   >
     <slot />
-  </th>
+  </Primitive>
 </template>

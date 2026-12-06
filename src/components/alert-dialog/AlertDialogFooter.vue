@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { AlertDialogFooterProps } from './index'
 import { cn } from '../../lib/utils'
+import { Primitive } from 'reka-ui'
 
-const props = defineProps<{
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = withDefaults(defineProps<AlertDialogFooterProps>(), { as: 'div' })
 </script>
 
 <template>
-  <div
+  <Primitive
+    :as="props.as"
+    :as-child="props.asChild"
     data-slot="alert-dialog-footer"
     :class="cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', props.class)"
   >
     <slot />
-  </div>
+  </Primitive>
 </template>

@@ -45,12 +45,12 @@ describe('Splitter', () => {
     expect(document.querySelector('[data-slot="splitter-handle"]')!.getAttribute('aria-label')).toBe('Resize sidebar')
   })
 
-  it('shows the grip only with withHandle', async () => {
+  it('shows the grip only with showHandle', async () => {
     build()
     await nextTick()
     expect(document.querySelector('[data-slot="splitter-grip"]')).toBeNull()
     wrapper!.unmount()
-    build({}, { withHandle: true })
+    build({}, { showHandle: true })
     await nextTick()
     expect(document.querySelector('[data-slot="splitter-grip"]')!.getAttribute('aria-hidden')).toBe('true')
   })

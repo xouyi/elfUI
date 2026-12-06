@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CommandListProps } from './index'
 import { ListboxContent } from 'reka-ui'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { useCommandContext } from './context'
 
-const props = defineProps<{
-  /** Accessible name of the list. Defaults to the locale message `search`. */
-  label?: string
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CommandListProps>()
 const { t } = useElfLocale()
 const command = useCommandContext()
 </script>

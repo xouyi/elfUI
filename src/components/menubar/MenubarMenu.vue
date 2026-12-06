@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MenubarMenuProps } from 'reka-ui'
+import type { MenubarMenuProps } from './index'
 import { MenubarMenu, useForwardProps } from 'reka-ui'
 
 const props = defineProps<MenubarMenuProps>()

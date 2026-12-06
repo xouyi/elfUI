@@ -3,6 +3,7 @@ import type { ElfThemePersist } from '../composables/use-elf-theme'
 import { addComponentsDir, addImports, addPlugin, createResolver, defineNuxtModule } from '@nuxt/kit'
 import { elfThemeBootScript } from '../composables/use-elf-theme'
 import { isElfTheme } from '../lib/themes'
+import { elfInternalComponents } from './internal-components'
 
 export type { ElfTheme, ElfThemePersist }
 
@@ -19,8 +20,6 @@ export interface ModuleOptions {
    * right theme), `'localStorage'` (applied by a small inline script before the first paint) or `false`.
    */
   persist: ElfThemePersist
-  /** Component name prefix. */
-  prefix: string
   /**
    * Language of the built-in component texts (`'en'` or `'tr'`). Defaults to `'en'`. Wrap a part of the app in
    * `<ElfConfigProvider locale="...">` to override it there, or pass a custom locale from `defineElfLocale()` to the provider.
@@ -37,7 +36,6 @@ export default defineNuxtModule<ModuleOptions>({
   defaults: {
     theme: 'elf',
     persist: 'cookie',
-    prefix: 'Elf',
   },
   setup(options, nuxt) {
     const { resolve } = createResolver(import.meta.url)
@@ -47,11 +45,11 @@ export default defineNuxtModule<ModuleOptions>({
 
     addComponentsDir({
       path: resolve('../components'),
-      prefix: options.prefix,
+      prefix: 'Elf',
       pathPrefix: false,
       extensions: ['vue'],
-      // Docs examples live next to each component but are not part of the public API.
-      ignore: ['**/examples/**'],
+      // Docs examples and internal parts live next to each component but are not part of the public API.
+      ignore: ['**/examples/**', ...elfInternalComponents.map(name => `**/${name}.vue`)],
       global: false,
     })
 
@@ -60,6 +58,7 @@ export default defineNuxtModule<ModuleOptions>({
       { name: 'useElfTheme', from: resolve('../composables/use-elf-theme') },
       { name: 'elfThemeBootScript', from: resolve('../composables/use-elf-theme') },
       { name: 'isElfTheme', from: resolve('../lib/themes') },
+      { name: 'toast', from: resolve('../components/toast/use-toast') },
       { name: 'useToast', from: resolve('../components/toast/use-toast') },
       { name: 'useElfLocale', from: resolve('../composables/use-elf-locale') },
       { name: 'defineElfLocale', from: resolve('../composables/use-elf-locale') },

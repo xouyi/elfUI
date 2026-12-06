@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { AccordionContentProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { AccordionContentProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { AccordionContent, useForwardProps } from 'reka-ui'
 import { cn } from '../../lib/utils'
 import { collapsibleContentClass } from '../collapsible'
 
-const props = defineProps<AccordionContentProps & {
-  /** Extra classes for the inner wrapper, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<AccordionContentProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 const forwardedProps = useForwardProps(delegatedProps)
 </script>

@@ -789,6 +789,29 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(clicks).toBe(3)
     })
 
+    it('blocks clicks, shows a spinner and keeps the label while loading', async () => {
+      setTheme(theme)
+      let clicks = 0
+      const App = defineComponent(() => () => h('div', [
+        h(ElfButton, { loading: true, onClick: () => clicks++ }, () => 'Saving'),
+        h(ElfButton, { onClick: () => clicks++ }, () => 'Idle'),
+      ]))
+      const { el } = await show(App)
+      const [busy, idle] = el.querySelectorAll<HTMLButtonElement>('button') as unknown as HTMLButtonElement[]
+      expect(busy!.disabled).toBe(true)
+      expect(busy!.getAttribute('aria-busy')).toBe('true')
+      expect(busy!.hasAttribute('data-loading')).toBe(true)
+      expect(busy!.textContent).toContain('Saving')
+      const spinner = busy!.querySelector<HTMLElement>('[data-slot="spinner"]')!
+      expect(spinner.getBoundingClientRect().width).toBeGreaterThan(0)
+      expect(busy!.firstElementChild).toBe(spinner)
+      busy!.click()
+      expect(clicks).toBe(0)
+      expect(idle!.hasAttribute('aria-busy')).toBe(false)
+      await userEvent.click(idle!)
+      expect(clicks).toBe(1)
+    })
+
     it('shows a visible focus ring on keyboard focus', async () => {
       setTheme(theme)
       const App = defineComponent(() => () => h('div', [h(ElfButton, () => 'First'), h(ElfButton, () => 'Second')]))
@@ -2982,7 +3005,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('colors the trend of a toned card with the readable text tokens', async () => {
       setTheme(theme)
       const { el } = await show(StatCardTones)
-      const trend = (tone: string) => getComputedStyle(el.querySelector(`[data-tone="${tone}"] [data-slot="stat-card-trend"]`)!).color
+      const trend = (variant: string) => getComputedStyle(el.querySelector(`[data-variant="${variant}"] [data-slot="stat-card-trend"]`)!).color
       const probe = (token: string) => {
         const d = document.createElement('div')
         d.style.color = `var(--elf-${token})`
