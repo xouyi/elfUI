@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DateValue } from '@internationalized/date'
-import { ArrowRight, ChevronDown, Copy, Pencil, Trash2, Volume1, Volume2, VolumeX } from '@lucide/vue'
+import { ArrowRight, Blocks, ChevronDown, Copy, FileText, Globe, Pencil, Sparkles, Terminal, Trash2, Volume1, Volume2, VolumeX } from '@lucide/vue'
+import { siteThemes } from '~/composables/useSiteTheme'
 
 const site = useSite()
 useSeoMeta({
@@ -8,6 +9,17 @@ useSeoMeta({
   description: 'Accessible, themeable Vue 3 and Nuxt 4 components on Reka UI and Tailwind CSS v4. Install the package or copy the source, with ten themes, a shadcn-vue registry and llms.txt.',
 })
 useHead({ titleTemplate: '%s' })
+
+const { groups } = await useDocsNav()
+const { templates } = useTemplates()
+const componentCount = computed(() => groups.value.find(g => g.path === '/docs/components')?.items.length ?? 0)
+const stats = computed(() => [
+  { value: componentCount.value, label: 'Components' },
+  { value: siteThemes.length, label: 'Themes' },
+  { value: templates.length, label: 'Example screens' },
+  { value: 0, label: 'axe violations' },
+])
+const teaser = templates.slice(0, 6)
 
 const install = `bunx ${site.name}@latest init`
 const { toast } = useToast()
@@ -49,38 +61,59 @@ const themeNotes: Record<string, string> = {
 
 <template>
   <div>
-    <section class="mx-auto grid w-full max-w-[90rem] items-center gap-8 px-4 pt-16 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:pt-20 lg:pb-14">
-      <div class="grid min-w-0 justify-items-start gap-6">
-        <ElfBadge variant="outline">
-          v{{ site.version }} - Vue 3, Nuxt 4, Tailwind CSS v4
-        </ElfBadge>
-        <h1 class="max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-          Accessible components for <ElfGradientText variant="brand">Vue and Nuxt</ElfGradientText>
-        </h1>
-        <p class="max-w-2xl text-lg text-muted-foreground">
-          ElfUI is a set of accessible components built on Reka UI and styled with Tailwind CSS v4. Pick one of ten themes, then install the package or copy the source into your project.
-        </p>
-        <div class="flex flex-wrap items-center gap-3">
-          <ElfButton as-child size="lg" glow>
-            <NuxtLink to="/docs/getting-started/introduction">
-              Get started <ArrowRight />
-            </NuxtLink>
-          </ElfButton>
-          <ElfButton as-child size="lg" variant="secondary">
-            <NuxtLink to="/examples">
-              See examples
-            </NuxtLink>
-          </ElfButton>
-          <ElfButton as-child size="lg" variant="outline">
-            <a :href="site.repo" target="_blank" rel="noopener"><GithubIcon /> GitHub</a>
-          </ElfButton>
+    <section class="relative isolate overflow-hidden">
+      <div aria-hidden="true" class="hero-grid absolute inset-0 -z-10" />
+      <div aria-hidden="true" class="aurora absolute -top-24 left-[8%] -z-10 size-[28rem] rounded-full" />
+      <div aria-hidden="true" class="aurora aurora-alt absolute top-10 -right-24 -z-10 size-[26rem] rounded-full" />
+      <div class="mx-auto grid w-full max-w-[90rem] items-center gap-8 px-4 pt-16 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:pt-24 lg:pb-20">
+        <div class="grid min-w-0 justify-items-start gap-6">
+          <NuxtLink to="/examples" class="pill-border inline-flex max-w-full items-center gap-2 bg-card/70 px-3.5 py-1.5 text-sm backdrop-blur transition-colors hover:bg-accent">
+            <Sparkles class="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <span class="truncate">New in 1.0 <span aria-hidden="true">·</span> Examples gallery</span>
+            <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
+          </NuxtLink>
+          <h1 class="max-w-4xl text-5xl leading-[1.05] font-bold tracking-tighter text-balance sm:text-6xl lg:text-7xl">
+            Accessible components for <ElfGradientText variant="brand">Vue and Nuxt</ElfGradientText>
+          </h1>
+          <p class="max-w-2xl text-lg text-pretty text-muted-foreground sm:text-xl">
+            Built on Reka UI and styled with Tailwind CSS v4. Ten themes, glass, a shadcn-vue registry and llms.txt. Install the package or copy the source.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <ElfButton as-child size="lg" glow>
+              <NuxtLink to="/docs/getting-started/introduction">
+                Get started <ArrowRight />
+              </NuxtLink>
+            </ElfButton>
+            <ElfButton as-child size="lg" variant="secondary">
+              <NuxtLink to="/examples">
+                See examples
+              </NuxtLink>
+            </ElfButton>
+            <ElfButton as-child size="lg" variant="outline">
+              <a :href="site.repo" target="_blank" rel="noopener"><GithubIcon /> GitHub</a>
+            </ElfButton>
+          </div>
+          <CodeSnippet :code="install" lang="bash" class="w-full max-w-xl" />
+          <dl class="stat-strip mt-2 grid w-full max-w-xl grid-cols-2 gap-y-4 sm:grid-cols-4">
+            <div v-for="stat in stats" :key="stat.label" class="px-4 first:pl-0 max-sm:odd:border-l-0 max-sm:odd:pl-0">
+              <dd class="text-3xl font-semibold tracking-tight tabular-nums">
+                {{ stat.value }}
+              </dd>
+              <dt class="text-sm text-muted-foreground">
+                {{ stat.label }}
+              </dt>
+            </div>
+          </dl>
         </div>
-        <CodeSnippet :code="install" lang="bash" class="w-full max-w-xl" />
+        <div class="relative isolate">
+          <div aria-hidden="true" class="eye-glow absolute inset-0 -z-10 hidden lg:block" />
+          <HeroEye class="mx-auto hidden max-w-[32rem] lg:block" />
+        </div>
       </div>
-      <HeroEye class="mx-auto hidden max-w-[32rem] lg:block" />
+      <div class="hairline absolute inset-x-0 bottom-0" aria-hidden="true" />
     </section>
 
-    <section class="border-y bg-card/50" aria-labelledby="themes-heading">
+    <section class="bg-card/40" aria-labelledby="themes-heading">
       <div class="mx-auto flex w-full max-w-[90rem] flex-col gap-4 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 id="themes-heading" class="text-lg font-semibold">
@@ -94,8 +127,189 @@ const themeNotes: Record<string, string> = {
       </div>
     </section>
 
-    <section class="mx-auto w-full max-w-[90rem] px-4 py-14 sm:px-6" aria-labelledby="showcase-heading">
-      <h2 id="showcase-heading" class="text-2xl font-semibold tracking-tight">
+    <section class="mx-auto w-full max-w-[90rem] px-4 py-20 sm:px-6" aria-labelledby="features-heading">
+      <p class="text-sm font-medium tracking-widest text-primary uppercase">
+        Why ElfUI
+      </p>
+      <h2 id="features-heading" class="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+        Everything a design system needs, nothing to wire up
+      </h2>
+      <p class="mt-3 max-w-2xl text-muted-foreground">
+        Tokens drive every colour, radius and effect, so a new theme is a single CSS file.
+      </p>
+
+      <div class="mt-10 grid gap-4 lg:grid-cols-6">
+        <article class="lift-card flex min-w-0 flex-col gap-4 overflow-hidden rounded-lg border bg-card p-6 lg:col-span-4">
+          <div>
+            <h3 class="font-semibold">
+              Glass, built in
+            </h3>
+            <p class="mt-1 text-sm text-muted-foreground">
+              One prop turns cards, buttons, badges, menus and fields into frosted glass that follows the theme.
+            </p>
+          </div>
+          <div class="relative isolate flex flex-1 items-center justify-center overflow-hidden rounded-lg p-6">
+            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+            <div aria-hidden="true" class="absolute -top-6 -left-6 -z-10 size-28 rounded-full bg-warning opacity-80 blur-2xl" />
+            <div aria-hidden="true" class="absolute -right-6 -bottom-8 -z-10 size-32 rounded-full bg-destructive opacity-70 blur-2xl" />
+            <ElfCard glass class="w-full max-w-xs gap-3 py-4">
+              <ElfCardHeader class="px-4">
+                <ElfCardTitle>Deploy ready</ElfCardTitle>
+                <ElfCardDescription>Every check passed.</ElfCardDescription>
+              </ElfCardHeader>
+              <ElfCardFooter class="gap-2 px-4">
+                <ElfButton size="sm" glass>
+                  Ship it
+                </ElfButton>
+                <ElfBadge variant="success" glass>
+                  Passing
+                </ElfBadge>
+              </ElfCardFooter>
+            </ElfCard>
+          </div>
+        </article>
+
+        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-2">
+          <div>
+            <h3 class="font-semibold">
+              Ten themes
+            </h3>
+            <p class="mt-1 text-sm text-muted-foreground">
+              Dark and light, rounded and square. Scope any theme to a subtree.
+            </p>
+          </div>
+          <ul class="grid grid-cols-5 gap-2" aria-label="Theme colours">
+            <li v-for="t in siteThemes" :key="t.value" class="grid justify-items-center gap-1">
+              <span class="size-8 rounded-full border" :style="{ background: t.swatch }" aria-hidden="true" />
+              <span class="max-w-full truncate text-[0.625rem] text-muted-foreground">{{ t.label.replace(' elf', '') }}</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-2">
+          <div>
+            <h3 class="font-semibold">
+              Accessible by default
+            </h3>
+            <p class="mt-1 text-sm text-muted-foreground">
+              WAI-ARIA patterns on Reka UI, full keyboard support and zero axe violations per example, per theme.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <ElfSwitch id="bento-switch" default-value />
+              <ElfLabel for="bento-switch">
+                Keyboard operable
+              </ElfLabel>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <ElfBadge variant="success">
+                AA contrast
+              </ElfBadge>
+              <ElfBadge variant="outline">
+                Focus visible
+              </ElfBadge>
+            </div>
+          </div>
+        </article>
+
+        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-2">
+          <div>
+            <h3 class="flex items-center gap-2 font-semibold">
+              <Globe class="size-4 text-primary" aria-hidden="true" /> Localised
+            </h3>
+            <p class="mt-1 text-sm text-muted-foreground">
+              Built-in English and Turkish messages, locale-aware dates and numbers.
+            </p>
+          </div>
+          <ElfDatePicker aria-label="Sample date" class="w-full" />
+        </article>
+
+        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-2">
+          <div>
+            <h3 class="flex items-center gap-2 font-semibold">
+              <Blocks class="size-4 text-primary" aria-hidden="true" /> Registry and CLI
+            </h3>
+            <p class="mt-1 text-sm text-muted-foreground">
+              Install the package or copy a component with the shadcn-vue registry.
+            </p>
+          </div>
+          <p class="flex min-w-0 items-center gap-2 border bg-muted px-3 py-2 font-mono text-xs [border-radius:var(--radius-md)]">
+            <Terminal class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span class="truncate">bunx {{ site.name }} add button</span>
+          </p>
+        </article>
+
+        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-xl">
+            <h3 class="flex items-center gap-2 font-semibold">
+              <FileText class="size-4 text-primary" aria-hidden="true" /> Made for AI assistants
+            </h3>
+            <p class="mt-1 text-sm text-muted-foreground">
+              llms.txt and llms-full.txt describe every component, prop and token, so coding assistants write correct ElfUI code.
+            </p>
+          </div>
+          <ElfButton as-child variant="outline">
+            <NuxtLink to="/docs/resources/for-ai">
+              Read the AI guide <ArrowRight />
+            </NuxtLink>
+          </ElfButton>
+        </article>
+      </div>
+    </section>
+
+    <div class="hairline" aria-hidden="true" />
+
+    <section class="mx-auto w-full max-w-[90rem] px-4 py-20 sm:px-6" aria-labelledby="examples-heading">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-medium tracking-widest text-primary uppercase">
+            Examples
+          </p>
+          <h2 id="examples-heading" class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+            Real screens, not toy demos
+          </h2>
+          <p class="mt-3 max-w-2xl text-muted-foreground">
+            Dashboards, chat, mail and more, built only with ElfUI and theme tokens. Switch the theme on any of them.
+          </p>
+        </div>
+        <ElfButton as-child variant="outline">
+          <NuxtLink to="/examples">
+            All {{ templates.length }} examples <ArrowRight />
+          </NuxtLink>
+        </ElfButton>
+      </div>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        <li v-for="t in teaser" :key="t.slug">
+          <article class="lift-card flex h-full flex-col gap-3 rounded-lg border bg-card p-5">
+            <ElfBadge variant="secondary" class="w-fit">
+              {{ t.category }}
+            </ElfBadge>
+            <h3 class="font-semibold">
+              <NuxtLink :to="`/examples/${t.slug}`" class="after:absolute after:inset-0 after:content-['']">
+                {{ t.title }}
+              </NuxtLink>
+            </h3>
+            <p class="line-clamp-3 text-sm text-muted-foreground">
+              {{ t.description }}
+            </p>
+            <p class="mt-auto flex flex-wrap gap-1.5 pt-1">
+              <ElfBadge v-for="c in t.components.slice(0, 4)" :key="c" variant="outline" class="font-normal">
+                {{ c }}
+              </ElfBadge>
+            </p>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <div class="hairline" aria-hidden="true" />
+
+    <section class="mx-auto w-full max-w-[90rem] px-4 py-20 sm:px-6" aria-labelledby="showcase-heading">
+      <p class="text-sm font-medium tracking-widest text-primary uppercase">
+        Components
+      </p>
+      <h2 id="showcase-heading" class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
         Live components
       </h2>
       <p class="mt-2 max-w-2xl text-muted-foreground">

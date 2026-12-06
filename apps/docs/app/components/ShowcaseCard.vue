@@ -12,7 +12,7 @@ defineProps<{
 </script>
 
 <template>
-  <article class="flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card">
+  <article class="lift-card flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card">
     <header class="grid gap-1 p-5 pb-0">
       <h3 class="font-semibold">
         {{ title }}
