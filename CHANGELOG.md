@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.0.0
+
+Stabilisation: the public API is frozen and follows semantic versioning from here on. Names were made consistent across components before the freeze; see the **Upgrading to 1.0** guide for the one-line fix for each change.
+
+### Breaking changes
+
+- StatCard and TimelineMarker: `tone` is now `variant`, and `data-tone` is now `data-variant`.
+- Toaster: `closeButton` is now `showCloseButton`. SplitterHandle: `withHandle` is now `showHandle`. NumberField: `hideButtons` is now `showButtons` (default `true`).
+- Breadcrumb, Pagination and SimplePagination: the `ariaLabel` prop is now `label`. SimplePagination: `prevLabel` is now `previousLabel`.
+- Timeline: `align="left"` is now `align="start"` (the default), and `data-align` always reflects the real value.
+- TagsInput: the `invalid` event is now `reject` (same payload, same name as FileUpload).
+- Pagination: `data-slot="pagination-link"` is now `pagination-page`, and its item is `pagination-page-item`.
+- Package root: internal class-string exports (`menuContentClass`, `calendar*Class`, `numberFieldClass`, `tagsInputClass`, `inputGroupClass`, `treeItemClass`, `splitterHandleClass`, `timeline*Class`, `navigationMenuTriggerStyle` and others) and the context injection keys (`fieldContextKey`, `carouselContextKey`, `pinInputContextKey`, `toggleGroupKey`) are no longer exported. Use the components and `useFieldContext()`, `useCarousel()`, `usePinInputContext()` or the new `useToggleGroupContext()`.
+- Locale: the unused keys `previousPage`, `nextPage`, `previousYear`, `nextYear`, `today`, `expand` and `collapse` are removed from `ElfMessages`.
+- Nuxt module: the `prefix` option is removed (always `Elf`); the internal `ElfToastItem`, `ElfToastList` and `ElfChartXY` are no longer auto-registered.
+- CLI: unknown flags, and flags a command does not read, exit with code 1.
+- Dependencies: `reka-ui`, `@vueuse/core` and `@nuxt/kit` use caret ranges; the `tailwindcss` peer is `^4.3.0`.
+
+### Added
+
+- Every public component exports its props interface (`<Name>Props`), checked by a test.
+- `as` and `asChild` on Card parts, Alert parts, Field description and error, Dialog, Sheet and AlertDialog header and footer, and Table parts; `as` on Alert, Skeleton and Spinner. `ElfCardTitle as="h2"` sets the heading level.
+- `invalid` on Input, NumberField, TagsInput, DatePicker, DateRangePicker and Switch; inside an invalid `ElfField` they are marked automatically.
+- `glass` on `ElfSelectTrigger`; `loading` on `ElfButton` (disabled, `aria-busy`, spinner); `data-size` on `ElfSheetContent`.
+- `ElfSelectValue` shows the localized `selectPlaceholder` ("Select an option") when no placeholder is given.
+- Nuxt module: `toast` is auto-imported.
+- Docs: Upgrading to 1.0, Migrating from hand-rolled components, Accessibility (APG pattern per component, manual screen-reader checklist) and Versioning and stability pages.
+
 ## 0.9.0
 
 Layout and utilities: global configuration for overlays, layout recipes, a theme toolkit with an interactive theme builder, and a new `info` colour.

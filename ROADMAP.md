@@ -49,7 +49,7 @@ Reka UI 2.11 (the version in this repo) already ships primitives for almost ever
 | v0.8 | Rich display | 8 | 2 / 4 / 2 |
 | v0.9 | Layout and utilities | 4 | 3 / 1 / 0 |
 | v0.10 | App-level composites | 4 | 0 / 2 / 2 |
-| v1.0 | Stabilisation | 0 | API freeze, a11y audit, docs and migration guide, Novatron apps migrated |
+| v1.0 | Stabilisation (shipped in 1.0.0: library only) | 0 | API freeze, accessibility docs, upgrade and migration guides; app migration follows in 1.x |
 | **Total** | | **66** | |
 
 Why this order: v0.3 delivers the form primitives every screen uses and the feedback states (loading, error, progress). v0.4 replaces the three hand-rolled overlay patterns (confirm dialog, sheet, toast host). v0.5 delivers the admin table stack that is duplicated verbatim in courses and stock. v0.6 delivers the inputs that are most costly to hand-roll. v0.7 to v0.9 are content-heavy or optional.
@@ -882,6 +882,7 @@ Copy this checklist into the pull request. All boxes are required unless marked 
 - Each milestone ships as one minor release when all of its components meet the Definition of Done; partial milestones may ship as patch releases of finished components.
 - Order within a milestone may change when a Novatron app is blocked, but dependencies always come first (for example `ElfLabel` before `ElfField`).
 - The first Novatron migration target is the `stock` app after v0.5 (sheets, toasts, table, autocomplete, camera as an app-level piece), then `courses` after v0.7.
+- **v1.0 status (1.0.0):** shipped as a library-only release: v0.3 to v0.9 shipped, the API freeze review done and applied, the Accessibility, Versioning, Upgrading to 1.0 and Migrating from hand-rolled components pages written. Still open and tracked for 1.x: the manual screen-reader pass (the checklist is on the Accessibility page) and moving `stock` and `courses` to ElfUI 1.x in production.
 - **v1.0 criteria:** all of v0.3 to v0.9 shipped; the API freeze review done; a manual screen-reader pass (NVDA with Firefox, VoiceOver with Safari) on Dialog, Select, Combobox, Dropdown Menu, Data Table and Date Picker; `stock` and `courses` running on ElfUI in production; a migration guide from the Novatron hand-rolled components; docs complete, including Testing and Contributing.
 
 ## Sources surveyed
