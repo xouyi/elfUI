@@ -2982,7 +2982,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('colors the trend of a toned card with the readable text tokens', async () => {
       setTheme(theme)
       const { el } = await show(StatCardTones)
-      const trend = (tone: string) => getComputedStyle(el.querySelector(`[data-tone="${tone}"] [data-slot="stat-card-trend"]`)!).color
+      const trend = (variant: string) => getComputedStyle(el.querySelector(`[data-variant="${variant}"] [data-slot="stat-card-trend"]`)!).color
       const probe = (token: string) => {
         const d = document.createElement('div')
         d.style.color = `var(--elf-${token})`

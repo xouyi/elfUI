@@ -6,7 +6,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
 <template>
   <ElfTimeline class="w-full max-w-sm" aria-label="Inspection history">
     <ElfTimelineItem>
-      <ElfTimelineMarker tone="success">
+      <ElfTimelineMarker variant="success">
         <Check />
       </ElfTimelineMarker>
       <ElfTimelineConnector />
@@ -16,7 +16,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
       </ElfTimelineContent>
     </ElfTimelineItem>
     <ElfTimelineItem>
-      <ElfTimelineMarker tone="warning">
+      <ElfTimelineMarker variant="warning">
         <AlertTriangle />
       </ElfTimelineMarker>
       <ElfTimelineConnector />
@@ -26,7 +26,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
       </ElfTimelineContent>
     </ElfTimelineItem>
     <ElfTimelineItem>
-      <ElfTimelineMarker tone="destructive">
+      <ElfTimelineMarker variant="destructive">
         <X />
       </ElfTimelineMarker>
       <ElfTimelineConnector />

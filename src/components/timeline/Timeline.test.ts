@@ -45,10 +45,10 @@ describe('Timeline', () => {
     expect(wrapper.find('[data-slot="timeline"]').attributes('data-align')).toBe('alternate')
   })
 
-  it('applies the marker tone and renders a dot or the slot', () => {
-    wrapper = build({}, {}, { tone: 'success' })
+  it('applies the marker variant and renders a dot or the slot', () => {
+    wrapper = build({}, {}, { variant: 'success' })
     const marker = wrapper.find('[data-slot="timeline-marker"]')
-    expect(marker.attributes('data-tone')).toBe('success')
+    expect(marker.attributes('data-variant')).toBe('success')
     expect(marker.classes()).toContain('border-success-text')
     expect(marker.find('span').exists()).toBe(true)
   })

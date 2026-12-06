@@ -6750,7 +6750,7 @@ Props:
 - `ElfStatCard trend` (string): Change text such as +12%.
 - `ElfStatCard trendDirection` ('up' | 'down' | 'flat', default flat): Arrow beside the trend (attribute: trend-direction).
 - `ElfStatCard trendLabel` (string): Accessible sentence for the trend, read instead of the bare text (attribute: trend-label).
-- `ElfStatCard tone` ('default' | 'success' | 'warning' | 'destructive', default default): Tints the border and trend; never the only carrier of meaning.
+- `ElfStatCard variant` ('default' | 'success' | 'warning' | 'destructive', default default): Tints the border and trend; never the only carrier of meaning.
 - `ElfStatCard loading / loadingLabel` (boolean / string, default false / locale: Loading): Skeleton state and the text announced (attribute: loading-label).
 - `ElfStatCardLink as / asChild` (string / boolean, default a / false): Render a router link instead of an anchor (attribute: as-child).
 
@@ -6800,7 +6800,7 @@ import { ElfStatCard } from '@xouyi/elfui'
       trend="+6"
       trend-direction="up"
       trend-label="up 6 since last month"
-      tone="success"
+      variant="success"
       hint="since last month"
     />
     <ElfStatCard
@@ -6829,7 +6829,7 @@ import { ElfStatCard } from '@xouyi/elfui'
     <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <div class="grid gap-3 sm:grid-cols-2">
-      <ElfStatCard glass label="Uptime" value="99.9%" trend="+0.2%" trend-direction="up" trend-label="up 0.2 percent" tone="success" hint="last 30 days" />
+      <ElfStatCard glass label="Uptime" value="99.9%" trend="+0.2%" trend-direction="up" trend-label="up 0.2 percent" variant="success" hint="last 30 days" />
       <ElfStatCard glass label="Sessions" value="212" trend="0" trend-direction="flat" trend-label="unchanged" hint="today" />
     </div>
   </div>
@@ -6860,9 +6860,9 @@ import { ElfStatCard } from '@xouyi/elfui'
 
 <template>
   <div class="grid w-full max-w-3xl gap-4 sm:grid-cols-2">
-    <ElfStatCard label="Uptime" value="99.9%" trend="+0.2%" trend-direction="up" trend-label="up 0.2 percent" tone="success" hint="last 30 days" />
-    <ElfStatCard label="Low stock" value="9" trend="+4" trend-direction="up" trend-label="4 more than last week" tone="warning" hint="needs a reorder" />
-    <ElfStatCard label="Failed logins" value="31" trend="+12" trend-direction="up" trend-label="12 more than yesterday" tone="destructive" hint="today" />
+    <ElfStatCard label="Uptime" value="99.9%" trend="+0.2%" trend-direction="up" trend-label="up 0.2 percent" variant="success" hint="last 30 days" />
+    <ElfStatCard label="Low stock" value="9" trend="+4" trend-direction="up" trend-label="4 more than last week" variant="warning" hint="needs a reorder" />
+    <ElfStatCard label="Failed logins" value="31" trend="+12" trend-direction="up" trend-label="12 more than yesterday" variant="destructive" hint="today" />
     <ElfStatCard label="Sessions" value="212" trend="0" trend-direction="flat" trend-label="unchanged" hint="today" />
   </div>
 </template>
@@ -11079,7 +11079,7 @@ Props:
 
 - `ElfTimeline orientation` ('vertical' | 'horizontal', default vertical): Direction.
 - `ElfTimeline align` ('left' | 'alternate', default left): Sides of the line (vertical only).
-- `ElfTimelineMarker tone` ('default' | 'success' | 'warning' | 'destructive', default default): Ring and icon colour. Decorative: state the status in text.
+- `ElfTimelineMarker variant` ('default' | 'success' | 'warning' | 'destructive', default default): Ring and icon colour. Decorative: state the status in text.
 - `ElfTimelineContent card / glass` (boolean, default false): Bordered card, or a frosted-glass card.
 - `ElfTimelineTime datetime` (string | Date): Value of the datetime attribute; without slot content the date is shown in the active locale.
 
@@ -11255,7 +11255,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
 <template>
   <ElfTimeline class="w-full max-w-sm" aria-label="Inspection history">
     <ElfTimelineItem>
-      <ElfTimelineMarker tone="success">
+      <ElfTimelineMarker variant="success">
         <Check />
       </ElfTimelineMarker>
       <ElfTimelineConnector />
@@ -11265,7 +11265,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
       </ElfTimelineContent>
     </ElfTimelineItem>
     <ElfTimelineItem>
-      <ElfTimelineMarker tone="warning">
+      <ElfTimelineMarker variant="warning">
         <AlertTriangle />
       </ElfTimelineMarker>
       <ElfTimelineConnector />
@@ -11275,7 +11275,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
       </ElfTimelineContent>
     </ElfTimelineItem>
     <ElfTimelineItem>
-      <ElfTimelineMarker tone="destructive">
+      <ElfTimelineMarker variant="destructive">
         <X />
       </ElfTimelineMarker>
       <ElfTimelineConnector />

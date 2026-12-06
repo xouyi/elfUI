@@ -10,7 +10,7 @@ import { ElfStatCard } from '@xouyi/elfui'
       trend="+6"
       trend-direction="up"
       trend-label="up 6 since last month"
-      tone="success"
+      variant="success"
       hint="since last month"
     />
     <ElfStatCard

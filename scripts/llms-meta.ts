@@ -681,7 +681,7 @@ export const components: ComponentMeta[] = [
       { name: 'ElfStatCard trend', type: 'string', description: 'Change text such as +12%.' },
       { name: 'ElfStatCard trendDirection', type: '\'up\' | \'down\' | \'flat\'', default: 'flat', description: 'Arrow beside the trend (attribute: trend-direction).' },
       { name: 'ElfStatCard trendLabel', type: 'string', description: 'Accessible sentence for the trend, read instead of the bare text (attribute: trend-label).' },
-      { name: 'ElfStatCard tone', type: '\'default\' | \'success\' | \'warning\' | \'destructive\'', default: 'default', description: 'Tints the border and trend; never the only carrier of meaning.' },
+      { name: 'ElfStatCard variant', type: '\'default\' | \'success\' | \'warning\' | \'destructive\'', default: 'default', description: 'Tints the border and trend; never the only carrier of meaning.' },
       { name: 'ElfStatCard loading / loadingLabel', type: 'boolean / string', default: 'false / locale: Loading', description: 'Skeleton state and the text announced (attribute: loading-label).' },
       { name: 'ElfStatCardLink as / asChild', type: 'string / boolean', default: 'a / false', description: 'Render a router link instead of an anchor (attribute: as-child).' },
     ],
@@ -1061,7 +1061,7 @@ export const components: ComponentMeta[] = [
     props: [
       { name: 'ElfTimeline orientation', type: '\'vertical\' | \'horizontal\'', default: 'vertical', description: 'Direction.' },
       { name: 'ElfTimeline align', type: '\'left\' | \'alternate\'', default: 'left', description: 'Sides of the line (vertical only).' },
-      { name: 'ElfTimelineMarker tone', type: '\'default\' | \'success\' | \'warning\' | \'destructive\'', default: 'default', description: 'Ring and icon colour. Decorative: state the status in text.' },
+      { name: 'ElfTimelineMarker variant', type: '\'default\' | \'success\' | \'warning\' | \'destructive\'', default: 'default', description: 'Ring and icon colour. Decorative: state the status in text.' },
       { name: 'ElfTimelineContent card / glass', type: 'boolean', default: 'false', description: 'Bordered card, or a frosted-glass card.' },
       { name: 'ElfTimelineTime datetime', type: 'string | Date', description: 'Value of the datetime attribute; without slot content the date is shown in the active locale.' },
     ],
