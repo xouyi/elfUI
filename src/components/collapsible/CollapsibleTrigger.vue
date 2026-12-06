@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CollapsibleTriggerProps } from 'reka-ui'
+import type { CollapsibleTriggerProps } from './index'
 import { CollapsibleTrigger } from 'reka-ui'
 
 const props = defineProps<CollapsibleTriggerProps>()

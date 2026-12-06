@@ -7,6 +7,7 @@ import type { Ref } from 'vue'
 import { computed, useAttrs } from 'vue'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
+import { useFieldContext } from '../field'
 import { Button } from '../button'
 import { Calendar } from '../calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '../popover'
@@ -55,8 +56,13 @@ const label = computed(() => {
 
 // An aria-label replaces the visible text in the accessible name, so the current value is appended to keep the visible text part of the name.
 // aria-required is not allowed on a button and is dropped (a Field passes it to its control).
+// Inside an ElfField the trigger also reports the field's invalid state (an explicit `aria-invalid` attribute wins).
+const field = useFieldContext()
+const invalid = computed(() => props.invalid || Boolean(field?.invalid.value))
 const triggerAttrs = computed(() => {
   const { 'aria-required': _required, ...rest } = attrs
+  if (invalid.value && rest['aria-invalid'] === undefined)
+    rest['aria-invalid'] = 'true'
   const name = rest['aria-label'] as string | undefined
   return name ? { ...rest, 'aria-label': `${name}: ${label.value}` } : rest
 })

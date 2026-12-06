@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import type { AlertDescriptionProps } from './index'
 import { cn } from '../../lib/utils'
+import { Primitive } from 'reka-ui'
 
-const props = defineProps<AlertDescriptionProps>()
+const props = withDefaults(defineProps<AlertDescriptionProps>(), { as: 'div' })
 </script>
 
 <template>
-  <div
+  <Primitive
+    :as="props.as"
+    :as-child="props.asChild"
     data-slot="alert-description"
     :class="cn(
       'text-sm text-muted-foreground [&_p]:leading-relaxed',
@@ -15,5 +18,5 @@ const props = defineProps<AlertDescriptionProps>()
     )"
   >
     <slot />
-  </div>
+  </Primitive>
 </template>

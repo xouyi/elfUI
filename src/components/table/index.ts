@@ -1,3 +1,4 @@
+import type { PrimitiveProps } from 'reka-ui'
 import type { HTMLAttributes, InjectionKey } from 'vue'
 
 export { default as Table } from './Table.vue'
@@ -51,33 +52,39 @@ export interface TableProps {
   containerClass?: HTMLAttributes['class']
 }
 
-export interface TableCaptionProps {
+export interface TableCaptionProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface TableHeadProps {
+export interface TableHeadProps extends PrimitiveProps {
   /** Sort state of the column, rendered as `aria-sort`. Put the sort button in the default slot. */
   sort?: TableSort
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface TableCellProps {
+export interface TableCellProps extends PrimitiveProps {
   /** Column name shown before the value when the table is stacked on mobile (`data-label`). */
   label?: string
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface TableRowProps {
+export interface TableRowProps extends PrimitiveProps {
   /** Mark the row as selected (`data-state="selected"`), for example from a selection checkbox. */
   selected?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface TableSectionProps {
+export interface TableSectionProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
+
+export type TableBodyProps = TableSectionProps
+
+export type TableFooterProps = TableSectionProps
+
+export type TableHeaderProps = TableSectionProps

@@ -1,13 +1,10 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CommandSeparatorProps } from './index'
 import { computed } from 'vue'
 import { cn } from '../../lib/utils'
 import { useCommandContext } from './context'
 
-const props = defineProps<{
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CommandSeparatorProps>()
 const command = useCommandContext()
 // Separators only make sense in the full list: they hide while the user searches.
 const show = computed(() => !command || !command.shouldFilter.value || !command.search.value)

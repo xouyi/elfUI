@@ -16,7 +16,7 @@
   "files": [
     {
       "path": "registry/_generated/ui/hover-card/HoverCard.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { HoverCardRootEmits, HoverCardRootProps } from 'reka-ui'\nimport { HoverCardRoot, useForwardPropsEmits } from 'reka-ui'\n\nconst props = defineProps<HoverCardRootProps>()\nconst emits = defineEmits<HoverCardRootEmits>()\n\nconst forwarded = useForwardPropsEmits(props, emits)\n</script>\n\n<template>\n  <HoverCardRoot\n    v-slot=\"slotProps\"\n    data-slot=\"hover-card\"\n    v-bind=\"forwarded\"\n  >\n    <slot v-bind=\"slotProps\" />\n  </HoverCardRoot>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { HoverCardProps } from './index'\nimport type { HoverCardRootEmits } from 'reka-ui'\nimport { HoverCardRoot, useForwardPropsEmits } from 'reka-ui'\n\nconst props = defineProps<HoverCardProps>()\nconst emits = defineEmits<HoverCardRootEmits>()\n\nconst forwarded = useForwardPropsEmits(props, emits)\n</script>\n\n<template>\n  <HoverCardRoot\n    v-slot=\"slotProps\"\n    data-slot=\"hover-card\"\n    v-bind=\"forwarded\"\n  >\n    <slot v-bind=\"slotProps\" />\n  </HoverCardRoot>\n</template>\n",
       "type": "registry:ui"
     },
     {
@@ -26,12 +26,12 @@
     },
     {
       "path": "registry/_generated/ui/hover-card/HoverCardTrigger.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { HoverCardTriggerProps } from 'reka-ui'\nimport { HoverCardTrigger, useForwardProps } from 'reka-ui'\n\nconst props = defineProps<HoverCardTriggerProps>()\nconst forwarded = useForwardProps(props)\n</script>\n\n<template>\n  <HoverCardTrigger data-slot=\"hover-card-trigger\" v-bind=\"forwarded\">\n    <slot />\n  </HoverCardTrigger>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { HoverCardTriggerProps } from './index'\nimport { HoverCardTrigger, useForwardProps } from 'reka-ui'\n\nconst props = defineProps<HoverCardTriggerProps>()\nconst forwarded = useForwardProps(props)\n</script>\n\n<template>\n  <HoverCardTrigger data-slot=\"hover-card-trigger\" v-bind=\"forwarded\">\n    <slot />\n  </HoverCardTrigger>\n</template>\n",
       "type": "registry:ui"
     },
     {
       "path": "registry/_generated/ui/hover-card/index.ts",
-      "content": "import type { HoverCardContentProps as RekaHoverCardContentProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { default as HoverCard } from './HoverCard.vue'\nexport { default as HoverCardContent } from './HoverCardContent.vue'\nexport { default as HoverCardTrigger } from './HoverCardTrigger.vue'\n\nexport interface HoverCardContentProps extends RekaHoverCardContentProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n  /**\n   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn\n   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,\n   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.\n   */\n  glass?: boolean\n}\n",
+      "content": "import type { HoverCardTriggerProps as RekaHoverCardTriggerProps, HoverCardRootProps, HoverCardContentProps as RekaHoverCardContentProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\n\nexport { default as HoverCard } from './HoverCard.vue'\nexport { default as HoverCardContent } from './HoverCardContent.vue'\nexport { default as HoverCardTrigger } from './HoverCardTrigger.vue'\n\nexport interface HoverCardContentProps extends RekaHoverCardContentProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n  /**\n   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn\n   * from the theme tokens `--elf-glass-*`. It falls back to the opaque surface when `backdrop-filter` is unsupported,\n   * under `prefers-reduced-transparency: reduce` and in forced-colors mode. The element renders `data-glass`.\n   */\n  glass?: boolean\n}\n\nexport type HoverCardProps = HoverCardRootProps\n\nexport type HoverCardTriggerProps = RekaHoverCardTriggerProps\n",
       "type": "registry:ui"
     }
   ],

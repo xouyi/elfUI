@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { ComboboxContentEmits, ComboboxContentProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import type { ElfPortalProps } from '../../composables/use-elf-config'
+import type { ComboboxListProps } from './index'
+import type { ComboboxContentEmits } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxContent, ComboboxPortal, ComboboxViewport, useForwardPropsEmits } from 'reka-ui'
 import { glassClasses } from '../../lib/glass'
@@ -11,17 +10,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<ComboboxContentProps & ElfPortalProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-  /**
-   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
-   * from the theme tokens `--elf-glass-*`. Text uses `text-foreground`. It falls back to the opaque popover surface when
-   * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The
-   * element renders `data-glass`.
-   */
-  glass?: boolean
-}>(), {
+const props = withDefaults(defineProps<ComboboxListProps>(), {
   position: 'popper',
   sideOffset: 4,
   glass: false,

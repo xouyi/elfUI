@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { SidebarContentProps } from './index'
 import { cn } from '../../lib/utils'
 import { ScrollArea } from '../scroll-area'
 
-const props = defineProps<{
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<SidebarContentProps>()
 </script>
 
 <template>

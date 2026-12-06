@@ -78,6 +78,12 @@ export interface ButtonProps extends PrimitiveProps {
   glass?: boolean
   /** Height and padding. Use `icon` for square icon-only buttons. */
   size?: ButtonVariants['size']
+  /**
+   * Busy state for an action in progress. Disables the button, sets `aria-busy="true"` and `data-loading`, and shows an
+   * `ElfSpinner` before the label so the text stays and the button does not jump. An `icon` button swaps its icon for the
+   * spinner and keeps its square size. With `asChild` the child is marked `aria-disabled` and no spinner is added.
+   */
+  loading?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

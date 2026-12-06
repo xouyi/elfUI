@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { SidebarRailProps } from './index'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { useSidebar } from './context'
 
-const props = defineProps<{
-  /** Accessible name of the rail button (use your app language). */
-  label?: string
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<SidebarRailProps>()
 const { t } = useElfLocale()
 
 const sidebar = useSidebar()

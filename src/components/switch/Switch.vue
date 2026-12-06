@@ -3,7 +3,9 @@ import type { SwitchRootEmits } from 'reka-ui'
 import type { SwitchProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { SwitchRoot, SwitchThumb, useForwardPropsEmits } from 'reka-ui'
+import { computed } from 'vue'
 import { cn } from '../../lib/utils'
+import { useFieldContext } from '../field'
 import { switchVariants } from './index'
 
 const props = withDefaults(defineProps<SwitchProps>(), {
@@ -11,8 +13,12 @@ const props = withDefaults(defineProps<SwitchProps>(), {
 })
 const emits = defineEmits<SwitchRootEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'size')
+const delegatedProps = reactiveOmit(props, 'class', 'size', 'invalid')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
+
+// Inside an ElfField the switch also reports the field's invalid state.
+const field = useFieldContext()
+const invalid = computed(() => props.invalid || Boolean(field?.invalid.value))
 </script>
 
 <template>
@@ -20,6 +26,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     v-slot="slotProps"
     data-slot="switch"
     :data-size="props.size"
+    :aria-invalid="invalid ? 'true' : undefined"
     v-bind="forwarded"
     :class="cn(switchVariants({ size: props.size }), props.class)"
   >

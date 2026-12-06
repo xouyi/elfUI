@@ -1,24 +1,13 @@
 <script setup lang="ts">
-import type { DialogRootEmits, DialogRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { CommandDialogProps } from './index'
+import type { DialogRootEmits } from 'reka-ui'
 import { reactiveOmit } from '@vueuse/core'
 import { useForwardPropsEmits } from 'reka-ui'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../dialog'
 import Command from './Command.vue'
 
-const props = withDefaults(defineProps<DialogRootProps & {
-  /** Accessible title of the dialog, hidden visually. Defaults to the locale message `search`. */
-  title?: string
-  /** Accessible description of the dialog, hidden visually. Defaults to the locale message `commandPlaceholder`. */
-  description?: string
-  /** Frosted-glass surface for the dialog and the command inside it. See `ElfCommand`. */
-  glass?: boolean
-  /** Extra classes for the dialog content, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-  /** Extra classes for the command inside the dialog. */
-  commandClass?: HTMLAttributes['class']
-}>(), {
+const props = withDefaults(defineProps<CommandDialogProps>(), {
   open: undefined,
 })
 const emits = defineEmits<DialogRootEmits>()

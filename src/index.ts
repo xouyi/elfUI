@@ -5,6 +5,7 @@ export { Button as ElfButton, buttonVariants } from './components/button'
 export type { ButtonProps, ButtonVariants } from './components/button'
 
 export { Input as ElfInput } from './components/input'
+export type { InputProps } from './components/input'
 
 export { Badge as ElfBadge, badgeVariants } from './components/badge'
 export type { BadgeProps, BadgeVariants } from './components/badge'
@@ -18,6 +19,7 @@ export {
   CardHeader as ElfCardHeader,
   CardTitle as ElfCardTitle,
 } from './components/card'
+export type { CardProps, CardActionProps, CardContentProps, CardDescriptionProps, CardFooterProps, CardHeaderProps, CardTitleProps } from './components/card'
 
 export {
   Dialog as ElfDialog,
@@ -30,6 +32,7 @@ export {
   DialogTitle as ElfDialogTitle,
   DialogTrigger as ElfDialogTrigger,
 } from './components/dialog'
+export type { DialogProps, DialogCloseProps, DialogContentProps, DialogDescriptionProps, DialogFooterProps, DialogHeaderProps, DialogOverlayProps, DialogTitleProps, DialogTriggerProps } from './components/dialog'
 
 export {
   Tabs as ElfTabs,
@@ -37,6 +40,7 @@ export {
   TabsList as ElfTabsList,
   TabsTrigger as ElfTabsTrigger,
 } from './components/tabs'
+export type { TabsProps, TabsContentProps, TabsListProps, TabsTriggerProps } from './components/tabs'
 
 export { VisuallyHidden as ElfVisuallyHidden } from './components/visually-hidden'
 export type { VisuallyHiddenProps } from './components/visually-hidden'
@@ -60,6 +64,7 @@ export { GradientText as ElfGradientText, gradientTextDirections, gradientTextPr
 export type { GradientTextDirection, GradientTextProps, GradientTextVariant } from './components/gradient-text'
 
 export { Textarea as ElfTextarea } from './components/textarea'
+export type { TextareaProps } from './components/textarea'
 
 export {
   Field as ElfField,
@@ -73,8 +78,10 @@ export {
 export type { FieldContext, FieldDescriptionProps, FieldErrorProps, FieldLabelProps, FieldProps, FieldVariants } from './components/field'
 
 export { Checkbox as ElfCheckbox } from './components/checkbox'
+export type { CheckboxProps } from './components/checkbox'
 
 export { RadioGroup as ElfRadioGroup, RadioGroupItem as ElfRadioGroupItem } from './components/radio-group'
+export type { RadioGroupProps, RadioGroupItemProps } from './components/radio-group'
 
 export { Switch as ElfSwitch, switchVariants } from './components/switch'
 export type { SwitchProps, SwitchVariants } from './components/switch'
@@ -92,6 +99,7 @@ export {
   selectTriggerVariants,
   SelectValue as ElfSelectValue,
 } from './components/select'
+export type { SelectProps, SelectContentProps, SelectGroupProps, SelectItemProps, SelectLabelProps, SelectScrollDownButtonProps, SelectScrollUpButtonProps, SelectSeparatorProps, SelectValueProps } from './components/select'
 export type { SelectTriggerProps, SelectTriggerVariants } from './components/select'
 
 export { Alert as ElfAlert, AlertDescription as ElfAlertDescription, alertVariants, AlertTitle as ElfAlertTitle } from './components/alert'
@@ -127,6 +135,7 @@ export {
   TooltipProvider as ElfTooltipProvider,
   TooltipTrigger as ElfTooltipTrigger,
 } from './components/tooltip'
+export type { TooltipProps, TooltipProviderProps, TooltipTriggerProps } from './components/tooltip'
 export type { TooltipContentProps } from './components/tooltip'
 
 export {
@@ -136,6 +145,7 @@ export {
   PopoverContent as ElfPopoverContent,
   PopoverTrigger as ElfPopoverTrigger,
 } from './components/popover'
+export type { PopoverProps, PopoverAnchorProps, PopoverCloseProps, PopoverTriggerProps } from './components/popover'
 export type { PopoverContentProps } from './components/popover'
 
 export {
@@ -143,6 +153,7 @@ export {
   HoverCardContent as ElfHoverCardContent,
   HoverCardTrigger as ElfHoverCardTrigger,
 } from './components/hover-card'
+export type { HoverCardProps, HoverCardTriggerProps } from './components/hover-card'
 export type { HoverCardContentProps } from './components/hover-card'
 
 export {
@@ -162,6 +173,7 @@ export {
   DropdownMenuTrigger as ElfDropdownMenuTrigger,
   menuItemVariants,
 } from './components/dropdown-menu'
+export type { DropdownMenuProps, DropdownMenuGroupProps, DropdownMenuRadioGroupProps, DropdownMenuSubProps, DropdownMenuTriggerProps } from './components/dropdown-menu'
 export type {
   DropdownMenuCheckboxItemProps,
   DropdownMenuContentProps,
@@ -191,6 +203,7 @@ export {
   ContextMenuSubTrigger as ElfContextMenuSubTrigger,
   ContextMenuTrigger as ElfContextMenuTrigger,
 } from './components/context-menu'
+export type { ContextMenuProps, ContextMenuGroupProps, ContextMenuRadioGroupProps, ContextMenuSubProps, ContextMenuTriggerProps } from './components/context-menu'
 export type {
   ContextMenuCheckboxItemProps,
   ContextMenuContentProps,
@@ -217,6 +230,7 @@ export {
   AlertDialogTitle as ElfAlertDialogTitle,
   AlertDialogTrigger as ElfAlertDialogTrigger,
 } from './components/alert-dialog'
+export type { AlertDialogProps, AlertDialogContentProps, AlertDialogDescriptionProps, AlertDialogFooterProps, AlertDialogHeaderProps, AlertDialogTitleProps, AlertDialogTriggerProps } from './components/alert-dialog'
 export type { AlertDialogActionProps, AlertDialogCancelProps } from './components/alert-dialog'
 
 export {
@@ -230,12 +244,14 @@ export {
   SheetTitle as ElfSheetTitle,
   SheetTrigger as ElfSheetTrigger,
 } from './components/sheet'
+export type { SheetProps, SheetCloseProps, SheetContentProps, SheetDescriptionProps, SheetFooterProps, SheetHeaderProps, SheetTitleProps, SheetTriggerProps } from './components/sheet'
 export type { SheetContentExtraProps, SheetVariants } from './components/sheet'
 
 export { toast, Toaster as ElfToaster, toastManager, toastVariants, useToast } from './components/toast'
 export type { ElfToastObject, ToastActionOptions, ToastData, ToasterPosition, ToasterProps, ToastFunction, ToastOptions, ToastPromiseOptions, ToastVariant, ToastVariants } from './components/toast'
 
 export { Collapsible as ElfCollapsible, CollapsibleContent as ElfCollapsibleContent, CollapsibleTrigger as ElfCollapsibleTrigger } from './components/collapsible'
+export type { CollapsibleProps, CollapsibleContentProps, CollapsibleTriggerProps } from './components/collapsible'
 
 export {
   Accordion as ElfAccordion,
@@ -243,6 +259,7 @@ export {
   AccordionItem as ElfAccordionItem,
   AccordionTrigger as ElfAccordionTrigger,
 } from './components/accordion'
+export type { AccordionProps, AccordionContentProps, AccordionItemProps, AccordionTriggerProps } from './components/accordion'
 
 export { ThemeSwitcher as ElfThemeSwitcher } from './components/theme-switcher'
 export type { ThemeSwitcherProps, ThemeSwitcherVariant } from './components/theme-switcher'
@@ -269,6 +286,7 @@ export {
   PaginationPrev as ElfPaginationPrev,
   SimplePagination as ElfSimplePagination,
 } from './components/pagination'
+export type { PaginationContentProps } from './components/pagination'
 export type { PaginationEllipsisProps, PaginationFirstProps, PaginationItemProps, PaginationLastProps, PaginationNextProps, PaginationPrevProps, PaginationProps, SimplePaginationProps } from './components/pagination'
 export {
   Toggle as ElfToggle,
@@ -278,6 +296,7 @@ export {
   useToggleGroupContext,
 } from './components/toggle'
 export type { ToggleGroupContext, ToggleGroupItemExtraProps, ToggleGroupProps, ToggleProps, ToggleVariants } from './components/toggle'
+export type { ToggleGroupItemProps } from './components/toggle'
 
 export { AspectRatio as ElfAspectRatio } from './components/aspect-ratio'
 export type { AspectRatioProps } from './components/aspect-ratio'
@@ -291,6 +310,7 @@ export {
   TableHeader as ElfTableHeader,
   TableRow as ElfTableRow,
 } from './components/table'
+export type { TableBodyProps, TableFooterProps, TableHeaderProps } from './components/table'
 export type { TableCaptionProps, TableCellProps, TableDensity, TableHeadProps, TableProps, TableRowProps, TableSectionProps, TableSort } from './components/table'
 
 export {
@@ -302,6 +322,7 @@ export {
   emptyMediaVariants,
   EmptyTitle as ElfEmptyTitle,
 } from './components/empty'
+export type { EmptyContentProps, EmptyDescriptionProps, EmptyHeaderProps } from './components/empty'
 export type { EmptyMediaProps, EmptyMediaVariants, EmptyPartProps, EmptyProps, EmptyTitleProps } from './components/empty'
 
 export { StatCard as ElfStatCard, StatCardLink as ElfStatCardLink, statCardVariants } from './components/stat-card'
@@ -335,6 +356,7 @@ export {
   MenubarSubTrigger as ElfMenubarSubTrigger,
   MenubarTrigger as ElfMenubarTrigger,
 } from './components/menubar'
+export type { MenubarGroupProps, MenubarMenuProps, MenubarRadioGroupProps, MenubarSubProps } from './components/menubar'
 export type { MenubarCheckboxItemProps, MenubarContentProps, MenubarItemProps, MenubarLabelProps, MenubarProps, MenubarRadioItemProps, MenubarSeparatorProps, MenubarShortcutProps, MenubarSubContentProps, MenubarSubTriggerProps, MenubarTriggerProps } from './components/menubar'
 export {
   Sidebar as ElfSidebar,
@@ -360,6 +382,7 @@ export {
   SidebarTrigger as ElfSidebarTrigger,
   useSidebar,
 } from './components/sidebar'
+export type { SidebarContentProps, SidebarFooterProps, SidebarGroupProps, SidebarGroupContentProps, SidebarGroupLabelProps, SidebarHeaderProps, SidebarInsetProps, SidebarMenuProps, SidebarMenuBadgeProps, SidebarMenuItemProps, SidebarMenuSubProps, SidebarMenuSubItemProps, SidebarRailProps, SidebarSeparatorProps } from './components/sidebar'
 export type { SidebarCollapsible, SidebarContext, SidebarMenuButtonProps, SidebarMenuButtonVariants, SidebarMenuSubButtonProps, SidebarProps, SidebarProviderProps, SidebarSide, SidebarState, SidebarTriggerProps } from './components/sidebar'
 export type { StepperProps } from './components/stepper'
 export {
@@ -371,6 +394,7 @@ export {
   StepperTitle as ElfStepperTitle,
   StepperTrigger as ElfStepperTrigger,
 } from './components/stepper'
+export type { StepperDescriptionProps, StepperIndicatorProps, StepperItemProps, StepperSeparatorProps, StepperTitleProps, StepperTriggerProps } from './components/stepper'
 
 export { createDataTableColumnHelper, DataTable as ElfDataTable, dataTableFeatures } from './components/data-table'
 export type { DataTableColumn, DataTableColumnInstance, DataTableColumnVisibility, DataTableFeatures, DataTableLabels, DataTablePagination, DataTableProps, DataTableRow, DataTableSelection, DataTableSorting } from './components/data-table'
@@ -392,6 +416,7 @@ export {
   ComboboxSeparator as ElfComboboxSeparator,
   ComboboxTrigger as ElfComboboxTrigger,
 } from './components/combobox'
+export type { ComboboxProps, ComboboxAnchorProps, ComboboxCancelProps, ComboboxEmptyProps, ComboboxGroupProps, ComboboxInputProps, ComboboxItemProps, ComboboxItemIndicatorProps, ComboboxLabelProps, ComboboxListProps, ComboboxSeparatorProps, ComboboxTriggerProps } from './components/combobox'
 
 export {
   Command as ElfCommand,
@@ -404,6 +429,7 @@ export {
   CommandSeparator as ElfCommandSeparator,
   CommandShortcut as ElfCommandShortcut,
 } from './components/command'
+export type { CommandProps, CommandDialogProps, CommandEmptyProps, CommandGroupProps, CommandInputProps, CommandItemProps, CommandListProps, CommandSeparatorProps, CommandShortcutProps } from './components/command'
 
 export { NumberField as ElfNumberField, NumberFieldDecrement as ElfNumberFieldDecrement, NumberFieldIncrement as ElfNumberFieldIncrement, NumberFieldInput as ElfNumberFieldInput } from './components/number-field'
 export type { NumberFieldDecrementProps, NumberFieldIncrementProps, NumberFieldInputProps, NumberFieldProps } from './components/number-field'
@@ -444,12 +470,15 @@ export { AreaChart as ElfAreaChart, BarChart as ElfBarChart, ChartContainer as E
 export type { AreaChartProps, BarChartProps, ChartConfig, ChartContainerProps, ChartCurve, ChartDataTableProps, ChartDatum, ChartFormatter, ChartLabels, ChartLegendProps, ChartProps, ChartSeries, ChartSeriesConfig, ChartTableRow, ChartTooltipItem, ChartTooltipProps, ChartXYProps, DonutChartProps, LineChartProps } from './components/chart'
 
 export { Carousel as ElfCarousel, CarouselContent as ElfCarouselContent, CarouselDots as ElfCarouselDots, CarouselItem as ElfCarouselItem, CarouselNext as ElfCarouselNext, CarouselPrevious as ElfCarouselPrevious, useCarousel } from './components/carousel'
+export type { CarouselProps, CarouselContentProps, CarouselDotsProps, CarouselItemProps, CarouselNextProps, CarouselPreviousProps } from './components/carousel'
 export type { CarouselApi, CarouselContext, CarouselOptions, CarouselPlugin } from './components/carousel'
 
 export { FileUpload as ElfFileUpload, fileKey, formatFileSize, matchesAccept } from './components/file-upload'
+export type { FileUploadProps } from './components/file-upload'
 export type { FileRejection, FileRejectionReason } from './components/file-upload'
 
 export { Autocomplete as ElfAutocomplete, suggestionGroup, suggestionLabel } from './components/autocomplete'
+export type { AutocompleteProps } from './components/autocomplete'
 export type { AutocompleteSuggestion } from './components/autocomplete'
 
 export { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfOptionalTokens, elfRequiredTokens, elfThemeToCss, parseElfThemeCss } from './lib/theme-kit'

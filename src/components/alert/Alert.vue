@@ -4,8 +4,10 @@ import { BadgeInfo, CircleAlert, CircleCheck, Info, TriangleAlert } from '@lucid
 import { computed } from 'vue'
 import { cn } from '../../lib/utils'
 import { alertVariants } from './index'
+import { Primitive } from 'reka-ui'
 
 const props = withDefaults(defineProps<AlertProps>(), {
+  as: 'div',
   variant: 'default',
   showIcon: true,
   glass: false,
@@ -20,7 +22,8 @@ const role = computed(() => {
 </script>
 
 <template>
-  <div
+  <Primitive
+    :as="props.as"
     data-slot="alert"
     :data-variant="props.variant"
     :role="role"
@@ -40,5 +43,5 @@ const role = computed(() => {
     <div data-slot="alert-content" class="grid min-w-0 flex-1 gap-1">
       <slot />
     </div>
-  </div>
+  </Primitive>
 </template>

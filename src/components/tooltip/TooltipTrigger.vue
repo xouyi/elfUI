@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TooltipTriggerProps } from 'reka-ui'
+import type { TooltipTriggerProps } from './index'
 import { TooltipTrigger, useForwardProps } from 'reka-ui'
 
 const props = defineProps<TooltipTriggerProps>()

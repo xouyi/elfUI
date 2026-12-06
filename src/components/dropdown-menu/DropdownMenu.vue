@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { DropdownMenuRootEmits, DropdownMenuRootProps } from 'reka-ui'
+import type { DropdownMenuProps } from './index'
+import type { DropdownMenuRootEmits } from 'reka-ui'
 import { DropdownMenuRoot, useForwardPropsEmits } from 'reka-ui'
 
-const props = defineProps<DropdownMenuRootProps>()
+const props = defineProps<DropdownMenuProps>()
 const emits = defineEmits<DropdownMenuRootEmits>()
 
 const forwarded = useForwardPropsEmits(props, emits)

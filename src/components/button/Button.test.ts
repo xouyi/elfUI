@@ -109,4 +109,47 @@ describe('Button', () => {
     expect(w.classes()).toContain('bg-red-500')
     expect(w.classes()).not.toContain('bg-(color:--elf-glass-bg)')
   })
+
+  describe('loading', () => {
+    it('is idle by default', () => {
+      const w = mount(Button, { slots: { default: 'Save' } })
+      expect(w.attributes('aria-busy')).toBeUndefined()
+      expect(w.attributes('data-loading')).toBeUndefined()
+      expect(w.attributes('disabled')).toBeUndefined()
+      expect(w.find('[data-slot="spinner"]').exists()).toBe(false)
+    })
+
+    it('disables the button, marks it busy and shows a spinner before the label', () => {
+      const w = mount(Button, { props: { loading: true }, slots: { default: 'Save' } })
+      expect(w.attributes('disabled')).toBeDefined()
+      expect(w.attributes('aria-busy')).toBe('true')
+      expect(w.attributes('data-loading')).toBe('')
+      expect(w.attributes('loading')).toBeUndefined()
+      const spinner = w.get('[data-slot="spinner"]')
+      expect(spinner.attributes('aria-hidden')).toBe('true')
+      expect(w.element.firstElementChild).toBe(spinner.element)
+      expect(w.text()).toContain('Save')
+    })
+
+    it('does not emit clicks while loading', async () => {
+      const w = mount(Button, { props: { loading: true } })
+      await w.trigger('click')
+      expect(w.emitted('click')).toBeUndefined()
+    })
+
+    it('keeps an icon button square by hiding its icon', () => {
+      const w = mount(Button, { props: { loading: true, size: 'icon' }, slots: { default: '<svg data-testid="icon"></svg>' } })
+      expect(w.classes()).toContain('size-9')
+      expect(w.classes()).toContain('[&>:not([data-slot=spinner])]:hidden')
+    })
+
+    it('marks an asChild child aria-disabled without adding a spinner', () => {
+      const w = mount(Button, { props: { loading: true, asChild: true }, slots: { default: '<a href="/x">Go</a>' } })
+      expect(w.element.tagName).toBe('A')
+      expect(w.attributes('aria-disabled')).toBe('true')
+      expect(w.attributes('aria-busy')).toBe('true')
+      expect(w.attributes('disabled')).toBeUndefined()
+      expect(w.find('[data-slot="spinner"]').exists()).toBe(false)
+    })
+  })
 })

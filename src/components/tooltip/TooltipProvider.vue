@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TooltipProviderProps } from 'reka-ui'
+import type { TooltipProviderProps } from './index'
 import { TooltipProvider, useForwardProps } from 'reka-ui'
 import { computed, provide } from 'vue'
 import { useElfConfig } from '../../composables/use-elf-config'

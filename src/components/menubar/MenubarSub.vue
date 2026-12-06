@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { MenubarSubEmits, MenubarSubProps } from 'reka-ui'
+import type { MenubarSubProps } from './index'
+import type { MenubarSubEmits } from 'reka-ui'
 import { MenubarSub, useForwardPropsEmits } from 'reka-ui'
 
 const props = defineProps<MenubarSubProps>()

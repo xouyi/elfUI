@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { DialogTriggerProps } from 'reka-ui'
+import type { SheetTriggerProps } from './index'
 import { DialogTrigger } from 'reka-ui'
 
-const props = defineProps<DialogTriggerProps>()
+const props = defineProps<SheetTriggerProps>()
 </script>
 
 <template>

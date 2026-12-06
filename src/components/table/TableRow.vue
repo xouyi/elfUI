@@ -3,13 +3,16 @@ import type { TableRowProps } from './index'
 import { inject } from 'vue'
 import { cn } from '../../lib/utils'
 import { tableContextKey } from './index'
+import { Primitive } from 'reka-ui'
 
-const props = defineProps<TableRowProps>()
+const props = withDefaults(defineProps<TableRowProps>(), { as: 'tr' })
 const context = inject(tableContextKey, { stack: false })
 </script>
 
 <template>
-  <tr
+  <Primitive
+    :as="props.as"
+    :as-child="props.asChild"
     data-slot="table-row"
     :data-state="props.selected ? 'selected' : undefined"
     :role="context.stack ? 'row' : undefined"
@@ -20,5 +23,5 @@ const context = inject(tableContextKey, { stack: false })
     )"
   >
     <slot />
-  </tr>
+  </Primitive>
 </template>

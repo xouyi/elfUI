@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import type { TabsTriggerProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { TabsTriggerProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { TabsTrigger, useForwardProps } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<TabsTriggerProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<TabsTriggerProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 const forwardedProps = useForwardProps(delegatedProps)
 </script>

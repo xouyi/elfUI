@@ -48,3 +48,9 @@ export interface EmptyTitleProps extends Pick<PrimitiveProps, 'as' | 'asChild'> 
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
+
+export type EmptyContentProps = EmptyPartProps
+
+export type EmptyDescriptionProps = EmptyPartProps
+
+export type EmptyHeaderProps = EmptyPartProps

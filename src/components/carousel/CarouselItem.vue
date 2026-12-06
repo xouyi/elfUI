@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CarouselItemProps } from './index'
 import { computed, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { useCarousel } from './context'
 
-const props = defineProps<{
-  /** Accessible name of the slide. Defaults to the locale message `slideOf` ("Slide 2 of 5"). */
-  label?: string
-  /** Extra classes, merged with the base classes through `cn()`. Set the width with `basis-*` (`basis-1/3`, `md:basis-1/2`). */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CarouselItemProps>()
 
 const carousel = useCarousel()
 const { t } = useElfLocale()

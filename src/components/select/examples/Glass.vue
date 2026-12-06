@@ -12,7 +12,7 @@ const subteam = ref('')
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <div class="grid w-64 gap-2 rounded-md bg-card p-3">
       <ElfSelect v-model="subteam">
-        <ElfSelectTrigger aria-label="Subteam">
+        <ElfSelectTrigger aria-label="Subteam" glass>
           <ElfSelectValue placeholder="Choose a subteam" />
         </ElfSelectTrigger>
         <ElfSelectContent glass>

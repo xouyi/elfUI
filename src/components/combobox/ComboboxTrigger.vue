@@ -1,18 +1,12 @@
 <script setup lang="ts">
-import type { ComboboxTriggerProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { ComboboxTriggerProps } from './index'
 import { ChevronDown } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { ComboboxTrigger, useForwardProps } from 'reka-ui'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<ComboboxTriggerProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-  /** Accessible name of the toggle button. Defaults to the locale message `search`. */
-  label?: string
-}>()
+const props = defineProps<ComboboxTriggerProps>()
 const { t } = useElfLocale()
 const delegatedProps = reactiveOmit(props, 'class', 'label')
 const forwardedProps = useForwardProps(delegatedProps)

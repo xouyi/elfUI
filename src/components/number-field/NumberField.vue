@@ -7,6 +7,7 @@ import { computed, useAttrs } from 'vue'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
+import { useFieldContext } from '../field'
 import { numberFieldClass } from './index'
 import NumberFieldDecrement from './NumberFieldDecrement.vue'
 import NumberFieldIncrement from './NumberFieldIncrement.vue'
@@ -33,11 +34,17 @@ const emits = defineEmits<NumberFieldRootEmits>()
 
 const attrs = useAttrs()
 const INPUT_ATTRS = ['aria-label', 'aria-labelledby', 'aria-describedby', 'aria-invalid', 'aria-required', 'aria-errormessage', 'placeholder', 'autofocus']
-const inputAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => INPUT_ATTRS.includes(key))))
+// Inside an ElfField the field also reports its invalid state (an explicit `aria-invalid` attribute wins).
+const field = useFieldContext()
+const invalid = computed(() => props.invalid || Boolean(field?.invalid.value))
+const inputAttrs = computed(() => ({
+  ...(invalid.value && { 'aria-invalid': 'true' }),
+  ...Object.fromEntries(Object.entries(attrs).filter(([key]) => INPUT_ATTRS.includes(key))),
+}))
 const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => !INPUT_ATTRS.includes(key))))
 
 const { locale } = useElfLocale()
-const delegatedProps = reactiveOmit(props, 'class', 'glass', 'showButtons', 'incrementLabel', 'decrementLabel', 'locale')
+const delegatedProps = reactiveOmit(props, 'class', 'glass', 'showButtons', 'incrementLabel', 'decrementLabel', 'locale', 'invalid')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 

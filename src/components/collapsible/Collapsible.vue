@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { CollapsibleRootEmits, CollapsibleRootProps } from 'reka-ui'
+import type { CollapsibleProps } from './index'
+import type { CollapsibleRootEmits } from 'reka-ui'
 import { CollapsibleRoot, useForwardPropsEmits } from 'reka-ui'
 
-const props = defineProps<CollapsibleRootProps>()
+const props = defineProps<CollapsibleProps>()
 const emits = defineEmits<CollapsibleRootEmits>()
 
 const forwarded = useForwardPropsEmits(props, emits)

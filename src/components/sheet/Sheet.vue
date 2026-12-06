@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { DialogRootEmits, DialogRootProps } from 'reka-ui'
+import type { SheetProps } from './index'
+import type { DialogRootEmits } from 'reka-ui'
 import { DialogRoot, useForwardPropsEmits } from 'reka-ui'
 
-const props = defineProps<DialogRootProps>()
+const props = defineProps<SheetProps>()
 const emits = defineEmits<DialogRootEmits>()
 
 const forwarded = useForwardPropsEmits(props, emits)

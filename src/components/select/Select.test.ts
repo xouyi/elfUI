@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { h } from 'vue'
+import { ConfigProvider } from '../config-provider'
 import { Field, FieldControl } from '../field'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, selectTriggerVariants } from '.'
 
@@ -114,5 +115,34 @@ describe('Select', () => {
     expect(opaque.hasAttribute('data-glass')).toBe(false)
     expect(opaque.classList.contains('bg-popover')).toBe(true)
     plain.unmount()
+  })
+
+  it('draws a glass trigger when asked and an opaque one otherwise', () => {
+    const glass = select({}, { glass: true })
+    const el = glass.get('[data-slot="select-trigger"]')
+    expect(el.attributes('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(el.classes(), cls).toContain(cls)
+    expect(el.attributes('glass')).toBeUndefined()
+    glass.unmount()
+    const plain = select()
+    expect(plain.get('[data-slot="select-trigger"]').attributes('data-glass')).toBeUndefined()
+    plain.unmount()
+  })
+
+  it('falls back to the localized placeholder when SelectValue has none', () => {
+    const w = mount(Select, {
+      slots: { default: () => [h(SelectTrigger, { 'aria-label': 'Role' }, () => h(SelectValue)), h(SelectContent, () => h(SelectItem, { value: 'a' }, () => 'Alpha'))] },
+      attachTo: document.body,
+    })
+    expect(w.get('[data-slot="select-value"]').text()).toBe('Select an option')
+    w.unmount()
+    const tr = mount(ConfigProvider, {
+      props: { locale: 'tr' },
+      slots: { default: () => h(Select, null, () => [h(SelectTrigger, { 'aria-label': 'Rol' }, () => h(SelectValue)), h(SelectContent, () => h(SelectItem, { value: 'a' }, () => 'Alpha'))]) },
+      attachTo: document.body,
+    })
+    expect(tr.get('[data-slot="select-value"]').text()).toBe('Bir seçenek seçin')
+    tr.unmount()
   })
 })

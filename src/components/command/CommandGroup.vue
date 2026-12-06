@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import type { CommandGroupProps } from './index'
 import { ListboxGroup, ListboxGroupLabel } from 'reka-ui'
 import { computed, provide } from 'vue'
 import { cn } from '../../lib/utils'
 import { commandGroupContextKey, createItemRegistry, useCommandContext } from './context'
 
-const props = defineProps<{
-  /** Heading shown above the items. Use the `heading` slot for custom content. */
-  heading?: string
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<CommandGroupProps>()
 
 const command = useCommandContext()
 const items = createItemRegistry()

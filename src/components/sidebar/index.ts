@@ -1,6 +1,6 @@
+import type { HTMLAttributes } from 'vue'
 import type { PrimitiveProps } from 'reka-ui'
 import type { VariantProps } from 'class-variance-authority'
-import type { HTMLAttributes } from 'vue'
 import { cva } from 'class-variance-authority'
 
 export { sidebarContextKey, sidebarPanelKey, useSidebar, useSidebarPanel } from './context'
@@ -120,6 +120,78 @@ export interface SidebarMenuButtonProps extends PrimitiveProps {
 export interface SidebarMenuSubButtonProps extends PrimitiveProps {
   /** Marks the current page: sets `data-active` and `aria-current="page"`. */
   isActive?: boolean
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarContentProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarFooterProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarGroupProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarGroupContentProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarGroupLabelProps extends PrimitiveProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarHeaderProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarInsetProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarMenuProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarMenuBadgeProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarMenuItemProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarMenuSubProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarMenuSubItemProps {
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarRailProps {
+  /** Accessible name of the rail button (use your app language). */
+  label?: string
+  /** Extra classes, merged with the base classes through `cn()`. */
+  class?: HTMLAttributes['class']
+}
+
+export interface SidebarSeparatorProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

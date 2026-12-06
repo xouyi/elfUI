@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import type { TabsContentProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { TabsContentProps } from './index'
 import { reactiveOmit } from '@vueuse/core'
 import { TabsContent } from 'reka-ui'
 import { cn } from '../../lib/utils'
 
-const props = defineProps<TabsContentProps & {
-  /** Extra classes, merged with the base classes through `cn()`. */
-  class?: HTMLAttributes['class']
-}>()
+const props = defineProps<TabsContentProps>()
 const delegatedProps = reactiveOmit(props, 'class')
 </script>
 
