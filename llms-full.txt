@@ -5238,7 +5238,7 @@ Props:
 - `ElfToaster limit` (number, default 3): Maximum toasts visible at once; older ones stay queued.
 - `ElfToaster duration` (number, default 5000): Default milliseconds before a toast closes; 0 keeps it until dismissed.
 - `ElfToaster hotkey` (string[], default ['F8']): Keys that focus the notification region.
-- `ElfToaster closeButton / closeLabel` (boolean / string, default true / locale: Close): Dismiss button and its accessible name (attributes: close-button, close-label).
+- `ElfToaster showCloseButton / closeLabel` (boolean / string, default true / locale: Close): Dismiss button and its accessible name (attributes: show-close-button, close-label).
 - `ElfToaster label / announceLabel` (string): Region landmark label ({hotkey} is replaced) and the name read before each toast.
 - `toast(message, options)` (ToastOptions): options: description, variant (default | success | warning | info | destructive), duration, action ({ label, onClick, altText }), id, onClose. Returns the id.
 - `toast.promise(promise, { loading, success, error })` (Promise<T>): Loading toast that becomes success or destructive; returns and rethrows the promise.
@@ -5661,7 +5661,7 @@ Components: `ElfBreadcrumb`, `ElfBreadcrumbList`, `ElfBreadcrumbItem`, `ElfBread
 
 Props:
 
-- `ElfBreadcrumb ariaLabel` (string, default locale: Breadcrumb): Accessible name of the nav landmark; follows the locale.
+- `ElfBreadcrumb label` (string, default locale: Breadcrumb): Accessible name of the nav landmark; follows the locale.
 - `ElfBreadcrumbLink as / asChild` (string | Component / boolean, default a): Render a router link with as-child, for example <NuxtLink>.
 - `ElfBreadcrumbEllipsis label` (string, default locale: More): Screen reader text for the icon.
 - `class` (string | array | object): Accepted by every part; merged with base classes.
@@ -5743,7 +5743,7 @@ import { ElfBreadcrumb, ElfBreadcrumbItem, ElfBreadcrumbLink, ElfBreadcrumbList,
 </script>
 
 <template>
-  <ElfBreadcrumb aria-label="Location">
+  <ElfBreadcrumb label="Location">
     <ElfBreadcrumbList>
       <ElfBreadcrumbItem>
         <ElfBreadcrumbLink href="#warehouse">
@@ -5809,7 +5809,7 @@ const trail = ['Courses', 'Robotics basics', 'Sensors and actuators', 'Reading a
 </script>
 
 <template>
-  <ElfBreadcrumb aria-label="Lesson location">
+  <ElfBreadcrumb label="Lesson location">
     <ElfBreadcrumbList>
       <template v-for="(label, i) in trail" :key="label">
         <ElfBreadcrumbItem v-if="i < trail.length - 1">
@@ -5840,8 +5840,8 @@ Props:
 - `ElfPagination itemsPerPage` (number): Required. Items on one page.
 - `ElfPagination siblingCount` (number, default 1): Pages shown on each side of the current page.
 - `ElfPagination showEdges` (boolean, default true): Always show the first and last page.
-- `ElfPagination ariaLabel` (string, default locale: Pagination): Accessible name of the nav; follows the locale.
-- `ElfSimplePagination prevLabel / nextLabel` (string, default locale: Previous / Next): Button text and accessible names.
+- `ElfPagination label` (string, default locale: Pagination): Accessible name of the nav; follows the locale.
+- `ElfSimplePagination previousLabel / nextLabel` (string, default locale: Previous / Next): Button text and accessible names.
 
 Slots:
 
@@ -5851,7 +5851,7 @@ Slots:
 Accessibility:
 
 - Nav landmark with native buttons; the current page has aria-current="page" and prev/next are disabled at the ends.
-- Translate ariaLabel and the simple labels; reset to page 1 when filters change.
+- Translate label and the simple labels; reset to page 1 when filters change.
 
 Examples:
 
@@ -5940,7 +5940,7 @@ const page = ref(1)
 </script>
 
 <template>
-  <ElfPagination v-model:page="page" :total="500" :items-per-page="10" :sibling-count="0" aria-label="Search results">
+  <ElfPagination v-model:page="page" :total="500" :items-per-page="10" :sibling-count="0" label="Search results">
     <ElfPaginationContent v-slot="{ items }">
       <ElfPaginationFirst />
       <ElfPaginationPrev />
@@ -9106,7 +9106,7 @@ Props:
 - `formatOptions` (Intl.NumberFormatOptions): Display format, for example { style: 'currency', currency: 'TRY' } or { style: 'percent' }. Uses the active locale.
 - `locale` (string): BCP 47 code; defaults to the ElfConfigProvider locale.
 - `disabled / readonly` (boolean, default false): Disables or locks the field.
-- `hideButtons` (boolean, default false): Hide the buttons in the default layout (keyboard and wheel still work).
+- `showButtons` (boolean, default true): Show the buttons in the default layout (keyboard and wheel still work).
 - `incrementLabel / decrementLabel` (string): Button names; default to the locale texts increment and decrement.
 - `glass` (boolean, default false): Frosted-glass field surface.
 - `class` (string | array | object): Merged with base classes on the field surface.
@@ -9256,7 +9256,7 @@ Components: `ElfTagsInput`, `ElfTagsInputItem`, `ElfTagsInputItemText`, `ElfTags
 Props:
 
 - `v-model / defaultValue` (string[]): The tags.
-- `max` (number, default 0): Maximum number of tags (0 is unlimited). Further input emits invalid.
+- `max` (number, default 0): Maximum number of tags (0 is unlimited). Further input emits reject.
 - `duplicate` (boolean, default false): Allow the same tag twice.
 - `delimiter` (string | RegExp, default ","): Character that adds a tag and splits pasted text.
 - `addOnPaste / addOnBlur / addOnTab` (boolean, default true / false / false): Extra ways to add a tag.
@@ -9395,7 +9395,7 @@ const rejected = ref('')
 
 <template>
   <div class="flex w-full max-w-sm flex-col gap-2">
-    <ElfTagsInput v-model="tags" :max="3" clearable aria-label="Topics" @invalid="rejected = $event" />
+    <ElfTagsInput v-model="tags" :max="3" clearable aria-label="Topics" @reject="rejected = $event" />
     <p class="text-sm text-muted-foreground">
       Up to 3 topics, no duplicates.
       <span v-if="rejected" data-testid="rejected">Rejected: {{ rejected }}</span>
@@ -10733,7 +10733,7 @@ Props:
 - `ElfSplitterGroup glass` (boolean, default false): Frosted-glass surface.
 - `ElfSplitterPanel defaultSize / minSize / maxSize` (number): Percent sizes. Sizes of all panels should add up to 100.
 - `ElfSplitterPanel collapsible / collapsedSize` (boolean | number): Collapse when dragged below minSize; emits collapse and expand.
-- `ElfSplitterHandle withHandle` (boolean, default false): Show a grip in the middle of the divider.
+- `ElfSplitterHandle showHandle` (boolean, default false): Show a grip in the middle of the divider.
 - `ElfSplitterHandle label` (string): Accessible name; defaults to the locale text resize.
 
 Slots:
@@ -10773,7 +10773,7 @@ const collapsed = ref(false)
           Sidebar
         </p>
       </ElfSplitterPanel>
-      <ElfSplitterHandle with-handle />
+      <ElfSplitterHandle show-handle />
       <ElfSplitterPanel :default-size="70" :min-size="30" class="p-4">
         <p class="text-sm font-medium">
           Content
@@ -10805,7 +10805,7 @@ import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/el
           Left
         </p>
       </ElfSplitterPanel>
-      <ElfSplitterHandle with-handle />
+      <ElfSplitterHandle show-handle />
       <ElfSplitterPanel :default-size="50" :min-size="25" class="p-4">
         <p class="text-sm font-medium">
           Right
@@ -10854,7 +10854,7 @@ import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/el
         Teams
       </p>
     </ElfSplitterPanel>
-    <ElfSplitterHandle with-handle />
+    <ElfSplitterHandle show-handle />
     <ElfSplitterPanel :default-size="70" :min-size="30">
       <ElfSplitterGroup direction="vertical" class="rounded-none border-0">
         <ElfSplitterPanel :default-size="55" :min-size="25" class="p-4">
@@ -10862,7 +10862,7 @@ import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/el
             Schedule
           </p>
         </ElfSplitterPanel>
-        <ElfSplitterHandle with-handle label="Resize schedule and notes" />
+        <ElfSplitterHandle show-handle label="Resize schedule and notes" />
         <ElfSplitterPanel :default-size="45" :min-size="20" class="p-4">
           <p class="text-sm font-medium">
             Notes
@@ -10912,7 +10912,7 @@ import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/el
         Before
       </p>
     </ElfSplitterPanel>
-    <ElfSplitterHandle with-handle />
+    <ElfSplitterHandle show-handle />
     <ElfSplitterPanel :default-size="50" :min-size="25" class="p-4">
       <p class="text-sm font-medium">
         After
@@ -11070,7 +11070,7 @@ import { ElfConfigProvider, ElfRating } from '@xouyi/elfui'
 
 ### Timeline
 
-Ordered list of events composed from native elements. ElfTimeline (ol) holds ElfTimelineItem (li) entries, each with ElfTimelineMarker, ElfTimelineConnector and ElfTimelineContent containing ElfTimelineTitle and ElfTimelineTime (time element). orientation is vertical or horizontal; align is left or alternate (vertical only). The content can be a bordered card or a glass card.
+Ordered list of events composed from native elements. ElfTimeline (ol) holds ElfTimelineItem (li) entries, each with ElfTimelineMarker, ElfTimelineConnector and ElfTimelineContent containing ElfTimelineTitle and ElfTimelineTime (time element). orientation is vertical or horizontal; align is start or alternate (vertical only). The content can be a bordered card or a glass card.
 
 Components: `ElfTimeline`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineTitle`, `ElfTimelineTime`
 
@@ -11078,7 +11078,7 @@ Components: `ElfTimeline`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineC
 Props:
 
 - `ElfTimeline orientation` ('vertical' | 'horizontal', default vertical): Direction.
-- `ElfTimeline align` ('left' | 'alternate', default left): Sides of the line (vertical only).
+- `ElfTimeline align` ('start' | 'alternate', default start): Sides of the line (vertical only).
 - `ElfTimelineMarker variant` ('default' | 'success' | 'warning' | 'destructive', default default): Ring and icon colour. Decorative: state the status in text.
 - `ElfTimelineContent card / glass` (boolean, default false): Bordered card, or a frosted-glass card.
 - `ElfTimelineTime datetime` (string | Date): Value of the datetime attribute; without slot content the date is shown in the active locale.
