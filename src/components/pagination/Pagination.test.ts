@@ -4,10 +4,10 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationFirst, Pag
 
 const Harness = {
   components: { Pagination, PaginationContent, PaginationEllipsis, PaginationFirst, PaginationItem, PaginationLast, PaginationNext, PaginationPrev },
-  props: { page: { type: Number, default: 1 }, total: { type: Number, default: 100 }, disabled: Boolean, ariaLabel: { type: String, default: undefined }, siblingCount: { type: Number, default: undefined }, showEdges: { type: Boolean, default: undefined } },
+  props: { page: { type: Number, default: 1 }, total: { type: Number, default: 100 }, disabled: Boolean, label: { type: String, default: undefined }, siblingCount: { type: Number, default: undefined }, showEdges: { type: Boolean, default: undefined } },
   emits: ['update:page'],
   template: `
-    <Pagination :page="page" :total="total" :items-per-page="10" :disabled="disabled" :aria-label="ariaLabel" :sibling-count="siblingCount" :show-edges="showEdges" @update:page="$emit('update:page', $event)">
+    <Pagination :page="page" :total="total" :items-per-page="10" :disabled="disabled" :label="label" :sibling-count="siblingCount" :show-edges="showEdges" @update:page="$emit('update:page', $event)">
       <PaginationContent v-slot="{ items }">
         <PaginationFirst /><PaginationPrev />
         <template v-for="(item, i) in items" :key="i">
@@ -22,7 +22,7 @@ const Harness = {
 let wrapper: ReturnType<typeof mount> | undefined
 afterEach(() => wrapper?.unmount())
 
-const pageButtons = (w: ReturnType<typeof mount>) => w.findAll('[data-slot="pagination-link"]')
+const pageButtons = (w: ReturnType<typeof mount>) => w.findAll('[data-slot="pagination-page"]')
 
 describe('Pagination', () => {
   it('renders a labelled navigation with a list of buttons', () => {
@@ -34,7 +34,7 @@ describe('Pagination', () => {
   })
 
   it('accepts a custom accessible name', () => {
-    wrapper = mount(Harness, { props: { ariaLabel: 'Sayfalar' } })
+    wrapper = mount(Harness, { props: { label: 'Sayfalar' } })
     expect(wrapper.get('nav').attributes('aria-label')).toBe('Sayfalar')
   })
 
@@ -102,7 +102,7 @@ describe('SimplePagination', () => {
   })
 
   it('emits update:page and supports translated labels', async () => {
-    wrapper = mountSimple({ page: 2, prevLabel: 'Onceki', nextLabel: 'Sonraki' })
+    wrapper = mountSimple({ page: 2, previousLabel: 'Onceki', nextLabel: 'Sonraki' })
     expect(wrapper.get('[data-slot="simple-pagination-next"]').attributes('aria-label')).toBe('Sonraki')
     await wrapper.get('[data-slot="simple-pagination-next"]').trigger('click')
     await wrapper.get('[data-slot="simple-pagination-prev"]').trigger('click')

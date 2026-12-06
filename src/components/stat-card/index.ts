@@ -11,7 +11,7 @@ export const statCardVariants = cva(
   'group/stat relative flex flex-col gap-1 rounded-xl border bg-card p-5 text-card-foreground shadow-sm has-[[data-slot=stat-card-link]]:transition-colors has-[[data-slot=stat-card-link]]:hover:bg-accent/50 has-[[data-slot=stat-card-link]:focus-visible]:border-ring has-[[data-slot=stat-card-link]:focus-visible]:ring-3 has-[[data-slot=stat-card-link]:focus-visible]:ring-ring/50',
   {
     variants: {
-      tone: {
+      variant: {
         default: '',
         success: 'border-success/40',
         warning: 'border-warning/40',
@@ -23,13 +23,13 @@ export const statCardVariants = cva(
       },
     },
     compoundVariants: [
-      // The glass edge is replaced by the tone's tinted edge so the meaning survives.
-      { tone: 'success', glass: true, class: 'border-success/40' },
-      { tone: 'warning', glass: true, class: 'border-warning/40' },
-      { tone: 'destructive', glass: true, class: 'border-destructive/50' },
+      // The glass edge is replaced by the variant's tinted edge so the meaning survives.
+      { variant: 'success', glass: true, class: 'border-success/40' },
+      { variant: 'warning', glass: true, class: 'border-warning/40' },
+      { variant: 'destructive', glass: true, class: 'border-destructive/50' },
     ],
     defaultVariants: {
-      tone: 'default',
+      variant: 'default',
       glass: false,
     },
   },
@@ -60,10 +60,10 @@ export interface StatCardProps {
    * Meaning of the card: tints the border and the trend. The meaning is never carried by colour alone, so keep the
    * trend text or hint explicit.
    */
-  tone?: StatCardVariants['tone']
+  variant?: StatCardVariants['variant']
   /**
    * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
-   * from the theme tokens `--elf-glass-*`. The tone stays visible as a tinted edge. It falls back to the opaque card
+   * from the theme tokens `--elf-glass-*`. The variant stays visible as a tinted edge. It falls back to the opaque card
    * surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors
    * mode. The element renders `data-glass`.
    */

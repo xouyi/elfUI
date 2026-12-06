@@ -19,7 +19,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<NumberFieldProps>(), {
   glass: false,
-  hideButtons: false,
+  showButtons: true,
   disabled: false,
   readonly: false,
   required: false,
@@ -37,7 +37,7 @@ const inputAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filte
 const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => !INPUT_ATTRS.includes(key))))
 
 const { locale } = useElfLocale()
-const delegatedProps = reactiveOmit(props, 'class', 'glass', 'hideButtons', 'incrementLabel', 'decrementLabel', 'locale')
+const delegatedProps = reactiveOmit(props, 'class', 'glass', 'showButtons', 'incrementLabel', 'decrementLabel', 'locale')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
 
@@ -51,9 +51,9 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     :class="cn(numberFieldClass, props.glass && glassClasses, props.class)"
   >
     <slot v-bind="slotProps">
-      <NumberFieldDecrement v-if="!props.hideButtons" :label="props.decrementLabel" />
+      <NumberFieldDecrement v-if="props.showButtons" :label="props.decrementLabel" />
       <NumberFieldInput v-bind="inputAttrs" />
-      <NumberFieldIncrement v-if="!props.hideButtons" :label="props.incrementLabel" />
+      <NumberFieldIncrement v-if="props.showButtons" :label="props.incrementLabel" />
     </slot>
   </NumberFieldRoot>
 </template>

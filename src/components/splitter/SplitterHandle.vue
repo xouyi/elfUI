@@ -8,11 +8,11 @@ import { cn } from '../../lib/utils'
 import { splitterHandleClass } from './index'
 
 const props = withDefaults(defineProps<SplitterHandleProps>(), {
-  withHandle: false,
+  showHandle: false,
 })
 const { t } = useElfLocale()
 
-const delegatedProps = reactiveOmit(props, 'class', 'withHandle', 'label')
+const delegatedProps = reactiveOmit(props, 'class', 'showHandle', 'label')
 const forwarded = useForwardProps(delegatedProps)
 </script>
 
@@ -25,7 +25,7 @@ const forwarded = useForwardProps(delegatedProps)
   >
     <slot>
       <span
-        v-if="props.withHandle"
+        v-if="props.showHandle"
         aria-hidden="true"
         data-slot="splitter-grip"
         class="z-10 flex h-6 w-3.5 items-center justify-center rounded-sm border border-border bg-background text-muted-foreground in-data-[orientation=vertical]:h-3.5 in-data-[orientation=vertical]:w-6"

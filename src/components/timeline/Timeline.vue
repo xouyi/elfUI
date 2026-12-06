@@ -7,7 +7,7 @@ import { timelineVariants } from './index'
 const props = withDefaults(defineProps<TimelineProps>(), {
   as: 'ol',
   orientation: 'vertical',
-  align: 'left',
+  align: 'start',
 })
 </script>
 
@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<TimelineProps>(), {
     :as="props.as"
     :as-child="props.asChild"
     :data-orientation="props.orientation"
-    :data-align="props.orientation === 'vertical' ? props.align : 'left'"
+    :data-align="props.align"
     :class="cn(timelineVariants({ orientation: props.orientation, align: props.align }), props.class)"
   >
     <slot />

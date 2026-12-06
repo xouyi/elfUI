@@ -66,7 +66,6 @@ export {
   FieldControl as ElfFieldControl,
   FieldDescription as ElfFieldDescription,
   FieldError as ElfFieldError,
-  fieldContextKey,
   FieldLabel as ElfFieldLabel,
   fieldVariants,
   useFieldContext,
@@ -161,11 +160,7 @@ export {
   DropdownMenuSubContent as ElfDropdownMenuSubContent,
   DropdownMenuSubTrigger as ElfDropdownMenuSubTrigger,
   DropdownMenuTrigger as ElfDropdownMenuTrigger,
-  menuContentClass,
   menuItemVariants,
-  menuLabelClass,
-  menuSeparatorClass,
-  menuShortcutClass,
 } from './components/dropdown-menu'
 export type {
   DropdownMenuCheckboxItemProps,
@@ -279,8 +274,8 @@ export {
   Toggle as ElfToggle,
   ToggleGroup as ElfToggleGroup,
   ToggleGroupItem as ElfToggleGroupItem,
-  toggleGroupKey,
   toggleVariants,
+  useToggleGroupContext,
 } from './components/toggle'
 export type { ToggleGroupContext, ToggleGroupItemExtraProps, ToggleGroupProps, ToggleProps, ToggleVariants } from './components/toggle'
 
@@ -318,8 +313,6 @@ export {
   NavigationMenuItem as ElfNavigationMenuItem,
   NavigationMenuLink as ElfNavigationMenuLink,
   NavigationMenuList as ElfNavigationMenuList,
-  navigationMenuItemLinkClass,
-  navigationMenuTriggerStyle,
   NavigationMenuTrigger as ElfNavigationMenuTrigger,
   NavigationMenuViewport as ElfNavigationMenuViewport,
 } from './components/navigation-menu'
@@ -412,19 +405,19 @@ export {
   CommandShortcut as ElfCommandShortcut,
 } from './components/command'
 
-export { NumberField as ElfNumberField, NumberFieldDecrement as ElfNumberFieldDecrement, NumberFieldIncrement as ElfNumberFieldIncrement, NumberFieldInput as ElfNumberFieldInput, numberFieldClass } from './components/number-field'
+export { NumberField as ElfNumberField, NumberFieldDecrement as ElfNumberFieldDecrement, NumberFieldIncrement as ElfNumberFieldIncrement, NumberFieldInput as ElfNumberFieldInput } from './components/number-field'
 export type { NumberFieldDecrementProps, NumberFieldIncrementProps, NumberFieldInputProps, NumberFieldProps } from './components/number-field'
 
-export { TagsInput as ElfTagsInput, TagsInputClear as ElfTagsInputClear, TagsInputInput as ElfTagsInputInput, TagsInputItem as ElfTagsInputItem, TagsInputItemDelete as ElfTagsInputItemDelete, TagsInputItemText as ElfTagsInputItemText, tagsInputClass } from './components/tags-input'
+export { TagsInput as ElfTagsInput, TagsInputClear as ElfTagsInputClear, TagsInputInput as ElfTagsInputInput, TagsInputItem as ElfTagsInputItem, TagsInputItemDelete as ElfTagsInputItemDelete, TagsInputItemText as ElfTagsInputItemText } from './components/tags-input'
 export type { TagsInputClearProps, TagsInputInputProps, TagsInputItemDeleteProps, TagsInputItemProps, TagsInputItemTextProps, TagsInputProps } from './components/tags-input'
 
-export { PinInput as ElfPinInput, PinInputGroup as ElfPinInputGroup, PinInputSeparator as ElfPinInputSeparator, PinInputSlot as ElfPinInputSlot, pinInputContextKey, usePinInputContext } from './components/pin-input'
+export { PinInput as ElfPinInput, PinInputGroup as ElfPinInputGroup, PinInputSeparator as ElfPinInputSeparator, PinInputSlot as ElfPinInputSlot, usePinInputContext } from './components/pin-input'
 export type { PinInputContext, PinInputGroupProps, PinInputProps, PinInputSeparatorProps, PinInputSlotProps } from './components/pin-input'
 
-export { InputGroup as ElfInputGroup, InputGroupAddon as ElfInputGroupAddon, InputGroupButton as ElfInputGroupButton, InputGroupText as ElfInputGroupText, inputGroupAddonVariants, inputGroupButtonVariants, inputGroupClass } from './components/input-group'
+export { InputGroup as ElfInputGroup, InputGroupAddon as ElfInputGroupAddon, InputGroupButton as ElfInputGroupButton, InputGroupText as ElfInputGroupText, inputGroupAddonVariants, inputGroupButtonVariants } from './components/input-group'
 export type { InputGroupAddonProps, InputGroupAddonVariants, InputGroupButtonProps, InputGroupButtonVariants, InputGroupProps, InputGroupTextProps } from './components/input-group'
 
-export { Calendar as ElfCalendar, RangeCalendar as ElfRangeCalendar, calendarCellClass, calendarDayClass, calendarGridClass, calendarHeadCellClass, calendarMonthsClass, calendarRangeClass, calendarSelectedClass } from './components/calendar'
+export { Calendar as ElfCalendar, RangeCalendar as ElfRangeCalendar } from './components/calendar'
 export type { CalendarProps, RangeCalendarProps } from './components/calendar'
 export { DatePicker as ElfDatePicker, DateRangePicker as ElfDateRangePicker, formatDate, formatDateRange } from './components/date-picker'
 export type { DatePickerProps, DatePickerRange, DateRangePickerProps } from './components/date-picker'
@@ -435,22 +428,22 @@ export type { CodeBlockFile, CodeBlockProps, CodeBlockTabsProps, CodeLine, CodeL
 export { Markdown as ElfMarkdown, loadMarkdownRenderer, renderMarkdown } from './components/markdown'
 export type { MarkdownProps, MarkdownRenderer, MarkdownRenderOptions, MarkdownSegment } from './components/markdown'
 
-export { Tree as ElfTree, TreeItem as ElfTreeItem, treeItemClass } from './components/tree'
+export { Tree as ElfTree, TreeItem as ElfTreeItem } from './components/tree'
 export type { TreeItemProps, TreeNode, TreeProps } from './components/tree'
 
-export { SplitterGroup as ElfSplitterGroup, SplitterHandle as ElfSplitterHandle, SplitterPanel as ElfSplitterPanel, splitterHandleClass } from './components/splitter'
+export { SplitterGroup as ElfSplitterGroup, SplitterHandle as ElfSplitterHandle, SplitterPanel as ElfSplitterPanel } from './components/splitter'
 export type { SplitterGroupProps, SplitterHandleProps, SplitterPanelProps } from './components/splitter'
 
 export { Rating as ElfRating, ratingVariants } from './components/rating'
 export type { RatingProps, RatingVariants } from './components/rating'
 
-export { Timeline as ElfTimeline, TimelineConnector as ElfTimelineConnector, TimelineContent as ElfTimelineContent, TimelineItem as ElfTimelineItem, TimelineMarker as ElfTimelineMarker, TimelineTime as ElfTimelineTime, TimelineTitle as ElfTimelineTitle, timelineConnectorClass, timelineContentClass, timelineItemClass, timelineMarkerVariants, timelineVariants } from './components/timeline'
+export { Timeline as ElfTimeline, TimelineConnector as ElfTimelineConnector, TimelineContent as ElfTimelineContent, TimelineItem as ElfTimelineItem, TimelineMarker as ElfTimelineMarker, TimelineTime as ElfTimelineTime, TimelineTitle as ElfTimelineTitle, timelineMarkerVariants, timelineVariants } from './components/timeline'
 export type { TimelineConnectorProps, TimelineContentProps, TimelineItemProps, TimelineMarkerProps, TimelineMarkerVariants, TimelineProps, TimelineTimeProps, TimelineTitleProps, TimelineVariants } from './components/timeline'
 
 export { AreaChart as ElfAreaChart, BarChart as ElfBarChart, ChartContainer as ElfChartContainer, ChartDataTable as ElfChartDataTable, ChartLegend as ElfChartLegend, ChartTooltip as ElfChartTooltip, DonutChart as ElfDonutChart, LineChart as ElfLineChart, buildChartTable, chartColorCount, chartDashes, createChartFormatter, resolveChartColor, resolveChartSeries } from './components/chart'
 export type { AreaChartProps, BarChartProps, ChartConfig, ChartContainerProps, ChartCurve, ChartDataTableProps, ChartDatum, ChartFormatter, ChartLabels, ChartLegendProps, ChartProps, ChartSeries, ChartSeriesConfig, ChartTableRow, ChartTooltipItem, ChartTooltipProps, ChartXYProps, DonutChartProps, LineChartProps } from './components/chart'
 
-export { Carousel as ElfCarousel, CarouselContent as ElfCarouselContent, CarouselDots as ElfCarouselDots, CarouselItem as ElfCarouselItem, CarouselNext as ElfCarouselNext, CarouselPrevious as ElfCarouselPrevious, carouselContextKey, useCarousel } from './components/carousel'
+export { Carousel as ElfCarousel, CarouselContent as ElfCarouselContent, CarouselDots as ElfCarouselDots, CarouselItem as ElfCarouselItem, CarouselNext as ElfCarouselNext, CarouselPrevious as ElfCarouselPrevious, useCarousel } from './components/carousel'
 export type { CarouselApi, CarouselContext, CarouselOptions, CarouselPlugin } from './components/carousel'
 
 export { FileUpload as ElfFileUpload, fileKey, formatFileSize, matchesAccept } from './components/file-upload'

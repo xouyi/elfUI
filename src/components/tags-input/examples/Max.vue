@@ -8,7 +8,7 @@ const rejected = ref('')
 
 <template>
   <div class="flex w-full max-w-sm flex-col gap-2">
-    <ElfTagsInput v-model="tags" :max="3" clearable aria-label="Topics" @invalid="rejected = $event" />
+    <ElfTagsInput v-model="tags" :max="3" clearable aria-label="Topics" @reject="rejected = $event" />
     <p class="text-sm text-muted-foreground">
       Up to 3 topics, no duplicates.
       <span v-if="rejected" data-testid="rejected">Rejected: {{ rejected }}</span>

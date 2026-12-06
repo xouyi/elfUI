@@ -11,7 +11,7 @@ const props = defineProps<{
   /** The queued toast to render. */
   toast: ElfToastObject
   /** Render the dismiss button. */
-  closeButton: boolean
+  showCloseButton: boolean
   /** Accessible name of the dismiss button. */
   closeLabel: string
   /** Glass surface unless the toast sets its own. */
@@ -50,7 +50,7 @@ const icon = computed(() => (loading.value ? LoaderCircle : variant.value === 'd
       />
     </div>
     <ToastClose
-      v-if="props.closeButton"
+      v-if="props.showCloseButton"
       data-slot="toast-close"
       :class="cn('absolute top-2 right-2 inline-flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:size-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4', glass && 'hover:bg-foreground/10 hover:text-foreground')"
     >

@@ -6,7 +6,7 @@ import ToastItem from './ToastItem.vue'
 
 defineProps<{
   /** Render the dismiss button on every toast. */
-  closeButton: boolean
+  showCloseButton: boolean
   /** Accessible name of the dismiss button. */
   closeLabel: string
   /** Glass surface for toasts that do not set their own. */
@@ -57,7 +57,7 @@ watch(() => (toasts.value as ElfToastObject[]).map(t => `${t.id}:${t.updateKey}:
     v-for="toast in ordered"
     :key="toast.id"
     :toast="toast"
-    :close-button="closeButton"
+    :show-close-button="showCloseButton"
     :close-label="closeLabel"
     :glass="glass"
   />

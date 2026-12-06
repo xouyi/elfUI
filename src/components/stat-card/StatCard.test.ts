@@ -23,9 +23,9 @@ describe('StatCard', () => {
     expect(trend.find('[aria-hidden="true"]:not(svg)').text()).toBe('+12%')
   })
 
-  it('applies the tone', () => {
-    const w = mount(StatCard, { props: { label: 'L', value: 1, tone: 'destructive' } })
-    expect(w.attributes('data-tone')).toBe('destructive')
+  it('applies the variant', () => {
+    const w = mount(StatCard, { props: { label: 'L', value: 1, variant: 'destructive' } })
+    expect(w.attributes('data-variant')).toBe('destructive')
     expect(w.classes()).toContain('border-destructive/50')
   })
 
@@ -64,8 +64,8 @@ describe('StatCard', () => {
     expect(w.classes()).toContain('bg-card')
   })
 
-  it.each(['default', 'success', 'warning', 'destructive'] as const)('glass replaces the opaque surface of the %s tone', (tone) => {
-    const w = mount(StatCard, { props: { label: 'A', value: 1, tone, glass: true } })
+  it.each(['default', 'success', 'warning', 'destructive'] as const)('glass replaces the opaque surface of the %s variant', (variant) => {
+    const w = mount(StatCard, { props: { label: 'A', value: 1, variant, glass: true } })
     expect(w.attributes('data-glass')).toBe('')
     for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
       expect(w.classes(), cls).toContain(cls)
@@ -73,7 +73,7 @@ describe('StatCard', () => {
     expect(w.classes()).not.toContain('shadow-sm')
   })
 
-  it('keeps the tone edge on glass', () => {
-    expect(mount(StatCard, { props: { label: 'A', value: 1, tone: 'success', glass: true } }).classes()).toContain('border-success/40')
+  it('keeps the variant edge on glass', () => {
+    expect(mount(StatCard, { props: { label: 'A', value: 1, variant: 'success', glass: true } }).classes()).toContain('border-success/40')
   })
 })

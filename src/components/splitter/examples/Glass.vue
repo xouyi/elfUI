@@ -13,7 +13,7 @@ import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/el
           Left
         </p>
       </ElfSplitterPanel>
-      <ElfSplitterHandle with-handle />
+      <ElfSplitterHandle show-handle />
       <ElfSplitterPanel :default-size="50" :min-size="25" class="p-4">
         <p class="text-sm font-medium">
           Right

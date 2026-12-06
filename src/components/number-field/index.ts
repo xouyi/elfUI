@@ -17,8 +17,8 @@ export interface NumberFieldProps extends NumberFieldRootProps {
    * The field renders `data-glass`.
    */
   glass?: boolean
-  /** Hide the increase and decrease buttons (the keyboard and the mouse wheel still work). Only applies to the automatic layout. */
-  hideButtons?: boolean
+  /** Show the increase and decrease buttons (the keyboard and the mouse wheel still work). Only applies to the automatic layout. */
+  showButtons?: boolean
   /** Accessible name of the increase button. Defaults to the locale text `increment`. */
   incrementLabel?: string
   /** Accessible name of the decrease button. Defaults to the locale text `decrement`. */

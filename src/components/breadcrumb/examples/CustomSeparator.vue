@@ -4,7 +4,7 @@ import { ElfBreadcrumb, ElfBreadcrumbItem, ElfBreadcrumbLink, ElfBreadcrumbList,
 </script>
 
 <template>
-  <ElfBreadcrumb aria-label="Location">
+  <ElfBreadcrumb label="Location">
     <ElfBreadcrumbList>
       <ElfBreadcrumbItem>
         <ElfBreadcrumbLink href="#warehouse">

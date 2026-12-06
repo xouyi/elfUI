@@ -13,9 +13,9 @@ const forwarded = useForwardProps(delegatedProps)
 </script>
 
 <template>
-  <li data-slot="pagination-item">
+  <li data-slot="pagination-page-item">
     <PaginationListItem
-      data-slot="pagination-link"
+      data-slot="pagination-page"
       v-bind="forwarded"
       :class="cn(buttonVariants({ variant: 'ghost', size: props.size }), 'data-[selected=true]:border data-[selected=true]:border-outline data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground', props.class)"
     >

@@ -11,7 +11,7 @@ export { default as BreadcrumbSeparator } from './BreadcrumbSeparator.vue'
 
 export interface BreadcrumbProps {
   /** Accessible name of the navigation landmark. Translate it, and make it unique when a page has several trails. */
-  ariaLabel?: string
+  label?: string
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

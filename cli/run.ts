@@ -44,6 +44,23 @@ ${c.bold('Examples')}
 
 ${c.bold('Docs')}  https://xouyi.github.io/elfUI/docs/getting-started/cli`
 
+/** Flags each command reads (`help` and `version` are handled before the command runs). A flag outside the set is an error, so a typo never passes silently. */
+export const COMMAND_FLAGS: Record<string, readonly string[]> = {
+  init: ['theme', 'yes', 'no-install', 'dry-run', 'cwd'],
+  add: ['path', 'overwrite', 'registry', 'no-install', 'dry-run', 'yes', 'cwd'],
+  list: ['registry', 'json', 'cwd'],
+  diff: ['path', 'registry', 'dry-run', 'cwd'],
+}
+
+function assertKnownFlags(command: string, flags: Record<string, unknown>): void {
+  const allowed = COMMAND_FLAGS[command]
+  if (!allowed) return
+  for (const name of Object.keys(flags)) {
+    if (name === 'help' || name === 'version' || allowed.includes(name)) continue
+    throw new CliError(`Unknown flag --${name} for "${command}". Allowed: ${allowed.map(f => `--${f}`).join(', ')}.`)
+  }
+}
+
 export async function run(argv: string[]): Promise<number> {
   const args = parseArgs(argv)
   if (args.flags.version) {
@@ -54,6 +71,7 @@ export async function run(argv: string[]): Promise<number> {
     console.log(HELP)
     return args.command || args.flags.help ? 0 : 1
   }
+  assertKnownFlags(args.command, args.flags)
   const ctx = { cwd: resolve(flagString(args.flags, 'cwd') ?? process.cwd()), dryRun: args.flags['dry-run'] === true }
   switch (args.command) {
     case 'init': return init(args, ctx)

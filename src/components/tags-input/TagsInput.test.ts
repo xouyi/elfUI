@@ -55,7 +55,7 @@ describe('TagsInput', () => {
     await type('b')
     expect(w.emitted('update:modelValue')?.at(-1)).toEqual([['a', 'b']])
     await type('a')
-    expect(w.emitted('invalid')?.at(-1)).toEqual(['a'])
+    expect(w.emitted('reject')?.at(-1)).toEqual(['a'])
     expect(items()).toHaveLength(2)
   })
 
@@ -63,7 +63,7 @@ describe('TagsInput', () => {
     const w = mountTags({ defaultValue: ['a', 'b'], max: 2 }, { 'aria-label': 'Tags' })
     await type('c')
     expect(items()).toHaveLength(2)
-    expect(w.emitted('invalid')?.at(-1)).toEqual(['c'])
+    expect(w.emitted('reject')?.at(-1)).toEqual(['c'])
   })
 
   it('removes a tag with its button', async () => {

@@ -29,26 +29,26 @@ describe('Timeline', () => {
     const root = wrapper.find('[data-slot="timeline"]')
     expect(root.element.tagName).toBe('OL')
     expect(root.attributes('data-orientation')).toBe('vertical')
-    expect(root.attributes('data-align')).toBe('left')
+    expect(root.attributes('data-align')).toBe('start')
     expect(wrapper.findAll('li[data-slot="timeline-item"]')).toHaveLength(2)
     expect(wrapper.find('[data-slot="timeline-marker"]').attributes('aria-hidden')).toBe('true')
     expect(wrapper.find('[data-slot="timeline-connector"]').attributes('aria-hidden')).toBe('true')
   })
 
-  it('reflects orientation and align, and ignores align when horizontal', () => {
+  it('reflects orientation and the real align value', () => {
     wrapper = build({ orientation: 'horizontal', align: 'alternate' })
     const root = wrapper.find('[data-slot="timeline"]')
     expect(root.attributes('data-orientation')).toBe('horizontal')
-    expect(root.attributes('data-align')).toBe('left')
+    expect(root.attributes('data-align')).toBe('alternate')
     wrapper.unmount()
     wrapper = build({ align: 'alternate' })
     expect(wrapper.find('[data-slot="timeline"]').attributes('data-align')).toBe('alternate')
   })
 
-  it('applies the marker tone and renders a dot or the slot', () => {
-    wrapper = build({}, {}, { tone: 'success' })
+  it('applies the marker variant and renders a dot or the slot', () => {
+    wrapper = build({}, {}, { variant: 'success' })
     const marker = wrapper.find('[data-slot="timeline-marker"]')
-    expect(marker.attributes('data-tone')).toBe('success')
+    expect(marker.attributes('data-variant')).toBe('success')
     expect(marker.classes()).toContain('border-success-text')
     expect(marker.find('span').exists()).toBe(true)
   })
