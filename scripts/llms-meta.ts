@@ -27,6 +27,7 @@ export const components: ComponentMeta[] = [
     props: [
       { name: 'variant', type: 'variant union', default: 'default', description: 'Visual style.' },
       { name: 'size', type: 'size union', default: 'default', description: 'Size. Use icon for square icon-only buttons.' },
+      { name: 'loading', type: 'boolean', default: 'false', description: 'Busy state: disables the button, sets aria-busy and data-loading, and shows an ElfSpinner before the label.' },
       { name: 'as', type: 'string | Component', default: 'button', description: 'Element to render.' },
       { name: 'asChild', type: 'boolean', default: 'false', description: 'Render the child element with Button styling (attribute: as-child).' },
       { name: 'class', type: 'string | array | object', description: 'Merged with base classes via cn().' },
