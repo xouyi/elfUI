@@ -1,6 +1,7 @@
 import type { VariantProps } from 'class-variance-authority'
 import type { ToggleGroupItemProps, ToggleGroupRootProps, ToggleProps as RekaToggleProps } from 'reka-ui'
 import type { HTMLAttributes, InjectionKey } from 'vue'
+import { inject } from 'vue'
 import { cva } from 'class-variance-authority'
 import { glassClasses } from '../../lib/glass'
 
@@ -83,3 +84,8 @@ export interface ToggleGroupContext {
 }
 
 export const toggleGroupKey: InjectionKey<ToggleGroupContext> = Symbol('elf-toggle-group')
+
+/** The state of the enclosing ToggleGroup (variant, size, joined), or an empty object outside one. */
+export function useToggleGroupContext(): ToggleGroupContext {
+  return inject(toggleGroupKey, {})
+}
