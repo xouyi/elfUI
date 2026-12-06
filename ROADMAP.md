@@ -10,6 +10,7 @@ Status legend: **shipped (vX.Y.Z)** (released in that version), **shipped (unrel
 - [Principles](#principles)
 - [Milestones at a glance](#milestones-at-a-glance)
 - [Milestone details](#milestone-details)
+- [1.x: distinctive and honest](#1x-distinctive-and-honest)
 - [Novatron composites and where they belong](#novatron-composites-and-where-they-belong)
 - [Explicitly out of scope](#explicitly-out-of-scope)
 - [Definition of Done](#definition-of-done-per-component)
@@ -50,6 +51,7 @@ Reka UI 2.11 (the version in this repo) already ships primitives for almost ever
 | v0.9 | Layout and utilities | 4 | 3 / 1 / 0 |
 | v0.10 | App-level composites | 4 | 0 / 2 / 2 |
 | v1.0 | Stabilisation (shipped in 1.0.0: library only) | 0 | API freeze, accessibility docs, upgrade and migration guides; app migration follows in 1.x |
+| v1.1 to v1.4 | Distinctive and honest (see [1.x](#1x-distinctive-and-honest)) | 17 planned | Anti-slop guide and tooling, editorial and field components |
 | **Total** | | **66** | |
 
 Why this order: v0.3 delivers the form primitives every screen uses and the feedback states (loading, error, progress). v0.4 replaces the three hand-rolled overlay patterns (confirm dialog, sheet, toast host). v0.5 delivers the admin table stack that is duplicated verbatim in courses and stock. v0.6 delivers the inputs that are most costly to hand-roll. v0.7 to v0.9 are content-heavy or optional.
@@ -832,6 +834,238 @@ Novatron-specific patterns that are reused across more than one app. Each is bui
 - **Novatron screens:** courses `QuizRunner`, `LessonShell`.
 - **Status:** planned
 
+## 1.x: distinctive and honest
+
+With the shadcn-vue catalogue covered, the 1.x line stops adding the components every library has and focuses on two
+things: making it hard to build generic, AI-looking screens with ElfUI, and adding components that serve real, specific
+work that the big libraries leave out. All 1.x releases are minor releases: additive, no breaking changes (see
+[Versioning](https://xouyi.github.io/elfUI/docs/resources/versioning)).
+
+### Direction
+
+The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resources/anti-slop), the agent skill
+`skills/elfui/SKILL.md` and the anti-slop rules in `llms.txt` are the reference. Every 1.x entry is checked against them:
+
+1. **Purpose over decoration.** Expressive features (glass, glow, gradients, motion) stay opt-in props with documented dose
+   limits. No component exists only to decorate.
+2. **Honest data.** Components that show figures make it easy to say where a value comes from and when, and hard to show an
+   invented trend.
+3. **A theme is a direction.** Themes differ in shape language and motif, not only in colour, and each theme documents what
+   it is for.
+4. **Niche but real.** A new component must name the work it serves (a scout in the stands, an editor reviewing a change, an
+   engineer reading a sensor), with at least one Novatron screen or a concrete outside use. "Looks cool in a demo" is not a
+   use.
+5. **Calm by default.** New components animate state changes only. Nothing loops forever, and every animation has a
+   reduced-motion path.
+
+### Releases at a glance
+
+| Release | Theme | Components | Other work |
+| :--- | :--- | :--- | :--- |
+| v1.1 | Honest by default | Datum, Meter, Bullet Chart, Sparkline, Status Glyph | Anti-slop guide, agent skill and llms rules; docs site and Examples cleaned against the guide; `elfui design` writes a `DESIGN.md`; StatCard `placeholder`; Gradient Text `animate="once"` |
+| v1.2 | Editorial | Sidenote, Footnote and References, Diff, Annotated Image, Print Page | Long-form reading recipe; courses lesson layout |
+| v1.3 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
+| v1.4 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
+
+### v1.1: Honest by default
+
+Foundation work first, so that the new components and our own site follow the rules they ship with.
+
+- **Docs site and Examples against the guide.** The landing page drops the background grid, the colour orbs, the eyebrow pill
+  that repeats the headline, the stats strip and the bento grid; sections vary on purpose; the footer carries only real link
+  groups. The 3D elf eye stays as the identity motif (it is the logo) with a written reason, settles after its intro and
+  pauses off screen. Example screens label their sample data, name the period of every trend and are rebuilt around the one
+  decision each screen supports.
+- **`elfui design`** (CLI): asks for the product, audience, theme and the three dials (or takes flags) and writes a
+  `DESIGN.md` that agents and antislop read before building.
+- **Stat Card `placeholder`**: marks the value as sample data, visibly and for screen readers.
+- **Gradient Text `animate="once"`**: one pass instead of the loop; `animate` (`true`) keeps looping for compatibility and the
+  docs discourage it in apps.
+
+#### ElfDatum
+
+- **Purpose:** Show a value together with where it comes from: source, time of measurement and method, in an accessible
+  disclosure ("12.4 V · battery sensor · 14:05"). The answer to invented numbers.
+- **Built on:** Popover (disclosure), `Intl.DateTimeFormat` / relative time from the config locale.
+- **Key props:** `value`, `unit`, `source`, `asOf` (Date), `method`, `stale-after` (marks old values), slot for custom detail.
+- **Accessibility:** Value is plain text; the provenance trigger is a button named "Source for <label>"; stale state uses text,
+  not only colour.
+- **Complexity:** S. **Novatron:** stock quantities, HQ dashboard figures, scout averages.
+
+#### ElfMeter
+
+- **Purpose:** A scalar within a known range with low, high and optimum zones (battery voltage, storage quota, pressure).
+  Progress is for task completion; Meter is for a measurement.
+- **Built on:** native `<meter>` semantics (`role="meter"` with `aria-valuenow/min/max/valuetext`), drawn with tokens.
+- **Key props:** `value`, `min`, `max`, `low`, `high`, `optimum`, `label`, `valueText`, `orientation`, `size`.
+- **Accessibility:** APG Meter pattern; zone is announced in `valueText`, not only coloured.
+- **Complexity:** S. **Novatron:** robot battery and pit checks, stock levels.
+
+#### ElfBulletChart
+
+- **Purpose:** One measure against a target and qualitative ranges in a single line (Stephen Few's bullet graph). Replaces the
+  gauge and the decorative donut with something you can read at a glance and compare in a column.
+- **Built on:** plain SVG, no chart dependency.
+- **Key props:** `value`, `target`, `ranges` (array of thresholds), `max`, `label`, `format`, `orientation`.
+- **Accessibility:** `role="img"` with a generated sentence ("82 of target 90, in the good range"); optional data table.
+- **Complexity:** M. **Novatron:** scouting KPIs per team, course completion against goal.
+
+#### ElfSparkline
+
+- **Purpose:** A word-sized trend line beside a number, with the last, min and max points marked. A trend only exists when
+  there is a series, so this is the honest companion to Stat Card's `trend`.
+- **Built on:** plain SVG.
+- **Key props:** `data` (number[]), `labels`, `show` (`last`, `min`, `max`), `variant` (line, bar, win-loss), `height`.
+- **Accessibility:** `role="img"` with a summary ("rising from 12 to 30 over 7 days"); visually hidden table on demand.
+- **Complexity:** S. **Novatron:** match scores per team, stock movement.
+
+#### ElfStatusGlyph
+
+- **Purpose:** A state shown by shape, colour and text together (circle ok, triangle warning, square stopped, diamond
+  unknown, ring pending), readable by colour-blind users and in forced colours. Replaces the decorative status dot.
+- **Built on:** inline SVG and text.
+- **Key props:** `status` (`ok`, `warning`, `error`, `info`, `pending`, `unknown`), `label`, `live` (one pulse on change only),
+  `size`.
+- **Accessibility:** Text label always present (visible or visually hidden); `live` announces changes politely once.
+- **Complexity:** S. **Novatron:** HQ app health, presence, scout sync state.
+
+### v1.2: Editorial
+
+For long-form reading and reviewing: courses lessons, documentation, change review. Typography carries these components, so
+they read well in every theme without decoration.
+
+#### ElfSidenote
+
+- **Purpose:** Margin notes beside the paragraph they belong to (Tufte-style). Below the `lg` breakpoint they become inline
+  toggles under the reference.
+- **Built on:** CSS anchor positioning with a grid fallback; Collapsible for the narrow layout.
+- **Key props:** `id`, `numbered`, `side`; `ElfSidenoteRef` for the in-text marker.
+- **Accessibility:** Reference is a link or button tied with `aria-describedby`; reading order stays logical without CSS.
+- **Complexity:** M. **Novatron:** courses lessons.
+
+#### ElfFootnote and ElfReferences
+
+- **Purpose:** Auto-numbered citations with back-links, so claims carry their evidence.
+- **Built on:** a provide/inject registry that numbers notes in document order.
+- **Key props:** `ElfFootnote` (`id`, content slot), `ElfReferences` (`title`, `as`), back-link label from the locale.
+- **Accessibility:** DPub-ARIA roles (`doc-noteref`, `doc-endnotes`, `doc-backlink`) and focus return to the reference.
+- **Complexity:** S. **Novatron:** courses, forum long posts.
+
+#### ElfDiff
+
+- **Purpose:** Show what changed between two texts or values, inline or side by side, with word-level highlights. Render-only:
+  this revisits the earlier "diff view is app-level" decision for display, not editing.
+- **Built on:** a small word/line diff (Myers) in the package; no editor dependency.
+- **Key props:** `before`, `after`, `mode` (`inline`, `split`), `granularity` (`word`, `line`), `labels`.
+- **Accessibility:** Insertions and deletions use `<ins>`/`<del>` with visually hidden "added"/"removed" text and +/- glyphs,
+  never colour alone.
+- **Complexity:** M. **Novatron:** HQ audit log (role and permission changes), courses revisions.
+
+#### ElfAnnotatedImage
+
+- **Purpose:** An image or diagram with numbered hotspots tied to a list of notes. On small screens the markers stay and the
+  notes become a list under the image.
+- **Built on:** AspectRatio, Popover; positions in percentages so the image can scale.
+- **Key props:** `src`, `alt`, `annotations` (`{ x, y, title, body }[]`), `v-model:active`.
+- **Accessibility:** Markers are buttons in reading order with arrow-key movement; the note list is the accessible source.
+- **Complexity:** M. **Novatron:** robot part diagrams in courses, scout field positions.
+
+#### ElfPrintPage
+
+- **Purpose:** A page frame (A4 or Letter) that looks the same on screen and on paper: margins, page breaks, a running header
+  and footer. For invoices, certificates and reports.
+- **Built on:** `@page` CSS and print media queries.
+- **Key props:** `size`, `orientation`, `margin`, header and footer slots, `pageNumbers`.
+- **Accessibility:** Plain document structure; print output keeps real text, not images.
+- **Complexity:** M. **Novatron:** course certificates, stock reports.
+
+### v1.3: Field tools
+
+For work done standing up, on a phone, in bright light or with gloves: competitions, workshops, warehouses. Large targets,
+no hover dependence, undo instead of confirm where it is safe.
+
+#### ElfTally
+
+- **Purpose:** A counter with big tap targets, long-press repeat, optional haptic feedback and an undo history. Counting game
+  pieces, parts or attendance.
+- **Built on:** NumberField semantics (`role="spinbutton"`), Pointer Events, `navigator.vibrate` where available.
+- **Key props:** `v-model`, `min`, `max`, `step`, `label`, `haptics`, `history` (undo depth), `size` (up to 64px targets).
+- **Accessibility:** Arrow keys, Page Up/Down, Home/End; changes announced politely; undo is a real button.
+- **Complexity:** M. **Novatron:** scout match counters, stock counting.
+
+#### ElfHoldButton
+
+- **Purpose:** Press and hold to confirm a frequent risky action without a dialog each time. A ring fills while held and
+  resets on release.
+- **Built on:** Button, Pointer Events, keyboard hold on Space/Enter.
+- **Key props:** `duration`, `label`, `holdingLabel`, `variant`, emits `confirm`.
+- **Accessibility:** Holding is not required for everyone: a second activation within a short time or an `aria-describedby`
+  hint plus a fallback confirm keeps it operable for users who cannot hold (WCAG 2.5.1 / 2.5.7).
+- **Complexity:** M. **Novatron:** stock "remove item", scout "reset match".
+
+#### ElfBracket
+
+- **Purpose:** Single and double elimination brackets with seeds, scores, winners and the path of a selected team.
+- **Built on:** semantic nested lists and SVG connectors; ScrollArea on small screens.
+- **Key props:** `rounds` (matches with participants and scores), `type` (`single`, `double`), `v-model:highlight`, match slot.
+- **Accessibility:** Each round is a labelled list; matches announce participants, scores and winner; arrow keys move between
+  matches.
+- **Complexity:** L. **Novatron:** playoff brackets in scout; also esports and school tournaments.
+
+#### ElfRankList
+
+- **Purpose:** An ordered list the user ranks: drag on touch and mouse, Alt+Arrow on the keyboard, with move-to-top and
+  move-to-position actions. Alliance pick lists, priorities, playlists.
+- **Built on:** Listbox semantics with an explicit reorder mode; no drag-and-drop dependency.
+- **Key props:** `v-model` (items), `itemKey`, `label`, item slot, `disabled`.
+- **Accessibility:** Reorder announced through a live region ("Team 254 moved to position 3 of 24"); every drag action has a
+  keyboard and a button path.
+- **Complexity:** M. **Novatron:** scout alliance selection.
+
+#### ElfEventTimeline
+
+- **Purpose:** A horizontal time track with event markers and a scrubber, synchronised with a `<video>` or audio element when
+  one is given. Match review, recordings, logs.
+- **Built on:** Slider (scrubber) plus a marker layer.
+- **Key props:** `duration`, `v-model:time`, `events` (`{ time, label, kind }[]`), `media` (element ref), `zoom`.
+- **Accessibility:** The scrubber is a slider with a time `valueText`; markers are buttons in time order; keys jump to the
+  next or previous event.
+- **Complexity:** L. **Novatron:** scout match video review.
+
+#### ElfUnitInput
+
+- **Purpose:** A number with a unit, converting between units on demand (mm and in, kg and lb, °C and °F), formatted for the
+  locale.
+- **Built on:** NumberField plus Select for the unit.
+- **Key props:** `v-model` (value in a base unit), `units` (definitions with factors), `v-model:unit`, `precision`.
+- **Accessibility:** The unit is part of the accessible name and `valueText`; conversion does not move focus.
+- **Complexity:** M. **Novatron:** stock parts, robot build specs.
+
+#### ElfLogbook
+
+- **Purpose:** A stream of timestamped entries with author, tags and a composer at the end. Pit logs, lab notebooks,
+  incident notes.
+- **Built on:** a feed (`role="feed"`) with articles, Timeline styling, Textarea composer.
+- **Key props:** `entries`, `groupBy` (`day`, `match`), `v-model:draft`, emits `submit`, entry slot.
+- **Accessibility:** APG Feed pattern (Page Up/Down between entries); times use `<time datetime>`.
+- **Complexity:** M. **Novatron:** pit notes in scout, stock change notes.
+
+### v1.4: Shape language and tooling
+
+- **Theme signature tokens.** `--elf-corner` (`round`, `cut`, `square`) adds a cut corner taken from the notch in the logo as
+  an opt-in shape for Card, Button and Badge; `--elf-rule` sets the hairline style of separators; `--elf-focus-style` lets
+  a theme choose an offset ring or an inset bar. Each theme declares its motif so themes differ in shape, not only in hue.
+- **`elfui audit`.** A CLI that scans `.vue` files for slop tells and prints a PASS/FAIL report: glass and glow counts per
+  file, looping Gradient Text, hard-coded colours and `dark:` variants, emoji in templates, stock AI icons, fake-person
+  placeholders, stat cards with a `trend` but no `hint`. Runs in CI with `--strict`.
+- **Theme metadata.** `themeMeta` exports each theme's character, intended use and default dials for tools and agents.
+
+### Deliberately not building
+
+These are slop magnets with no real job, so ElfUI will not ship them as components: animated gradient borders, particle or
+aurora backgrounds, a fake terminal window, a "trusted by" logo marquee, a testimonial carousel, a three-tier pricing table
+with a "Most popular" badge, typewriter headline effects.
+
 ## Novatron composites and where they belong
 
 The audit of `courses/app/components`, `stock/app/components` and `forum/app/components` found that `admin/ui/*` is the same eleven components in courses and stock, and that all three apps hand-roll a toast host and confirm dialog. Every one of those is covered by a core component above. Items that are specific to one app are listed with a recommendation so we do not grow the core library with domain code.
@@ -844,7 +1078,7 @@ The audit of `courses/app/components`, `stock/app/components` and `forum/app/com
 | Lightbox | **Core, optional registry item** | Small, generic, and needs the same focus handling as Dialog. Offered through the registry so apps that do not need it do not pay for it. |
 | Camera capture | **Registry-only ("pro") item** | Depends on browser APIs and device quirks, is used in one app, and has a large surface to maintain. Ship it as a copy-in registry item, not part of the package entry. |
 | Quiz runner shell | **App-level until a second consumer exists** | Only courses uses it and its model (question types, scoring) is domain specific. Extract the generic stepper and answer controls into core; keep the runner in courses. |
-| Markdown editor and diff view | **App-level** | Heavy, domain specific, and better served by a dedicated library. Core provides `ElfMarkdown` for rendering only. |
+| Markdown editor and diff view | **App-level (editing); render-only `ElfDiff` planned for v1.2** | Editing is heavy, domain specific, and better served by a dedicated library. Core provides `ElfMarkdown` and, from v1.2, `ElfDiff` for display only. |
 | QR code | **App-level** | Single consumer and a thin wrapper over a library. |
 | App navigation (`AppNav`, `BottomTabs`, `MobileTopBar`) | **Core (`ElfSidebar`) plus recipe** | Sidebar is core. The mobile bottom tab bar is a documented recipe over `ElfTabs`/`ElfToggleGroup` styling; revisit if a second pattern appears. |
 

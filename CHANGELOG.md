@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Docs
+
+- New guide: **Designing without AI slop** (Resources). The purpose test, a design direction per theme, dose limits for glass, glow and Gradient Text, honest data, layout, motion, icons and copy, and a checklist. Adapted to ElfUI from antislop (MIT).
+- New agent skill `skills/elfui/SKILL.md` (`bunx skills add xouyi/elfUI`) with the component rules and the anti-slop rules. `llms.txt` and `llms-full.txt` carry the same rules in a new "Avoiding AI slop" section.
+- Roadmap: the 1.x plan (v1.1 Honest by default, v1.2 Editorial, v1.3 Field tools, v1.4 Shape language and tooling).
+
 ## 1.0.0
 
 Stabilisation: the public API is frozen and follows semantic versioning from here on. Names were made consistent across components before the freeze; see the **Upgrading to 1.0** guide for the one-line fix for each change.
