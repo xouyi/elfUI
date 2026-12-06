@@ -35,6 +35,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     <DialogContent
       data-slot="sheet-content"
       :data-side="props.side"
+      :data-size="props.size"
       :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(sheetVariants({ side: props.side, size: props.size }), props.glass && [glassClasses, 'text-foreground'], props.class)"

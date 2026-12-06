@@ -535,7 +535,7 @@ export const components: ComponentMeta[] = [
     props: [
       { name: 'ElfSheet open / defaultOpen', type: 'boolean', description: 'Controlled (v-model:open) or initial open state.' },
       { name: 'ElfSheetContent side', type: '\'top\' | \'right\' | \'bottom\' | \'left\'', default: 'right', description: 'Edge the sheet slides in from. bottom is the mobile pattern (safe-area padding).' },
-      { name: 'ElfSheetContent size', type: '\'sm\' | \'default\' | \'lg\' | \'full\'', default: 'default', description: 'Maximum width (left, right) or height (top, bottom); full fills the viewport.' },
+      { name: 'ElfSheetContent size', type: '\'sm\' | \'default\' | \'lg\' | \'full\'', default: 'default', description: 'Maximum width (left, right) or height (top, bottom); full fills the viewport. Rendered as data-size.' },
       { name: 'ElfSheetContent showCloseButton', type: 'boolean', default: 'true', description: 'Show the corner close button (attribute: show-close-button).' },
       { name: 'class', type: 'string | array | object', description: 'Accepted by every part; merged with base classes.' },
     ],
