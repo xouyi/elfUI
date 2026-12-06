@@ -5,7 +5,7 @@ const internal = computed(() => !!props.href && (props.href.startsWith('/') || p
 </script>
 
 <template>
-  <NuxtLink v-if="internal" :to="href" class="text-primary underline-offset-4 hover:underline">
+  <NuxtLink v-if="internal" :to="href" class="text-primary underline decoration-[color-mix(in_oklab,var(--elf-primary)_40%,transparent)] underline-offset-4 transition-colors hover:decoration-primary">
     <slot />
   </NuxtLink>
   <a
@@ -13,6 +13,6 @@ const internal = computed(() => !!props.href && (props.href.startsWith('/') || p
     :href="href"
     :target="external ? '_blank' : target"
     :rel="external ? 'noopener' : rel"
-    class="text-primary underline-offset-4 hover:underline"
+    class="text-primary underline decoration-[color-mix(in_oklab,var(--elf-primary)_40%,transparent)] underline-offset-4 transition-colors hover:decoration-primary"
   ><slot /></a>
 </template>

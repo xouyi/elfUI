@@ -14,7 +14,7 @@ const utility = (name: string) => (name === 'radius' ? 'rounded-lg' : name === '
     <p class="mb-3 text-sm text-muted-foreground">
       Generated from <code>src/themes/*.css</code> at build time. Swatches show the resolved color.
     </p>
-    <div class="table-wrap border">
+    <div class="table-wrap border" tabindex="0">
       <table>
         <caption class="sr-only">
           Theme tokens
@@ -52,7 +52,7 @@ const utility = (name: string) => (name === 'radius' ? 'rounded-lg' : name === '
     <p class="mb-3 text-sm text-muted-foreground">
       WCAG 2.2 ratios computed at build time with the same code as <code>bun run contrast</code>. Text pairs must reach 4.5:1, borders and focus rings 3:1.
     </p>
-    <div class="table-wrap border">
+    <div class="table-wrap border" tabindex="0">
       <table>
         <caption class="sr-only">
           Contrast ratios
