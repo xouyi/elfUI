@@ -106,6 +106,8 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   datum: { title: 'Datum', description: 'A value shown with where it comes from: source, measurement time and method in an accessible popover, with a visible stale marker.', dependencies: ['reka-ui', '@lucide/vue'], registryDependencies: [dep('popover'), dep('visually-hidden'), dep('use-elf-locale')] },
   meter: { title: 'Meter', description: 'A measurement within a known range with low, high and optimum zones (role=meter), a zone-coloured fill and the zone announced in text.', dependencies: ['class-variance-authority'], registryDependencies: [dep('use-elf-locale')] },
   'status-glyph': { title: 'Status Glyph', description: 'A state shown by shape, colour and text together (ok, warning, error, info, pending, unknown), with an optional polite live announcement.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('visually-hidden'), dep('use-elf-locale')] },
+  'bullet-chart': { title: 'Bullet Chart', description: 'One measure against a target and qualitative ranges in a single plain SVG bar, with a generated text alternative and no chart dependency.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
+  sparkline: { title: 'Sparkline', description: 'Word-sized trend as a line, bar or win-loss graphic in plain SVG, with marked last, lowest and highest points, a generated summary sentence and an optional data table.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
 }
 
 const items: unknown[] = [

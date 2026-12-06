@@ -492,3 +492,8 @@ export type { MeterProps, MeterResolved, MeterVariants, MeterZone } from './comp
 
 export { StatusGlyph as ElfStatusGlyph, statusGlyphVariants } from './components/status-glyph'
 export type { StatusGlyphProps, StatusGlyphStatus, StatusGlyphVariants } from './components/status-glyph'
+export { BulletChart as ElfBulletChart } from './components/bullet-chart'
+export type { BulletChartDirection, BulletChartOrientation, BulletChartProps, BulletChartRange } from './components/bullet-chart'
+
+export { Sparkline as ElfSparkline } from './components/sparkline'
+export type { SparklineMark, SparklineProps, SparklineVariant } from './components/sparkline'

@@ -1216,6 +1216,40 @@ export const components: ComponentMeta[] = [
     slots: ['default: replaces the label text'],
     a11y: ['The text always exists, visible or visually hidden.', 'Each state has its own silhouette and the shapes survive forced-colors mode.'],
   },
+  {
+    dir: 'bullet-chart',
+    name: 'Bullet Chart',
+    summary: 'One measure against a target and qualitative bands in a single plain SVG bar (a bullet graph), with no chart dependency. value is the dark bar, target a line across it, ranges the bands as ascending thresholds or { to, label } objects drawn in neutral tints (the darkest band is the worst one; direction="lower" flips it). The svg is role=img named by a generated sentence such as "Completion: 82 of target 90, in the good range" (texts follow the locale). Use it instead of a gauge or donut for one KPI, and in a column to compare.',
+    parts: ['ElfBulletChart'],
+    props: [
+      { name: 'value / target', type: 'number', description: 'The measure and the goal.' },
+      { name: 'ranges', type: '(number | { to: number, label?: string })[]', description: 'Bands in ascending order. Name them with label so the sentence says "in the good range".' },
+      { name: 'min / max', type: 'number', default: '0 / largest of the bands, value and target', description: 'The scale. The bar always starts at min.' },
+      { name: 'label', type: 'string', description: 'What is measured; starts the sentence and is shown above the chart.' },
+      { name: 'format', type: 'Intl.NumberFormatOptions | (n: number) => string', description: 'Number formatting in the active locale.' },
+      { name: 'direction', type: '\'higher\' | \'lower\'', default: 'higher', description: 'Which end is good; the other end gets the darkest band.' },
+      { name: 'orientation', type: '\'horizontal\' | \'vertical\'', default: 'horizontal', description: 'Direction of the bar.' },
+      { name: 'showValue / table', type: 'boolean', default: 'true / false', description: 'Show label and value as text; add a visually hidden data table.' },
+    ],
+    slots: [],
+    a11y: ['The graphic is one image named by the generated sentence; the visible label and value above it are hidden from assistive technology so nothing is read twice. Name the bands with label and say the period or source in the surrounding text.'],
+  },
+  {
+    dir: 'sparkline',
+    name: 'Sparkline',
+    summary: 'Word-sized trend graphic in plain SVG, drawn in currentColor. data is the series (oldest first); variant is line (scaled between the lowest and highest value), bar (from zero) or win-loss; show marks the last, min and max points. The svg is role=img named by a generated sentence such as "rising from 12 to 30 over 7 points, Mon to Sun; low 12, high 30". A trend needs a series: pair it with a named period and never feed it invented data.',
+    parts: ['ElfSparkline'],
+    props: [
+      { name: 'data', type: 'number[]', description: 'The series, oldest first.' },
+      { name: 'labels', type: 'string[]', description: 'One label per point, used in the sentence and the table.' },
+      { name: 'show', type: '(\'last\' | \'min\' | \'max\')[]', default: '[]', description: 'Points to mark.' },
+      { name: 'variant', type: '\'line\' | \'bar\' | \'win-loss\'', default: 'line', description: 'Drawing style.' },
+      { name: 'height / width', type: 'number', default: '24 / 96', description: 'Size in pixels; scales down with CSS.' },
+      { name: 'format / table / label', type: 'mixed', description: 'Number formatting, a visually hidden data table, and a replacement for the generated sentence.' },
+    ],
+    slots: [],
+    a11y: ['The graphic is one image named by the generated sentence. Put the number it belongs to next to it as text, and the period in the surrounding copy.'],
+  },
 ]
 
 export const rules = [

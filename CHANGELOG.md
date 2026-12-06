@@ -10,6 +10,10 @@
 - Add the `placeholder` and `placeholderLabel` props to `ElfStatCard`: a dashed edge, a visible "Sample" marker and a screen-reader description that mark the value as sample data.
 - Add `animate="once"` to `ElfGradientText`: one shimmer pass that stops (`animate` stays `boolean | 'once'`; `true` keeps the loop, which the docs now discourage in apps).
 - Add locale messages `datumSourceFor`, `datumSource`, `datumMeasured`, `datumMethod`, `datumStale`, `datumNotStated`, `meterValue`, `meterGood`, `meterCaution`, `meterCritical`, `statusOk`, `statusWarning`, `statusError`, `statusInfo`, `statusPending`, `statusUnknown`, `samplePlaceholder` and `samplePlaceholderDescription` in English and Turkish.
+- `ElfBulletChart`: one measure against a target and neutral qualitative bands in plain SVG (no chart dependency), with a generated text alternative, `direction`, vertical orientation and an optional data table.
+- `ElfSparkline`: a word-sized trend in plain SVG (`line`, `bar` or `win-loss`) with marked last, lowest and highest points, a generated summary sentence and an optional data table.
+- CLI: `elfui design` writes a `DESIGN.md` (product, audience, theme and the three dials) from prompts or flags; it refuses to overwrite without `--force`.
+- Locale: new messages for the bullet chart and sparkline sentences (English and Turkish).
 
 ### Docs
 

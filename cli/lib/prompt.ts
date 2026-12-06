@@ -6,7 +6,7 @@ export const isInteractive = () => Boolean(process.stdin.isTTY && process.stdout
 export async function ask(question: string, fallback: string): Promise<string> {
   const rl = createInterface({ input: process.stdin, output: process.stdout })
   try {
-    const answer = (await rl.question(`${question} (${fallback}) `)).trim()
+    const answer = (await rl.question(fallback ? `${question} (${fallback}) ` : `${question} `)).trim()
     return answer || fallback
   }
   finally {

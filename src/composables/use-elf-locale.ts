@@ -86,6 +86,21 @@ export interface ElfMessages {
   statusUnknown: string
   samplePlaceholder: string
   samplePlaceholderDescription: string
+  value: string
+  target: string
+  point: string
+  upTo: string
+  bulletOfTarget: string
+  bulletInRange: string
+  bulletInUnnamedRange: string
+  sparklineRising: string
+  sparklineFalling: string
+  sparklineFlat: string
+  sparklineSingle: string
+  sparklineEmpty: string
+  sparklineSpan: string
+  sparklineExtremes: string
+  sparklineWinLoss: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -180,6 +195,21 @@ export const elfLocaleEn: ElfLocale = {
     statusUnknown: 'Unknown',
     samplePlaceholder: 'Sample',
     samplePlaceholderDescription: 'This value is sample data, not a measurement.',
+    value: 'Value',
+    target: 'Target',
+    point: 'Point',
+    upTo: 'Up to {value}',
+    bulletOfTarget: '{value} of target {target}',
+    bulletInRange: '{summary}, in the {range} range',
+    bulletInUnnamedRange: '{summary}, in range {index} of {count}',
+    sparklineRising: 'rising from {from} to {to} over {count} points',
+    sparklineFalling: 'falling from {from} to {to} over {count} points',
+    sparklineFlat: 'flat at {to} over {count} points',
+    sparklineSingle: 'a single value, {to}',
+    sparklineEmpty: 'no data',
+    sparklineSpan: '{summary}, {first} to {last}',
+    sparklineExtremes: '{summary}; low {min}, high {max}',
+    sparklineWinLoss: '{wins} won, {losses} lost, {draws} drawn over {count} points',
   },
 }
 
@@ -266,6 +296,21 @@ export const elfLocaleTr: ElfLocale = {
     statusUnknown: 'Bilinmiyor',
     samplePlaceholder: 'Örnek',
     samplePlaceholderDescription: 'Bu değer bir ölçüm değil, örnek veridir.',
+    value: 'Değer',
+    target: 'Hedef',
+    point: 'Nokta',
+    upTo: 'En çok {value}',
+    bulletOfTarget: 'Hedef {target} üzerinden {value}',
+    bulletInRange: '{summary}, {range} aralığında',
+    bulletInUnnamedRange: '{summary}, {count} aralıktan {index}. aralıkta',
+    sparklineRising: '{count} noktada {from} değerinden {to} değerine yükseliyor',
+    sparklineFalling: '{count} noktada {from} değerinden {to} değerine düşüyor',
+    sparklineFlat: '{count} noktada {to} değerinde sabit',
+    sparklineSingle: 'tek değer, {to}',
+    sparklineEmpty: 'veri yok',
+    sparklineSpan: '{summary}, {first} - {last}',
+    sparklineExtremes: '{summary}; en düşük {min}, en yüksek {max}',
+    sparklineWinLoss: '{count} noktada {wins} galibiyet, {losses} mağlubiyet, {draws} beraberlik',
   },
 }
 

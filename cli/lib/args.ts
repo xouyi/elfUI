@@ -5,7 +5,7 @@ export interface ParsedArgs {
 }
 
 /** Flags that take a value (`--theme nova` or `--theme=nova`). Everything else is boolean. */
-const VALUE_FLAGS = new Set(['theme', 'path', 'registry', 'cwd'])
+const VALUE_FLAGS = new Set(['theme', 'path', 'registry', 'cwd', 'product', 'audience', 'energy', 'rhythm', 'motion'])
 const SHORT_FLAGS: Record<string, string> = { y: 'yes', h: 'help', v: 'version' }
 
 export function parseArgs(argv: string[]): ParsedArgs {
