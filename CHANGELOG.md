@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- Add `ElfDatum`: a value with its provenance (`source`, `asOf`, `method`, `staleAfter`, `now`, `timeZone`), a source button that opens a Popover disclosure with locale-formatted time and relative age, a visible "Stale" marker and a `detail` slot.
+- Add `ElfMeter` (`meterVariants`, `resolveMeter`): `role="meter"` with `value`, `min`, `max`, `low`, `high`, `optimum` zones like the native `<meter>`, `label`, `valueText`, `showValue`, `orientation` and `size`; the zone picks the fill token and is appended to `aria-valuetext`.
+- Add `ElfStatusGlyph` (`statusGlyphVariants`): `ok`, `warning`, `error`, `info`, `pending` and `unknown` states by shape, colour and text, `label`, `hideLabel`, `size`, and `live` for a single polite announcement with no looping animation; keeps its shapes in forced-colors mode.
+- Add the `placeholder` and `placeholderLabel` props to `ElfStatCard`: a dashed edge, a visible "Sample" marker and a screen-reader description that mark the value as sample data.
+- Add `animate="once"` to `ElfGradientText`: one shimmer pass that stops (`animate` stays `boolean | 'once'`; `true` keeps the loop, which the docs now discourage in apps).
+- Add locale messages `datumSourceFor`, `datumSource`, `datumMeasured`, `datumMethod`, `datumStale`, `datumNotStated`, `meterValue`, `meterGood`, `meterCaution`, `meterCritical`, `statusOk`, `statusWarning`, `statusError`, `statusInfo`, `statusPending`, `statusUnknown`, `samplePlaceholder` and `samplePlaceholderDescription` in English and Turkish.
+
 ### Docs
 
 - New guide: **Designing without AI slop** (Resources). The purpose test, a design direction per theme, dose limits for glass, glow and Gradient Text, honest data, layout, motion, icons and copy, and a checklist. Adapted to ElfUI from antislop (MIT).
