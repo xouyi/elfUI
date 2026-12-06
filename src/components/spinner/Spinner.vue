@@ -4,15 +4,18 @@ import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { VisuallyHidden } from '../visually-hidden'
 import { spinnerVariants } from './index'
+import { Primitive } from 'reka-ui'
 
 const props = withDefaults(defineProps<SpinnerProps>(), {
+  as: 'span',
   size: 'default',
 })
 const { t } = useElfLocale()
 </script>
 
 <template>
-  <span
+  <Primitive
+    :as="props.as"
     role="status"
     data-slot="spinner"
     :data-size="props.size"
@@ -31,5 +34,5 @@ const { t } = useElfLocale()
       <path d="M21 12a9 9 0 0 0-9-9" />
     </svg>
     <VisuallyHidden>{{ props.label ?? t('loading') }}</VisuallyHidden>
-  </span>
+  </Primitive>
 </template>

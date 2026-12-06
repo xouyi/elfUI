@@ -1,4 +1,4 @@
-import type { DialogTriggerProps as RekaDialogTriggerProps, DialogTitleProps as RekaDialogTitleProps, DialogOverlayProps as RekaDialogOverlayProps, DialogDescriptionProps as RekaDialogDescriptionProps, DialogContentProps as RekaDialogContentProps, DialogCloseProps as RekaDialogCloseProps, DialogRootProps } from 'reka-ui'
+import type { DialogTriggerProps as RekaDialogTriggerProps, DialogTitleProps as RekaDialogTitleProps, DialogOverlayProps as RekaDialogOverlayProps, DialogDescriptionProps as RekaDialogDescriptionProps, DialogContentProps as RekaDialogContentProps, DialogCloseProps as RekaDialogCloseProps, DialogRootProps, PrimitiveProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import type { ElfPortalProps } from '../../composables/use-elf-config'
 
@@ -41,13 +41,15 @@ export interface DialogDescriptionProps extends RekaDialogDescriptionProps {
 }
 
 export interface DialogFooterProps {
+  /** Element or component to render instead of the default `div`. */
+  as?: PrimitiveProps['as']
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
   /** Render a close button (named by the locale) after the slot content. */
   showCloseButton?: boolean
 }
 
-export interface DialogHeaderProps {
+export interface DialogHeaderProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

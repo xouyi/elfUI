@@ -1,3 +1,4 @@
+import type { PrimitiveProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 
 export { default as Card } from './Card.vue'
@@ -8,7 +9,7 @@ export { default as CardFooter } from './CardFooter.vue'
 export { default as CardHeader } from './CardHeader.vue'
 export { default as CardTitle } from './CardTitle.vue'
 
-export interface CardProps {
+export interface CardProps extends PrimitiveProps {
   /**
    * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
    * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
@@ -20,32 +21,32 @@ export interface CardProps {
   class?: HTMLAttributes['class']
 }
 
-export interface CardActionProps {
+export interface CardActionProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface CardContentProps {
+export interface CardContentProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface CardDescriptionProps {
+export interface CardDescriptionProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface CardFooterProps {
+export interface CardFooterProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface CardHeaderProps {
+export interface CardHeaderProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface CardTitleProps {
+export interface CardTitleProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

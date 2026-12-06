@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import type { CardTitleProps } from './index'
 import { cn } from '../../lib/utils'
+import { Primitive } from 'reka-ui'
 
-const props = defineProps<CardTitleProps>()
+const props = withDefaults(defineProps<CardTitleProps>(), { as: 'h3' })
 </script>
 
 <template>
-  <h3
+  <Primitive
+    :as="props.as"
+    :as-child="props.asChild"
     data-slot="card-title"
     :class="cn('leading-none font-semibold', props.class)"
   >
     <slot />
-  </h3>
+  </Primitive>
 </template>

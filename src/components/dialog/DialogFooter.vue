@@ -1,18 +1,20 @@
 <script setup lang="ts">
 import type { DialogFooterProps } from './index'
-import { DialogClose } from 'reka-ui'
+import { DialogClose, Primitive } from 'reka-ui'
 import { useElfLocale } from '../../composables/use-elf-locale'
 import { cn } from '../../lib/utils'
 import { Button } from '../button'
 
 const props = withDefaults(defineProps<DialogFooterProps>(), {
+  as: 'div',
   showCloseButton: false,
 })
 const { t } = useElfLocale()
 </script>
 
 <template>
-  <div
+  <Primitive
+    :as="props.as"
     data-slot="dialog-footer"
     :class="cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', props.class)"
   >
@@ -22,5 +24,5 @@ const { t } = useElfLocale()
         {{ t('close') }}
       </Button>
     </DialogClose>
-  </div>
+  </Primitive>
 </template>

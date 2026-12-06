@@ -1,4 +1,4 @@
-import type { AlertDialogTriggerProps as RekaAlertDialogTriggerProps, AlertDialogTitleProps as RekaAlertDialogTitleProps, AlertDialogDescriptionProps as RekaAlertDialogDescriptionProps, AlertDialogContentProps as RekaAlertDialogContentProps, AlertDialogProps as RekaAlertDialogProps } from 'reka-ui'
+import type { AlertDialogTriggerProps as RekaAlertDialogTriggerProps, AlertDialogTitleProps as RekaAlertDialogTitleProps, AlertDialogDescriptionProps as RekaAlertDialogDescriptionProps, AlertDialogContentProps as RekaAlertDialogContentProps, AlertDialogProps as RekaAlertDialogProps, PrimitiveProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import type { ElfPortalProps } from '../../composables/use-elf-config'
 import type { ButtonVariants } from '../button'
@@ -57,12 +57,12 @@ export interface AlertDialogDescriptionProps extends RekaAlertDialogDescriptionP
   class?: HTMLAttributes['class']
 }
 
-export interface AlertDialogFooterProps {
+export interface AlertDialogFooterProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface AlertDialogHeaderProps {
+export interface AlertDialogHeaderProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }

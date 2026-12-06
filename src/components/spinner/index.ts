@@ -1,3 +1,4 @@
+import type { PrimitiveProps } from 'reka-ui'
 import type { VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes } from 'vue'
 import { cva } from 'class-variance-authority'
@@ -24,6 +25,8 @@ export const spinnerVariants = cva(
 export type SpinnerVariants = VariantProps<typeof spinnerVariants>
 
 export interface SpinnerProps {
+  /** Element or component to render instead of the default `span`. */
+  as?: PrimitiveProps['as']
   /** Diameter of the spinner. */
   size?: SpinnerVariants['size']
   /** Text announced to assistive technology through `role="status"`. Not shown on screen. */

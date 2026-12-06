@@ -1,3 +1,4 @@
+import type { PrimitiveProps } from 'reka-ui'
 import type { VariantProps } from 'class-variance-authority'
 import type { HTMLAttributes } from 'vue'
 import { cva } from 'class-variance-authority'
@@ -40,6 +41,8 @@ export const alertVariants = cva(
 export type AlertVariants = VariantProps<typeof alertVariants>
 
 export interface AlertProps {
+  /** Element or component to render instead of the default `div`. */
+  as?: PrimitiveProps['as']
   /** Visual style and default icon. */
   variant?: AlertVariants['variant']
   /**
@@ -61,12 +64,12 @@ export interface AlertProps {
   class?: HTMLAttributes['class']
 }
 
-export interface AlertTitleProps {
+export interface AlertTitleProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
-export interface AlertDescriptionProps {
+export interface AlertDescriptionProps extends PrimitiveProps {
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
