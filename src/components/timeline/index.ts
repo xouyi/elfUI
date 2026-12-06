@@ -18,9 +18,9 @@ export { default as TimelineTitle } from './TimelineTitle.vue'
 export const timelineVariants = cva('group/timeline flex list-none p-0 data-[orientation=horizontal]:flex-row data-[orientation=vertical]:flex-col', {
   variants: {
     orientation: { vertical: '', horizontal: '' },
-    align: { left: '', alternate: '' },
+    align: { start: '', alternate: '' },
   },
-  defaultVariants: { orientation: 'vertical', align: 'left' },
+  defaultVariants: { orientation: 'vertical', align: 'start' },
 })
 
 /** One entry. A two-row grid: the marker and connector on the first row (or column), the content next to or below them. */
@@ -49,7 +49,7 @@ export type TimelineMarkerVariants = VariantProps<typeof timelineMarkerVariants>
 export interface TimelineProps extends PrimitiveProps {
   /** Direction of the list. */
   orientation?: TimelineVariants['orientation']
-  /** `left` keeps every entry on one side of the line; `alternate` puts entries on both sides (vertical only). */
+  /** `start` keeps every entry on one side of the line; `alternate` puts entries on both sides (vertical only). */
   align?: TimelineVariants['align']
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
