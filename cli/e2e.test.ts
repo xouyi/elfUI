@@ -52,6 +52,12 @@ describe('elfui CLI (built binary)', () => {
     expect(elfui(root, 'nope').code).toBe(1)
   })
 
+  it('exits 1 on an unknown flag', () => {
+    const r = elfui(root, 'list', '--registry', registry, '--bogus')
+    expect(r.code).toBe(1)
+    expect(r.out).toContain('Unknown flag --bogus')
+  })
+
   it('lists the local registry', () => {
     const r = elfui(root, 'list', '--registry', registry)
     expect(r.code).toBe(0)
