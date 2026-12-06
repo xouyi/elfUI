@@ -2781,6 +2781,80 @@
       ]
     },
     {
+      "name": "datum",
+      "type": "registry:ui",
+      "title": "Datum",
+      "description": "A value shown with where it comes from: source, measurement time and method in an accessible popover, with a visible stale marker.",
+      "dependencies": [
+        "reka-ui",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/popover.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/datum/Datum.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/datum/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A measurement within a known range with low, high and optimum zones (role=meter), a zone-coloured fill and the zone announced in text.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/meter/Meter.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/meter/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-glyph",
+      "type": "registry:ui",
+      "title": "Status Glyph",
+      "description": "A state shown by shape, colour and text together (ok, warning, error, info, pending, unknown), with an optional polite live announcement.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/status-glyph/StatusGlyph.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/status-glyph/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",

@@ -483,3 +483,12 @@ export type { AutocompleteSuggestion } from './components/autocomplete'
 
 export { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfOptionalTokens, elfRequiredTokens, elfThemeToCss, parseElfThemeCss } from './lib/theme-kit'
 export type { DefineElfThemeOptions, ElfContrastResult, ElfOptionalTokenName, ElfRequiredTokenName, ElfThemeDefinition, ElfThemeReport, ElfThemeTokens, ElfTokenName } from './lib/theme-kit'
+
+export { Datum as ElfDatum, datumMoment, formatDatumAge, formatDatumMoment, isDatumStale } from './components/datum'
+export type { DatumMoment, DatumProps } from './components/datum'
+
+export { Meter as ElfMeter, meterVariants, resolveMeter } from './components/meter'
+export type { MeterProps, MeterResolved, MeterVariants, MeterZone } from './components/meter'
+
+export { StatusGlyph as ElfStatusGlyph, statusGlyphVariants } from './components/status-glyph'
+export type { StatusGlyphProps, StatusGlyphStatus, StatusGlyphVariants } from './components/status-glyph'
