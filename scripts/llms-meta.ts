@@ -1185,6 +1185,17 @@ export const rules = [
   'Use Bun for all package commands (bun add, bun run, bunx), never npm, pnpm or yarn.',
 ]
 
+/** Anti-slop rules (adapted from antislop, MIT): rendered in llms.txt and llms-full.txt and mirrored in skills/elfui/SKILL.md. */
+export const antiSlopRules = [
+  'Every visual technique needs a one-line reason (hierarchy, identity or readability). "It looks modern" is not a reason. Read DESIGN.md first; without a direction, ask one question or use calm defaults (ENERGY 1 / RHYTHM 1 / MOTION 1).',
+  'Choose the theme from the product and its users. elf (violet on black) is the ElfUI brand and the most common AI default: prefer another theme or a custom primary for other products. Dark needs a reason; otherwise ship a light and a dark theme.',
+  'Dose limits per screen: glass on at most 2 surfaces (only over imagery, video or maps), Button glow on at most 1 action, GradientText on at most 1 phrase and never animate in apps.',
+  'No background grids, dot patterns or blurred colour orbs behind content, no pill badge above the h1 that repeats it, no bento grid or four-column footer by default.',
+  'Never invent numbers, trends, testimonials, logos, people or activity. StatCard trend only with a real, named comparison period; chart titles state the question; Empty says why and offers one action; placeholders describe the format, never fake people.',
+  'Build each screen around the decision the user makes there, not sidebar + four stat cards + chart + table. Group Sidebar links and mark the current page with isActive.',
+  'No endless animation except loading indicators; no decorative status dots; no sparkle, star, lightning or robot feature icons; no emoji in UI text; trailing arrows only where something moves forward.',
+]
+
 export const novaRules = [
   'Use data-theme="nova" (or the `elfui: { theme: "nova" }` option in nuxt.config; the config key stays `elfui`) for anything representing Novatron Robotics (FRC Team 10202).',
   'Palette: obsidian black background (#050505 / #09090b) and Novatron gold (#ffcc00) primary. 100% dark mode.',
