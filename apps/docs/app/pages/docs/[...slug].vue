@@ -33,8 +33,7 @@ const links = computed(() => (page.value as unknown as { links?: { label: string
       <DocsSidebar :groups="groups" />
     </aside>
 
-    <article class="relative isolate min-w-0 py-8 lg:py-10">
-      <div aria-hidden="true" class="doc-title-glow" />
+    <article class="min-w-0 py-8 lg:py-10">
       <nav aria-label="Breadcrumb" class="mb-4 text-xs text-muted-foreground">
         <NuxtLink to="/docs/getting-started/introduction" class="hover:text-foreground">
           Docs

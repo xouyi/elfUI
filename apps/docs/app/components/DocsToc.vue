@@ -33,7 +33,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <nav v-if="items.length" aria-label="On this page" class="text-sm">
-    <p class="mb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+    <p class="mb-3 text-sm font-semibold text-foreground">
       On this page
     </p>
     <ul class="grid gap-1.5 border-l">

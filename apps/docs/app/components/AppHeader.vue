@@ -7,7 +7,7 @@ const { open: searchOpen, shortcut } = useSearchState()
 </script>
 
 <template>
-  <header class="hairline-b sticky top-0 z-40 border-b border-b-transparent bg-background/75 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/60">
+  <header class="sticky top-0 z-40 border-b bg-background/75 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/60">
     <div class="mx-auto flex h-14 w-full max-w-[90rem] items-center gap-2 px-4 sm:gap-3 sm:px-6">
       <MobileNav />
       <NuxtLink to="/" class="flex items-center gap-2 rounded-md" aria-label="ElfUI home">

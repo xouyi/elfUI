@@ -1,6 +1,18 @@
+<!--
+  Reading this as: component library site for Vue/Nuxt developers, glass + elf-eye identity, ENERGY 2 / RHYTHM 2 / MOTION 1
+
+  - Brand moment: the 3D elf eye (HeroEye, unchanged) and one static Gradient Text phrase in the h1. Nothing else glows except
+    the one primary action.
+  - Glass: only the sticky site header, which floats over the page as it scrolls. Every section here sits on solid surfaces.
+  - Rhythm: the hero, a split "try it" section, a full-width theme band (the break), a split accessibility section, the
+    examples list and a short install block. No card grid, no bento, no stats strip.
+  - Numbers: every figure is computed (components from the docs navigation, examples from the source glob, themes from the
+    theme list, screens from the templates glob). Nothing on this page is a hard-coded claim.
+  - Motion: state changes only. The eye is the one moving element and stops under reduced motion.
+-->
 <script setup lang="ts">
 import type { DateValue } from '@internationalized/date'
-import { ArrowRight, Blocks, ChevronDown, Copy, FileText, Globe, Pencil, Sparkles, Terminal, Trash2, Volume1, Volume2, VolumeX } from '@lucide/vue'
+import type { SiteTheme } from '~/composables/useSiteTheme'
 import { siteThemes } from '~/composables/useSiteTheme'
 
 const site = useSite()
@@ -12,617 +24,447 @@ useHead({ titleTemplate: '%s' })
 
 const { groups } = await useDocsNav()
 const { templates } = useTemplates()
-const componentCount = computed(() => groups.value.find(g => g.path === '/docs/components')?.items.length ?? 0)
-const stats = computed(() => [
-  { value: componentCount.value, label: 'Components' },
-  { value: siteThemes.length, label: 'Themes' },
-  { value: templates.length, label: 'Example screens' },
-  { value: 0, label: 'axe violations' },
-])
-const teaser = templates.slice(0, 6)
 
-const install = `bunx ${site.name}@latest init`
+// Real counts: the components group of the docs navigation, every example file the browser tests mount, every theme.
+const components = computed(() => groups.value.find(g => g.path === '/docs/components')?.items ?? [])
+const componentCount = computed(() => components.value.length)
+const exampleCount = Object.keys(import.meta.glob('../../../../src/components/*/examples/*.vue')).length
+const themeCount = siteThemes.length
+const auditCount = exampleCount * themeCount
+
+const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+const themeWord = numberWords[themeCount] ?? String(themeCount)
+const fmt = new Intl.NumberFormat('en-US')
+
+// ---------- Try it: a working form built from the library ----------
 const { toast } = useToast()
+const release = reactive({ version: '', channel: 'stable', notify: 'maintainers', notes: true, rollout: [25] })
+const releaseDate = shallowRef<DateValue>()
+const attempted = ref(false)
+const versionError = computed(() => {
+  if (!attempted.value) return ''
+  if (!release.version.trim()) return 'Enter a version number.'
+  return /^\d+\.\d+\.\d+$/.test(release.version.trim()) ? '' : 'Use three numbers separated by dots, for example 2.4.0.'
+})
+const dateError = computed(() => (attempted.value && !releaseDate.value ? 'Pick a release date.' : ''))
+const rolloutText = computed(() => `${release.rollout[0] ?? 0}% of users`)
+
+function schedule() {
+  attempted.value = true
+  if (versionError.value || dateError.value) return
+  toast.success(`${release.version.trim()} scheduled`, { description: `${release.channel === 'stable' ? 'Stable' : 'Beta'} channel, ${rolloutText.value} on ${releaseDate.value}.` })
+}
+function discard() {
+  Object.assign(release, { version: '', channel: 'stable', notify: 'maintainers', notes: true, rollout: [25] })
+  releaseDate.value = undefined
+  attempted.value = false
+}
+
+// The combobox searches the real component list and opens the page you pick.
+const jumpTo = ref<{ title: string, path: string }>()
+watch(jumpTo, (item) => {
+  if (item) navigateTo(item.path)
+})
+
+const usedHere = [
+  { label: 'Field', to: '/docs/components/field' },
+  { label: 'Input', to: '/docs/components/input' },
+  { label: 'Select', to: '/docs/components/select' },
+  { label: 'Date Picker', to: '/docs/components/date-picker' },
+  { label: 'Radio Group', to: '/docs/components/radio-group' },
+  { label: 'Slider', to: '/docs/components/slider' },
+  { label: 'Switch', to: '/docs/components/switch' },
+  { label: 'Alert Dialog', to: '/docs/components/alert-dialog' },
+  { label: 'Toast', to: '/docs/components/toast' },
+  { label: 'Combobox', to: '/docs/components/combobox' },
+]
+
+// ---------- Themes: the page itself is the preview ----------
 const { setTheme } = useSiteTheme()
 const theme = useDisplayTheme()
-
-const email = ref('')
-const subteam = ref('software')
-const plan = ref('weekly')
-const notifications = ref(true)
-const terms = ref(true)
-const progress = ref(68)
-const volume = ref([60])
-const leads = [{ id: 1, name: 'Ayşe Demir' }, { id: 2, name: 'Mehmet Kaya' }, { id: 3, name: 'Zeynep Arslan' }]
-const lead = ref<{ id: number, name: string }>()
-const matchDate = shallowRef<DateValue>()
-const chartData = [
-  { team: '10202', auto: 24, teleop: 41 },
-  { team: '254', auto: 31, teleop: 55 },
-  { team: '1678', auto: 28, teleop: 52 },
-]
-const chartConfig = { auto: { label: 'Autonomous' }, teleop: { label: 'Teleop' } }
-const volumeLabel = computed(() => `${volume.value[0] ?? 0}%`)
-
-const members = ['Ayşe Demir', 'Mehmet Kaya', 'Zeynep Arslan', 'Can Yıldız']
-const themeNotes: Record<string, string> = {
-  elf: 'Violet on pure black, rounded.',
-  nova: 'Gold on obsidian, square corners.',
-  woodelf: 'Light: green on white.',
-  darkelf: 'Monochrome: white on pure black.',
-  seaelf: 'Light: sea blue on white.',
-  moonelf: 'Moonlit blue on black.',
-  sunelf: 'Light: sun orange and gold on cream.',
-  snowelf: 'Light: icy sky blue on snow white.',
-  vampirelf: 'Blood red on pitch black.',
-  highelf: 'A playful mix: teal, purple, magenta and pink.',
+// Character and fit, from the theme table in the anti-slop guide (docs/resources/anti-slop).
+const themeNotes: Record<SiteTheme, { scheme: 'Dark' | 'Light', character: string, fits: string }> = {
+  elf: { scheme: 'Dark', character: 'Black with a violet accent and a soft radius.', fits: 'The ElfUI brand itself.' },
+  nova: { scheme: 'Dark', character: 'Obsidian and gold with square corners.', fits: 'Engineering and competition tools, dense data, a hard-edged identity.' },
+  woodelf: { scheme: 'Light', character: 'White with forest green.', fits: 'Content-first products, education, outdoor and civic.' },
+  darkelf: { scheme: 'Dark', character: 'Monochrome with a white primary.', fits: 'Developer tools where the content carries all the colour.' },
+  seaelf: { scheme: 'Light', character: 'White with sea blue.', fits: 'Calm business software, healthcare, forms.' },
+  moonelf: { scheme: 'Dark', character: 'Near-black with moonlit blue.', fits: 'Night-time and long-session tools: monitoring, reading.' },
+  sunelf: { scheme: 'Light', character: 'Cream with orange and gold.', fits: 'Warm consumer products: food, travel, family.' },
+  snowelf: { scheme: 'Light', character: 'Snow white with icy blue and a round 1rem radius.', fits: 'Light, friendly onboarding and consumer apps.' },
+  vampirelf: { scheme: 'Dark', character: 'Pitch black with blood red and a sharper radius.', fits: 'Media, games, editorial with a strong voice.' },
+  highelf: { scheme: 'Dark', character: 'Indigo night with teal and magenta.', fits: 'Playful products, communities, events.' },
 }
+const current = computed(() => siteThemes.find(t => t.value === theme.value) ?? siteThemes[0]!)
+const lightCount = Object.values(themeNotes).filter(n => n.scheme === 'Light').length
+function pickTheme(value: unknown) {
+  if (typeof value === 'string' && value) setTheme(value as SiteTheme)
+}
+
+// ---------- Examples ----------
+const categories = computed(() => [...new Set(templates.map(t => t.category))])
+
+const init = `bunx ${site.name}@latest init`
+const add = `bunx ${site.name} add button dialog`
 </script>
 
 <template>
   <div>
-    <section class="relative isolate overflow-hidden">
-      <div aria-hidden="true" class="hero-grid absolute inset-0 -z-10" />
-      <div aria-hidden="true" class="aurora absolute -top-24 left-[8%] -z-10 size-[28rem] rounded-full" />
-      <div aria-hidden="true" class="aurora aurora-alt absolute top-10 -right-24 -z-10 size-[26rem] rounded-full" />
-      <div class="mx-auto grid w-full max-w-[90rem] items-center gap-8 px-4 pt-16 pb-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:pt-24 lg:pb-20">
+    <!-- Hero: what it is, in one headline and one sentence. -->
+    <section class="border-b" aria-labelledby="hero-heading">
+      <div class="mx-auto grid w-full max-w-[90rem] items-center gap-8 px-4 pt-14 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:pt-20 lg:pb-16">
         <div class="grid min-w-0 justify-items-start gap-6">
-          <NuxtLink to="/examples" class="pill-border inline-flex max-w-full items-center gap-2 bg-card/70 px-3.5 py-1.5 text-sm backdrop-blur transition-colors hover:bg-accent">
-            <Sparkles class="size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span class="truncate">New in 1.0 <span aria-hidden="true">·</span> Examples gallery</span>
-            <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
-          </NuxtLink>
-          <h1 class="max-w-4xl text-5xl leading-[1.05] font-bold tracking-tighter text-balance sm:text-6xl lg:text-7xl">
-            Accessible components for <ElfGradientText variant="brand">Vue and Nuxt</ElfGradientText>
+          <h1 id="hero-heading" class="max-w-4xl text-4xl leading-[1.05] font-bold tracking-tighter text-balance sm:text-6xl lg:text-7xl">
+            Accessible components for Vue and Nuxt, in <ElfGradientText variant="brand">{{ themeWord }} themes</ElfGradientText>
           </h1>
           <p class="max-w-2xl text-lg text-pretty text-muted-foreground sm:text-xl">
-            Built on Reka UI and styled with Tailwind CSS v4. Ten themes, glass, a shadcn-vue registry and llms.txt. Install the package or copy the source.
+            {{ componentCount }} components on Reka UI and Tailwind CSS v4. Each follows its WAI-ARIA pattern, works from the
+            keyboard and is checked with axe in every theme. Install the package, or copy the source from the registry.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <ElfButton as-child size="lg" glow>
               <NuxtLink to="/docs/getting-started/introduction">
-                Get started <ArrowRight />
-              </NuxtLink>
-            </ElfButton>
-            <ElfButton as-child size="lg" variant="secondary">
-              <NuxtLink to="/examples">
-                See examples
+                Get started
               </NuxtLink>
             </ElfButton>
             <ElfButton as-child size="lg" variant="outline">
+              <NuxtLink to="/examples">
+                Browse examples
+              </NuxtLink>
+            </ElfButton>
+            <ElfButton as-child size="lg" variant="ghost">
               <a :href="site.repo" target="_blank" rel="noopener"><GithubIcon /> GitHub</a>
             </ElfButton>
           </div>
-          <CodeSnippet :code="install" lang="bash" class="w-full max-w-xl" />
-          <dl class="stat-strip mt-2 grid w-full max-w-xl grid-cols-2 gap-y-4 sm:grid-cols-4">
-            <div v-for="stat in stats" :key="stat.label" class="px-4 first:pl-0 max-sm:odd:border-l-0 max-sm:odd:pl-0">
-              <dd class="text-3xl font-semibold tracking-tight tabular-nums">
-                {{ stat.value }}
-              </dd>
-              <dt class="text-sm text-muted-foreground">
-                {{ stat.label }}
-              </dt>
-            </div>
-          </dl>
         </div>
         <div class="relative isolate">
           <div aria-hidden="true" class="eye-glow absolute inset-0 -z-10 hidden lg:block" />
           <HeroEye class="mx-auto hidden max-w-[32rem] lg:block" />
         </div>
       </div>
-      <div class="hairline absolute inset-x-0 bottom-0" aria-hidden="true" />
     </section>
 
-    <section class="bg-card/40" aria-labelledby="themes-heading">
-      <div class="mx-auto flex w-full max-w-[90rem] flex-col gap-4 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h2 id="themes-heading" class="text-lg font-semibold">
-            Ten themes, one switch
-          </h2>
-          <p class="text-sm text-muted-foreground">
-            Choose a theme and watch every component below change: {{ themeNotes[theme] }}
-          </p>
-        </div>
-        <ThemeToggle :model-value="theme" label="Preview theme" @update:model-value="setTheme" />
-      </div>
-    </section>
-
-    <section class="mx-auto w-full max-w-[90rem] px-4 py-20 sm:px-6" aria-labelledby="features-heading">
-      <p class="text-sm font-medium tracking-widest text-primary uppercase">
-        Why ElfUI
-      </p>
-      <h2 id="features-heading" class="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-        Everything a design system needs, nothing to wire up
-      </h2>
-      <p class="mt-3 max-w-2xl text-muted-foreground">
-        Tokens drive every colour, radius and effect, so a new theme is a single CSS file.
-      </p>
-
-      <div class="mt-10 grid gap-4 lg:grid-cols-6">
-        <article class="lift-card flex min-w-0 flex-col gap-4 overflow-hidden rounded-lg border bg-card p-6 lg:col-span-4">
-          <div>
-            <h3 class="font-semibold">
-              Glass, built in
-            </h3>
-            <p class="mt-1 text-sm text-muted-foreground">
-              One prop turns cards, buttons, badges, menus and fields into frosted glass that follows the theme.
-            </p>
-          </div>
-          <div class="relative isolate flex flex-1 items-center justify-center overflow-hidden rounded-lg p-6">
-            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
-            <div aria-hidden="true" class="absolute -top-6 -left-6 -z-10 size-28 rounded-full bg-warning opacity-80 blur-2xl" />
-            <div aria-hidden="true" class="absolute -right-6 -bottom-8 -z-10 size-32 rounded-full bg-destructive opacity-70 blur-2xl" />
-            <ElfCard glass class="w-full max-w-xs gap-3 py-4">
-              <ElfCardHeader class="px-4">
-                <ElfCardTitle>Deploy ready</ElfCardTitle>
-                <ElfCardDescription>Every check passed.</ElfCardDescription>
-              </ElfCardHeader>
-              <ElfCardFooter class="gap-2 px-4">
-                <ElfButton size="sm" glass>
-                  Ship it
-                </ElfButton>
-                <ElfBadge variant="success" glass>
-                  Passing
-                </ElfBadge>
-              </ElfCardFooter>
-            </ElfCard>
-          </div>
-        </article>
-
-        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-2">
-          <div>
-            <h3 class="font-semibold">
-              Ten themes
-            </h3>
-            <p class="mt-1 text-sm text-muted-foreground">
-              Dark and light, rounded and square. Scope any theme to a subtree.
-            </p>
-          </div>
-          <ul class="grid grid-cols-5 gap-2" aria-label="Theme colours">
-            <li v-for="t in siteThemes" :key="t.value" class="grid justify-items-center gap-1">
-              <span class="size-8 rounded-full border" :style="{ background: t.swatch }" aria-hidden="true" />
-              <span class="max-w-full truncate text-[0.625rem] text-muted-foreground">{{ t.label.replace(' elf', '') }}</span>
+    <!-- Try it: one working panel instead of a grid of demos. -->
+    <section class="mx-auto grid w-full max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:py-24" aria-labelledby="try-heading">
+      <div class="grid content-start gap-4">
+        <h2 id="try-heading" class="text-3xl font-bold tracking-tight text-balance">
+          Try them on this page
+        </h2>
+        <p class="text-muted-foreground">
+          The form is the library running in your browser. Tab through it, open the date picker with the keyboard, and submit
+          it empty to see how errors are announced.
+        </p>
+        <div class="grid gap-2">
+          <h3 class="text-sm font-semibold">
+            Used in this form
+          </h3>
+          <ul class="flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+            <li v-for="c in usedHere" :key="c.to">
+              <NuxtLink :to="c.to" class="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+                {{ c.label }}
+              </NuxtLink>
             </li>
           </ul>
-        </article>
-
-        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-2">
-          <div>
-            <h3 class="font-semibold">
-              Accessible by default
-            </h3>
-            <p class="mt-1 text-sm text-muted-foreground">
-              WAI-ARIA patterns on Reka UI, full keyboard support and zero axe violations per example, per theme.
-            </p>
-          </div>
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center gap-3">
-              <ElfSwitch id="bento-switch" default-value />
-              <ElfLabel for="bento-switch">
-                Keyboard operable
-              </ElfLabel>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <ElfBadge variant="success">
-                AA contrast
-              </ElfBadge>
-              <ElfBadge variant="outline">
-                Focus visible
-              </ElfBadge>
-            </div>
-          </div>
-        </article>
-
-        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-2">
-          <div>
-            <h3 class="flex items-center gap-2 font-semibold">
-              <Globe class="size-4 text-primary" aria-hidden="true" /> Localised
-            </h3>
-            <p class="mt-1 text-sm text-muted-foreground">
-              Built-in English and Turkish messages, locale-aware dates and numbers.
-            </p>
-          </div>
-          <ElfDatePicker aria-label="Sample date" class="w-full" />
-        </article>
-
-        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-2">
-          <div>
-            <h3 class="flex items-center gap-2 font-semibold">
-              <Blocks class="size-4 text-primary" aria-hidden="true" /> Registry and CLI
-            </h3>
-            <p class="mt-1 text-sm text-muted-foreground">
-              Install the package or copy a component with the shadcn-vue registry.
-            </p>
-          </div>
-          <p class="flex min-w-0 items-center gap-2 border bg-muted px-3 py-2 font-mono text-xs [border-radius:var(--radius-md)]">
-            <Terminal class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span class="truncate">bunx {{ site.name }} add button</span>
-          </p>
-        </article>
-
-        <article class="lift-card flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-6 lg:col-span-6 lg:flex-row lg:items-center lg:justify-between">
-          <div class="max-w-xl">
-            <h3 class="flex items-center gap-2 font-semibold">
-              <FileText class="size-4 text-primary" aria-hidden="true" /> Made for AI assistants
-            </h3>
-            <p class="mt-1 text-sm text-muted-foreground">
-              llms.txt and llms-full.txt describe every component, prop and token, so coding assistants write correct ElfUI code.
-            </p>
-          </div>
-          <ElfButton as-child variant="outline">
-            <NuxtLink to="/docs/resources/for-ai">
-              Read the AI guide <ArrowRight />
-            </NuxtLink>
-          </ElfButton>
-        </article>
-      </div>
-    </section>
-
-    <div class="hairline" aria-hidden="true" />
-
-    <section class="mx-auto w-full max-w-[90rem] px-4 py-20 sm:px-6" aria-labelledby="examples-heading">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="text-sm font-medium tracking-widest text-primary uppercase">
-            Examples
-          </p>
-          <h2 id="examples-heading" class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-            Real screens, not toy demos
-          </h2>
-          <p class="mt-3 max-w-2xl text-muted-foreground">
-            Dashboards, chat, mail and more, built only with ElfUI and theme tokens. Switch the theme on any of them.
-          </p>
         </div>
-        <ElfButton as-child variant="outline">
-          <NuxtLink to="/examples">
-            All {{ templates.length }} examples <ArrowRight />
-          </NuxtLink>
-        </ElfButton>
+        <div class="mt-2 grid gap-2">
+          <ElfLabel for="jump-to-component">
+            Open a component page
+          </ElfLabel>
+          <ElfCombobox v-model="jumpTo" by="path">
+            <ElfComboboxAnchor class="w-full">
+              <ElfComboboxInput id="jump-to-component" :placeholder="`Search ${componentCount} components`" :display-value="(v: { title: string }) => v?.title ?? ''" />
+              <ElfComboboxTrigger />
+            </ElfComboboxAnchor>
+            <ElfComboboxList>
+              <ElfComboboxEmpty />
+              <ElfComboboxItem v-for="c in components" :key="c.path" :value="c">
+                {{ c.title }}
+                <ElfComboboxItemIndicator />
+              </ElfComboboxItem>
+            </ElfComboboxList>
+          </ElfCombobox>
+        </div>
       </div>
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
-        <li v-for="t in teaser" :key="t.slug">
-          <article class="lift-card flex h-full flex-col gap-3 rounded-lg border bg-card p-5">
-            <ElfBadge variant="secondary" class="w-fit">
-              {{ t.category }}
-            </ElfBadge>
-            <h3 class="font-semibold">
-              <NuxtLink :to="`/examples/${t.slug}`" class="after:absolute after:inset-0 after:content-['']">
-                {{ t.title }}
-              </NuxtLink>
-            </h3>
-            <p class="line-clamp-3 text-sm text-muted-foreground">
-              {{ t.description }}
-            </p>
-            <p class="mt-auto flex flex-wrap gap-1.5 pt-1">
-              <ElfBadge v-for="c in t.components.slice(0, 4)" :key="c" variant="outline" class="font-normal">
-                {{ c }}
-              </ElfBadge>
-            </p>
-          </article>
-        </li>
-      </ul>
-    </section>
 
-    <div class="hairline" aria-hidden="true" />
-
-    <section class="mx-auto w-full max-w-[90rem] px-4 py-20 sm:px-6" aria-labelledby="showcase-heading">
-      <p class="text-sm font-medium tracking-widest text-primary uppercase">
-        Components
-      </p>
-      <h2 id="showcase-heading" class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-        Live components
-      </h2>
-      <p class="mt-2 max-w-2xl text-muted-foreground">
-        Everything here is the real library running in your browser. Click, tab through and type.
-      </p>
-
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <ShowcaseCard title="Button" description="Variants, sizes and an optional glow." to="/docs/components/button">
-          <ElfButton glow>
-            Glow
-          </ElfButton>
-          <ElfButton variant="secondary">
-            Secondary
-          </ElfButton>
-          <ElfButton variant="outline">
-            Outline
-          </ElfButton>
-          <ElfButton variant="destructive" size="sm">
-            Delete
-          </ElfButton>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Gradient Text" description="Theme-aware gradients for headlines." to="/docs/components/gradient-text">
-          <p class="text-3xl font-semibold tracking-tight">
-            Ship <ElfGradientText variant="aurora" animate>faster</ElfGradientText>
-          </p>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Glass" description="A frosted-glass option on cards, buttons, overlays, menus and fields." to="/docs/getting-started/theming#glass">
-          <div class="relative isolate w-full overflow-hidden rounded-xl p-4">
-            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
-            <div aria-hidden="true" class="absolute -top-6 -left-6 -z-10 size-28 rounded-full bg-warning opacity-80 blur-2xl" />
-            <div aria-hidden="true" class="absolute -right-6 -bottom-8 -z-10 size-32 rounded-full bg-destructive opacity-70 blur-2xl" />
-            <ElfCard glass class="gap-3 py-4">
-              <ElfCardHeader class="px-4">
-                <ElfCardTitle>Match ready</ElfCardTitle>
-                <ElfCardDescription>All systems calibrated.</ElfCardDescription>
-              </ElfCardHeader>
-              <ElfCardFooter class="gap-2 px-4">
-                <ElfButton size="sm" glass>
-                  Start
-                </ElfButton>
-                <ElfBadge variant="success" glass>
-                  Online
-                </ElfBadge>
-              </ElfCardFooter>
-            </ElfCard>
-          </div>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Slider" description="Single and range values, sizes and a volume control." to="/docs/components/slider">
-          <div class="flex w-full items-center gap-3">
-            <ElfButton variant="ghost" size="icon" :aria-label="volume[0] === 0 ? 'Unmute' : 'Mute'" @click="volume = [volume[0] === 0 ? 60 : 0]">
-              <VolumeX v-if="volume[0] === 0" />
-              <Volume1 v-else-if="(volume[0] ?? 0) < 50" />
-              <Volume2 v-else />
-            </ElfButton>
-            <ElfSlider v-model="volume" :max="100" :step="1" aria-label="Volume" class="flex-1" />
-            <span class="w-10 text-right text-sm text-muted-foreground tabular-nums">{{ volumeLabel }}</span>
-          </div>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Combobox and Date Picker" description="Searchable selects and locale-aware dates, in English or Turkish." to="/docs/components/combobox">
-          <div class="grid w-full gap-3">
-            <ElfCombobox v-model="lead" by="id">
-              <ElfComboboxAnchor>
-                <ElfComboboxInput aria-label="Team lead" placeholder="Pick a team lead" :display-value="(value: { name: string }) => value?.name ?? ''" />
-                <ElfComboboxTrigger />
-              </ElfComboboxAnchor>
-              <ElfComboboxList>
-                <ElfComboboxEmpty />
-                <ElfComboboxItem v-for="m in leads" :key="m.id" :value="m">
-                  {{ m.name }}
-                  <ElfComboboxItemIndicator />
-                </ElfComboboxItem>
-              </ElfComboboxList>
-            </ElfCombobox>
-            <ElfDatePicker v-model="matchDate" clearable aria-label="Match date" class="w-full" />
-          </div>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Chart" description="Themed line, area, bar and donut charts with an accessible data table." to="/docs/components/chart">
-          <ElfBarChart
-            class="w-full"
-            :data="chartData"
-            index="team"
-            :categories="['auto', 'teleop']"
-            :config="chartConfig"
-            index-label="Team"
-            title="Average points by team"
-            :height="180"
-          />
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Field, Input and Select" description="Labels, hints and form controls wired together." to="/docs/components/field">
-          <div class="grid w-full gap-4">
-            <ElfField label="Email" description="We never share it.">
+      <ElfCard class="min-w-0">
+        <ElfCardHeader>
+          <ElfCardTitle as="h3">
+            Schedule a release
+          </ElfCardTitle>
+          <ElfCardDescription>Nothing is sent anywhere: submitting shows a toast.</ElfCardDescription>
+        </ElfCardHeader>
+        <ElfCardContent>
+          <form id="release-form" class="grid gap-6 sm:grid-cols-2" novalidate @submit.prevent="schedule">
+            <ElfField label="Version" description="major.minor.patch" required :error="versionError">
               <ElfFieldControl>
-                <ElfInput v-model="email" type="email" placeholder="you@example.com" />
+                <ElfInput v-model="release.version" inputmode="decimal" autocomplete="off" placeholder="2.4.0" />
               </ElfFieldControl>
             </ElfField>
-            <div class="grid gap-2">
-              <ElfLabel for="home-subteam">
-                Subteam
+            <ElfField label="Release date" required :error="dateError">
+              <ElfFieldControl>
+                <ElfDatePicker v-model="releaseDate" class="w-full" />
+              </ElfFieldControl>
+            </ElfField>
+            <div class="grid content-start gap-2">
+              <ElfLabel for="release-channel">
+                Channel
               </ElfLabel>
-              <ElfSelect v-model="subteam">
-                <ElfSelectTrigger id="home-subteam" class="w-full">
-                  <ElfSelectValue placeholder="Choose a subteam" />
+              <ElfSelect v-model="release.channel">
+                <ElfSelectTrigger id="release-channel" class="w-full">
+                  <ElfSelectValue />
                 </ElfSelectTrigger>
                 <ElfSelectContent>
-                  <ElfSelectItem value="mechanical">
-                    Mechanical
+                  <ElfSelectItem value="stable">
+                    Stable
                   </ElfSelectItem>
-                  <ElfSelectItem value="software">
-                    Software
-                  </ElfSelectItem>
-                  <ElfSelectItem value="outreach">
-                    Outreach
+                  <ElfSelectItem value="beta">
+                    Beta
                   </ElfSelectItem>
                 </ElfSelectContent>
               </ElfSelect>
             </div>
-          </div>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Checkbox, Switch and Radio Group" description="Selection controls with real keyboard support." to="/docs/components/checkbox">
-          <div class="grid w-full gap-4">
-            <div class="flex items-center gap-3">
-              <ElfCheckbox id="home-terms" v-model="terms" />
-              <ElfLabel for="home-terms">
-                Accept the terms
+            <div class="grid content-start gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-sm font-medium">
+                  Rollout
+                </p>
+                <span class="text-sm text-muted-foreground tabular-nums">{{ rolloutText }}</span>
+              </div>
+              <ElfSlider v-model="release.rollout" :min="5" :max="100" :step="5" :thumb-labels="['Rollout']" />
+            </div>
+            <fieldset class="grid gap-3">
+              <legend class="mb-3 text-sm font-medium">
+                Notify
+              </legend>
+              <ElfRadioGroup v-model="release.notify" class="flex flex-wrap gap-x-5 gap-y-2">
+                <div v-for="o in [{ v: 'everyone', l: 'Everyone' }, { v: 'maintainers', l: 'Maintainers' }, { v: 'nobody', l: 'Nobody' }]" :key="o.v" class="flex items-center gap-2">
+                  <ElfRadioGroupItem :id="`notify-${o.v}`" :value="o.v" />
+                  <ElfLabel :for="`notify-${o.v}`">
+                    {{ o.l }}
+                  </ElfLabel>
+                </div>
+              </ElfRadioGroup>
+            </fieldset>
+            <div class="flex items-center gap-3 self-end">
+              <ElfSwitch id="release-notes" v-model="release.notes" />
+              <ElfLabel for="release-notes">
+                Publish release notes
               </ElfLabel>
             </div>
-            <div class="flex items-center gap-3">
-              <ElfSwitch id="home-notify" v-model="notifications" />
-              <ElfLabel for="home-notify">
-                Email notifications
-              </ElfLabel>
-            </div>
-            <ElfRadioGroup v-model="plan" aria-label="Digest frequency" class="flex gap-5">
-              <div class="flex items-center gap-2">
-                <ElfRadioGroupItem id="home-daily" value="daily" />
-                <ElfLabel for="home-daily">
-                  Daily
-                </ElfLabel>
-              </div>
-              <div class="flex items-center gap-2">
-                <ElfRadioGroupItem id="home-weekly" value="weekly" />
-                <ElfLabel for="home-weekly">
-                  Weekly
-                </ElfLabel>
-              </div>
-            </ElfRadioGroup>
-          </div>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Tabs" description="Arrow keys move between panels." to="/docs/components/tabs">
-          <ElfTabs default-value="overview" class="w-full">
-            <ElfTabsList aria-label="Project sections">
-              <ElfTabsTrigger value="overview">
-                Overview
-              </ElfTabsTrigger>
-              <ElfTabsTrigger value="activity">
-                Activity
-              </ElfTabsTrigger>
-            </ElfTabsList>
-            <ElfTabsContent value="overview" class="text-sm text-muted-foreground">
-              A summary of the project and who works on it.
-            </ElfTabsContent>
-            <ElfTabsContent value="activity" class="text-sm text-muted-foreground">
-              Recent commits, reviews and releases.
-            </ElfTabsContent>
-          </ElfTabs>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Alert" description="Status messages with a variant for every tone." to="/docs/components/alert">
-          <div class="grid w-full gap-3">
-            <ElfAlert>
-              <ElfAlertTitle>Heads up</ElfAlertTitle>
-              <ElfAlertDescription>Your changes are saved automatically.</ElfAlertDescription>
-            </ElfAlert>
-            <ElfAlert variant="warning">
-              <ElfAlertTitle>Battery low</ElfAlertTitle>
-              <ElfAlertDescription>Swap it before the next match.</ElfAlertDescription>
-            </ElfAlert>
-          </div>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Progress" description="A labelled, accessible progress bar." to="/docs/components/progress">
-          <div class="grid w-full gap-4">
-            <ElfProgress v-model="progress" label="Uploading roster.csv" />
-            <div class="flex gap-2">
-              <ElfButton size="sm" variant="outline" :disabled="progress <= 0" @click="progress = Math.max(0, progress - 10)">
-                -10%
+          </form>
+        </ElfCardContent>
+        <ElfCardFooter class="flex-wrap justify-end gap-2 border-t">
+          <ElfAlertDialog>
+            <ElfAlertDialogTrigger as-child>
+              <ElfButton variant="ghost">
+                Discard
               </ElfButton>
-              <ElfButton size="sm" variant="outline" :disabled="progress >= 100" @click="progress = Math.min(100, progress + 10)">
-                +10%
-              </ElfButton>
-            </div>
-          </div>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Avatar" description="Image with an initials fallback, and a stacked group." to="/docs/components/avatar">
-          <ElfAvatarGroup aria-label="Software subteam, 7 members">
-            <ElfAvatar v-for="name in members" :key="name">
-              <ElfAvatarFallback :name="name" />
-            </ElfAvatar>
-            <ElfAvatar>
-              <ElfAvatarFallback>+3</ElfAvatarFallback>
-            </ElfAvatar>
-          </ElfAvatarGroup>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Dropdown Menu" description="Menus with roving focus and type-ahead." to="/docs/components/dropdown-menu">
-          <ElfDropdownMenu>
-            <ElfDropdownMenuTrigger as-child>
-              <ElfButton variant="outline">
-                Actions <ChevronDown />
-              </ElfButton>
-            </ElfDropdownMenuTrigger>
-            <ElfDropdownMenuContent align="start">
-              <ElfDropdownMenuLabel>Item</ElfDropdownMenuLabel>
-              <ElfDropdownMenuItem><Pencil /> Rename</ElfDropdownMenuItem>
-              <ElfDropdownMenuItem><Copy /> Duplicate</ElfDropdownMenuItem>
-              <ElfDropdownMenuSeparator />
-              <ElfDropdownMenuItem variant="destructive">
-                <Trash2 /> Delete
-              </ElfDropdownMenuItem>
-            </ElfDropdownMenuContent>
-          </ElfDropdownMenu>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Tooltip" description="Opens on hover and on keyboard focus." to="/docs/components/tooltip">
-          <ElfTooltip>
-            <ElfTooltipTrigger as-child>
-              <ElfButton variant="outline">
-                Hover or focus me
-              </ElfButton>
-            </ElfTooltipTrigger>
-            <ElfTooltipContent>Saved to your library</ElfTooltipContent>
-          </ElfTooltip>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Dialog and Sheet" description="Modal surfaces that trap and restore focus." to="/docs/components/dialog">
-          <ElfDialog>
-            <ElfDialogTrigger as-child>
-              <ElfButton variant="outline">
-                Open dialog
-              </ElfButton>
-            </ElfDialogTrigger>
-            <ElfDialogContent>
-              <ElfDialogHeader>
-                <ElfDialogTitle>Edit profile</ElfDialogTitle>
-                <ElfDialogDescription>Update your display name.</ElfDialogDescription>
-              </ElfDialogHeader>
-              <ElfInput aria-label="Display name" placeholder="Display name" />
-              <ElfDialogFooter>
-                <ElfDialogClose as-child>
-                  <ElfButton variant="outline">
-                    Cancel
-                  </ElfButton>
-                </ElfDialogClose>
-                <ElfButton>Save</ElfButton>
-              </ElfDialogFooter>
-            </ElfDialogContent>
-          </ElfDialog>
-          <ElfSheet>
-            <ElfSheetTrigger as-child>
-              <ElfButton variant="outline">
-                Open sheet
-              </ElfButton>
-            </ElfSheetTrigger>
-            <ElfSheetContent side="right">
-              <ElfSheetHeader>
-                <ElfSheetTitle>Filters</ElfSheetTitle>
-                <ElfSheetDescription>Narrow the list down.</ElfSheetDescription>
-              </ElfSheetHeader>
-              <ElfSheetFooter>
-                <ElfSheetClose as-child>
-                  <ElfButton>Done</ElfButton>
-                </ElfSheetClose>
-              </ElfSheetFooter>
-            </ElfSheetContent>
-          </ElfSheet>
-        </ShowcaseCard>
-
-        <ShowcaseCard title="Toast" description="Polite announcements that never steal focus." to="/docs/components/toast">
-          <ElfButton variant="outline" @click="toast.success('Roster saved', { description: 'Visible to every member.' })">
-            Show toast
+            </ElfAlertDialogTrigger>
+            <ElfAlertDialogContent>
+              <ElfAlertDialogHeader>
+                <ElfAlertDialogTitle>Discard this release?</ElfAlertDialogTitle>
+                <ElfAlertDialogDescription>The form goes back to its defaults.</ElfAlertDialogDescription>
+              </ElfAlertDialogHeader>
+              <ElfAlertDialogFooter>
+                <ElfAlertDialogCancel>Keep editing</ElfAlertDialogCancel>
+                <ElfAlertDialogAction variant="destructive" @click="discard">
+                  Discard
+                </ElfAlertDialogAction>
+              </ElfAlertDialogFooter>
+            </ElfAlertDialogContent>
+          </ElfAlertDialog>
+          <ElfButton type="submit" form="release-form">
+            Schedule release
           </ElfButton>
-        </ShowcaseCard>
+        </ElfCardFooter>
+      </ElfCard>
+    </section>
+
+    <!-- Themes: a full-width band, the one deliberate break in the rhythm. -->
+    <section class="border-y bg-card" aria-labelledby="themes-heading">
+      <div class="mx-auto grid w-full max-w-[90rem] gap-8 px-4 py-16 sm:px-6 lg:py-20">
+        <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-10">
+          <h2 id="themes-heading" class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            Pick a theme. This page is the preview.
+          </h2>
+          <p class="text-muted-foreground">
+            {{ themeCount - lightCount }} dark and {{ lightCount }} light themes that differ in colour, radius and character.
+            Every component reads the same tokens, so switching changes the whole site, this form included.
+          </p>
+        </div>
+        <ElfToggleGroup
+          :model-value="theme"
+          type="single"
+          variant="outline"
+          aria-label="Site theme"
+          class="grid w-full grid-cols-2 gap-2 sm:grid-cols-5"
+          @update:model-value="pickTheme"
+        >
+          <ElfToggleGroupItem
+            v-for="t in siteThemes"
+            :key="t.value"
+            :value="t.value"
+            class="h-auto justify-start gap-3 px-3 py-3 text-left data-[state=on]:border-primary"
+          >
+            <span class="size-4 shrink-0 rounded-badge ring-1 ring-border" :style="{ background: t.swatch }" aria-hidden="true" />
+            <span class="grid min-w-0">
+              <span class="truncate font-medium">{{ t.label }}</span>
+              <span class="text-xs font-normal text-muted-foreground">{{ themeNotes[t.value].scheme }}</span>
+            </span>
+          </ElfToggleGroupItem>
+        </ElfToggleGroup>
+        <dl class="grid gap-x-10 gap-y-3 text-sm sm:grid-cols-[auto_minmax(0,1fr)]" aria-live="polite">
+          <dt class="font-semibold">
+            {{ current.label }}
+          </dt>
+          <dd class="text-muted-foreground">
+            {{ themeNotes[current.value].character }} Fits: {{ themeNotes[current.value].fits }}
+            <NuxtLink to="/docs/getting-started/theming" class="ml-1 font-medium text-foreground underline underline-offset-4">
+              How theming works
+            </NuxtLink>
+          </dd>
+        </dl>
       </div>
     </section>
 
-    <section class="border-t bg-card/50" aria-labelledby="cta-heading">
-      <div class="mx-auto flex w-full max-w-[90rem] flex-col items-start gap-5 px-4 py-14 sm:px-6">
-        <h2 id="cta-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Build your next interface with ElfUI
+    <!-- Accessibility as evidence: what is tested, and how. -->
+    <section class="mx-auto grid w-full max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:py-24" aria-labelledby="a11y-heading">
+      <div class="grid content-start gap-4">
+        <h2 id="a11y-heading" class="text-3xl font-bold tracking-tight text-balance">
+          Accessibility is a release gate
         </h2>
-        <p class="max-w-2xl text-muted-foreground">
-          Every component page has live examples, copyable source, a generated API reference and accessibility notes.
+        <p class="text-muted-foreground">
+          A component does not ship until it passes these checks. They run in CI on every push and pull request.
         </p>
-        <div class="flex flex-wrap gap-3">
-          <ElfButton as-child size="lg">
-            <NuxtLink to="/docs/getting-started/introduction">
-              Read the docs <ArrowRight />
+        <p class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+          <NuxtLink to="/docs/resources/accessibility" class="underline underline-offset-4">
+            Accessibility
+          </NuxtLink>
+          <NuxtLink to="/docs/resources/testing" class="underline underline-offset-4">
+            Testing
+          </NuxtLink>
+        </p>
+      </div>
+      <ol class="grid gap-px overflow-hidden rounded-lg border bg-border" role="list">
+        <li class="grid gap-1 bg-background p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+          <p class="text-2xl font-semibold tabular-nums">
+            {{ fmt.format(auditCount) }}
+          </p>
+          <div>
+            <h3 class="font-semibold">
+              axe audits in a real browser
+            </h3>
+            <p class="text-sm text-muted-foreground">
+              Each of the {{ fmt.format(exampleCount) }} component examples is mounted in Chromium and audited with axe-core in
+              each of the {{ themeCount }} themes, with its dialogs, menus and popovers opened first. The target is zero violations.
+            </p>
+          </div>
+        </li>
+        <li class="grid gap-1 bg-background p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+          <p class="text-2xl font-semibold">
+            Keyboard
+          </p>
+          <div>
+            <h3 class="font-semibold">
+              WAI-ARIA patterns on Reka UI
+            </h3>
+            <p class="text-sm text-muted-foreground">
+              Interactive components follow their APG pattern. Browser tests press the keys and check where focus lands,
+              including focus return after a dialog closes.
+            </p>
+          </div>
+        </li>
+        <li class="grid gap-1 bg-background p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+          <p class="text-2xl font-semibold tabular-nums">
+            4.5 : 1
+          </p>
+          <div>
+            <h3 class="font-semibold">
+              Contrast per theme
+            </h3>
+            <p class="text-sm text-muted-foreground">
+              A script checks every text pair at 4.5:1 and every control boundary at 3:1 in all {{ themeCount }} themes, glass
+              included, over black and over white.
+            </p>
+          </div>
+        </li>
+        <li class="grid gap-1 bg-background p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+          <p class="text-2xl font-semibold">
+            Preferences
+          </p>
+          <div>
+            <h3 class="font-semibold">
+              Reduced motion, reduced transparency, forced colours
+            </h3>
+            <p class="text-sm text-muted-foreground">
+              Animations stop, glass turns opaque and gradients fall back to system colours when the operating system asks.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Examples: a list of real screens, not a teaser grid. -->
+    <section class="border-t" aria-labelledby="examples-heading">
+      <div class="mx-auto grid w-full max-w-[90rem] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:py-24">
+        <div class="grid content-start gap-4">
+          <h2 id="examples-heading" class="text-3xl font-bold tracking-tight text-balance">
+            {{ templates.length }} complete screens
+          </h2>
+          <p class="text-muted-foreground">
+            Built only with ElfUI and theme tokens, across {{ categories.length }} kinds of product. Open one and switch the
+            theme from its toolbar. The screens use sample data: the people, orders and figures are invented to show the
+            components.
+          </p>
+          <ElfButton as-child variant="outline" class="w-fit">
+            <NuxtLink to="/examples">
+              Open the gallery
             </NuxtLink>
           </ElfButton>
-          <ElfButton as-child size="lg" variant="outline">
-            <NuxtLink to="/docs/components/button">
-              Browse components
+        </div>
+        <ul class="divide-y border-y" role="list">
+          <li v-for="t in templates" :key="t.slug" class="relative grid gap-1 py-4 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-6">
+            <p class="font-medium">
+              <NuxtLink :to="`/examples/${t.slug}`" class="underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:underline">
+                {{ t.title }}
+              </NuxtLink>
+              <span class="block text-xs font-normal text-muted-foreground">{{ t.category }}</span>
+            </p>
+            <p class="text-sm text-muted-foreground">
+              {{ t.description }}
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="border-t bg-card" aria-labelledby="install-heading">
+      <div class="mx-auto grid w-full max-w-[90rem] gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-12">
+        <div class="grid content-start gap-3">
+          <h2 id="install-heading" class="text-2xl font-bold tracking-tight">
+            Install
+          </h2>
+          <p class="text-muted-foreground">
+            <code class="font-mono text-sm text-foreground">init</code> adds the package, Tailwind CSS v4 and the Nuxt module to
+            an existing Nuxt 4 app; in a Vite app it adds the Tailwind plugin and the CSS imports. To own the source instead, add
+            components through the registry.
+          </p>
+          <p class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+            <NuxtLink to="/docs/getting-started/installation-nuxt" class="underline underline-offset-4">
+              Nuxt
             </NuxtLink>
-          </ElfButton>
+            <NuxtLink to="/docs/getting-started/installation-vite" class="underline underline-offset-4">
+              Vite
+            </NuxtLink>
+            <NuxtLink to="/docs/getting-started/registry" class="underline underline-offset-4">
+              Registry
+            </NuxtLink>
+          </p>
+        </div>
+        <div class="grid min-w-0 content-start">
+          <CodeSnippet :code="init" lang="bash" />
+          <CodeSnippet :code="add" lang="bash" />
         </div>
       </div>
     </section>
