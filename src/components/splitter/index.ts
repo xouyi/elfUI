@@ -26,7 +26,7 @@ export interface SplitterPanelProps extends RekaSplitterPanelProps {
 
 export interface SplitterHandleProps extends RekaSplitterResizeHandleProps {
   /** Show a small grip in the middle of the handle, a visual hint that the divider can be dragged. */
-  withHandle?: boolean
+  showHandle?: boolean
   /** Accessible name of the handle. Defaults to the locale text `resize`. */
   label?: string
   /** Extra classes, merged with the base classes through `cn()`. */
