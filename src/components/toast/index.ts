@@ -60,7 +60,7 @@ export interface ToasterProps {
   /** Accessible name of each toast's dismiss button. */
   closeLabel?: string
   /** Render the dismiss button on every toast. Swiping and Escape still dismiss without it. */
-  closeButton?: boolean
+  showCloseButton?: boolean
   /** Frosted-glass surface for every toast (a toast can override it with the `glass` option). Falls back to the opaque surface without `backdrop-filter`, under `prefers-reduced-transparency: reduce` and in forced-colors mode. Each toast renders `data-glass`. */
   glass?: boolean
   /** Extra classes for the viewport, merged with the base classes through `cn()`. */

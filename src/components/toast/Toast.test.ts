@@ -91,8 +91,8 @@ describe('Toast', () => {
     expect(items()).toHaveLength(0)
   })
 
-  it('omits the dismiss button when closeButton is false', async () => {
-    await mountToaster({ closeButton: false })
+  it('omits the dismiss button when showCloseButton is false', async () => {
+    await mountToaster({ showCloseButton: false })
     toast('No close')
     await flush()
     expect(document.querySelector('[data-slot="toast-close"]')).toBeNull()
