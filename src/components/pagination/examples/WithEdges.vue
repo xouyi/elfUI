@@ -15,7 +15,7 @@ const page = ref(1)
 </script>
 
 <template>
-  <ElfPagination v-model:page="page" :total="500" :items-per-page="10" :sibling-count="0" aria-label="Search results">
+  <ElfPagination v-model:page="page" :total="500" :items-per-page="10" :sibling-count="0" label="Search results">
     <ElfPaginationContent v-slot="{ items }">
       <ElfPaginationFirst />
       <ElfPaginationPrev />

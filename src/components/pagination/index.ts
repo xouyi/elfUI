@@ -14,16 +14,16 @@ export { default as SimplePagination } from './SimplePagination.vue'
 
 export interface PaginationProps extends RekaRootProps {
   /** Accessible name of the navigation landmark. Translate it, and make it unique when a page has several paginations. */
-  ariaLabel?: string
+  label?: string
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
 
 export interface SimplePaginationProps extends Omit<RekaRootProps, 'siblingCount' | 'showEdges'> {
   /** Accessible name of the navigation landmark. */
-  ariaLabel?: string
+  label?: string
   /** Text and accessible name of the previous button. */
-  prevLabel?: string
+  previousLabel?: string
   /** Text and accessible name of the next button. */
   nextLabel?: string
   /** Extra classes, merged with the base classes through `cn()`. */

@@ -6,7 +6,7 @@ const Harness = {
   components: { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator },
   props: { label: { type: String, default: undefined } },
   template: `
-    <Breadcrumb :aria-label="label">
+    <Breadcrumb :label="label">
       <BreadcrumbList>
         <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
         <BreadcrumbSeparator />

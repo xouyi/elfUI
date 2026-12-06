@@ -5,7 +5,7 @@ const trail = ['Courses', 'Robotics basics', 'Sensors and actuators', 'Reading a
 </script>
 
 <template>
-  <ElfBreadcrumb aria-label="Lesson location">
+  <ElfBreadcrumb label="Lesson location">
     <ElfBreadcrumbList>
       <template v-for="(label, i) in trail" :key="label">
         <ElfBreadcrumbItem v-if="i < trail.length - 1">
