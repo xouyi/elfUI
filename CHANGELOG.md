@@ -26,6 +26,8 @@ Stabilisation: the public API is frozen and follows semantic versioning from her
 - `glass` on `ElfSelectTrigger`; `loading` on `ElfButton` (disabled, `aria-busy`, spinner); `data-size` on `ElfSheetContent`.
 - `ElfSelectValue` shows the localized `selectPlaceholder` ("Select an option") when no placeholder is given.
 - Nuxt module: `toast` is auto-imported.
+- Docs: an **Examples** gallery with twelve complete screens (admin dashboard, authentication, settings, mail, video streaming, music player, team chat, social feed, e-commerce store, landing page, project board, blog), each working in all ten themes.
+- Docs: the new ElfUI logo (eye symbol and wordmark) in the header, favicons, web manifest and social image; brand assets in `brand/`.
 - Docs: Upgrading to 1.0, Migrating from hand-rolled components, Accessibility (APG pattern per component, manual screen-reader checklist) and Versioning and stability pages.
 
 ## 0.9.0
