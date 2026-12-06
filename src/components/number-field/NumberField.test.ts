@@ -67,8 +67,8 @@ describe('NumberField', () => {
     expect(input().value).toBe('$1,234.50')
   })
 
-  it('hides the buttons with hideButtons', () => {
-    mountField({ hideButtons: true }, { 'aria-label': 'Quantity' })
+  it('hides the buttons with showButtons false', () => {
+    mountField({ showButtons: false }, { 'aria-label': 'Quantity' })
     expect(document.querySelector('[data-slot="number-field-increment"]')).toBeNull()
   })
 
