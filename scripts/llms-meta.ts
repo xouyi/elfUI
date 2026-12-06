@@ -289,6 +289,7 @@ export const components: ComponentMeta[] = [
       { name: 'ElfSelect multiple', type: 'boolean', default: 'false', description: 'Allow several values (v-model is an array).' },
       { name: 'ElfSelectTrigger size', type: '\'default\' | \'sm\'', default: 'default', description: 'Trigger height (36px or 32px).' },
       { name: 'ElfSelectTrigger invalid', type: 'boolean', default: 'false', description: 'aria-invalid="true" and the destructive border and ring.' },
+      { name: 'ElfSelectTrigger glass', type: 'boolean', default: 'false', description: 'Frosted-glass trigger surface (data-glass), matching ElfInput.' },
       { name: 'ElfSelectValue placeholder', type: 'string', description: 'Text shown while nothing is selected.' },
       { name: 'ElfSelectContent position', type: '\'popper\' | \'item-aligned\'', default: 'popper', description: 'popper opens below the trigger and flips; item-aligned overlaps the trigger.' },
       { name: 'ElfSelectItem value', type: 'string | number | boolean | object', description: 'Required. Value of the option.' },

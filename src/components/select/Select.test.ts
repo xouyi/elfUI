@@ -115,4 +115,17 @@ describe('Select', () => {
     expect(opaque.classList.contains('bg-popover')).toBe(true)
     plain.unmount()
   })
+
+  it('draws a glass trigger when asked and an opaque one otherwise', () => {
+    const glass = select({}, { glass: true })
+    const el = glass.get('[data-slot="select-trigger"]')
+    expect(el.attributes('data-glass')).toBe('')
+    for (const cls of ['bg-(color:--elf-glass-bg)', 'shadow-(--elf-glass-highlight)', 'backdrop-blur-(--elf-glass-blur)'])
+      expect(el.classes(), cls).toContain(cls)
+    expect(el.attributes('glass')).toBeUndefined()
+    glass.unmount()
+    const plain = select()
+    expect(plain.get('[data-slot="select-trigger"]').attributes('data-glass')).toBeUndefined()
+    plain.unmount()
+  })
 })

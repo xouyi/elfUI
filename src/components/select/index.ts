@@ -37,6 +37,13 @@ export interface SelectTriggerProps extends RekaSelectTriggerProps {
   size?: SelectTriggerVariants['size']
   /** Marks the select as invalid: sets `aria-invalid="true"` and the destructive border and ring. */
   invalid?: boolean
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
+   * opaque surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors
+   * mode. The trigger renders `data-glass`.
+   */
+  glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
