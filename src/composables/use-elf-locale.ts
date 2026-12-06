@@ -13,8 +13,6 @@ export interface ElfMessages {
   morePages: string
   previous: string
   next: string
-  previousPage: string
-  nextPage: string
   search: string
   noResults: string
   breadcrumb: string
@@ -31,11 +29,8 @@ export interface ElfMessages {
   calendar: string
   previousMonth: string
   nextMonth: string
-  previousYear: string
-  nextYear: string
   pickDate: string
   pickDateRange: string
-  today: string
   commandPlaceholder: string
   commandEmpty: string
   addTag: string
@@ -56,8 +51,6 @@ export interface ElfMessages {
   copy: string
   copied: string
   copyCode: string
-  expand: string
-  collapse: string
   resize: string
   rating: string
   ratingValue: string
@@ -96,8 +89,6 @@ export const elfLocaleEn: ElfLocale = {
     morePages: 'More pages',
     previous: 'Previous',
     next: 'Next',
-    previousPage: 'Go to previous page',
-    nextPage: 'Go to next page',
     search: 'Search',
     noResults: 'No results',
     breadcrumb: 'Breadcrumb',
@@ -114,11 +105,8 @@ export const elfLocaleEn: ElfLocale = {
     calendar: 'Calendar',
     previousMonth: 'Previous month',
     nextMonth: 'Next month',
-    previousYear: 'Previous year',
-    nextYear: 'Next year',
     pickDate: 'Pick a date',
     pickDateRange: 'Pick a date range',
-    today: 'Today',
     commandPlaceholder: 'Type a command or search…',
     commandEmpty: 'No results found.',
     addTag: 'Add a tag',
@@ -139,8 +127,6 @@ export const elfLocaleEn: ElfLocale = {
     copy: 'Copy',
     copied: 'Copied',
     copyCode: 'Copy code',
-    expand: 'Expand',
-    collapse: 'Collapse',
     resize: 'Resize',
     rating: 'Rating',
     ratingValue: '{value} of {max}',
@@ -171,8 +157,6 @@ export const elfLocaleTr: ElfLocale = {
     morePages: 'Diğer sayfalar',
     previous: 'Önceki',
     next: 'Sonraki',
-    previousPage: 'Önceki sayfaya git',
-    nextPage: 'Sonraki sayfaya git',
     search: 'Ara',
     noResults: 'Sonuç yok',
     breadcrumb: 'İçerik yolu',
@@ -189,11 +173,8 @@ export const elfLocaleTr: ElfLocale = {
     calendar: 'Takvim',
     previousMonth: 'Önceki ay',
     nextMonth: 'Sonraki ay',
-    previousYear: 'Önceki yıl',
-    nextYear: 'Sonraki yıl',
     pickDate: 'Tarih seçin',
     pickDateRange: 'Tarih aralığı seçin',
-    today: 'Bugün',
     commandPlaceholder: 'Bir komut yazın veya arayın…',
     commandEmpty: 'Sonuç bulunamadı.',
     addTag: 'Etiket ekle',
@@ -214,8 +195,6 @@ export const elfLocaleTr: ElfLocale = {
     copy: 'Kopyala',
     copied: 'Kopyalandı',
     copyCode: 'Kodu kopyala',
-    expand: 'Genişlet',
-    collapse: 'Daralt',
     resize: 'Yeniden boyutlandır',
     rating: 'Puan',
     ratingValue: '{max} üzerinden {value}',
