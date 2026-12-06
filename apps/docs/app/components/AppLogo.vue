@@ -9,7 +9,7 @@ withDefaults(defineProps<{ withText?: boolean }>(), { withText: true })
   <span class="inline-flex items-center">
     <svg
       v-if="withText"
-      class="h-7 w-auto shrink-0"
+      class="h-9 w-auto shrink-0"
       viewBox="0 0 546 256"
       aria-hidden="true"
     >
