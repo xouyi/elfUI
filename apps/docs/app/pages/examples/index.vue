@@ -24,6 +24,10 @@ const visible = computed(() => filter.value === 'all' ? templates : templates.fi
         Complete screens built only with ElfUI components and theme tokens. Open one, switch the theme from its toolbar, and
         copy what you need: the source of every screen is on GitHub.
       </p>
+      <p class="text-sm text-muted-foreground">
+        Every screen uses sample data. The names, orders, messages and figures are invented to show the components; in your
+        app they come from your API.
+      </p>
     </header>
 
     <ElfToggleGroup v-model="filter" type="single" variant="outline" size="sm" label="Filter examples by category" class="mt-8 flex-wrap justify-start">

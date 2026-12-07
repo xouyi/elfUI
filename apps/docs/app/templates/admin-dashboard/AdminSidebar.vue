@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import type { ViewId } from './data'
+import { users } from './data'
 import { BarChart3, ChevronRight, CreditCard, LayoutDashboard, LifeBuoy, Package, Receipt, Settings, ShieldCheck, Users } from '@lucide/vue'
 
 interface NavItem {
@@ -99,7 +100,7 @@ function open(item: NavItem, label = item.title) {
                   </a>
                 </ElfSidebarMenuButton>
                 <ElfSidebarMenuBadge v-if="item.view === 'users'">
-                  8
+                  {{ users.length }}<span class="sr-only"> users</span>
                 </ElfSidebarMenuBadge>
               </ElfSidebarMenuItem>
             </template>

@@ -26,7 +26,7 @@ const icons = { home: House, trending: Flame, subscriptions: PlaySquare }
       </li>
     </ul>
     <div v-if="subscriptions.length" class="grid gap-2">
-      <h2 class="px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+      <h2 class="px-3 text-xs font-semibold text-muted-foreground">
         Subscribed
       </h2>
       <ul class="grid gap-1" role="list">

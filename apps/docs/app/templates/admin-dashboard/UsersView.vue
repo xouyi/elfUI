@@ -157,6 +157,22 @@ function confirmDelete() {
               </ElfDropdownMenuContent>
             </ElfDropdownMenu>
           </template>
+          <template #empty>
+            <ElfEmpty class="border-0">
+              <ElfEmptyHeader>
+                <ElfEmptyTitle>{{ search ? 'No user matches the search' : 'No users yet' }}</ElfEmptyTitle>
+                <ElfEmptyDescription>{{ search ? 'Search looks at names and email addresses.' : 'Add the first teammate to give them access.' }}</ElfEmptyDescription>
+              </ElfEmptyHeader>
+              <ElfEmptyContent>
+                <ElfButton v-if="search" variant="outline" size="sm" @click="search = ''">
+                  Clear search
+                </ElfButton>
+                <ElfButton v-else size="sm" @click="openAdd">
+                  Add user
+                </ElfButton>
+              </ElfEmptyContent>
+            </ElfEmpty>
+          </template>
         </ElfDataTable>
       </ElfCardContent>
     </ElfCard>
@@ -173,12 +189,12 @@ function confirmDelete() {
           <div class="grid gap-5 px-4">
             <ElfField label="Full name" required :error="submitted ? errors.name : ''">
               <ElfFieldControl>
-                <ElfInput v-model="form.name" autocomplete="off" placeholder="Jane Cooper" />
+                <ElfInput v-model="form.name" autocomplete="off" placeholder="First and last name" />
               </ElfFieldControl>
             </ElfField>
             <ElfField label="Email" required :error="submitted ? errors.email : ''">
               <ElfFieldControl>
-                <ElfInput v-model="form.email" type="email" autocomplete="off" placeholder="jane@example.com" />
+                <ElfInput v-model="form.email" type="email" autocomplete="off" placeholder="name@company.com" />
               </ElfFieldControl>
             </ElfField>
             <ElfField label="Role" required :error="submitted ? errors.role : ''">

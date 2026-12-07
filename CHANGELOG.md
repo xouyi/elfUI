@@ -20,6 +20,10 @@
 - New guide: **Designing without AI slop** (Resources). The purpose test, a design direction per theme, dose limits for glass, glow and Gradient Text, honest data, layout, motion, icons and copy, and a checklist. Adapted to ElfUI from antislop (MIT).
 - New agent skill `skills/elfui/SKILL.md` (`bunx skills add xouyi/elfUI`) with the component rules and the anti-slop rules. `llms.txt` and `llms-full.txt` carry the same rules in a new "Avoiding AI slop" section.
 - Roadmap: the 1.x plan (v1.1 Honest by default, v1.2 Editorial, v1.3 Field tools, v1.4 Shape language and tooling).
+- Docs site checked against the anti-slop guide: the landing page drops the background grid, colour orbs, eyebrow pill, stats strip and bento grid, and shows a working form, the themes by switching the page, the accessibility checks with computed counts, the Examples list and the install commands. Glass stays on the header; the 3D elf eye is unchanged.
+- Docs site chrome: no gradient title wash, gradient hairlines or hover lift; sentence-case sidebar and outline labels; the footer carries two real link groups.
+- Examples: the gallery and the full-screen toolbar say the screens use sample data; trends name their period; form placeholders describe the format; chart titles state their question; filtered lists get empty states with a cause and one action; decorative orbs, gradient washes, fake logo bars and testimonials are gone.
+- Admin dashboard example: rebuilt around one decision, which orders need action now; the month's figures and the charts are secondary.
 
 ## 1.0.0
 
