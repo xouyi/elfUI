@@ -497,3 +497,12 @@ export type { BulletChartDirection, BulletChartOrientation, BulletChartProps, Bu
 
 export { Sparkline as ElfSparkline } from './components/sparkline'
 export type { SparklineMark, SparklineProps, SparklineVariant } from './components/sparkline'
+
+export { Notes as ElfNotes, Footnote as ElfFootnote, References as ElfReferences } from './components/footnote'
+export type { FootnoteEntry, FootnoteProps, NotesContext, NotesProps, ReferencesProps } from './components/footnote'
+
+export { Sidenote as ElfSidenote, SidenoteRef as ElfSidenoteRef } from './components/sidenote'
+export type { SidenoteContext, SidenoteProps, SidenoteRefProps } from './components/sidenote'
+
+export { Diff as ElfDiff, diffText } from './components/diff'
+export type { DiffGranularity, DiffKind, DiffLabels, DiffMode, DiffProps, DiffSegment } from './components/diff'

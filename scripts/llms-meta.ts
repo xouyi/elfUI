@@ -1250,6 +1250,48 @@ export const components: ComponentMeta[] = [
     slots: [],
     a11y: ['The graphic is one image named by the generated sentence. Put the number it belongs to next to it as text, and the period in the surrounding copy.'],
   },
+  {
+    dir: 'footnote',
+    name: 'Footnote',
+    summary: 'Auto-numbered footnotes with back-links. Wrap the article in ElfNotes (it holds the registry), put ElfFootnote inline where the claim is made (its slot is the note text) and ElfReferences where the list should appear, normally at the end. Numbers follow document order; using the same id twice cites the same note again with a second back-link. Roles: doc-noteref, doc-endnotes, doc-backlink.',
+    parts: ['ElfNotes', 'ElfFootnote', 'ElfReferences'],
+    props: [
+      { name: 'ElfFootnote id', type: 'string', description: 'Identifier of the note; reuse it to cite the same note again.' },
+      { name: 'ElfReferences title', type: 'string', description: 'Heading text; defaults to the locale message "References".' },
+      { name: 'ElfReferences as', type: '\'h2\' | \'h3\' | \'h4\' | \'h5\' | \'h6\' | \'p\'', default: 'h2', description: 'Heading element, to fit the heading levels of the page.' },
+      { name: 'ElfNotes as', type: 'string', default: 'div', description: 'Element of the scope.' },
+    ],
+    slots: ['ElfFootnote default: the note text', 'ElfNotes default: the article'],
+    a11y: ['ElfReferences must come after the footnotes in document order.', 'The reference link is named "Footnote N" for screen readers; the back-link names the reference it returns to and moves focus there.'],
+  },
+  {
+    dir: 'sidenote',
+    name: 'Sidenote',
+    summary: 'A note in the margin beside its paragraph (Tufte style). Put ElfSidenote inline in the text right after the words it explains; its slot is the note. From the lg breakpoint the note floats into the margin of the prose column (give the column room: its width plus the --elf-sidenote-width, 15rem by default, and 1.5rem gap), below it the marker toggles the note inline. The marker (ElfSidenoteRef, rendered by ElfSidenote) is a button tied to the note with aria-describedby.',
+    parts: ['ElfSidenote', 'ElfSidenoteRef'],
+    props: [
+      { name: 'id', type: 'string', description: 'DOM id of the note; generated when omitted.' },
+      { name: 'numbered', type: 'boolean', default: 'false', description: 'Number in document order; needs an ElfNotes ancestor.' },
+      { name: 'marker', type: 'string', default: '*', description: 'Marker of an unnumbered note.' },
+      { name: 'side', type: '\'end\' | \'start\'', default: 'end', description: 'Which margin the note uses from lg.' },
+    ],
+    slots: ['default: the note text'],
+    a11y: ['The note follows its marker in the DOM, so the reading order is correct without CSS.', 'The marker is a button: in the margin layout it moves focus to the note, below lg it toggles it (aria-expanded).'],
+  },
+  {
+    dir: 'diff',
+    name: 'Diff',
+    summary: 'Render-only difference between two strings (before, after), computed in the package with a Myers diff. mode inline shows one text with deletions and insertions in place, split shows two columns; granularity word marks changed words, line marks changed lines with a +/- gutter. Changes use del and ins elements with visually hidden "removed"/"added" text and - and + glyphs, so colour is never the only cue. diffText(before, after, granularity) returns the segments. Not an editor.',
+    parts: ['ElfDiff'],
+    props: [
+      { name: 'before / after', type: 'string', description: 'The original and the changed text.' },
+      { name: 'mode', type: '\'inline\' | \'split\'', default: 'inline', description: 'One text with changes in place, or two columns.' },
+      { name: 'granularity', type: '\'word\' | \'line\'', default: 'word', description: 'Compare words or lines.' },
+      { name: 'labels', type: 'DiffLabels', description: 'Replacements for the built-in texts: diff, added, removed, before, after, noChanges.' },
+    ],
+    slots: [],
+    a11y: ['The diff is a group named "Changes" (override with labels.diff). Each change starts with hidden text "added:" or "removed:".'],
+  },
 ]
 
 export const rules = [

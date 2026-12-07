@@ -108,6 +108,9 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   'status-glyph': { title: 'Status Glyph', description: 'A state shown by shape, colour and text together (ok, warning, error, info, pending, unknown), with an optional polite live announcement.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('visually-hidden'), dep('use-elf-locale')] },
   'bullet-chart': { title: 'Bullet Chart', description: 'One measure against a target and qualitative ranges in a single plain SVG bar, with a generated text alternative and no chart dependency.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
   sparkline: { title: 'Sparkline', description: 'Word-sized trend as a line, bar or win-loss graphic in plain SVG, with marked last, lowest and highest points, a generated summary sentence and an optional data table.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
+  footnote: { title: 'Footnote', description: 'Auto-numbered footnotes with a references list and back-links (doc-noteref, doc-endnotes, doc-backlink), numbered in document order by an ElfNotes scope.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
+  sidenote: { title: 'Sidenote', description: 'A margin note beside the paragraph it belongs to from the lg breakpoint, and an inline toggle below it. The marker is tied to the note with aria-describedby.', dependencies: ['@vueuse/core'], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden'), dep('footnote')] },
+  diff: { title: 'Diff', description: 'Render-only difference between two texts, inline or side by side, by word or by line, with ins and del elements, hidden added and removed text and +/- glyphs.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
 }
 
 const items: unknown[] = [
