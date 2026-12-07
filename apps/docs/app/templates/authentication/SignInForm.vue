@@ -60,7 +60,7 @@ async function submit() {
       <ElfField required :error="submitted ? errors.password : ''">
         <div class="flex items-center justify-between gap-2">
           <ElfFieldLabel>Password</ElfFieldLabel>
-          <ElfButton variant="link" size="sm" type="button" class="h-auto p-0" @click="emit('go', 'forgot')">
+          <ElfButton variant="underline" size="sm" type="button" class="h-auto p-0" @click="emit('go', 'forgot')">
             Forgot password?
           </ElfButton>
         </div>
@@ -79,7 +79,7 @@ async function submit() {
 
     <p class="text-center text-sm text-muted-foreground">
       New to Elfstream?
-      <ElfButton variant="link" size="sm" type="button" class="h-auto p-0" @click="emit('go', 'signup')">
+      <ElfButton variant="underline" size="sm" type="button" class="h-auto p-0" @click="emit('go', 'signup')">
         Create an account
       </ElfButton>
     </p>

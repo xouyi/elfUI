@@ -88,7 +88,7 @@ watch(openSlug, () => {
                   <span>{{ article.minutes }} min read</span>
                 </div>
                 <h3 class="text-xl leading-snug font-semibold text-balance">
-                  <button type="button" class="rounded-sm text-left outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50" @click="openSlug = article.slug">
+                  <button type="button" class="rounded-sm text-left underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-3 focus-visible:ring-ring/50" @click="openSlug = article.slug">
                     {{ article.title }}
                   </button>
                 </h3>
