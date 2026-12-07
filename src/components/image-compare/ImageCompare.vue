@@ -93,8 +93,8 @@ const dividerStyle = computed(() => vertical.value
       data-slot="image-compare-divider"
       :style="dividerStyle"
       :class="cn(
-        'pointer-events-none absolute z-10 bg-foreground shadow-[0_0_0_1px_var(--elf-background)] forced-colors:bg-[CanvasText]',
-        vertical ? 'inset-x-0 h-0.5 -translate-y-1/2' : 'inset-y-0 w-0.5 -translate-x-1/2',
+        'pointer-events-none absolute z-10 bg-foreground/70 forced-colors:bg-[CanvasText]',
+        vertical ? 'inset-x-0 h-px -translate-y-1/2' : 'inset-y-0 w-px -translate-x-1/2',
       )"
     />
 
@@ -116,11 +116,11 @@ const dividerStyle = computed(() => vertical.value
         data-slot="image-compare-handle"
         :aria-label="props.label ?? t('imageCompare')"
         :aria-valuetext="valueText"
-        :class="vertical ? 'left-1/2 -translate-x-1/2' : 'top-1/2 -translate-y-1/2'"
-        class="flex size-9 items-center justify-center rounded-(--elf-radius-pill) border-2 border-background bg-foreground text-background shadow-md outline-none after:absolute after:-inset-2 after:content-[''] focus-visible:ring-3 focus-visible:ring-ring forced-colors:border-[CanvasText] forced-colors:bg-[Canvas] forced-colors:text-[CanvasText]"
+        :class="vertical ? 'left-1/2 h-5 w-8 -translate-x-1/2' : 'top-1/2 h-8 w-5 -translate-y-1/2'"
+        class="flex items-center justify-center rounded-(--elf-radius-pill) border border-foreground/15 bg-background/70 text-muted-foreground shadow-sm backdrop-blur-md outline-none after:absolute after:-inset-3 after:content-[''] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-colors forced-colors:border-[CanvasText] forced-colors:bg-[Canvas] forced-colors:text-[CanvasText]"
       >
-        <ChevronsUpDown v-if="vertical" class="size-4" aria-hidden="true" />
-        <ChevronsLeftRight v-else class="size-4" aria-hidden="true" />
+        <ChevronsUpDown v-if="vertical" class="size-3" aria-hidden="true" />
+        <ChevronsLeftRight v-else class="size-3" aria-hidden="true" />
       </SliderThumb>
     </SliderRoot>
   </div>
