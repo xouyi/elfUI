@@ -32,7 +32,7 @@ function toggle() {
 </script>
 
 <template>
-  <div class="grid w-full max-w-xs gap-3">
+  <div class="grid w-full max-w-xs grid-cols-1 gap-3">
     <ElfCarousel label="Event highlights" :opts="{ loop: true }" :plugins="[autoplay]" @init-api="onInitApi">
       <ElfCarouselContent>
         <ElfCarouselItem v-for="slide in slides" :key="slide">
