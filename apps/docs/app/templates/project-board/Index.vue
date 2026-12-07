@@ -177,7 +177,7 @@ const statusTitle = (id: string) => columns.find(c => c.id === id)?.title ?? id
                 <li v-if="!byColumn[column.id].length" class="grid justify-items-center gap-2 rounded-md border border-dashed p-4 text-center text-sm text-muted-foreground">
                   <template v-if="filtered">
                     No {{ column.title.toLowerCase() }} tasks match the filters.
-                    <ElfButton variant="link" size="sm" class="h-auto p-0" @click="clearFilters">
+                    <ElfButton variant="underline" size="sm" class="h-auto p-0" @click="clearFilters">
                       Clear filters
                     </ElfButton>
                   </template>
@@ -204,7 +204,7 @@ const statusTitle = (id: string) => columns.find(c => c.id === id)?.title ?? id
         <template #cell-title="{ row }">
           <button
             type="button"
-            class="rounded-sm text-left font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            class="rounded-sm text-left font-medium underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-3 focus-visible:ring-ring/50"
             @click="selectedId = (row as { original: Task }).original.id"
           >
             {{ (row as { original: Task }).original.title }}

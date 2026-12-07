@@ -2881,6 +2881,30 @@
       ]
     },
     {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image Compare",
+      "description": "Two images on top of each other with a divider you drag left and right (or up and down) to compare them; an accessible slider with arrow-key steps.",
+      "dependencies": [
+        "reka-ui",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/image-compare/ImageCompare.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/image-compare/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
@@ -2902,6 +2926,169 @@
         },
         {
           "path": "registry/_generated/ui/sparkline/sparkline.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "footnote",
+      "type": "registry:ui",
+      "title": "Footnote",
+      "description": "Auto-numbered footnotes with a references list and back-links (doc-noteref, doc-endnotes, doc-backlink), numbered in document order by an ElfNotes scope.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/footnote/Footnote.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/footnote/Notes.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/footnote/References.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/footnote/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/footnote/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidenote",
+      "type": "registry:ui",
+      "title": "Sidenote",
+      "description": "A margin note beside the paragraph it belongs to from the lg breakpoint, and an inline toggle below it. The marker is tied to the note with aria-describedby.",
+      "dependencies": [
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/footnote.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/sidenote/Sidenote.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/sidenote/SidenoteRef.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/sidenote/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/sidenote/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "type": "registry:ui",
+      "title": "Diff",
+      "description": "Render-only difference between two texts, inline or side by side, by word or by line, with ins and del elements, hidden added and removed text and +/- glyphs.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/diff/Diff.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/diff/diff.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/diff/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "annotated-image",
+      "type": "registry:ui",
+      "title": "Annotated Image",
+      "description": "An image or inline diagram with numbered hotspot buttons positioned in percentages, arrow-key movement, a popover for the active note and a note list that carries the notes on small screens.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/aspect-ratio.json",
+        "https://xouyi.github.io/elfUI/r/popover.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/annotated-image/AnnotatedImage.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/annotated-image/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "print-page",
+      "type": "registry:ui",
+      "title": "Print Page",
+      "description": "An A4 or Letter page frame that looks like paper on screen and prints on the same paper size, with header and footer slots that repeat on every printed page and page numbers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/print-page/PrintPage.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/print-page/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Always-underlined text link with inline, muted and standalone variants, router support through as, and new-tab links that add rel, an icon and visually hidden text.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/link/Link.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/link/index.ts",
           "type": "registry:ui"
         }
       ]

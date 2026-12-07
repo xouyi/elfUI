@@ -46,4 +46,32 @@ describe('Input', () => {
     expect(w.classes()).toContain('placeholder:text-muted-foreground')
     expect(mount(Input, { props: { glass: true, class: 'bg-red-500' } }).classes()).toContain('bg-red-500')
   })
+
+  it('keeps the default classes and DOM when no variant or size is set', () => {
+    const w = mount(Input)
+    const original = 'h-9 w-full min-w-0 rounded-md border border-field bg-field-bg px-3 py-1 text-base text-foreground transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/30'
+    expect(w.attributes('class')).toBe(original)
+    expect(w.attributes('data-variant')).toBeUndefined()
+    expect(w.attributes('data-size')).toBeUndefined()
+  })
+
+  it('underline draws only a bottom rule with a 2px ring-coloured focus rule and ignores glass', () => {
+    const w = mount(Input, { props: { variant: 'underline', glass: true } })
+    expect(w.attributes('data-variant')).toBe('underline')
+    expect(w.attributes('data-glass')).toBeUndefined()
+    for (const cls of ['border-x-0', 'border-t-0', 'bg-transparent', 'px-0', 'rounded-none', 'focus-visible:ring-0', 'focus-visible:border-ring', 'focus-visible:shadow-[inset_0_-1px_0_var(--color-ring)]', 'aria-invalid:border-destructive'])
+      expect(w.classes(), cls).toContain(cls)
+    expect(w.classes()).not.toContain('bg-field-bg')
+    expect(w.classes()).not.toContain('px-3')
+  })
+
+  it('soft is a borderless muted fill that glass can still replace, and sizes change the height', () => {
+    const soft = mount(Input, { props: { variant: 'soft', size: 'sm' } })
+    expect(soft.classes()).toEqual(expect.arrayContaining(['border-transparent', 'bg-muted', 'h-8', 'focus-visible:ring-3']))
+    expect(soft.attributes('data-size')).toBe('sm')
+    const glass = mount(Input, { props: { variant: 'soft', glass: true } })
+    expect(glass.attributes('data-glass')).toBe('')
+    expect(glass.classes()).not.toContain('bg-muted')
+    expect(mount(Input, { props: { size: 'lg' } }).classes()).toEqual(expect.arrayContaining(['h-10', 'px-4']))
+  })
 })

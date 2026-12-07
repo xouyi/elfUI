@@ -71,4 +71,14 @@ describe('Textarea', () => {
     expect(w.classes()).toContain('aria-invalid:border-destructive')
     expect(mount(Textarea, { props: { glass: true, class: 'bg-red-500' } }).classes()).toContain('bg-red-500')
   })
+
+  it('underline and soft variants change only the surface', () => {
+    const underline = mount(Textarea, { props: { variant: 'underline', glass: true } })
+    expect(underline.attributes('data-variant')).toBe('underline')
+    expect(underline.attributes('data-glass')).toBeUndefined()
+    expect(underline.classes()).toEqual(expect.arrayContaining(['border-x-0', 'border-t-0', 'bg-transparent', 'px-0', 'resize-y']))
+    const soft = mount(Textarea, { props: { variant: 'soft' } })
+    expect(soft.classes()).toEqual(expect.arrayContaining(['border-transparent', 'bg-muted']))
+    expect(mount(Textarea).attributes('data-variant')).toBeUndefined()
+  })
 })

@@ -27,7 +27,7 @@ const emit = defineEmits<{ open: [], add: [] }>()
       <h3 class="text-base leading-snug font-semibold">
         <button
           type="button"
-          class="rounded-sm text-left outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          class="rounded-sm text-left underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-3 focus-visible:ring-ring/50"
           @click="emit('open')"
         >
           {{ product.name }}

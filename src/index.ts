@@ -497,3 +497,32 @@ export type { BulletChartDirection, BulletChartOrientation, BulletChartProps, Bu
 
 export { Sparkline as ElfSparkline } from './components/sparkline'
 export type { SparklineMark, SparklineProps, SparklineVariant } from './components/sparkline'
+
+export { ImageCompare as ElfImageCompare } from './components/image-compare'
+export type { ImageCompareOrientation, ImageCompareProps } from './components/image-compare'
+
+export { Notes as ElfNotes, Footnote as ElfFootnote, References as ElfReferences } from './components/footnote'
+export type { FootnoteEntry, FootnoteProps, NotesContext, NotesProps, ReferencesProps } from './components/footnote'
+
+export { Sidenote as ElfSidenote, SidenoteRef as ElfSidenoteRef } from './components/sidenote'
+export type { SidenoteContext, SidenoteProps, SidenoteRefProps } from './components/sidenote'
+
+export { Diff as ElfDiff, diffText } from './components/diff'
+export type { DiffGranularity, DiffKind, DiffLabels, DiffMode, DiffProps, DiffSegment } from './components/diff'
+export { AnnotatedImage as ElfAnnotatedImage, clampPercent, nextAnnotationIndex } from './components/annotated-image'
+export type { AnnotatedImageAnnotation, AnnotatedImageProps } from './components/annotated-image'
+
+export { PrintPage as ElfPrintPage, fitPrintPage, printPageRule, printPageSizes, resolvePrintPage } from './components/print-page'
+export type { PrintPageOrientation, PrintPageProps, PrintPageSize } from './components/print-page'
+// Quiet controls (1.2): field variants and sizes.
+export { inputVariants } from './components/input'
+export type { InputVariants } from './components/input'
+export { textareaVariantClasses } from './components/textarea'
+export type { TextareaVariant } from './components/textarea'
+export { inputGroupVariantClasses } from './components/input-group'
+export type { InputGroupVariant } from './components/input-group'
+export { numberFieldVariantClasses } from './components/number-field'
+export type { NumberFieldVariant } from './components/number-field'
+
+export { Link as ElfLink, linkVariants } from './components/link'
+export type { LinkProps, LinkVariants } from './components/link'

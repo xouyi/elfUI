@@ -52,7 +52,7 @@ function clearNotifications() {
             <h2 class="text-sm font-semibold">
               Notifications
             </h2>
-            <ElfButton variant="link" size="sm" class="h-auto p-0" :disabled="!unread" @click="clearNotifications">
+            <ElfButton variant="underline" size="sm" class="h-auto p-0" :disabled="!unread" @click="clearNotifications">
               Mark all as read
             </ElfButton>
           </div>

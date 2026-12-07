@@ -52,7 +52,7 @@ function resend() {
 
     <p class="text-sm text-muted-foreground">
       Did not get a code?
-      <ElfButton variant="link" size="sm" type="button" class="h-auto p-0" @click="resend">
+      <ElfButton variant="underline" size="sm" type="button" class="h-auto p-0" @click="resend">
         Send a new one
       </ElfButton>
     </p>

@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-Version 1.1.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
+Version 1.2.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
 ## Rules for AI assistants
 
@@ -31,6 +31,8 @@ Version 1.1.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com
 - Never invent numbers, trends, testimonials, logos, people or activity. StatCard trend only with a real, named comparison period; chart titles state the question; Empty says why and offers one action; placeholders describe the format, never fake people.
 - Build each screen around the decision the user makes there, not sidebar + four stat cards + chart + table. Group Sidebar links and mark the current page with isActive.
 - No endless animation except loading indicators; no decorative status dots; no sparkle, star, lightning or robot feature icons; no emoji in UI text; trailing arrows only where something moves forward.
+- Make clickable things look clickable: links are underlined (ElfLink), buttons look like buttons (ElfButton), and nothing else gets a click handler (no clickable plain text or divs). A table or list title that opens a page is an ElfLink; a clickable row adds cursor-pointer and a hover background on top of that link. Icon-only actions get an aria-label and a Tooltip. Do not underline text that is not a link.
+- Quiet controls: use Input, Textarea, Select, InputGroup and NumberField variant="underline" (label above) or variant="soft" for light or dense forms, and Button variant="subtle" or variant="underline" for secondary actions next to the one default button. morph is a brand detail: one button style per product.
 
 ### Nova theme rules
 
@@ -103,7 +105,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, image-compare, footnote, sidenote, diff, annotated-image, print-page, link, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -184,15 +186,18 @@ Triggers an action. Renders a native button; use as-child to render a link or ot
 
 Components: `ElfButton`
 
-- variant options: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link` (default `default`)
+- variant options: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`, `subtle`, `underline` (default `default`)
 - glow options: `true`, `false` (default `undefined`)
 - glass options: `true`, `false` (default `undefined`)
+- morph options: `true`, `false` (default `undefined`)
 - size options: `default`, `sm`, `lg`, `icon` (default `default`)
 
 Props:
 
 - `variant` (variant union, default default): Visual style.
 - `size` (size union, default default): Size. Use icon for square icon-only buttons.
+- `variant="subtle" / variant="underline"` (variant): Quiet secondary actions: subtle is a faint primary tint with foreground text and no border; underline is a text button with a visible underline that thickens on hover and no box padding. Use ElfLink, not an underline button, for navigation.
+- `morph` (boolean, default false): Pill at rest, square corners on hover and keyboard focus (200ms, none under reduced motion; no-op in nova where the pill radius is 0). Renders data-morph.
 - `loading` (boolean, default false): Busy state: disables the button, sets aria-busy and data-loading, and shows an ElfSpinner before the label.
 - `as` (string | Component, default button): Element to render.
 - `asChild` (boolean, default false): Render the child element with Button styling (attribute: as-child).
@@ -320,6 +325,51 @@ function save() {
 </template>
 ```
 
+#### Morph
+
+```vue
+<script setup lang="ts">
+import { ElfButton } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex flex-wrap items-center gap-3">
+    <ElfButton morph>
+      Submit match
+    </ElfButton>
+    <ElfButton morph variant="outline">
+      Save draft
+    </ElfButton>
+    <ElfButton morph variant="subtle">
+      Discard
+    </ElfButton>
+  </div>
+</template>
+```
+
+#### Quiet
+
+```vue
+<script setup lang="ts">
+import { ElfButton } from '@xouyi/elfui'
+import { Filter } from '@lucide/vue'
+</script>
+
+<template>
+  <div class="flex flex-wrap items-center gap-3">
+    <ElfButton variant="subtle">
+      <Filter aria-hidden="true" /> Filters
+    </ElfButton>
+    <ElfButton variant="subtle" size="sm">
+      Clear
+    </ElfButton>
+    <ElfButton variant="underline">
+      Show all matches
+    </ElfButton>
+  </div>
+</template>
+```
+
 #### Sizes
 
 ```vue
@@ -386,6 +436,8 @@ Props:
 - `modelValue` (string | number): Bound with v-model.
 - `defaultValue` (string | number): Initial value when uncontrolled.
 - `invalid` (boolean, default false): Sets aria-invalid="true" and the destructive border and ring; read from ElfField when inside one.
+- `variant` ('default' | 'underline' | 'soft', default default): underline: only a bottom rule, no background, radius or horizontal padding; focus turns it ring-coloured and 2px. Put the label above (ElfField). soft: borderless muted fill for dense forms. glass does not apply to underline.
+- `size` ('sm' | 'default' | 'lg', default default): Height 32, 36 or 40px.
 - `class` (string | array | object): Merged with base classes.
 
 Accessibility:
@@ -464,6 +516,64 @@ import { ElfInput } from '@xouyi/elfui'
     <p id="email-error" class="text-sm text-destructive-text">
       Enter a valid email address.
     </p>
+  </div>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex w-72 max-w-full flex-col gap-3">
+    <ElfInput size="sm" aria-label="Small" placeholder="sm, 32px" />
+    <ElfInput aria-label="Default" placeholder="default, 36px" />
+    <ElfInput size="lg" aria-label="Large" placeholder="lg, 40px" />
+  </div>
+</template>
+```
+
+#### Soft
+
+```vue
+<script setup lang="ts">
+import { ElfInput } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex w-72 max-w-full flex-col gap-3">
+    <ElfInput variant="soft" size="sm" type="search" aria-label="Filter matches" placeholder="Filter by match or team" />
+    <ElfInput variant="soft" size="sm" aria-label="Match note" placeholder="Short note, under 80 characters" />
+  </div>
+</template>
+```
+
+#### Underline
+
+```vue
+<script setup lang="ts">
+import { ElfField, ElfFieldControl, ElfInput } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const team = ref('10202')
+const email = ref('scout@')
+</script>
+
+<template>
+  <div class="grid w-72 max-w-full gap-6">
+    <ElfField label="Team number">
+      <ElfFieldControl>
+        <ElfInput v-model="team" variant="underline" inputmode="numeric" />
+      </ElfFieldControl>
+    </ElfField>
+    <ElfField label="Email" error="Enter a full address, for example name@example.com.">
+      <ElfFieldControl>
+        <ElfInput v-model="email" variant="underline" type="email" />
+      </ElfFieldControl>
+    </ElfField>
   </div>
 </template>
 ```
@@ -1585,6 +1695,7 @@ Props:
 - `invalid` (boolean, default false): Sets aria-invalid="true" and the destructive border and ring.
 - `rows` (number, default 3): Visible lines; the minimum height with autoResize.
 - `maxlength` (number): Maximum number of characters.
+- `variant` ('default' | 'underline' | 'soft', default default): Quiet surfaces, as on ElfInput.
 - `class` (string | array | object): Merged with base classes.
 
 Accessibility:
@@ -1713,6 +1824,25 @@ import { ElfLabel, ElfTextarea } from '@xouyi/elfui'
     <p id="textarea-bio-error" class="text-sm text-destructive-text">
       Write at least 20 characters.
     </p>
+  </div>
+</template>
+```
+
+#### Quiet
+
+```vue
+<script setup lang="ts">
+import { ElfField, ElfFieldControl, ElfTextarea } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid w-72 max-w-full gap-6">
+    <ElfField label="Match notes" description="What the drive team should know before the next match.">
+      <ElfFieldControl>
+        <ElfTextarea variant="underline" auto-resize />
+      </ElfFieldControl>
+    </ElfField>
+    <ElfTextarea variant="soft" aria-label="Reply to the thread" placeholder="Write a reply" :rows="2" />
   </div>
 </template>
 ```
@@ -2449,7 +2579,8 @@ Dropdown to choose one value, built on Reka UI Select. Compose ElfSelect (v-mode
 
 Components: `ElfSelect`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfSelectContent`, `ElfSelectItem`, `ElfSelectGroup`, `ElfSelectLabel`, `ElfSelectSeparator`, `ElfSelectScrollUpButton`, `ElfSelectScrollDownButton`
 
-- size options: `default`, `sm` (default `default`)
+- size options: `default`, `sm`, `lg` (default `default`)
+- variant options: `default`, `underline`, `soft` (default `default`)
 
 Props:
 
@@ -2460,7 +2591,8 @@ Props:
 - `ElfSelect required` (boolean, default false): aria-required on the trigger. Inherited from ElfField required.
 - `ElfSelect name` (string): Form field name; renders a hidden native select.
 - `ElfSelect multiple` (boolean, default false): Allow several values (v-model is an array).
-- `ElfSelectTrigger size` ('default' | 'sm', default default): Trigger height (36px or 32px).
+- `ElfSelectTrigger size` ('default' | 'sm' | 'lg', default default): Trigger height (36px, 32px or 40px).
+- `ElfSelectTrigger variant` ('default' | 'underline' | 'soft', default default): Quiet trigger surfaces, as on ElfInput.
 - `ElfSelectTrigger invalid` (boolean, default false): aria-invalid="true" and the destructive border and ring.
 - `ElfSelectTrigger glass` (boolean, default false): Frosted-glass trigger surface (data-glass), matching ElfInput.
 - `ElfSelectValue placeholder` (string): Text shown while nothing is selected.
@@ -2601,6 +2733,53 @@ import {
       </ElfSelectGroup>
     </ElfSelectContent>
   </ElfSelect>
+</template>
+```
+
+#### Quiet
+
+```vue
+<script setup lang="ts">
+import { ElfField, ElfFieldControl, ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const alliance = ref('red')
+const sort = ref('match')
+</script>
+
+<template>
+  <div class="grid w-72 max-w-full gap-6">
+    <ElfField label="Alliance">
+      <ElfSelect v-model="alliance">
+        <ElfFieldControl>
+          <ElfSelectTrigger variant="underline">
+            <ElfSelectValue />
+          </ElfSelectTrigger>
+        </ElfFieldControl>
+        <ElfSelectContent>
+          <ElfSelectItem value="red">
+            Red
+          </ElfSelectItem>
+          <ElfSelectItem value="blue">
+            Blue
+          </ElfSelectItem>
+        </ElfSelectContent>
+      </ElfSelect>
+    </ElfField>
+    <ElfSelect v-model="sort">
+      <ElfSelectTrigger variant="soft" size="sm" aria-label="Sort by" class="w-fit">
+        <ElfSelectValue />
+      </ElfSelectTrigger>
+      <ElfSelectContent>
+        <ElfSelectItem value="match">
+          Match number
+        </ElfSelectItem>
+        <ElfSelectItem value="score">
+          Score
+        </ElfSelectItem>
+      </ElfSelectContent>
+    </ElfSelect>
+  </div>
 </template>
 ```
 
@@ -6415,6 +6594,7 @@ Accessibility:
 - Always give the table a caption; hide it visually with caption-hidden if a heading already names it.
 - A table that overflows its container becomes a focusable named region so keyboard users can scroll it.
 - Use for tabular data, not for layout.
+- A row title that opens a page is an ElfLink (underlined, reachable with Tab). A clickable row (cursor-pointer, click handler that clicks the link) is only an extra pointer target, never the only way in. Icon-only row actions keep aria-label and a Tooltip.
 
 Examples:
 
@@ -6547,6 +6727,85 @@ import { ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, Elf
       </ElfTableBody>
     </ElfTable>
   </div>
+</template>
+```
+
+#### Row Links
+
+```vue
+<script setup lang="ts">
+import { Flag } from '@lucide/vue'
+import { ElfButton, ElfLink, ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, ElfTableRow, ElfTooltip, ElfTooltipContent, ElfTooltipTrigger } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const matches = [
+  { id: 'Q12', opponent: 'Team 6328', score: 142 },
+  { id: 'Q18', opponent: 'Team 254', score: 118 },
+  { id: 'Q24', opponent: 'Team 1678', score: 131 },
+]
+const flagged = ref<string[]>([])
+
+function toggleFlag(id: string) {
+  flagged.value = flagged.value.includes(id) ? flagged.value.filter(f => f !== id) : [...flagged.value, id]
+}
+
+// The whole row is a larger click target for pointer users. The link stays the real control: keyboard and screen reader
+// users reach it with Tab, and middle-click or "open in new tab" work on it.
+function openFromRow(event: MouseEvent) {
+  const target = event.target as HTMLElement
+  if (target.closest('a, button, input, select, textarea, label'))
+    return
+  if (window.getSelection()?.toString())
+    return
+  const row = event.currentTarget as HTMLElement
+  row.querySelector<HTMLAnchorElement>('[data-slot="link"]')?.click()
+}
+</script>
+
+<template>
+  <ElfTable caption="Qualification matches" class="min-w-[24rem]">
+    <ElfTableHeader>
+      <ElfTableRow>
+        <ElfTableHead>Match</ElfTableHead>
+        <ElfTableHead>Opponent</ElfTableHead>
+        <ElfTableHead class="text-right">
+          Score
+        </ElfTableHead>
+        <ElfTableHead class="w-12">
+          <span class="sr-only">Actions</span>
+        </ElfTableHead>
+      </ElfTableRow>
+    </ElfTableHeader>
+    <ElfTableBody>
+      <ElfTableRow v-for="m in matches" :key="m.id" class="cursor-pointer" @click="openFromRow">
+        <ElfTableCell class="font-medium">
+          <ElfLink :href="`#match-${m.id.toLowerCase()}`">Match {{ m.id }}</ElfLink>
+        </ElfTableCell>
+        <ElfTableCell>{{ m.opponent }}</ElfTableCell>
+        <ElfTableCell class="text-right tabular-nums">
+          {{ m.score }}
+        </ElfTableCell>
+        <ElfTableCell>
+          <ElfTooltip>
+            <ElfTooltipTrigger as-child>
+              <ElfButton
+                variant="ghost"
+                size="icon"
+                :aria-label="`Flag match ${m.id} for the drive team`"
+                :aria-pressed="flagged.includes(m.id)"
+                @click="toggleFlag(m.id)"
+              >
+                <Flag aria-hidden="true" :class="flagged.includes(m.id) ? 'fill-current' : ''" />
+              </ElfButton>
+            </ElfTooltipTrigger>
+            <ElfTooltipContent>
+              Flag for the drive team
+            </ElfTooltipContent>
+          </ElfTooltip>
+        </ElfTableCell>
+      </ElfTableRow>
+    </ElfTableBody>
+  </ElfTable>
 </template>
 ```
 
@@ -9194,6 +9453,7 @@ Props:
 - `showButtons` (boolean, default true): Show the buttons in the default layout (keyboard and wheel still work).
 - `incrementLabel / decrementLabel` (string): Button names; default to the locale texts increment and decrement.
 - `glass` (boolean, default false): Frosted-glass field surface.
+- `variant` ('default' | 'underline' | 'soft', default default): Quiet surfaces, as on ElfInput.
 - `class` (string | array | object): Merged with base classes on the field surface.
 
 Slots:
@@ -9643,6 +9903,7 @@ Components: `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfIn
 Props:
 
 - `ElfInputGroup glass` (boolean, default false): Frosted-glass surface for the whole group; the wrapped control stays transparent.
+- `ElfInputGroup variant` ('default' | 'underline' | 'soft', default default): Quiet surfaces for the whole group, as on ElfInput. Set it on the group, not the inner input.
 - `ElfInputGroup disabled` (boolean, default false): Dims the group. Also disable the wrapped control.
 - `ElfInputGroupAddon align` ('start' | 'end' | 'block-start' | 'block-end', default start): Before or after the control on the same line, or a full-width row above or below (for ElfTextarea).
 - `ElfInputGroupButton size` ('xs' | 'sm' | 'icon-xs' | 'icon-sm', default xs): Compact ElfButton sizes. variant defaults to ghost, type to button.
@@ -13163,8 +13424,718 @@ const labels = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00']
 </template>
 ```
 
+### Image Compare
+
+Two images stacked in one frame with a divider the user drags to compare them: left and right (horizontal) or up and down (vertical). The whole frame is an accessible slider, so a press anywhere moves the divider and arrow keys step it. Pass before/after image URLs with alt text, or the before/after slots (for example inline SVG).
+
+Components: `ElfImageCompare`
+
+Props:
+
+- `before / after` (string): Image URLs; replace them with the before and after slots.
+- `beforeAlt / afterAlt` (string): Text alternatives of the two images.
+- `v-model / defaultValue` (number, default 50): Divider position in percent; 100 shows only before.
+- `orientation` ('horizontal' | 'vertical', default horizontal): Drag direction of the divider.
+- `ratio` (number, default 16 / 9): Width over height of the frame; images use object-fit: cover.
+- `step` (number, default 1): Arrow-key step in percent.
+- `label / beforeLabel / afterLabel / hideLabels` (string / boolean): Name of the divider and the corner labels (locale defaults "Before" and "After").
+
+Slots:
+
+- before: content of the start side
+- after: content of the end side
+
+Accessibility:
+
+- The divider is a slider (role=slider) named "Comparison divider" with a value text such as "60% Before, 40% After".
+- Both images need alt text: each is partly visible and carries meaning.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfImageCompare } from '@xouyi/elfui'
+</script>
+
+<template>
+  <!-- Sample drawings: the intake sketch (before) and the built part (after), drawn with theme tokens. -->
+  <div class="w-[32rem] max-w-full">
+    <ElfImageCompare before-label="Sketch" after-label="Built" label="Intake: sketch and built part">
+      <template #before>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Intake sketch: outline of the frame, two rollers and the hopper">
+          <rect width="320" height="180" class="fill-muted" />
+          <g class="fill-none stroke-muted-foreground" stroke-width="2" stroke-dasharray="6 4">
+            <rect x="60" y="40" width="200" height="100" rx="6" />
+            <circle cx="100" cy="90" r="22" />
+            <circle cx="220" cy="90" r="22" />
+            <path d="M130 60 H190 L180 120 H140 Z" />
+          </g>
+        </svg>
+      </template>
+      <template #after>
+        <svg viewBox="0 0 320 180" role="img" aria-label="Built intake: aluminium frame, two green rollers and the hopper">
+          <rect width="320" height="180" class="fill-card" />
+          <rect x="60" y="40" width="200" height="100" rx="6" class="fill-secondary stroke-foreground" stroke-width="2" />
+          <circle cx="100" cy="90" r="22" class="fill-success" />
+          <circle cx="220" cy="90" r="22" class="fill-success" />
+          <path d="M130 60 H190 L180 120 H140 Z" class="fill-primary" />
+        </svg>
+      </template>
+    </ElfImageCompare>
+  </div>
+</template>
+```
+
+#### Vertical
+
+```vue
+<script setup lang="ts">
+import { ElfImageCompare } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const position = ref(40)
+</script>
+
+<template>
+  <!-- Sample drawings: a field map before and after the scouting team marked the scoring paths. -->
+  <div class="grid w-80 max-w-full gap-2">
+    <ElfImageCompare
+      v-model="position"
+      orientation="vertical"
+      :ratio="4 / 3"
+      before-label="Empty map"
+      after-label="With paths"
+      label="Field map comparison"
+    >
+      <template #before>
+        <svg viewBox="0 0 240 180" role="img" aria-label="Empty field map with two goals">
+          <rect width="240" height="180" class="fill-muted" />
+          <rect x="10" y="70" width="20" height="40" class="fill-muted-foreground" />
+          <rect x="210" y="70" width="20" height="40" class="fill-muted-foreground" />
+          <line x1="120" y1="10" x2="120" y2="170" class="stroke-border" stroke-width="2" />
+        </svg>
+      </template>
+      <template #after>
+        <svg viewBox="0 0 240 180" role="img" aria-label="Field map with the three most used scoring paths drawn">
+          <rect width="240" height="180" class="fill-muted" />
+          <rect x="10" y="70" width="20" height="40" class="fill-muted-foreground" />
+          <rect x="210" y="70" width="20" height="40" class="fill-muted-foreground" />
+          <line x1="120" y1="10" x2="120" y2="170" class="stroke-border" stroke-width="2" />
+          <g class="fill-none stroke-primary" stroke-width="3" stroke-linecap="round">
+            <path d="M60 30 C110 40 160 60 205 85" />
+            <path d="M50 150 C100 140 150 120 205 95" />
+            <path d="M80 90 H205" />
+          </g>
+        </svg>
+      </template>
+    </ElfImageCompare>
+    <p class="text-sm text-muted-foreground">
+      Divider at {{ Math.round(position) }}%
+    </p>
+  </div>
+</template>
+```
+
+### Footnote
+
+Auto-numbered footnotes with back-links. Wrap the article in ElfNotes (it holds the registry), put ElfFootnote inline where the claim is made (its slot is the note text) and ElfReferences where the list should appear, normally at the end. Numbers follow document order; using the same id twice cites the same note again with a second back-link. Roles: doc-noteref, doc-endnotes, doc-backlink.
+
+Components: `ElfNotes`, `ElfFootnote`, `ElfReferences`
+
+Props:
+
+- `ElfFootnote id` (string): Identifier of the note; reuse it to cite the same note again.
+- `ElfReferences title` (string): Heading text; defaults to the locale message "References".
+- `ElfReferences as` ('h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p', default h2): Heading element, to fit the heading levels of the page.
+- `ElfNotes as` (string, default div): Element of the scope.
+
+Slots:
+
+- ElfFootnote default: the note text
+- ElfNotes default: the article
+
+Accessibility:
+
+- ElfReferences must come after the footnotes in document order.
+- The reference link is named "Footnote N" for screen readers; the back-link names the reference it returns to and moves focus there.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfFootnote, ElfNotes, ElfReferences } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNotes class="w-[26rem] max-w-full">
+    <p class="leading-relaxed">
+      Bumpers are part of the robot and have to be attached the way the manual describes.<ElfFootnote id="manual">Read the manual of the current season: the bumper rules change between games.</ElfFootnote>
+      Check them during every pit inspection, not only before the first match.<ElfFootnote id="pit">Loose fasteners are the usual reason a bumper fails an inspection.</ElfFootnote>
+    </p>
+    <ElfReferences />
+  </ElfNotes>
+</template>
+```
+
+#### Repeated
+
+```vue
+<script setup lang="ts">
+import { ElfFootnote, ElfNotes, ElfReferences } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNotes class="w-[26rem] max-w-full">
+    <p class="leading-relaxed">
+      The battery is checked before the match.<ElfFootnote id="battery">Charge, label and inspect every battery before it goes on the robot.</ElfFootnote>
+      It is checked again after the match, because a battery that sagged under load is a finding too.<ElfFootnote id="battery" />
+    </p>
+    <ElfReferences as="h3" title="Notes" />
+  </ElfNotes>
+</template>
+```
+
+### Sidenote
+
+A note in the margin beside its paragraph (Tufte style). Put ElfSidenote inline in the text right after the words it explains; its slot is the note. From the lg breakpoint the note floats into the margin of the prose column (give the column room: its width plus the --elf-sidenote-width, 15rem by default, and 1.5rem gap), below it the marker toggles the note inline. The marker (ElfSidenoteRef, rendered by ElfSidenote) is a button tied to the note with aria-describedby.
+
+Components: `ElfSidenote`, `ElfSidenoteRef`
+
+Props:
+
+- `id` (string): DOM id of the note; generated when omitted.
+- `numbered` (boolean, default false): Number in document order; needs an ElfNotes ancestor.
+- `marker` (string, default *): Marker of an unnumbered note.
+- `side` ('end' | 'start', default end): Which margin the note uses from lg.
+
+Slots:
+
+- default: the note text
+
+Accessibility:
+
+- The note follows its marker in the DOM, so the reading order is correct without CSS.
+- The marker is a button: in the margin layout it moves focus to the note, below lg it toggles it (aria-expanded).
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfSidenote } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="w-[26rem] max-w-full lg:w-[40rem] lg:pe-[16.5rem]">
+    <p class="leading-relaxed">
+      A practice match is the cheapest place to find a problem.
+      <ElfSidenote>Write the finding down while it is fresh, with the match number, so the pit crew can act on it.</ElfSidenote>
+      Run the whole routine, including the battery swap, and time it.
+    </p>
+  </div>
+</template>
+```
+
+#### Numbered
+
+```vue
+<script setup lang="ts">
+import { ElfNotes, ElfSidenote } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNotes class="w-[26rem] max-w-full lg:w-[40rem] lg:pe-[16.5rem]">
+    <p class="leading-relaxed">
+      Scouting starts before the event, with the team list.
+      <ElfSidenote numbered>The list is published on the event page once the schedule is released.</ElfSidenote>
+      At the event, every match gets one scout per robot.
+      <ElfSidenote numbered>A scout who watches two robots misses details on both.</ElfSidenote>
+      The notes are merged after the day ends.
+    </p>
+  </ElfNotes>
+</template>
+```
+
+#### Start
+
+```vue
+<script setup lang="ts">
+import { ElfSidenote } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="w-[26rem] max-w-full lg:w-[40rem] lg:ps-[16.5rem]">
+    <p class="leading-relaxed">
+      Place the note in the start margin for right-to-left text or a left-hand layout.
+      <ElfSidenote side="start" marker="†">From the lg breakpoint this note sits left of the paragraph; below it, it opens inline.</ElfSidenote>
+      The paragraph keeps its reading order either way.
+    </p>
+  </div>
+</template>
+```
+
+### Diff
+
+Render-only difference between two strings (before, after), computed in the package with a Myers diff. mode inline shows one text with deletions and insertions in place, split shows two columns; granularity word marks changed words, line marks changed lines with a +/- gutter. Changes use del and ins elements with visually hidden "removed"/"added" text and - and + glyphs, so colour is never the only cue. diffText(before, after, granularity) returns the segments. Not an editor.
+
+Components: `ElfDiff`
+
+Props:
+
+- `before / after` (string): The original and the changed text.
+- `mode` ('inline' | 'split', default inline): One text with changes in place, or two columns.
+- `granularity` ('word' | 'line', default word): Compare words or lines.
+- `labels` (DiffLabels): Replacements for the built-in texts: diff, added, removed, before, after, noChanges.
+
+Slots:
+
+
+Accessibility:
+
+- The diff is a group named "Changes" (override with labels.diff). Each change starts with hidden text "added:" or "removed:".
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfDiff } from '@xouyi/elfui'
+
+const before = 'Members can view the stock list and edit counts.'
+const after = 'Members can view the stock list, edit counts and export it.'
+</script>
+
+<template>
+  <ElfDiff :before="before" :after="after" class="w-[26rem] max-w-full" />
+</template>
+```
+
+#### Lines
+
+```vue
+<script setup lang="ts">
+import { ElfDiff } from '@xouyi/elfui'
+
+const before = 'role: scout\npermissions:\n  - scout.view\n  - scout.submit\n'
+const after = 'role: scout\npermissions:\n  - scout.view\n  - scout.submit\n  - scout.export\n'
+</script>
+
+<template>
+  <ElfDiff granularity="line" :before="before" :after="after" class="w-80 max-w-full" />
+</template>
+```
+
+#### Revision
+
+```vue
+<script setup lang="ts">
+import { ElfDiff } from '@xouyi/elfui'
+
+const before = 'A servo turns to an angle you set.\nIt needs a signal wire, power and ground.\nUse a separate supply for large servos.'
+const after = 'A servo turns to an angle you set.\nIt needs a signal wire, power and ground.\nA large servo can pull enough current to reset the controller, so give it its own supply.'
+</script>
+
+<template>
+  <div class="w-[32rem] max-w-full space-y-2">
+    <h3 class="text-sm font-medium">
+      Lesson revision: Servos
+    </h3>
+    <ElfDiff :before="before" :after="after" />
+  </div>
+</template>
+```
+
+#### Split
+
+```vue
+<script setup lang="ts">
+import { ElfDiff } from '@xouyi/elfui'
+
+const before = 'Drive practice is on Saturday at 10:00 in the workshop.'
+const after = 'Drive practice is on Sunday at 10:00 in the gym.'
+</script>
+
+<template>
+  <ElfDiff mode="split" :before="before" :after="after" class="w-[32rem] max-w-full" />
+</template>
+```
+
+#### Unchanged
+
+```vue
+<script setup lang="ts">
+import { ElfDiff } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfDiff before="Nothing changed in this revision." after="Nothing changed in this revision." class="w-80 max-w-full" />
+</template>
+```
+
+### Annotated Image
+
+An image (src) or any inline visual in the default slot, such as an SVG diagram, with numbered hotspot buttons placed in percentages (annotations: { x, y, title, body }[]), so the markers follow the image when it scales. The markers form one tab stop and move with the arrow keys, Home and End; Enter or Space opens a Popover with the note. The note list under (or beside) the image is the accessible source and carries the notes alone below the sm breakpoint. v-model:active is the index of the active note.
+
+Components: `ElfAnnotatedImage`
+
+Props:
+
+- `annotations` ({ x: number, y: number, title: string, body?: string }[]): Hotspots in reading order, numbered from 1. x and y are percentages of the image.
+- `src / alt` (string): Image URL and its text alternative. Omit src and put an inline SVG with its own role="img" and aria-label in the default slot.
+- `v-model:active` (number | null, default null): Index of the active annotation.
+- `ratio` (number, default 16 / 9): Width divided by height of the frame.
+- `label` (string): Name of the marker group and the note list; defaults to the locale text.
+
+Slots:
+
+- default (the visual)
+- caption
+- note ({ annotation, index }) to replace the note text
+
+Accessibility:
+
+- Markers are buttons named by the annotation title, in array order, with one tab stop and arrow-key movement.
+- Each marker is described by its note in the list, so the list is the complete text alternative; the popover repeats it.
+
+Examples:
+
+#### Controlled
+
+```vue
+<script setup lang="ts">
+import { ElfAnnotatedImage, ElfButton } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+// A mock-up of a scouting screen. The notes explain the controls the way a lesson would.
+const annotations = [
+  { x: 50, y: 14, title: 'Match header', body: 'Shows which match and alliance station you are scouting.' },
+  { x: 50, y: 52, title: 'Score buttons', body: 'One tap records one scoring action; undo is always next to them.' },
+  { x: 50, y: 84, title: 'Submit', body: 'Saves the match on this device and syncs when there is a connection.' },
+]
+const active = ref<number | null>(1)
+</script>
+
+<template>
+  <div class="grid w-[38rem] max-w-full gap-3">
+    <ElfAnnotatedImage v-model:active="active" :annotations="annotations" :ratio="2" label="Scouting screen parts">
+      <svg viewBox="0 0 200 100" role="img" aria-label="Mock-up of a scouting screen with a header bar, a row of score buttons and a submit button" class="size-full">
+        <rect x="0" y="0" width="200" height="100" class="fill-card" />
+        <rect x="10" y="8" width="180" height="12" class="fill-secondary" />
+        <rect x="30" y="40" width="40" height="24" class="fill-muted stroke-muted-foreground" />
+        <rect x="80" y="40" width="40" height="24" class="fill-muted stroke-muted-foreground" />
+        <rect x="130" y="40" width="40" height="24" class="fill-muted stroke-muted-foreground" />
+        <rect x="60" y="78" width="80" height="12" class="fill-primary" />
+      </svg>
+    </ElfAnnotatedImage>
+    <div class="flex flex-wrap items-center gap-2 text-sm">
+      <span class="text-muted-foreground" aria-live="polite">{{ active === null ? 'No note open' : `Note ${active + 1} is active` }}</span>
+      <ElfButton variant="outline" size="sm" :disabled="active === null" @click="active = null">
+        Clear
+      </ElfButton>
+    </div>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfAnnotatedImage } from '@xouyi/elfui'
+
+// Positions are percentages of the diagram, so the markers stay on their parts when it scales.
+const annotations = [
+  { x: 31.25, y: 50, title: 'Drive motor', body: 'Powers one side of the drivetrain through the gearbox.' },
+  { x: 50, y: 50, title: 'Gearbox', body: 'Reduces motor speed and raises torque before the wheels.' },
+  { x: 67.5, y: 33.3, title: 'Battery', body: 'Sits low and central so the robot does not tip when it accelerates.' },
+  { x: 18.75, y: 20, title: 'Front-left wheel', body: 'Rides on the same shaft as the gearbox output on its side.' },
+]
+</script>
+
+<template>
+  <div class="w-[38rem] max-w-full">
+    <ElfAnnotatedImage :annotations="annotations" label="Drivetrain parts">
+      <svg viewBox="0 0 160 90" role="img" aria-label="Top view of a robot drivetrain: a rectangular chassis with a wheel at each corner, a motor and gearbox in the middle and a battery on the right" class="size-full">
+        <rect x="30" y="20" width="100" height="50" class="fill-card stroke-muted-foreground" stroke-width="1.5" />
+        <rect x="20" y="12" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
+        <rect x="120" y="12" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
+        <rect x="20" y="66" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
+        <rect x="120" y="66" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
+        <rect x="40" y="38" width="20" height="14" class="fill-muted stroke-muted-foreground" />
+        <rect x="70" y="38" width="20" height="14" class="fill-secondary stroke-muted-foreground" />
+        <line x1="60" y1="45" x2="70" y2="45" class="stroke-muted-foreground" stroke-width="1.5" />
+        <rect x="96" y="24" width="24" height="12" class="fill-muted stroke-muted-foreground" />
+      </svg>
+      <template #caption>
+        Sample diagram, drawn for this page.
+      </template>
+    </ElfAnnotatedImage>
+  </div>
+</template>
+```
+
+### Print Page
+
+A paper frame (size a4 or letter, orientation portrait or landscape, margin as a CSS length) that looks like a sheet of paper on screen and prints on the same size: it injects the @page size, repeats the header and footer slots on every printed page, adds a break after each sheet and scales down to fit narrow screens. pageNumbers adds "Page {page} of {pages}" to the footer; make a multi-page document from several sheets. Print output is real text in dark ink on white, whatever the theme.
+
+Components: `ElfPrintPage`
+
+Props:
+
+- `size` ('a4' | 'letter', default a4): Paper size. Use one size per document.
+- `orientation` ('portrait' | 'landscape', default portrait): Paper orientation.
+- `margin` (string, default 20mm): Margin on every side, as a CSS length.
+- `pageNumbers / page / pages` (boolean / number / number, default false / 1): Show the page number in the footer; page and pages number this sheet in a document.
+- `label` (string): Accessible name of the sheet.
+
+Slots:
+
+- default (content)
+- header (repeats on every printed page)
+- footer (repeats on every printed page)
+
+Accessibility:
+
+- The sheet is an article with plain document structure; nothing is rasterised, so printed and saved text stays real text.
+- Hide the surrounding app chrome with print:hidden so only the sheet prints.
+
+Examples:
+
+#### Certificate
+
+```vue
+<script setup lang="ts">
+import { ElfPrintPage } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="w-[44rem] max-w-full">
+    <ElfPrintPage size="letter" orientation="landscape" margin="16mm" label="Certificate of completion">
+      <div class="grid min-h-[110mm] place-content-center gap-4 text-center">
+        <p class="text-sm tracking-widest text-muted-foreground uppercase">
+          Certificate of completion
+        </p>
+        <p class="text-4xl font-semibold">
+          Sample Member
+        </p>
+        <p class="mx-auto max-w-prose text-muted-foreground">
+          completed the course Safety in the pit. This certificate is a sample for the documentation.
+        </p>
+      </div>
+      <template #footer>
+        Novatron Robotics
+      </template>
+    </ElfPrintPage>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfPrintPage } from '@xouyi/elfui'
+
+const rows = [
+  { item: 'Frame and bumpers', status: 'Passed' },
+  { item: 'Battery and main breaker', status: 'Passed' },
+  { item: 'Wiring and radio mount', status: 'Needs rework' },
+]
+</script>
+
+<template>
+  <div class="w-[44rem] max-w-full">
+    <ElfPrintPage label="Pit inspection report" page-numbers :pages="1">
+      <template #header>
+        <div class="flex items-baseline justify-between gap-4 border-b pb-2 text-sm">
+          <span class="font-semibold">Novatron Robotics</span>
+          <span class="text-muted-foreground">Pit inspection</span>
+        </div>
+      </template>
+      <h1 class="text-2xl font-semibold">
+        Pit inspection report
+      </h1>
+      <p class="mt-2 text-sm text-muted-foreground">
+        Sample document, written for this page.
+      </p>
+      <table class="mt-6 w-full text-sm">
+        <caption class="sr-only">
+          Inspection results
+        </caption>
+        <thead>
+          <tr class="border-b text-start">
+            <th scope="col" class="py-2 text-start font-medium">
+              Item
+            </th>
+            <th scope="col" class="py-2 text-start font-medium">
+              Result
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in rows" :key="row.item" class="border-b">
+            <td class="py-2">
+              {{ row.item }}
+            </td>
+            <td class="py-2">
+              {{ row.status }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <template #footer>
+        Inspected before the first qualification match.
+      </template>
+    </ElfPrintPage>
+  </div>
+</template>
+```
+
+#### Multi Page
+
+```vue
+<script setup lang="ts">
+import { ElfPrintPage } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid w-[44rem] max-w-full gap-6">
+    <ElfPrintPage v-for="page in 2" :key="page" size="a4" label="Season report" page-numbers :page="page" :pages="2">
+      <template #header>
+        <p class="border-b pb-2 text-sm text-muted-foreground">
+          Season report, sample
+        </p>
+      </template>
+      <h2 class="text-xl font-semibold">
+        {{ page === 1 ? 'Summary' : 'Next steps' }}
+      </h2>
+      <p class="mt-2 text-sm">
+        {{ page === 1 ? 'Each sheet is its own element: it breaks onto a new printed page and carries its own number.' : 'The last sheet does not add a blank page after it.' }}
+      </p>
+    </ElfPrintPage>
+  </div>
+</template>
+```
+
+### Link
+
+Text link that looks like one: a native anchor (Primitive) that is always underlined, thicker on hover, with a 2px ring outline on focus. variant inline (primary, in running text), muted (secondary links in metadata, still underlined) or standalone (own line, optional arrow). Use as for router links (:as="NuxtLink" to="/x"). external, or target="_blank", adds rel="noopener noreferrer", an external icon and visually hidden "(opens in a new tab)".
+
+Components: `ElfLink`
+
+- variant options: `inline`, `muted`, `standalone` (default `inline`)
+
+Props:
+
+- `variant` (variant union, default inline): inline, muted or standalone.
+- `external` (boolean): Open in a new tab and say so; defaults to true when target="_blank" is set, false opts out.
+- `externalLabel` (string): Hidden new-tab text; defaults to the locale message opensInNewTab.
+- `arrow` (boolean, default false): Trailing forward arrow for standalone links.
+- `as / asChild` (string | Component / boolean, default a): Render a router component; with asChild no icon or hidden text is added.
+- `class` (string | array | object): Merged with base classes.
+
+Slots:
+
+- default: link text that says where it goes
+
+Accessibility:
+
+- Links go somewhere, buttons do something. Never put click handlers on plain text or divs; a title that opens a page is an ElfLink.
+- Keep the underline: colour alone does not show a link.
+- Write link text that makes sense out of context, not "click here".
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfLink } from '@xouyi/elfui'
+</script>
+
+<template>
+  <p class="w-72 max-w-full text-sm leading-6">
+    Scouting opens an hour before the first match. Read the
+    <ElfLink href="#scouting-guide">scouting guide</ElfLink>
+    before you take a seat in the stands.
+  </p>
+</template>
+```
+
+#### External
+
+```vue
+<script setup lang="ts">
+import { ElfLink } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex w-72 max-w-full flex-col items-start gap-4 text-sm">
+    <p class="leading-6">
+      Rules questions go to the
+      <ElfLink href="https://www.firstinspires.org/" external>FIRST website</ElfLink>.
+    </p>
+    <ElfLink variant="standalone" href="https://www.w3.org/WAI/ARIA/apg/patterns/link/" target="_blank">WAI-ARIA link pattern</ElfLink>
+  </div>
+</template>
+```
+
+#### Router Link
+
+```vue
+<script setup lang="ts">
+import { ElfLink } from '@xouyi/elfui'
+import { defineComponent, h } from 'vue'
+
+// Stands in for NuxtLink or RouterLink: any component that renders an anchor works with `as`.
+const AppLink = defineComponent({
+  props: { to: { type: String, required: true } },
+  setup(props, { slots }) {
+    return () => h('a', { href: props.to }, slots.default?.())
+  },
+})
+</script>
+
+<template>
+  <p class="w-72 max-w-full text-sm leading-6">
+    Open the
+    <ElfLink :as="AppLink" to="#pit-checklist">pit checklist</ElfLink>
+    before the robot leaves the pit.
+  </p>
+</template>
+```
+
+#### Variants
+
+```vue
+<script setup lang="ts">
+import { ElfLink } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex w-72 max-w-full flex-col items-start gap-4 text-sm">
+    <p class="leading-6">
+      Inline: the
+      <ElfLink href="#match-schedule">match schedule</ElfLink>
+      moves when a field fault delays a match.
+    </p>
+    <p class="leading-6 text-muted-foreground">
+      Muted: last synced at 14:05 by the pit display.
+      <ElfLink variant="muted" href="#sync-log">Sync log</ElfLink>
+    </p>
+    <ElfLink variant="standalone" href="#all-matches" arrow>View all matches</ElfLink>
+  </div>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`, `ElfImageCompare`, `ElfNotes`, `ElfFootnote`, `ElfReferences`, `ElfSidenote`, `ElfSidenoteRef`, `ElfDiff`, `ElfAnnotatedImage`, `ElfPrintPage`, `ElfLink`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`

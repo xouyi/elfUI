@@ -8,7 +8,7 @@ import { useElfLocale } from '../../composables/use-elf-locale'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { useFieldContext } from '../field'
-import { numberFieldClass } from './index'
+import { numberFieldClass, numberFieldVariantClasses } from './index'
 import NumberFieldDecrement from './NumberFieldDecrement.vue'
 import NumberFieldIncrement from './NumberFieldIncrement.vue'
 import NumberFieldInput from './NumberFieldInput.vue'
@@ -19,6 +19,7 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<NumberFieldProps>(), {
+  variant: 'default',
   glass: false,
   showButtons: true,
   disabled: false,
@@ -44,18 +45,21 @@ const inputAttrs = computed(() => ({
 const rootAttrs = computed(() => Object.fromEntries(Object.entries(attrs).filter(([key]) => !INPUT_ATTRS.includes(key))))
 
 const { locale } = useElfLocale()
-const delegatedProps = reactiveOmit(props, 'class', 'glass', 'showButtons', 'incrementLabel', 'decrementLabel', 'locale', 'invalid')
+const delegatedProps = reactiveOmit(props, 'class', 'variant', 'glass', 'showButtons', 'incrementLabel', 'decrementLabel', 'locale', 'invalid')
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
+// The underline variant has no surface, so there is nothing to frost.
+const glass = computed(() => props.glass && props.variant !== 'underline')
 </script>
 
 <template>
   <NumberFieldRoot
     v-slot="slotProps"
     data-slot="number-field"
-    :data-glass="props.glass ? '' : undefined"
+    :data-variant="props.variant !== 'default' ? props.variant : undefined"
+    :data-glass="glass ? '' : undefined"
     v-bind="{ ...rootAttrs, ...forwarded }"
     :locale="props.locale ?? locale.code"
-    :class="cn(numberFieldClass, props.glass && glassClasses, props.class)"
+    :class="cn(numberFieldClass, numberFieldVariantClasses[props.variant], glass && glassClasses, props.class)"
   >
     <slot v-bind="slotProps">
       <NumberFieldDecrement v-if="props.showButtons" :label="props.decrementLabel" />

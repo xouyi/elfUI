@@ -98,6 +98,25 @@ Expressive features in ElfUI are opt-in props. Use them only with a one-line rea
   for the icon rail, include `ElfSidebarTrigger` for mobile.
 - Vary section composition only as much as the RHYTHM dial allows.
 
+## Clickable things look clickable
+
+- Links are underlined: use `ElfLink` (`inline`, `muted`, `standalone`), never accent-coloured text without an underline.
+  Router links: `<ElfLink :as="NuxtLink" to="/x">`. New-tab links: `external`.
+- Actions are `ElfButton`s. Never put a click handler on plain text, a `span` or a `div`.
+- A title that opens a page (table row, card, list item) is an `ElfLink`. A clickable row adds `cursor-pointer` and a hover
+  background on top of that link; it is never the only way in, because rows are not keyboard reachable.
+- Icon-only actions get an `aria-label` and an `ElfTooltip`.
+- Do not underline text that is not a link.
+
+## Quiet controls
+
+- Light or editorial forms: `variant="underline"` on `ElfInput`, `ElfTextarea`, `ElfSelectTrigger`, `ElfInputGroup` and
+  `ElfNumberField`, always with a visible label above (`ElfField`).
+- Dense filters and toolbars: `variant="soft"` and `size="sm"`.
+- Secondary actions: `ElfButton variant="subtle"` (tinted, no border) or `variant="underline"` (inline text action).
+  `morph` (pill to square) is a product-wide brand choice, not a per-button decoration.
+- One surface style per form. Do not restyle the default field with classes to make it thinner.
+
 ## Motion, icons and copy
 
 - No endless animation (pulse, float, bounce, shimmer) except loading indicators while loading. Everything you add stops
@@ -119,7 +138,7 @@ Check every item and report any you could not meet:
 - [ ] No invented data; placeholders are labelled.
 - [ ] Empty, loading and error states name the cause and the next action.
 - [ ] No decorative background patterns, eyebrow pills, stock AI icons, emoji or endless animation.
-- [ ] Every link and button works.
+- [ ] Every link and button works; links are underlined, actions are buttons, no click handlers on plain text.
 - [ ] Works in every theme the app ships, at 360px wide, with the keyboard only; no hard-coded colours or `dark:`.
 
 Docs: https://xouyi.github.io/elfUI/docs/resources/anti-slop

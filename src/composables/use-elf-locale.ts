@@ -86,6 +86,16 @@ export interface ElfMessages {
   statusUnknown: string
   samplePlaceholder: string
   samplePlaceholderDescription: string
+  sidenote: string
+  footnote: string
+  footnoteBack: string
+  references: string
+  diff: string
+  diffAdded: string
+  diffRemoved: string
+  diffBefore: string
+  diffAfter: string
+  diffNoChanges: string
   value: string
   target: string
   point: string
@@ -101,6 +111,14 @@ export interface ElfMessages {
   sparklineSpan: string
   sparklineExtremes: string
   sparklineWinLoss: string
+  annotatedImageNotes: string
+  printPage: string
+  printPageOf: string
+  opensInNewTab: string
+  imageCompare: string
+  imageCompareBefore: string
+  imageCompareAfter: string
+  imageCompareValue: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -195,6 +213,16 @@ export const elfLocaleEn: ElfLocale = {
     statusUnknown: 'Unknown',
     samplePlaceholder: 'Sample',
     samplePlaceholderDescription: 'This value is sample data, not a measurement.',
+    sidenote: 'Side note',
+    footnote: 'Footnote',
+    footnoteBack: 'Back to reference {number}',
+    references: 'References',
+    diff: 'Changes',
+    diffAdded: 'added',
+    diffRemoved: 'removed',
+    diffBefore: 'Before',
+    diffAfter: 'After',
+    diffNoChanges: 'No changes',
     value: 'Value',
     target: 'Target',
     point: 'Point',
@@ -210,6 +238,14 @@ export const elfLocaleEn: ElfLocale = {
     sparklineSpan: '{summary}, {first} to {last}',
     sparklineExtremes: '{summary}; low {min}, high {max}',
     sparklineWinLoss: '{wins} won, {losses} lost, {draws} drawn over {count} points',
+    annotatedImageNotes: 'Annotations',
+    printPage: 'Page {page}',
+    printPageOf: 'Page {page} of {pages}',
+    opensInNewTab: '(opens in a new tab)',
+    imageCompare: 'Comparison divider',
+    imageCompareBefore: 'Before',
+    imageCompareAfter: 'After',
+    imageCompareValue: '{before}% {beforeLabel}, {after}% {afterLabel}',
   },
 }
 
@@ -296,6 +332,16 @@ export const elfLocaleTr: ElfLocale = {
     statusUnknown: 'Bilinmiyor',
     samplePlaceholder: 'Örnek',
     samplePlaceholderDescription: 'Bu değer bir ölçüm değil, örnek veridir.',
+    sidenote: 'Kenar notu',
+    footnote: 'Dipnot',
+    footnoteBack: '{number}. atfa dön',
+    references: 'Kaynaklar',
+    diff: 'Değişiklikler',
+    diffAdded: 'eklendi',
+    diffRemoved: 'silindi',
+    diffBefore: 'Önce',
+    diffAfter: 'Sonra',
+    diffNoChanges: 'Değişiklik yok',
     value: 'Değer',
     target: 'Hedef',
     point: 'Nokta',
@@ -311,6 +357,14 @@ export const elfLocaleTr: ElfLocale = {
     sparklineSpan: '{summary}, {first} - {last}',
     sparklineExtremes: '{summary}; en düşük {min}, en yüksek {max}',
     sparklineWinLoss: '{count} noktada {wins} galibiyet, {losses} mağlubiyet, {draws} beraberlik',
+    annotatedImageNotes: 'Açıklamalar',
+    printPage: 'Sayfa {page}',
+    printPageOf: 'Sayfa {page} / {pages}',
+    opensInNewTab: '(yeni sekmede açılır)',
+    imageCompare: 'Karşılaştırma ayırıcısı',
+    imageCompareBefore: 'Önce',
+    imageCompareAfter: 'Sonra',
+    imageCompareValue: '%{before} {beforeLabel}, %{after} {afterLabel}',
   },
 }
 

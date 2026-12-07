@@ -161,7 +161,7 @@ watch(view, () => {
         <div class="grid items-start gap-8 lg:grid-cols-[15rem_1fr]">
           <aside aria-label="Filters" class="sticky top-24 hidden lg:block">
             <FilterPanel v-model:categories="selectedCategories" v-model:price="price" v-model:rating="minRating" prefix="side" :counts="counts" />
-            <ElfButton v-if="hasFilters" variant="link" size="sm" class="mt-4 px-0" @click="clearFilters">
+            <ElfButton v-if="hasFilters" variant="underline" size="sm" class="mt-4 px-0" @click="clearFilters">
               Clear all filters
             </ElfButton>
           </aside>
