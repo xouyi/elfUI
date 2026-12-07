@@ -1259,6 +1259,23 @@ export const components: ComponentMeta[] = [
     a11y: ['The graphic is one image named by the generated sentence. Put the number it belongs to next to it as text, and the period in the surrounding copy.'],
   },
   {
+    dir: 'image-compare',
+    name: 'Image Compare',
+    summary: 'Two images stacked in one frame with a divider the user drags to compare them: left and right (horizontal) or up and down (vertical). The whole frame is an accessible slider, so a press anywhere moves the divider and arrow keys step it. Pass before/after image URLs with alt text, or the before/after slots (for example inline SVG).',
+    parts: ['ElfImageCompare'],
+    props: [
+      { name: 'before / after', type: 'string', description: 'Image URLs; replace them with the before and after slots.' },
+      { name: 'beforeAlt / afterAlt', type: 'string', description: 'Text alternatives of the two images.' },
+      { name: 'v-model / defaultValue', type: 'number', default: '50', description: 'Divider position in percent; 100 shows only before.' },
+      { name: 'orientation', type: '\'horizontal\' | \'vertical\'', default: 'horizontal', description: 'Drag direction of the divider.' },
+      { name: 'ratio', type: 'number', default: '16 / 9', description: 'Width over height of the frame; images use object-fit: cover.' },
+      { name: 'step', type: 'number', default: '1', description: 'Arrow-key step in percent.' },
+      { name: 'label / beforeLabel / afterLabel / hideLabels', type: 'string / boolean', description: 'Name of the divider and the corner labels (locale defaults "Before" and "After").' },
+    ],
+    slots: ['before: content of the start side', 'after: content of the end side'],
+    a11y: ['The divider is a slider (role=slider) named "Comparison divider" with a value text such as "60% Before, 40% After".', 'Both images need alt text: each is partly visible and carries meaning.'],
+  },
+  {
     dir: 'footnote',
     name: 'Footnote',
     summary: 'Auto-numbered footnotes with back-links. Wrap the article in ElfNotes (it holds the registry), put ElfFootnote inline where the claim is made (its slot is the note text) and ElfReferences where the list should appear, normally at the end. Numbers follow document order; using the same id twice cites the same note again with a second back-link. Roles: doc-noteref, doc-endnotes, doc-backlink.',

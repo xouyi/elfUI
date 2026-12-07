@@ -2881,6 +2881,30 @@
       ]
     },
     {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image Compare",
+      "description": "Two images on top of each other with a divider you drag left and right (or up and down) to compare them; an accessible slider with arrow-key steps.",
+      "dependencies": [
+        "reka-ui",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/image-compare/ImageCompare.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/image-compare/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",

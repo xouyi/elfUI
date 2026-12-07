@@ -6,6 +6,7 @@ Editorial components for long-form reading and review, quieter input and button 
 
 ### Added
 
+- Add `ElfImageCompare`: two images in one frame with a divider dragged left and right or up and down (`orientation`), `v-model` position, before and after slots, corner labels and an accessible slider handle; locale messages `imageCompare`, `imageCompareBefore`, `imageCompareAfter`, `imageCompareValue`.
 - Add `ElfSidenote` and `ElfSidenoteRef`: a margin note beside its paragraph from the `lg` breakpoint and an inline toggle below it, with `id`, `numbered`, `marker` and `side`; the marker is a button tied to the note with `aria-describedby`.
 - Add `ElfNotes`, `ElfFootnote` and `ElfReferences`: auto-numbered footnotes in document order with a references list (`doc-noteref`, `doc-endnotes`, `doc-backlink`), repeated citations with one back-link each, and focus returning to the reference.
 - Add `ElfDiff` and `diffText`: a render-only word or line difference (Myers) in `inline` or `split` mode with `ins` and `del` elements, visually hidden "added" and "removed" text and +/- glyphs.
@@ -21,6 +22,7 @@ Editorial components for long-form reading and review, quieter input and button 
 
 ### Docs
 
+- Code blocks that show a bare template fragment are highlighted with the HTML grammar, so custom tags and text inside them keep their colours.
 - Table and Data Table: the "rows that open a page" pattern, with a title link, an optional clickable row and labelled icon actions (new Table example `row-links`).
 - Designing without AI slop: new sections "Make clickable things look clickable" and "Quiet controls"; the agent skill and `llms-full.txt` carry the same rules.
 - Examples gallery: titles that open a view are underlined, and text actions use the `underline` button variant instead of `link`.

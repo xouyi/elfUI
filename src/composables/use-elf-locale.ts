@@ -115,6 +115,10 @@ export interface ElfMessages {
   printPage: string
   printPageOf: string
   opensInNewTab: string
+  imageCompare: string
+  imageCompareBefore: string
+  imageCompareAfter: string
+  imageCompareValue: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -238,6 +242,10 @@ export const elfLocaleEn: ElfLocale = {
     printPage: 'Page {page}',
     printPageOf: 'Page {page} of {pages}',
     opensInNewTab: '(opens in a new tab)',
+    imageCompare: 'Comparison divider',
+    imageCompareBefore: 'Before',
+    imageCompareAfter: 'After',
+    imageCompareValue: '{before}% {beforeLabel}, {after}% {afterLabel}',
   },
 }
 
@@ -353,6 +361,10 @@ export const elfLocaleTr: ElfLocale = {
     printPage: 'Sayfa {page}',
     printPageOf: 'Sayfa {page} / {pages}',
     opensInNewTab: '(yeni sekmede açılır)',
+    imageCompare: 'Karşılaştırma ayırıcısı',
+    imageCompareBefore: 'Önce',
+    imageCompareAfter: 'Sonra',
+    imageCompareValue: '%{before} {beforeLabel}, %{after} {afterLabel}',
   },
 }
 

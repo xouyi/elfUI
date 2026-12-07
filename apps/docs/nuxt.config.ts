@@ -55,6 +55,9 @@ export default defineNuxtConfig({
       if (!/\.md$/.test(id) || typeof ctx.file.body !== 'string') return
       if (/3\.resources\/[234]\./.test(id)) return
       ctx.file.body = applyPlaceholders(ctx.file.body)
+        // The Vue grammar only highlights markup inside <template>; a bare template fragment fenced as `vue` loses its colours
+        // after the first tag, so highlight those fragments with the HTML grammar instead.
+        .replace(/^```vue[^\S\n]*\n(?!<(?:script|template|style)\b)/gm, '```html\n')
     },
   },
   app: {

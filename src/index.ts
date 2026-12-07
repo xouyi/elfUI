@@ -498,6 +498,9 @@ export type { BulletChartDirection, BulletChartOrientation, BulletChartProps, Bu
 export { Sparkline as ElfSparkline } from './components/sparkline'
 export type { SparklineMark, SparklineProps, SparklineVariant } from './components/sparkline'
 
+export { ImageCompare as ElfImageCompare } from './components/image-compare'
+export type { ImageCompareOrientation, ImageCompareProps } from './components/image-compare'
+
 export { Notes as ElfNotes, Footnote as ElfFootnote, References as ElfReferences } from './components/footnote'
 export type { FootnoteEntry, FootnoteProps, NotesContext, NotesProps, ReferencesProps } from './components/footnote'
 
