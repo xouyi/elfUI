@@ -5,8 +5,14 @@ import { computed } from 'vue'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
 import { useFieldContext } from '../field'
+import { inputVariants } from './index'
 
-const props = defineProps<InputProps>()
+const props = withDefaults(defineProps<InputProps>(), {
+  variant: 'default',
+  size: 'default',
+  glass: false,
+  invalid: false,
+})
 
 const emits = defineEmits<{
   /** Emitted with the new value whenever the user edits the input. */
@@ -16,6 +22,8 @@ const emits = defineEmits<{
 // Inside an ElfField the input also reports the field's invalid state.
 const field = useFieldContext()
 const invalid = computed(() => props.invalid || Boolean(field?.invalid.value))
+// The underline variant has no surface, so there is nothing to frost.
+const glass = computed(() => props.glass && props.variant !== 'underline')
 
 const modelValue = useVModel(props, 'modelValue', emits, {
   passive: true,
@@ -27,13 +35,13 @@ const modelValue = useVModel(props, 'modelValue', emits, {
   <input
     v-model="modelValue"
     data-slot="input"
-    :data-glass="props.glass ? '' : undefined"
+    :data-variant="props.variant !== 'default' ? props.variant : undefined"
+    :data-size="props.size !== 'default' ? props.size : undefined"
+    :data-glass="glass ? '' : undefined"
     :aria-invalid="invalid ? 'true' : undefined"
     :class="cn(
-      'h-9 w-full min-w-0 rounded-md border border-field bg-field-bg px-3 py-1 text-base text-foreground transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
-      'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
-      'aria-invalid:border-destructive aria-invalid:ring-destructive/30',
-      props.glass && glassClasses,
+      inputVariants({ size: props.size, variant: props.variant }),
+      glass && glassClasses,
       props.class,
     )"
   >

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { TextareaProps } from './index'
 import { useResizeObserver, useVModel } from '@vueuse/core'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { glassClasses } from '../../lib/glass'
 import { cn } from '../../lib/utils'
+import { textareaVariantClasses } from './index'
 
 const props = withDefaults(defineProps<TextareaProps>(), {
+  variant: 'default',
   autoResize: false,
   glass: false,
   invalid: false,
@@ -21,6 +23,9 @@ const modelValue = useVModel(props, 'modelValue', emits, {
   passive: true,
   defaultValue: props.defaultValue,
 })
+
+// The underline variant has no surface, so there is nothing to frost.
+const glass = computed(() => props.glass && props.variant !== 'underline')
 
 const el = ref<HTMLTextAreaElement>()
 
@@ -58,7 +63,8 @@ useResizeObserver(el, ([entry]) => {
     ref="el"
     v-model="modelValue"
     data-slot="textarea"
-    :data-glass="props.glass ? '' : undefined"
+    :data-variant="props.variant !== 'default' ? props.variant : undefined"
+    :data-glass="glass ? '' : undefined"
     :rows="props.rows"
     :maxlength="props.maxlength"
     :aria-invalid="props.invalid ? 'true' : undefined"
@@ -67,7 +73,8 @@ useResizeObserver(el, ([entry]) => {
       'focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50',
       'aria-invalid:border-destructive aria-invalid:ring-destructive/30',
       props.autoResize ? 'resize-none' : 'resize-y',
-      props.glass && glassClasses,
+      textareaVariantClasses[props.variant],
+      glass && glassClasses,
       props.class,
     )"
   />

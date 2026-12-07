@@ -80,4 +80,15 @@ describe('InputGroup', () => {
     expect(glass.classes()).toContain('bg-(color:--elf-glass-bg)')
     expect(glass.classes()).not.toContain('bg-field-bg')
   })
+
+  it('underline turns the group into a bottom rule and strips the inline padding', () => {
+    wrapper = mount({
+      components: { InputGroup, InputGroupAddon, InputGroupText, Input },
+      template: '<InputGroup variant="underline" glass><InputGroupAddon><InputGroupText>@</InputGroupText></InputGroupAddon><Input aria-label="Handle" /></InputGroup>',
+    }, { attachTo: document.body })
+    const group = wrapper.get('[data-slot="input-group"]')
+    expect(group.attributes('data-variant')).toBe('underline')
+    expect(group.attributes('data-glass')).toBeUndefined()
+    expect(group.classes()).toEqual(expect.arrayContaining(['border-x-0', 'border-t-0', 'bg-transparent', '[&>input]:px-0', '[&>[data-align=start]]:ps-0']))
+  })
 })

@@ -497,3 +497,13 @@ export type { BulletChartDirection, BulletChartOrientation, BulletChartProps, Bu
 
 export { Sparkline as ElfSparkline } from './components/sparkline'
 export type { SparklineMark, SparklineProps, SparklineVariant } from './components/sparkline'
+
+// Quiet controls (1.2): field variants and sizes.
+export { inputVariants } from './components/input'
+export type { InputVariants } from './components/input'
+export { textareaVariantClasses } from './components/textarea'
+export type { TextareaVariant } from './components/textarea'
+export { inputGroupVariantClasses } from './components/input-group'
+export type { InputGroupVariant } from './components/input-group'
+export { numberFieldVariantClasses } from './components/number-field'
+export type { NumberFieldVariant } from './components/number-field'

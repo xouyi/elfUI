@@ -26,6 +26,26 @@ export const inputGroupClass = [
   'has-[>[data-align=start]]:[&>input]:ps-2 has-[>[data-align=end]]:[&>input]:pe-2',
 ].join(' ')
 
+/**
+ * Classes each non-default `variant` of `ElfInputGroup` adds on top of `inputGroupClass` (merged through tailwind-merge, so
+ * the default group keeps exactly the classes it always had). `underline` draws only a bottom rule, drops the radius, the
+ * background and the horizontal padding of the control and the inline addons, and turns the rule `ring` and 2px thick
+ * while the text control has keyboard focus. `soft` is a borderless muted fill.
+ */
+export const inputGroupVariantClasses = {
+  default: '',
+  underline: [
+    'rounded-none border-x-0 border-t-0 bg-transparent',
+    'has-[input:focus-visible,textarea:focus-visible]:ring-0 has-[input:focus-visible,textarea:focus-visible]:shadow-[inset_0_-1px_0_var(--color-ring)] forced-colors:has-[input:focus-visible,textarea:focus-visible]:border-b-2',
+    'has-[input[aria-invalid=true],textarea[aria-invalid=true]]:has-[input:focus-visible,textarea:focus-visible]:shadow-[inset_0_-1px_0_var(--color-destructive)]',
+    '[&>input]:px-0 [&>textarea]:px-0 [&>[data-align=start]]:ps-0 [&>[data-align=end]]:pe-0 [&>[data-align=block-start]]:px-0 [&>[data-align=block-end]]:px-0',
+  ].join(' '),
+  soft: 'border-transparent bg-muted',
+} as const
+
+/** Surface style of `ElfInputGroup`. */
+export type InputGroupVariant = keyof typeof inputGroupVariantClasses
+
 export const inputGroupAddonVariants = cva(
   'flex cursor-text items-center justify-center gap-2 text-sm font-medium text-muted-foreground select-none group-data-[disabled]/input-group:opacity-50 [&_svg:not([class*=size-])]:size-4 [&>kbd]:rounded-sm',
   {
@@ -66,9 +86,15 @@ export type InputGroupButtonVariants = VariantProps<typeof inputGroupButtonVaria
 
 export interface InputGroupProps extends PrimitiveProps {
   /**
+   * Surface style of the whole group. `default` is the bordered field. `underline` is a quiet field: only a bottom rule, no
+   * background, no radius and no horizontal padding; while the text control has keyboard focus the rule turns the `ring`
+   * colour and doubles to 2px. `soft` is a borderless muted fill. A non-default variant renders `data-variant`.
+   */
+  variant?: InputGroupVariant
+  /**
    * Frosted-glass surface for the whole group: a translucent background with a backdrop blur, a soft edge and an inner top
    * highlight, drawn from the theme tokens `--elf-glass-*`. Use it over imagery or gradients. The group renders `data-glass`;
-   * the wrapped input stays transparent.
+   * the wrapped input stays transparent. It replaces the `soft` fill and does not apply to `underline`, which has no surface.
    */
   glass?: boolean
   /** Dims the group and marks it disabled. Disable the wrapped input and buttons as well; a disabled input already dims the group. */

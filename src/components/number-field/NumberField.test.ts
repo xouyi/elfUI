@@ -97,4 +97,14 @@ describe('NumberField', () => {
     expect(input().getAttribute('aria-invalid')).toBe('true')
     expect(w.classes().join(' ')).toContain('has-[input[aria-invalid=true]]:border-destructive')
   })
+
+  it('supports the underline and soft variants', () => {
+    const w = mountField({ variant: 'soft' }, { 'aria-label': 'Quantity' })
+    expect(w.attributes('data-variant')).toBe('soft')
+    expect(w.classes()).toEqual(expect.arrayContaining(['border-transparent', 'bg-muted']))
+    wrapper?.unmount()
+    const u = mountField({ variant: 'underline', glass: true }, { 'aria-label': 'Quantity' })
+    expect(u.attributes('data-glass')).toBeUndefined()
+    expect(u.classes()).toEqual(expect.arrayContaining(['border-x-0', 'border-t-0', 'bg-transparent']))
+  })
 })
