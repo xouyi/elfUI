@@ -103,7 +103,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, annotated-image, print-page, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -13163,8 +13163,253 @@ const labels = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00']
 </template>
 ```
 
+### Annotated Image
+
+An image (src) or any inline visual in the default slot, such as an SVG diagram, with numbered hotspot buttons placed in percentages (annotations: { x, y, title, body }[]), so the markers follow the image when it scales. The markers form one tab stop and move with the arrow keys, Home and End; Enter or Space opens a Popover with the note. The note list under (or beside) the image is the accessible source and carries the notes alone below the sm breakpoint. v-model:active is the index of the active note.
+
+Components: `ElfAnnotatedImage`
+
+Props:
+
+- `annotations` ({ x: number, y: number, title: string, body?: string }[]): Hotspots in reading order, numbered from 1. x and y are percentages of the image.
+- `src / alt` (string): Image URL and its text alternative. Omit src and put an inline SVG with its own role="img" and aria-label in the default slot.
+- `v-model:active` (number | null, default null): Index of the active annotation.
+- `ratio` (number, default 16 / 9): Width divided by height of the frame.
+- `label` (string): Name of the marker group and the note list; defaults to the locale text.
+
+Slots:
+
+- default (the visual)
+- caption
+- note ({ annotation, index }) to replace the note text
+
+Accessibility:
+
+- Markers are buttons named by the annotation title, in array order, with one tab stop and arrow-key movement.
+- Each marker is described by its note in the list, so the list is the complete text alternative; the popover repeats it.
+
+Examples:
+
+#### Controlled
+
+```vue
+<script setup lang="ts">
+import { ElfAnnotatedImage, ElfButton } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+// A mock-up of a scouting screen. The notes explain the controls the way a lesson would.
+const annotations = [
+  { x: 50, y: 14, title: 'Match header', body: 'Shows which match and alliance station you are scouting.' },
+  { x: 50, y: 52, title: 'Score buttons', body: 'One tap records one scoring action; undo is always next to them.' },
+  { x: 50, y: 84, title: 'Submit', body: 'Saves the match on this device and syncs when there is a connection.' },
+]
+const active = ref<number | null>(1)
+</script>
+
+<template>
+  <div class="grid w-[38rem] max-w-full gap-3">
+    <ElfAnnotatedImage v-model:active="active" :annotations="annotations" :ratio="2" label="Scouting screen parts">
+      <svg viewBox="0 0 200 100" role="img" aria-label="Mock-up of a scouting screen with a header bar, a row of score buttons and a submit button" class="size-full">
+        <rect x="0" y="0" width="200" height="100" class="fill-card" />
+        <rect x="10" y="8" width="180" height="12" class="fill-secondary" />
+        <rect x="30" y="40" width="40" height="24" class="fill-muted stroke-muted-foreground" />
+        <rect x="80" y="40" width="40" height="24" class="fill-muted stroke-muted-foreground" />
+        <rect x="130" y="40" width="40" height="24" class="fill-muted stroke-muted-foreground" />
+        <rect x="60" y="78" width="80" height="12" class="fill-primary" />
+      </svg>
+    </ElfAnnotatedImage>
+    <div class="flex flex-wrap items-center gap-2 text-sm">
+      <span class="text-muted-foreground" aria-live="polite">{{ active === null ? 'No note open' : `Note ${active + 1} is active` }}</span>
+      <ElfButton variant="outline" size="sm" :disabled="active === null" @click="active = null">
+        Clear
+      </ElfButton>
+    </div>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfAnnotatedImage } from '@xouyi/elfui'
+
+// Positions are percentages of the diagram, so the markers stay on their parts when it scales.
+const annotations = [
+  { x: 31.25, y: 50, title: 'Drive motor', body: 'Powers one side of the drivetrain through the gearbox.' },
+  { x: 50, y: 50, title: 'Gearbox', body: 'Reduces motor speed and raises torque before the wheels.' },
+  { x: 67.5, y: 33.3, title: 'Battery', body: 'Sits low and central so the robot does not tip when it accelerates.' },
+  { x: 18.75, y: 20, title: 'Front-left wheel', body: 'Rides on the same shaft as the gearbox output on its side.' },
+]
+</script>
+
+<template>
+  <div class="w-[38rem] max-w-full">
+    <ElfAnnotatedImage :annotations="annotations" label="Drivetrain parts">
+      <svg viewBox="0 0 160 90" role="img" aria-label="Top view of a robot drivetrain: a rectangular chassis with a wheel at each corner, a motor and gearbox in the middle and a battery on the right" class="size-full">
+        <rect x="30" y="20" width="100" height="50" class="fill-card stroke-muted-foreground" stroke-width="1.5" />
+        <rect x="20" y="12" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
+        <rect x="120" y="12" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
+        <rect x="20" y="66" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
+        <rect x="120" y="66" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
+        <rect x="40" y="38" width="20" height="14" class="fill-muted stroke-muted-foreground" />
+        <rect x="70" y="38" width="20" height="14" class="fill-secondary stroke-muted-foreground" />
+        <line x1="60" y1="45" x2="70" y2="45" class="stroke-muted-foreground" stroke-width="1.5" />
+        <rect x="96" y="24" width="24" height="12" class="fill-muted stroke-muted-foreground" />
+      </svg>
+      <template #caption>
+        Sample diagram, drawn for this page.
+      </template>
+    </ElfAnnotatedImage>
+  </div>
+</template>
+```
+
+### Print Page
+
+A paper frame (size a4 or letter, orientation portrait or landscape, margin as a CSS length) that looks like a sheet of paper on screen and prints on the same size: it injects the @page size, repeats the header and footer slots on every printed page, adds a break after each sheet and scales down to fit narrow screens. pageNumbers adds "Page {page} of {pages}" to the footer; make a multi-page document from several sheets. Print output is real text in dark ink on white, whatever the theme.
+
+Components: `ElfPrintPage`
+
+Props:
+
+- `size` ('a4' | 'letter', default a4): Paper size. Use one size per document.
+- `orientation` ('portrait' | 'landscape', default portrait): Paper orientation.
+- `margin` (string, default 20mm): Margin on every side, as a CSS length.
+- `pageNumbers / page / pages` (boolean / number / number, default false / 1): Show the page number in the footer; page and pages number this sheet in a document.
+- `label` (string): Accessible name of the sheet.
+
+Slots:
+
+- default (content)
+- header (repeats on every printed page)
+- footer (repeats on every printed page)
+
+Accessibility:
+
+- The sheet is an article with plain document structure; nothing is rasterised, so printed and saved text stays real text.
+- Hide the surrounding app chrome with print:hidden so only the sheet prints.
+
+Examples:
+
+#### Certificate
+
+```vue
+<script setup lang="ts">
+import { ElfPrintPage } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="w-[44rem] max-w-full">
+    <ElfPrintPage size="letter" orientation="landscape" margin="16mm" label="Certificate of completion">
+      <div class="grid min-h-[110mm] place-content-center gap-4 text-center">
+        <p class="text-sm tracking-widest text-muted-foreground uppercase">
+          Certificate of completion
+        </p>
+        <p class="text-4xl font-semibold">
+          Sample Member
+        </p>
+        <p class="mx-auto max-w-prose text-muted-foreground">
+          completed the course Safety in the pit. This certificate is a sample for the documentation.
+        </p>
+      </div>
+      <template #footer>
+        Novatron Robotics
+      </template>
+    </ElfPrintPage>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfPrintPage } from '@xouyi/elfui'
+
+const rows = [
+  { item: 'Frame and bumpers', status: 'Passed' },
+  { item: 'Battery and main breaker', status: 'Passed' },
+  { item: 'Wiring and radio mount', status: 'Needs rework' },
+]
+</script>
+
+<template>
+  <div class="w-[44rem] max-w-full">
+    <ElfPrintPage label="Pit inspection report" page-numbers :pages="1">
+      <template #header>
+        <div class="flex items-baseline justify-between gap-4 border-b pb-2 text-sm">
+          <span class="font-semibold">Novatron Robotics</span>
+          <span class="text-muted-foreground">Pit inspection</span>
+        </div>
+      </template>
+      <h1 class="text-2xl font-semibold">
+        Pit inspection report
+      </h1>
+      <p class="mt-2 text-sm text-muted-foreground">
+        Sample document, written for this page.
+      </p>
+      <table class="mt-6 w-full text-sm">
+        <caption class="sr-only">
+          Inspection results
+        </caption>
+        <thead>
+          <tr class="border-b text-start">
+            <th scope="col" class="py-2 text-start font-medium">
+              Item
+            </th>
+            <th scope="col" class="py-2 text-start font-medium">
+              Result
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in rows" :key="row.item" class="border-b">
+            <td class="py-2">
+              {{ row.item }}
+            </td>
+            <td class="py-2">
+              {{ row.status }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <template #footer>
+        Inspected before the first qualification match.
+      </template>
+    </ElfPrintPage>
+  </div>
+</template>
+```
+
+#### Multi Page
+
+```vue
+<script setup lang="ts">
+import { ElfPrintPage } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid w-[44rem] max-w-full gap-6">
+    <ElfPrintPage v-for="page in 2" :key="page" size="a4" label="Season report" page-numbers :page="page" :pages="2">
+      <template #header>
+        <p class="border-b pb-2 text-sm text-muted-foreground">
+          Season report, sample
+        </p>
+      </template>
+      <h2 class="text-xl font-semibold">
+        {{ page === 1 ? 'Summary' : 'Next steps' }}
+      </h2>
+      <p class="mt-2 text-sm">
+        {{ page === 1 ? 'Each sheet is its own element: it breaks onto a new printed page and carries its own number.' : 'The last sheet does not add a blank page after it.' }}
+      </p>
+    </ElfPrintPage>
+  </div>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`, `ElfAnnotatedImage`, `ElfPrintPage`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`

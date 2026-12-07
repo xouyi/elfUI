@@ -497,3 +497,9 @@ export type { BulletChartDirection, BulletChartOrientation, BulletChartProps, Bu
 
 export { Sparkline as ElfSparkline } from './components/sparkline'
 export type { SparklineMark, SparklineProps, SparklineVariant } from './components/sparkline'
+
+export { AnnotatedImage as ElfAnnotatedImage, clampPercent, nextAnnotationIndex } from './components/annotated-image'
+export type { AnnotatedImageAnnotation, AnnotatedImageProps } from './components/annotated-image'
+
+export { PrintPage as ElfPrintPage, fitPrintPage, printPageRule, printPageSizes, resolvePrintPage } from './components/print-page'
+export type { PrintPageOrientation, PrintPageProps, PrintPageSize } from './components/print-page'

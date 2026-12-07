@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `ElfAnnotatedImage`: an image or inline diagram with numbered hotspot buttons positioned in percentages, arrow-key movement, a Popover for the active note, `v-model:active` and a note list that carries the notes on small screens.
+- `ElfPrintPage`: an A4 or Letter page frame that looks like paper on screen and prints on the same size (`@page`, repeating `header` and `footer` slots, `pageNumbers`), scaled to fit narrow screens.
+- Locale: `annotatedImageNotes`, `printPage` and `printPageOf` messages (English and Turkish).
+
 ## 1.1.0
 
 Honest by default: components that show where a value comes from and how it compares, a guide and an agent skill for building without AI slop, and a docs site rebuilt against that guide. No breaking changes.

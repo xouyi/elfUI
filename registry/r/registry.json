@@ -2907,6 +2907,51 @@
       ]
     },
     {
+      "name": "annotated-image",
+      "type": "registry:ui",
+      "title": "Annotated Image",
+      "description": "An image or inline diagram with numbered hotspot buttons positioned in percentages, arrow-key movement, a popover for the active note and a note list that carries the notes on small screens.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/aspect-ratio.json",
+        "https://xouyi.github.io/elfUI/r/popover.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/annotated-image/AnnotatedImage.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/annotated-image/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "print-page",
+      "type": "registry:ui",
+      "title": "Print Page",
+      "description": "An A4 or Letter page frame that looks like paper on screen and prints on the same paper size, with header and footer slots that repeat on every printed page and page numbers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/print-page/PrintPage.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/print-page/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",
