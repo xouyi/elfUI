@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.0
+
+Honest by default: components that show where a value comes from and how it compares, a guide and an agent skill for building without AI slop, and a docs site rebuilt against that guide. No breaking changes.
+
+### Added
+
+- Add `ElfDatum`: a value with its provenance (`source`, `asOf`, `method`, `staleAfter`, `now`, `timeZone`), a source button that opens a Popover disclosure with locale-formatted time and relative age, a visible "Stale" marker and a `detail` slot.
+- Add `ElfMeter` (`meterVariants`, `resolveMeter`): `role="meter"` with `value`, `min`, `max`, `low`, `high`, `optimum` zones like the native `<meter>`, `label`, `valueText`, `showValue`, `orientation` and `size`; the zone picks the fill token and is appended to `aria-valuetext`.
+- Add `ElfStatusGlyph` (`statusGlyphVariants`): `ok`, `warning`, `error`, `info`, `pending` and `unknown` states by shape, colour and text, `label`, `hideLabel`, `size`, and `live` for a single polite announcement with no looping animation; keeps its shapes in forced-colors mode.
+- Add the `placeholder` and `placeholderLabel` props to `ElfStatCard`: a dashed edge, a visible "Sample" marker and a screen-reader description that mark the value as sample data.
+- Add `animate="once"` to `ElfGradientText`: one shimmer pass that stops (`animate` stays `boolean | 'once'`; `true` keeps the loop, which the docs now discourage in apps).
+- Add locale messages `datumSourceFor`, `datumSource`, `datumMeasured`, `datumMethod`, `datumStale`, `datumNotStated`, `meterValue`, `meterGood`, `meterCaution`, `meterCritical`, `statusOk`, `statusWarning`, `statusError`, `statusInfo`, `statusPending`, `statusUnknown`, `samplePlaceholder` and `samplePlaceholderDescription` in English and Turkish.
+- `ElfBulletChart`: one measure against a target and neutral qualitative bands in plain SVG (no chart dependency), with a generated text alternative, `direction`, vertical orientation and an optional data table.
+- `ElfSparkline`: a word-sized trend in plain SVG (`line`, `bar` or `win-loss`) with marked last, lowest and highest points, a generated summary sentence and an optional data table.
+- CLI: `elfui design` writes a `DESIGN.md` (product, audience, theme and the three dials) from prompts or flags; it refuses to overwrite without `--force`.
+- Locale: new messages for the bullet chart and sparkline sentences (English and Turkish).
+
+### Docs
+
+- The ElfUI archer mascot joins the docs site: waving from the landing page form, resting on the install commands, reading at the end of the docs sidebar, thinking in empty search results and sad on the 404 page. Dark themes only; assets and rules in `brand/mascot/`.
+- New guide: **Designing without AI slop** (Resources). The purpose test, a design direction per theme, dose limits for glass, glow and Gradient Text, honest data, layout, motion, icons and copy, and a checklist. Adapted to ElfUI from antislop (MIT).
+- New agent skill `skills/elfui/SKILL.md` (`bunx skills add xouyi/elfUI`) with the component rules and the anti-slop rules. `llms.txt` and `llms-full.txt` carry the same rules in a new "Avoiding AI slop" section.
+- Roadmap: the 1.x plan (v1.1 Honest by default, v1.2 Editorial, v1.3 Field tools, v1.4 Shape language and tooling).
+- Docs site checked against the anti-slop guide: the landing page drops the background grid, colour orbs, eyebrow pill, stats strip and bento grid, and shows a working form, the themes by switching the page, the accessibility checks with computed counts, the Examples list and the install commands. Glass stays on the header; the 3D elf eye is unchanged.
+- Docs site chrome: no gradient title wash, gradient hairlines or hover lift; sentence-case sidebar and outline labels; the footer carries two real link groups.
+- Examples: the gallery and the full-screen toolbar say the screens use sample data; trends name their period; form placeholders describe the format; chart titles state their question; filtered lists get empty states with a cause and one action; decorative orbs, gradient washes, fake logo bars and testimonials are gone.
+- Admin dashboard example: rebuilt around one decision, which orders need action now; the month's figures and the charts are secondary.
+
 ## 1.0.0
 
 Stabilisation: the public API is frozen and follows semantic versioning from here on. Names were made consistent across components before the freeze; see the **Upgrading to 1.0** guide for the one-line fix for each change.

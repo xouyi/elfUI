@@ -189,6 +189,29 @@
   }
 }
 
+/* A live status glyph settles into place once when its state changes. Plays once, never loops. */
+@keyframes elf-status-change {
+  from { scale: 1.6; opacity: 0.3; }
+  to { scale: 1; opacity: 1; }
+}
+
+/* Meter and status glyph keep their shapes and fills when the user forces colours: author colours are replaced there. */
+@media (forced-colors: active) {
+  [data-slot='meter-indicator'] {
+    background-color: Highlight !important;
+  }
+  [data-slot='meter-tick'] {
+    background-color: Canvas !important;
+  }
+  [data-slot='status-glyph'] svg {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+  [data-slot='status-glyph'] [data-mark] {
+    stroke: Canvas;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-slot='dialog-overlay'],
   [data-slot='dialog-content'],

@@ -1,0 +1,77 @@
+{
+  "character": "archer",
+  "poses": {
+    "sit-wave": {
+      "width": 775,
+      "height": 861,
+      "seat": 63,
+      "use": "hero kartı üstü"
+    },
+    "sit-swing": {
+      "width": 740,
+      "height": 1103,
+      "seat": 59,
+      "use": "kart / kod bloğu üstü"
+    },
+    "sit-think": {
+      "width": 661,
+      "height": 856,
+      "seat": 64,
+      "use": "arama, boş sonuç"
+    },
+    "sit-sleep": {
+      "width": 448,
+      "height": 753,
+      "seat": 64,
+      "use": "yükleniyor, boş durum"
+    },
+    "sit-read": {
+      "width": 573,
+      "height": 740,
+      "seat": 72,
+      "use": "docs kenar çubuğu"
+    },
+    "lean-top": {
+      "width": 584,
+      "height": 755,
+      "seat": 69,
+      "use": "kartın üst kenarı"
+    },
+    "sit-sad": {
+      "width": 826,
+      "height": 867,
+      "seat": 99,
+      "use": "hata, 404"
+    },
+    "lie-top": {
+      "width": 1272,
+      "height": 717,
+      "seat": 99,
+      "use": "banner / footer üstü"
+    },
+    "stand-front": {
+      "width": 363,
+      "height": 729,
+      "seat": 99,
+      "use": "genel, tanıtım"
+    },
+    "stand-34": {
+      "width": 356,
+      "height": 739,
+      "seat": 99,
+      "use": "genel, tanıtım"
+    },
+    "stand-side": {
+      "width": 230,
+      "height": 727,
+      "seat": 99,
+      "use": "bölüm geçişi"
+    },
+    "stand-back": {
+      "width": 292,
+      "height": 727,
+      "seat": 99,
+      "use": "kapanış, çıkış"
+    }
+  }
+}

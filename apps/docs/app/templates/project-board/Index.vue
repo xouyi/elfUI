@@ -30,6 +30,11 @@ const visible = computed(() =>
     && (label.value === 'all' || t.labels.includes(label.value)),
   ),
 )
+const filtered = computed(() => assignee.value !== 'all' || label.value !== 'all')
+function clearFilters() {
+  assignee.value = 'all'
+  label.value = 'all'
+}
 const byColumn = computed(() =>
   Object.fromEntries(columns.map(c => [c.id, visible.value.filter(t => t.status === c.id)])) as Record<ColumnId, Task[]>,
 )
@@ -79,7 +84,7 @@ const statusTitle = (id: string) => columns.find(c => c.id === id)?.title ?? id
     <header class="border-b">
       <div class="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4 sm:px-6">
         <div class="grid gap-0.5">
-          <p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <p class="text-xs font-medium text-muted-foreground">
             Sprint 24 &middot; Dec 1 to Dec 14
           </p>
           <h1 class="text-2xl font-semibold tracking-tight">
@@ -169,8 +174,16 @@ const statusTitle = (id: string) => columns.find(c => c.id === id)?.title ?? id
                 <li v-for="task in byColumn[column.id]" :key="task.id">
                   <TaskCard :task="task" @open="selectedId = task.id" @move="move(task, $event)" />
                 </li>
-                <li v-if="!byColumn[column.id].length" class="rounded-md border border-dashed p-4 text-center text-sm text-muted-foreground">
-                  No tasks here
+                <li v-if="!byColumn[column.id].length" class="grid justify-items-center gap-2 rounded-md border border-dashed p-4 text-center text-sm text-muted-foreground">
+                  <template v-if="filtered">
+                    No {{ column.title.toLowerCase() }} tasks match the filters.
+                    <ElfButton variant="link" size="sm" class="h-auto p-0" @click="clearFilters">
+                      Clear filters
+                    </ElfButton>
+                  </template>
+                  <template v-else>
+                    Nothing in {{ column.title }}. Move a task here from its menu.
+                  </template>
                 </li>
               </ul>
             </section>
@@ -207,6 +220,19 @@ const statusTitle = (id: string) => columns.find(c => c.id === id)?.title ?? id
         </template>
         <template #cell-due="{ value }">
           {{ formatDue(value as string) }}
+        </template>
+        <template #empty>
+          <ElfEmpty class="border-0">
+            <ElfEmptyHeader>
+              <ElfEmptyTitle>No tasks match the filters</ElfEmptyTitle>
+              <ElfEmptyDescription>No task has this assignee and this label together.</ElfEmptyDescription>
+            </ElfEmptyHeader>
+            <ElfEmptyContent>
+              <ElfButton variant="outline" size="sm" @click="clearFilters">
+                Clear filters
+              </ElfButton>
+            </ElfEmptyContent>
+          </ElfEmpty>
         </template>
       </ElfDataTable>
     </main>

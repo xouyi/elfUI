@@ -14,11 +14,8 @@ const glass = ref(false)
 
 <template>
   <div class="relative isolate min-h-dvh overflow-x-clip">
-    <div v-if="glass" aria-hidden="true" class="absolute inset-0 -z-10">
-      <div class="absolute inset-0 bg-linear-to-br from-primary/60 via-accent/40 to-success/40" />
-      <div class="absolute -top-16 left-1/4 size-80 rounded-full bg-warning/50 blur-3xl" />
-      <div class="absolute right-0 bottom-24 size-96 rounded-full bg-destructive/40 blur-3xl" />
-    </div>
+    <!-- Glass needs something behind it: with the setting on, the page gets a wallpaper for the panels to float over. -->
+    <div v-if="glass" aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary/50 via-accent/40 to-info/40" />
     <main class="mx-auto w-full max-w-5xl px-4 pt-8 pb-24 sm:px-6 lg:pt-12">
       <header class="mb-8 grid gap-1">
         <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">

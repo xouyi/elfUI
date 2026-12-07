@@ -38,7 +38,9 @@ for (const theme of visualThemes) {
           const trigger = page.locator('#example-frame [aria-haspopup="dialog"]:not(:disabled)').first()
           const overlay = (await trigger.count()) > 0
           if (overlay) {
-            await trigger.click()
+            // Examples that start open (default-open) would close on a click.
+            if (await trigger.getAttribute('aria-expanded') !== 'true')
+              await trigger.click()
             await page.locator('[role="dialog"], [role="alertdialog"]').first().waitFor()
           }
           // Navigation menus open their first flyout; it hangs below the example frame, so the whole page is captured.

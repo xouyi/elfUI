@@ -146,12 +146,17 @@ function onCategory(value: unknown) {
               <ElfEmptyMedia variant="icon">
                 <Search aria-hidden="true" />
               </ElfEmptyMedia>
-              <ElfEmptyTitle>No videos found</ElfEmptyTitle>
-              <ElfEmptyDescription>Try a different search, category or section.</ElfEmptyDescription>
+              <ElfEmptyTitle>{{ section === 'subscriptions' && !subscribed.length ? 'No subscriptions yet' : 'No videos match' }}</ElfEmptyTitle>
+              <ElfEmptyDescription>
+                {{ section === 'subscriptions' && !subscribed.length ? 'Subscribe to a channel from one of its videos to see its uploads here.' : 'Nothing fits this search and category together.' }}
+              </ElfEmptyDescription>
             </ElfEmptyHeader>
             <ElfEmptyContent>
-              <ElfButton variant="outline" @click="query = ''; category = 'All'">
-                Clear filters
+              <ElfButton v-if="section === 'subscriptions' && !subscribed.length" variant="outline" @click="go('home')">
+                Browse videos
+              </ElfButton>
+              <ElfButton v-else variant="outline" @click="query = ''; category = 'All'">
+                Clear search and category
               </ElfButton>
             </ElfEmptyContent>
           </ElfEmpty>

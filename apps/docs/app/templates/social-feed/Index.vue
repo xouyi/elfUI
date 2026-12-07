@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AtSign, CheckCheck, Heart, ImagePlus, Loader, MessageCircle, UserPlus } from '@lucide/vue'
+import { AtSign, CheckCheck, Heart, ImagePlus, MessageCircle, UserPlus } from '@lucide/vue'
 import { initialNotices, initialPosts, morePosts, personOf, suggestions, trending } from './data'
 import type { Notice, Post } from './data'
 import PostCard from './PostCard.vue'
@@ -199,15 +199,23 @@ onBeforeUnmount(() => clearTimeout(timer))
 
           <ElfTabsContent v-for="t in ['for-you', 'following']" :key="t" :value="t" class="grid gap-4">
             <PostCard v-for="p in visible" :key="p.id" :post="p" @like="like(p)" @vote="vote(p, $event)" @share="share(p)" @comment="comment(p, $event)" />
-            <p v-if="!visible.length" class="py-10 text-center text-sm text-muted-foreground">
-              Nothing here yet. Follow more people to fill this tab.
-            </p>
+            <ElfEmpty v-if="!visible.length">
+              <ElfEmptyHeader>
+                <ElfEmptyTitle>No posts from people you follow</ElfEmptyTitle>
+                <ElfEmptyDescription>This tab shows posts from the people you follow. Follow someone from the suggestions to fill it.</ElfEmptyDescription>
+              </ElfEmptyHeader>
+              <ElfEmptyContent>
+                <ElfButton variant="outline" size="sm" @click="tab = 'for-you'">
+                  Back to For you
+                </ElfButton>
+              </ElfEmptyContent>
+            </ElfEmpty>
             <div class="flex justify-center py-2">
               <ElfButton v-if="remaining > 0" variant="outline" :loading="loading" @click="loadMore">
                 {{ loading ? 'Loading' : 'Load more' }}
               </ElfButton>
               <p v-else class="flex items-center gap-2 text-sm text-muted-foreground">
-                <Loader class="size-4" aria-hidden="true" /> You are all caught up.
+                <CheckCheck class="size-4" aria-hidden="true" /> You are all caught up.
               </p>
             </div>
           </ElfTabsContent>
@@ -247,13 +255,13 @@ onBeforeUnmount(() => clearTimeout(timer))
             <ElfCardTitle as="h2" class="text-base">
               Trending
             </ElfCardTitle>
+            <ElfCardDescription>Most posted tags in the last 24 hours</ElfCardDescription>
           </ElfCardHeader>
           <ElfCardContent class="px-4">
             <ul class="grid gap-3" role="list">
               <li v-for="(t, i) in trending" :key="t.tag" class="text-sm">
-                <span class="text-xs text-muted-foreground">{{ i + 1 }} · Trending</span>
                 <p class="font-semibold">
-                  #{{ t.tag }}
+                  <span class="text-muted-foreground tabular-nums">{{ i + 1 }}.</span> #{{ t.tag }}
                 </p>
                 <p class="text-xs text-muted-foreground">
                   {{ t.posts }} posts

@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-Version 1.0.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
+Version 1.1.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
 ## Rules for AI assistants
 
@@ -21,6 +21,16 @@ Version 1.0.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com
 - Install from npm (`bun add @xouyi/elfui`, or `bunx @xouyi/elfui@latest init` to set up a project); typescript 5 or 6 (not 7) must be installed in the consumer project.
 - Built-in texts (close buttons, loading labels, pagination) follow the locale: set it once with the Nuxt option `elfui: { locale: "tr" }` or wrap a subtree in <ElfConfigProvider locale="tr">; explicit label props always win.
 - Use Bun for all package commands (bun add, bun run, bunx), never npm, pnpm or yarn.
+
+### Avoiding AI slop (https://xouyi.github.io/elfUI/docs/resources/anti-slop)
+
+- Every visual technique needs a one-line reason (hierarchy, identity or readability). "It looks modern" is not a reason. Read DESIGN.md first; without a direction, ask one question or use calm defaults (ENERGY 1 / RHYTHM 1 / MOTION 1).
+- Choose the theme from the product and its users. elf (violet on black) is the ElfUI brand and the most common AI default: prefer another theme or a custom primary for other products. Dark needs a reason; otherwise ship a light and a dark theme.
+- Glass is ElfUI's signature material, not slop: use it for the floating layer (headers, toolbars, media controls, menus, dialogs, cards over imagery) with real content behind it, never glass on glass, and keep long reading surfaces solid. Button glow on at most 1 action per screen, GradientText on at most 1 phrase and never animate in apps.
+- No background grids, dot patterns or blurred colour orbs behind content, no pill badge above the h1 that repeats it, no bento grid or four-column footer by default.
+- Never invent numbers, trends, testimonials, logos, people or activity. StatCard trend only with a real, named comparison period; chart titles state the question; Empty says why and offers one action; placeholders describe the format, never fake people.
+- Build each screen around the decision the user makes there, not sidebar + four stat cards + chart + table. Group Sidebar links and mark the current page with isActive.
+- No endless animation except loading indicators; no decorative status dots; no sparkle, star, lightning or robot feature icons; no emoji in UI text; trailing arrows only where something moves forward.
 
 ### Nova theme rules
 
@@ -93,7 +103,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -3556,7 +3566,7 @@ Props:
 - `variant` ('brand' | 'aurora' | 'sunset' | 'forest', default brand): Colour preset. brand blends the theme primary into its foreground; the others switch between a light and a dark set by color-scheme.
 - `from / via / to` (string): Custom CSS colours (tokens work: var(--elf-primary)). They override the preset stops.
 - `direction` ('r' | 'l' | 'b' | 't' | 'br' | 'bl' | 'tr' | 'tl', default r): Gradient direction.
-- `animate` (boolean, default false): Slow shimmer; static under prefers-reduced-motion.
+- `animate` (boolean | 'once', default false): true loops a slow shimmer forever (avoid it in apps); "once" runs a single pass and stops. Both are static under prefers-reduced-motion.
 - `as` (string | Component, default span): Element to render.
 - `asChild` (boolean, default false): Render the child element with the gradient (attribute: as-child).
 - `class` (string | array | object): Merged with base classes.
@@ -3571,6 +3581,7 @@ Accessibility:
 - In forced-colors mode the gradient is replaced by CanvasText.
 - Custom from/via/to colours are not checked: keep 4.5:1 against the background (3:1 for large text).
 - Use it for short decorative emphasis, not for long paragraphs.
+- Prefer animate="once" to the looping animate.
 
 Examples:
 
@@ -3637,6 +3648,22 @@ import { ElfGradientText } from '@xouyi/elfui'
       accessible components
     </ElfGradientText>
   </h2>
+</template>
+```
+
+#### Once
+
+```vue
+<script setup lang="ts">
+import { ElfGradientText } from '@xouyi/elfui'
+</script>
+
+<template>
+  <p class="text-3xl font-bold tracking-tight">
+    <ElfGradientText variant="aurora" animate="once">
+      One pass, then still
+    </ElfGradientText>
+  </p>
 </template>
 ```
 
@@ -6792,6 +6819,7 @@ Props:
 - `ElfStatCard trendDirection` ('up' | 'down' | 'flat', default flat): Arrow beside the trend (attribute: trend-direction).
 - `ElfStatCard trendLabel` (string): Accessible sentence for the trend, read instead of the bare text (attribute: trend-label).
 - `ElfStatCard variant` ('default' | 'success' | 'warning' | 'destructive', default default): Tints the border and trend; never the only carrier of meaning.
+- `ElfStatCard placeholder / placeholderLabel` (boolean / string, default false / locale: Sample): Marks the value as sample data: dashed edge, visible Sample marker and a screen-reader description (attribute: placeholder-label).
 - `ElfStatCard loading / loadingLabel` (boolean / string, default false / locale: Loading): Skeleton state and the text announced (attribute: loading-label).
 - `ElfStatCardLink as / asChild` (string / boolean, default a / false): Render a router link instead of an anchor (attribute: as-child).
 
@@ -6888,6 +6916,21 @@ import { ElfStatCard } from '@xouyi/elfui'
   <div class="grid w-full max-w-xl gap-4 sm:grid-cols-2">
     <ElfStatCard label="Active members" loading loading-label="Loading active members" />
     <ElfStatCard label="Open issues" loading loading-label="Loading open issues" />
+  </div>
+</template>
+```
+
+#### Placeholder
+
+```vue
+<script setup lang="ts">
+import { ElfStatCard } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid w-full max-w-xl gap-4 sm:grid-cols-2">
+    <ElfStatCard label="Matches scouted" value="24" hint="sample value" placeholder />
+    <ElfStatCard label="Parts in stock" value="1,284" hint="counted on 10 March 2026" />
   </div>
 </template>
 ```
@@ -11760,7 +11803,7 @@ function toggle() {
 </script>
 
 <template>
-  <div class="grid w-full max-w-xs gap-3">
+  <div class="grid w-full max-w-xs grid-cols-1 gap-3">
     <ElfCarousel label="Event highlights" :opts="{ loop: true }" :plugins="[autoplay]" @init-api="onInitApi">
       <ElfCarouselContent>
         <ElfCarouselItem v-for="slide in slides" :key="slide">
@@ -12317,8 +12360,811 @@ const tool = ref('')
 </template>
 ```
 
+### Datum
+
+A value together with its provenance. The value is plain text; a small button ("Source for <label>") opens a popover with the source, the time it was measured (locale format and relative age) and the method. A value older than stale-after shows the visible text "Stale". Use it wherever a figure could be doubted: sensor readings, stock counts, averages.
+
+Components: `ElfDatum`
+
+Props:
+
+- `value` (string | number): The figure. Numbers are formatted with the locale; strings are shown as given.
+- `unit` (string): Unit after the value (V, %, pcs).
+- `label` (string): Name of the measurement; names the source button "Source for <label>".
+- `source / method` (string): Where the value comes from and how it was obtained. A missing source reads "Not stated".
+- `asOf` (Date | string | number): When the value was measured (attribute: as-of). Shown in the locale format with a relative age.
+- `staleAfter` (number): Age in milliseconds after which the value is stale (attribute: stale-after).
+- `now / timeZone` (Date | string | number / string): Fixed "now" for tests and screenshots (default: time of mounting) and an IANA zone for formatting.
+
+Slots:
+
+- detail: extra provenance at the bottom of the popover
+
+Accessibility:
+
+- Give every Datum a label so the button reads "Source for Battery voltage".
+- Stale is shown as text with an icon, never only as colour.
+- The popover is a non-modal dialog: Escape closes it and focus returns to the button.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfDatum } from '@xouyi/elfui'
+</script>
+
+<template>
+  <p class="flex flex-wrap items-center gap-2 text-sm">
+    <span class="text-muted-foreground">Battery voltage</span>
+    <ElfDatum
+      :value="12.4"
+      unit="V"
+      label="Battery voltage"
+      source="Pit battery sensor"
+      as-of="2026-03-14T14:05:00+03:00"
+      method="Median of 5 readings"
+      now="2026-03-14T14:20:00+03:00"
+      time-zone="Europe/Istanbul"
+    />
+  </p>
+</template>
+```
+
+#### Detail
+
+```vue
+<script setup lang="ts">
+import { ElfDatum } from '@xouyi/elfui'
+</script>
+
+<template>
+  <p class="flex flex-wrap items-center gap-2 text-sm">
+    <span class="text-muted-foreground">Gear ratio</span>
+    <ElfDatum
+      value="7.5 : 1"
+      label="Gear ratio"
+      source="Drivetrain datasheet"
+      as-of="2026-01-20T09:00:00+03:00"
+      now="2026-03-14T14:20:00+03:00"
+      time-zone="Europe/Istanbul"
+    >
+      <template #detail>
+        <p class="text-xs text-muted-foreground">
+          Confirmed against the gearbox that is installed in the robot.
+        </p>
+      </template>
+    </ElfDatum>
+  </p>
+</template>
+```
+
+#### Stale
+
+```vue
+<script setup lang="ts">
+import { ElfDatum } from '@xouyi/elfui'
+
+// A reading counts as stale after one hour.
+const oneHour = 60 * 60 * 1000
+</script>
+
+<template>
+  <div class="grid gap-3 text-sm">
+    <p class="flex flex-wrap items-center gap-2">
+      <span class="w-36 text-muted-foreground">Fresh reading</span>
+      <ElfDatum
+        :value="12.4"
+        unit="V"
+        label="Battery voltage, fresh"
+        source="Pit battery sensor"
+        as-of="2026-03-14T14:05:00+03:00"
+        :stale-after="oneHour"
+        now="2026-03-14T14:20:00+03:00"
+        time-zone="Europe/Istanbul"
+      />
+    </p>
+    <p class="flex flex-wrap items-center gap-2">
+      <span class="w-36 text-muted-foreground">Old reading</span>
+      <ElfDatum
+        :value="11.9"
+        unit="V"
+        label="Battery voltage, old"
+        source="Pit battery sensor"
+        as-of="2026-03-14T08:30:00+03:00"
+        :stale-after="oneHour"
+        now="2026-03-14T14:20:00+03:00"
+        time-zone="Europe/Istanbul"
+      />
+    </p>
+  </div>
+</template>
+```
+
+#### Stock Count
+
+```vue
+<script setup lang="ts">
+import { ElfDatum } from '@xouyi/elfui'
+
+const parts = [
+  { name: 'M5 bolts', value: 212, unit: 'pcs', source: 'Shelf B2 count', asOf: '2026-03-10T16:00:00+03:00' },
+  { name: 'Wire 14 AWG', value: 38, unit: 'm', source: 'Spool label', asOf: '2026-03-02T11:30:00+03:00' },
+  { name: 'Battery 12 V', value: 6, unit: 'pcs', source: 'Charging rack scan', asOf: '2026-03-14T13:55:00+03:00' },
+]
+const week = 7 * 24 * 60 * 60 * 1000
+</script>
+
+<template>
+  <ul class="grid w-full max-w-sm divide-y rounded-lg border text-sm">
+    <li v-for="part in parts" :key="part.name" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+      <span>{{ part.name }}</span>
+      <ElfDatum
+        :value="part.value"
+        :unit="part.unit"
+        :label="part.name"
+        :source="part.source"
+        :as-of="part.asOf"
+        :stale-after="week"
+        now="2026-03-14T14:20:00+03:00"
+        time-zone="Europe/Istanbul"
+      />
+    </li>
+  </ul>
+</template>
+```
+
+#### Turkish
+
+```vue
+<script setup lang="ts">
+import { ElfConfigProvider, ElfDatum } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfConfigProvider locale="tr">
+    <p class="flex flex-wrap items-center gap-2 text-sm">
+      <span class="text-muted-foreground">Akü gerilimi</span>
+      <ElfDatum
+        :value="12.4"
+        unit="V"
+        label="Akü gerilimi"
+        source="Pit akü sensörü"
+        as-of="2026-03-14T14:05:00+03:00"
+        now="2026-03-14T14:20:00+03:00"
+        time-zone="Europe/Istanbul"
+      />
+    </p>
+  </ElfConfigProvider>
+</template>
+```
+
+### Meter
+
+A scalar within a known range (battery voltage, storage quota): role=meter with aria-valuenow, min, max and valuetext. Use Progress for task completion and Meter for a measurement. low, high and optimum work like the native <meter>; the zone (Good, Caution, Critical) colours the fill and is always part of the text reading.
+
+Components: `ElfMeter`
+
+- size options: `sm`, `default`, `lg` (default `default`)
+
+Props:
+
+- `value / min / max` (number, default min 0, max 100): The measurement and the scale; the value is clamped.
+- `low / high / optimum` (number): Region edges and the best value, as in the native <meter>. Without any of them the fill is neutral.
+- `label` (string): Accessible name; shown above the bar with showValue.
+- `valueText` (string): Replaces the reading ("12.4 V of 16 V"); the zone name is appended (attribute: value-text).
+- `showValue` (boolean, default false): Show the label and the reading as text (attribute: show-value).
+- `orientation` ('horizontal' | 'vertical', default horizontal): Direction of the bar.
+- `size` ('sm' | 'default' | 'lg', default default): Bar thickness.
+
+Accessibility:
+
+- Name every meter with label, aria-label or aria-labelledby.
+- The zone is part of aria-valuetext and of the visible reading, and low/high thresholds are drawn as ticks, so colour is never the only cue.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfMeter } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="w-full max-w-sm">
+    <ElfMeter
+      label="Battery voltage"
+      :value="12.4"
+      :min="10"
+      :max="15"
+      :low="11.8"
+      :high="13.2"
+      :optimum="12.6"
+      value-text="12.4 V of 15 V"
+      show-value
+    />
+  </div>
+</template>
+```
+
+#### Neutral
+
+```vue
+<script setup lang="ts">
+import { ElfMeter } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="w-full max-w-sm">
+    <ElfMeter label="Tank pressure" :value="62" :max="120" value-text="62 of 120 psi" show-value />
+    <p class="mt-2 text-xs text-muted-foreground">
+      No low, high or optimum is set, so the meter reports the value and makes no judgement.
+    </p>
+  </div>
+</template>
+```
+
+#### Pit Check
+
+```vue
+<script setup lang="ts">
+import { ElfDatum, ElfMeter, ElfStatusGlyph } from '@xouyi/elfui'
+</script>
+
+<template>
+  <section aria-labelledby="pit-check-title" class="grid w-full max-w-md gap-3 rounded-lg border p-4">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h3 id="pit-check-title" class="text-sm font-semibold">
+        Pit check, robot battery
+      </h3>
+      <ElfStatusGlyph status="warning" label="Charge soon" size="sm" />
+    </div>
+    <ElfMeter
+      label="Battery voltage"
+      :value="11.9"
+      :min="10"
+      :max="15"
+      :low="12"
+      :high="13.5"
+      :optimum="12.8"
+      value-text="11.9 V of 15 V"
+      show-value
+    />
+    <p class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+      Last reading
+      <ElfDatum
+        :value="11.9"
+        unit="V"
+        label="Battery voltage"
+        source="Pit battery sensor"
+        as-of="2026-03-14T14:05:00+03:00"
+        :stale-after="900000"
+        now="2026-03-14T14:10:00+03:00"
+        time-zone="Europe/Istanbul"
+      />
+    </p>
+    <p class="text-xs text-muted-foreground">
+      Sample readings for this demo, not a live robot.
+    </p>
+  </section>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfMeter } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="grid w-72 max-w-full gap-4">
+    <ElfMeter label="Small" size="sm" :value="40" />
+    <ElfMeter label="Default" :value="40" />
+    <ElfMeter label="Large" size="lg" :value="40" />
+  </div>
+</template>
+```
+
+#### Vertical
+
+```vue
+<script setup lang="ts">
+import { ElfMeter } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex items-end gap-6">
+    <ElfMeter label="Fuel" orientation="vertical" :value="22" :low="25" :high="90" :optimum="100" value-text="22% left" />
+    <ElfMeter label="Coolant" orientation="vertical" size="lg" :value="64" :low="25" :high="90" :optimum="100" value-text="64% left" />
+  </div>
+</template>
+```
+
+#### Zones
+
+```vue
+<script setup lang="ts">
+import { ElfMeter } from '@xouyi/elfui'
+
+// Less is better here: the optimum sits below `low`, so a nearly full disk is critical.
+const disks = [
+  { label: 'Match videos', value: 38 },
+  { label: 'Scouting exports', value: 78 },
+  { label: 'Backups', value: 96 },
+]
+</script>
+
+<template>
+  <div class="grid w-full max-w-sm gap-4">
+    <ElfMeter
+      v-for="disk in disks"
+      :key="disk.label"
+      :label="`${disk.label}: storage used`"
+      :value="disk.value"
+      :low="70"
+      :high="90"
+      :optimum="0"
+      :value-text="`${disk.value}% used`"
+      show-value
+    />
+  </div>
+</template>
+```
+
+### StatusGlyph
+
+A state shown by shape, colour and text: ok (circle with check), warning (triangle), error (square with cross), info (hexagon), pending (dashed ring), unknown (diamond with question mark). Replaces the decorative status dot. The label states the state; live makes it a polite status region.
+
+Components: `ElfStatusGlyph`
+
+- status options: `ok`, `warning`, `error`, `info`, `pending`, `unknown` (default `unknown`)
+- size options: `sm`, `default`, `lg` (default `default`)
+
+Props:
+
+- `status` ('ok' | 'warning' | 'error' | 'info' | 'pending' | 'unknown', default unknown): The state.
+- `label` (string): Text that states the state ("Sync failed"); replaces the default word of the status.
+- `hideLabel` (boolean, default false): Hide the text visually; screen readers still read it (attribute: hide-label).
+- `live` (boolean, default false): Polite status region: a state change is announced once; the glyph settles once, never pulses.
+- `size` ('sm' | 'default' | 'lg', default default): Glyph and text size.
+
+Slots:
+
+- default: replaces the label text
+
+Accessibility:
+
+- The text always exists, visible or visually hidden.
+- Each state has its own silhouette and the shapes survive forced-colors mode.
+
+Examples:
+
+#### App Health
+
+```vue
+<script setup lang="ts">
+import { ElfStatusGlyph } from '@xouyi/elfui'
+
+const checks = [
+  { name: 'Sign-in', status: 'ok', label: 'Responding' },
+  { name: 'Match sync', status: 'warning', label: 'Delayed' },
+  { name: 'Exports', status: 'error', label: 'Failing' },
+  { name: 'Notifications', status: 'pending', label: 'Checking' },
+  { name: 'Backups', status: 'unknown', label: 'No report yet' },
+] as const
+</script>
+
+<template>
+  <section aria-labelledby="health-title" class="w-full max-w-sm">
+    <h3 id="health-title" class="mb-2 text-sm font-semibold">
+      Service checks
+    </h3>
+    <ul class="divide-y rounded-lg border text-sm">
+      <li v-for="check in checks" :key="check.name" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+        <span>{{ check.name }}</span>
+        <ElfStatusGlyph :status="check.status" :label="check.label" />
+      </li>
+    </ul>
+    <p class="mt-2 text-xs text-muted-foreground">
+      Sample statuses for this demo. In an app, each one comes from a real health check.
+    </p>
+  </section>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfStatusGlyph } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfStatusGlyph status="ok" label="Synced" />
+</template>
+```
+
+#### Hidden Label
+
+```vue
+<script setup lang="ts">
+import { ElfStatusGlyph } from '@xouyi/elfui'
+</script>
+
+<template>
+  <p class="flex flex-wrap items-center gap-2 text-sm">
+    <span>Scout tablet 3</span>
+    <ElfStatusGlyph status="error" label="Offline" hide-label />
+    <span class="text-muted-foreground">(the glyph alone is read as "Offline" by screen readers)</span>
+  </p>
+</template>
+```
+
+#### Live
+
+```vue
+<script setup lang="ts">
+import type { StatusGlyphStatus } from '@xouyi/elfui'
+import { ElfButton, ElfStatusGlyph } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const states: { status: StatusGlyphStatus, label: string }[] = [
+  { status: 'pending', label: 'Waiting for the field connection' },
+  { status: 'ok', label: 'Match data uploaded' },
+  { status: 'error', label: 'Upload failed, will retry' },
+]
+const index = ref(0)
+function next() {
+  index.value = (index.value + 1) % states.length
+}
+</script>
+
+<template>
+  <div class="flex flex-wrap items-center gap-4">
+    <ElfStatusGlyph live :status="states[index]!.status" :label="states[index]!.label" />
+    <ElfButton variant="outline" size="sm" @click="next">
+      Next state
+    </ElfButton>
+  </div>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfStatusGlyph } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <ElfStatusGlyph status="warning" label="Small" size="sm" />
+    <ElfStatusGlyph status="warning" label="Default" />
+    <ElfStatusGlyph status="warning" label="Large" size="lg" />
+  </div>
+</template>
+```
+
+#### Statuses
+
+```vue
+<script setup lang="ts">
+import { ElfStatusGlyph } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ul class="grid gap-2">
+    <li><ElfStatusGlyph status="ok" /></li>
+    <li><ElfStatusGlyph status="warning" /></li>
+    <li><ElfStatusGlyph status="error" /></li>
+    <li><ElfStatusGlyph status="info" /></li>
+    <li><ElfStatusGlyph status="pending" /></li>
+    <li><ElfStatusGlyph status="unknown" /></li>
+  </ul>
+</template>
+```
+
+### Bullet Chart
+
+One measure against a target and qualitative bands in a single plain SVG bar (a bullet graph), with no chart dependency. value is the dark bar, target a line across it, ranges the bands as ascending thresholds or { to, label } objects drawn in neutral tints (the darkest band is the worst one; direction="lower" flips it). The svg is role=img named by a generated sentence such as "Completion: 82 of target 90, in the good range" (texts follow the locale). Use it instead of a gauge or donut for one KPI, and in a column to compare.
+
+Components: `ElfBulletChart`
+
+Props:
+
+- `value / target` (number): The measure and the goal.
+- `ranges` ((number | { to: number, label?: string })[]): Bands in ascending order. Name them with label so the sentence says "in the good range".
+- `min / max` (number, default 0 / largest of the bands, value and target): The scale. The bar always starts at min.
+- `label` (string): What is measured; starts the sentence and is shown above the chart.
+- `format` (Intl.NumberFormatOptions | (n: number) => string): Number formatting in the active locale.
+- `direction` ('higher' | 'lower', default higher): Which end is good; the other end gets the darkest band.
+- `orientation` ('horizontal' | 'vertical', default horizontal): Direction of the bar.
+- `showValue / table` (boolean, default true / false): Show label and value as text; add a visually hidden data table.
+
+Slots:
+
+
+Accessibility:
+
+- The graphic is one image named by the generated sentence; the visible label and value above it are hidden from assistive technology so nothing is read twice. Name the bands with label and say the period or source in the surrounding text.
+
+Examples:
+
+#### Comparison
+
+```vue
+<script setup lang="ts">
+import { ElfBulletChart } from '@xouyi/elfui'
+
+// Sample data: one row per team, the same scale so the bars compare.
+const teams = [
+  { name: 'Team 1', value: 84 },
+  { name: 'Team 2', value: 61 },
+  { name: 'Team 3', value: 47 },
+]
+const ranges = [
+  { to: 50, label: 'weak' },
+  { to: 75, label: 'solid' },
+  { to: 100, label: 'strong' },
+]
+</script>
+
+<template>
+  <section aria-labelledby="bullet-comparison-title" class="grid w-full max-w-md gap-3">
+    <div>
+      <h3 id="bullet-comparison-title" class="text-sm font-medium">
+        Scoring accuracy by team
+      </h3>
+      <p class="text-sm text-muted-foreground">
+        Sample data. Share of shots scored over the qualification matches; the line is the 70% team goal.
+      </p>
+    </div>
+    <ElfBulletChart
+      v-for="team in teams"
+      :key="team.name"
+      :label="team.name"
+      :value="team.value"
+      :target="70"
+      :ranges="ranges"
+      :max="100"
+      :format="{ style: 'unit', unit: 'percent' }"
+    />
+  </section>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfBulletChart } from '@xouyi/elfui'
+
+// Sample data: course completion against the term goal.
+const ranges = [
+  { to: 50, label: 'behind' },
+  { to: 80, label: 'on track' },
+  { to: 100, label: 'ahead' },
+]
+</script>
+
+<template>
+  <div class="grid w-full max-w-md gap-1">
+    <ElfBulletChart label="Course completion" :value="72" :target="80" :ranges="ranges" :format="{ style: 'unit', unit: 'percent' }" />
+    <p class="text-sm text-muted-foreground">
+      Sample data. Share of lessons finished, term 1, goal 80%.
+    </p>
+  </div>
+</template>
+```
+
+#### Lower Is Better
+
+```vue
+<script setup lang="ts">
+import { ElfBulletChart } from '@xouyi/elfui'
+
+// Sample data: a lower value is good, so the darkest band sits at the high end.
+const ranges = [
+  { to: 2, label: 'good' },
+  { to: 5, label: 'watch' },
+  { to: 10, label: 'poor' },
+]
+</script>
+
+<template>
+  <div class="grid w-full max-w-md gap-1">
+    <ElfBulletChart label="Failed uploads" direction="lower" :value="3.5" :target="2" :ranges="ranges" :format="{ style: 'unit', unit: 'percent' }" />
+    <p class="text-sm text-muted-foreground">
+      Sample data. Uploads that failed in the last 7 days; below 2% is the goal.
+    </p>
+  </div>
+</template>
+```
+
+#### Vertical
+
+```vue
+<script setup lang="ts">
+import { ElfBulletChart } from '@xouyi/elfui'
+
+// Sample data: pit-crew battery check.
+const ranges = [
+  { to: 11, label: 'replace' },
+  { to: 12, label: 'usable' },
+  { to: 13.5, label: 'full' },
+]
+const format = { style: 'unit', unit: 'volt', maximumFractionDigits: 1 } as const
+</script>
+
+<template>
+  <div class="flex flex-wrap items-end gap-6">
+    <ElfBulletChart orientation="vertical" label="Battery 1" :value="12.6" :target="12" :ranges="ranges" :max="13.5" :format="format" />
+    <ElfBulletChart orientation="vertical" label="Battery 2" :value="11.4" :target="12" :ranges="ranges" :max="13.5" :format="format" />
+    <p class="max-w-48 text-sm text-muted-foreground">
+      Sample data. Resting voltage before a match; the line marks the 12 V swap threshold.
+    </p>
+  </div>
+</template>
+```
+
+#### With Table
+
+```vue
+<script setup lang="ts">
+import { ElfBulletChart } from '@xouyi/elfui'
+
+const ranges = [{ to: 40 }, { to: 70 }, { to: 100 }]
+</script>
+
+<template>
+  <div class="grid w-full max-w-md gap-1">
+    <ElfBulletChart label="Storage used" table :value="58" :target="70" :ranges="ranges" :format="{ style: 'unit', unit: 'percent' }" />
+    <p class="text-sm text-muted-foreground">
+      Sample data. Unnamed bands are read as "range 2 of 3"; the table is available to screen readers.
+    </p>
+  </div>
+</template>
+```
+
+### Sparkline
+
+Word-sized trend graphic in plain SVG, drawn in currentColor. data is the series (oldest first); variant is line (scaled between the lowest and highest value), bar (from zero) or win-loss; show marks the last, min and max points. The svg is role=img named by a generated sentence such as "rising from 12 to 30 over 7 points, Mon to Sun; low 12, high 30". A trend needs a series: pair it with a named period and never feed it invented data.
+
+Components: `ElfSparkline`
+
+Props:
+
+- `data` (number[]): The series, oldest first.
+- `labels` (string[]): One label per point, used in the sentence and the table.
+- `show` (('last' | 'min' | 'max')[], default []): Points to mark.
+- `variant` ('line' | 'bar' | 'win-loss', default line): Drawing style.
+- `height / width` (number, default 24 / 96): Size in pixels; scales down with CSS.
+- `format / table / label` (mixed): Number formatting, a visually hidden data table, and a replacement for the generated sentence.
+
+Slots:
+
+
+Accessibility:
+
+- The graphic is one image named by the generated sentence. Put the number it belongs to next to it as text, and the period in the surrounding copy.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfSparkline } from '@xouyi/elfui'
+
+// Sample data: match scores of one team, oldest first.
+const scores = [12, 18, 15, 22, 27, 24, 30]
+const labels = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7']
+</script>
+
+<template>
+  <p class="flex flex-wrap items-center gap-3 text-sm">
+    <span class="font-medium">Team score</span>
+    <ElfSparkline :data="scores" :labels="labels" :show="['last']" class="text-primary" />
+    <span class="tabular-nums">30</span>
+    <span class="text-muted-foreground">Sample data, qualification matches 1 to 7.</span>
+  </p>
+</template>
+```
+
+#### In Stat Card
+
+```vue
+<script setup lang="ts">
+import { ElfSparkline, ElfStatCard } from '@xouyi/elfui'
+
+// Sample data: items in stock at the end of each week, oldest first.
+const weekly = [128, 131, 126, 119, 122, 117, 112]
+</script>
+
+<template>
+  <ElfStatCard class="w-full max-w-xs" label="Bolts in stock" value="112">
+    <template #hint>
+      <span class="flex items-center gap-2">
+        <ElfSparkline :data="weekly" :show="['last']" class="text-foreground" />
+        <span>Week-end counts, last 7 weeks. Sample data.</span>
+      </span>
+    </template>
+  </ElfStatCard>
+</template>
+```
+
+#### Markers
+
+```vue
+<script setup lang="ts">
+import { ElfSparkline } from '@xouyi/elfui'
+
+// Sample data: daily battery cycles, oldest first.
+const cycles = [14, 22, 9, 18, 31, 27, 16]
+const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+</script>
+
+<template>
+  <div class="grid gap-3 text-sm">
+    <ElfSparkline :data="cycles" :labels="labels" :show="['min', 'max', 'last']" :height="40" :width="160" />
+    <ElfSparkline :data="cycles" :labels="labels" :show="['min', 'max', 'last']" variant="bar" :height="40" :width="160" />
+    <p class="text-muted-foreground">
+      Sample data: cycles per day, Monday to Sunday. Marked: lowest, highest and last.
+    </p>
+  </div>
+</template>
+```
+
+#### Variants
+
+```vue
+<script setup lang="ts">
+import { ElfSparkline } from '@xouyi/elfui'
+
+// Sample data, oldest first.
+const stock = [40, 36, 44, 30, 25, 33, 28]
+const results = [1, 1, -1, 1, 0, -1, 1, 1]
+</script>
+
+<template>
+  <dl class="grid max-w-sm grid-cols-[auto_1fr] items-center gap-x-6 gap-y-3 text-sm">
+    <dt>Line</dt>
+    <dd><ElfSparkline :data="stock" /></dd>
+    <dt>Bar</dt>
+    <dd><ElfSparkline :data="stock" variant="bar" /></dd>
+    <dt>Win and loss</dt>
+    <dd><ElfSparkline :data="results" variant="win-loss" /></dd>
+    <dd class="col-span-2 text-muted-foreground">
+      Sample data: stock counts over 7 weeks, and the last 8 match results.
+    </dd>
+  </dl>
+</template>
+```
+
+#### With Table
+
+```vue
+<script setup lang="ts">
+import { ElfSparkline } from '@xouyi/elfui'
+
+const hours = [3, 5, 4, 9, 12, 8]
+const labels = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00']
+</script>
+
+<template>
+  <p class="flex flex-wrap items-center gap-3 text-sm">
+    <span class="font-medium">Sign-ins per hour</span>
+    <ElfSparkline :data="hours" :labels="labels" table :show="['max']" />
+    <span class="text-muted-foreground">Sample data, 08:00 to 13:00. A table with every value is available to screen readers.</span>
+  </p>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`

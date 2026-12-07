@@ -2,7 +2,7 @@
 import type { AuthView } from './data'
 import { Check, ShieldCheck } from '@lucide/vue'
 import ForgotForm from './ForgotForm.vue'
-import { highlights, quote } from './data'
+import { highlights } from './data'
 import SignInForm from './SignInForm.vue'
 import SignUpForm from './SignUpForm.vue'
 import TwoFactorForm from './TwoFactorForm.vue'
@@ -22,16 +22,17 @@ const tabs: Array<{ id: AuthView, label: string }> = [
 
 <template>
   <div class="grid min-h-dvh lg:grid-cols-2">
-    <aside aria-label="About Elfstream" class="relative hidden overflow-hidden bg-linear-to-br from-primary/40 via-card to-accent/40 p-10 lg:pb-20 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between">
-      <div aria-hidden="true" class="absolute -top-24 -right-24 size-96 rounded-full bg-primary/30 blur-3xl" />
-      <div aria-hidden="true" class="absolute -bottom-32 -left-16 size-96 rounded-full bg-accent/40 blur-3xl" />
-      <div class="relative flex items-center gap-2 text-lg font-semibold">
+    <aside aria-label="About Elfstream" class="hidden border-r bg-card p-10 text-card-foreground lg:pb-20 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between">
+      <div class="flex items-center gap-2 text-lg font-semibold">
         <span class="flex size-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
           <ShieldCheck class="size-5" aria-hidden="true" />
         </span>
         Elfstream
       </div>
-      <div class="relative grid gap-8">
+      <div class="grid gap-4">
+        <h2 class="text-2xl font-semibold tracking-tight text-balance">
+          One sign-in for every tool your team uses
+        </h2>
         <ul class="grid gap-3" role="list">
           <li v-for="h in highlights" :key="h" class="flex items-start gap-3 text-sm">
             <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-(--elf-radius-pill) bg-primary text-primary-foreground">
@@ -40,14 +41,6 @@ const tabs: Array<{ id: AuthView, label: string }> = [
             {{ h }}
           </li>
         </ul>
-        <figure class="grid gap-3 border-t border-foreground/15 pt-6">
-          <blockquote class="text-lg leading-relaxed">
-            "{{ quote.text }}"
-          </blockquote>
-          <figcaption class="text-sm text-muted-foreground">
-            <span class="font-medium text-foreground">{{ quote.name }}</span>, {{ quote.role }}
-          </figcaption>
-        </figure>
       </div>
     </aside>
 

@@ -12,9 +12,3 @@ export const highlights = [
   'Audit trail for each sign-in, kept for 12 months',
   'Role-based access that follows your org chart',
 ]
-
-export const quote = {
-  text: 'Elfstream replaced three tools for us. Onboarding a new teammate went from an afternoon to five minutes.',
-  name: 'Priya Raman',
-  role: 'Head of Operations, Fernhill Logistics',
-}

@@ -2781,6 +2781,132 @@
       ]
     },
     {
+      "name": "datum",
+      "type": "registry:ui",
+      "title": "Datum",
+      "description": "A value shown with where it comes from: source, measurement time and method in an accessible popover, with a visible stale marker.",
+      "dependencies": [
+        "reka-ui",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/popover.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/datum/Datum.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/datum/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A measurement within a known range with low, high and optimum zones (role=meter), a zone-coloured fill and the zone announced in text.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/meter/Meter.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/meter/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-glyph",
+      "type": "registry:ui",
+      "title": "Status Glyph",
+      "description": "A state shown by shape, colour and text together (ok, warning, error, info, pending, unknown), with an optional polite live announcement.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/status-glyph/StatusGlyph.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/status-glyph/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "Bullet Chart",
+      "description": "One measure against a target and qualitative ranges in a single plain SVG bar, with a generated text alternative and no chart dependency.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/bullet-chart/BulletChart.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/bullet-chart/bullet-chart.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/bullet-chart/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "Word-sized trend as a line, bar or win-loss graphic in plain SVG, with marked last, lowest and highest points, a generated summary sentence and an optional data table.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/sparkline/Sparkline.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/sparkline/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/sparkline/sparkline.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",

@@ -8,6 +8,28 @@ import { GradientText, gradientTextPresets } from '.'
 const root = join(import.meta.dirname, '../../..')
 
 describe('GradientText', () => {
+  it('loops with animate and runs one pass with animate="once"', () => {
+    const loop = mount(GradientText, { props: { animate: true } })
+    expect(loop.attributes('data-animate')).toBe('loop')
+    expect(loop.classes().join(' ')).toContain('infinite_alternate')
+    const once = mount(GradientText, { props: { animate: 'once' } })
+    expect(once.attributes('data-animate')).toBe('once')
+    expect(once.classes().join(' ')).toContain('_1_forwards')
+    expect(once.classes().join(' ')).not.toContain('infinite')
+    expect(once.classes()).toContain('motion-reduce:animate-none')
+    expect(once.attributes('style')).toContain('background-size: 200% 200%')
+    const still = mount(GradientText)
+    expect(still.attributes('data-animate')).toBeUndefined()
+    expect(still.classes().join(' ')).not.toContain('elf-gradient-shimmer')
+  })
+
+  it('treats the bare attribute as true and the string "once" as once', () => {
+    const w = mount({ components: { GradientText }, template: '<div><GradientText animate>a</GradientText><GradientText animate="once">b</GradientText></div>' })
+    const [a, b] = w.findAll('[data-slot="gradient-text"]')
+    expect(a!.attributes('data-animate')).toBe('loop')
+    expect(b!.attributes('data-animate')).toBe('once')
+  })
+
   it('renders a span with the brand gradient and real text', () => {
     const w = mount(GradientText, { slots: { default: 'Robot' } })
     expect(w.element.tagName).toBe('SPAN')

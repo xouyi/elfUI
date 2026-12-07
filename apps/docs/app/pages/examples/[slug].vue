@@ -24,10 +24,13 @@ useSeoMeta({ title: `${entry.title} example`, description: entry.description })
     >
       <ElfButton as-child variant="ghost" size="sm" class="rounded-full">
         <NuxtLink to="/examples">
-          <ArrowLeft aria-hidden="true" /> Examples
+          <ArrowLeft aria-hidden="true" /> <span class="max-sm:sr-only">Examples</span>
         </NuxtLink>
       </ElfButton>
       <ThemeSwitcher />
+      <p class="px-2 text-xs whitespace-nowrap text-muted-foreground">
+        Sample data
+      </p>
       <ElfButton as-child variant="ghost" size="sm" class="rounded-full">
         <a :href="`${site.repo}/tree/main/apps/docs/app/templates/${entry.slug}`" target="_blank" rel="noopener">
           <Code aria-hidden="true" /> <span class="sr-only sm:not-sr-only">Source</span>

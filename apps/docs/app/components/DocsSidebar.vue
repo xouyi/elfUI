@@ -8,7 +8,7 @@ const isActive = (path: string) => route.path.replace(/\/$/, '') === path
 <template>
   <nav aria-label="Documentation" class="grid gap-6 text-sm">
     <div v-for="group in groups" :key="group.path">
-      <p class="mb-2 px-3 text-xs font-semibold tracking-widest text-foreground uppercase">
+      <p class="mb-2 px-3 text-sm font-semibold text-foreground">
         {{ group.title }}
       </p>
       <ul class="grid gap-0.5">
@@ -24,5 +24,6 @@ const isActive = (path: string) => route.path.replace(/\/$/, '') === path
         </li>
       </ul>
     </div>
+    <AppMascot pose="sit-read" inline :height="150" class="mx-auto mt-2" />
   </nav>
 </template>

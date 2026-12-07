@@ -7,7 +7,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { components, novaRules, rules } from './llms-meta'
+import { antiSlopRules, components, novaRules, rules } from './llms-meta'
 
 // readdir order differs between filesystems (local vs CI); sort so the generated files are byte-identical everywhere.
 const byCodePoint = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0)
@@ -174,6 +174,10 @@ const index = [
   '',
   ...rules.map(r => `- ${r}`),
   '',
+  `## Avoiding AI slop ([guide](${SITE}/docs/resources/anti-slop))`,
+  '',
+  ...antiSlopRules.map(r => `- ${r}`),
+  '',
   '## Optional',
   '',
   `- [Changelog](${SITE}/docs/resources/changelog)`,
@@ -192,6 +196,10 @@ const full = [
   '## Rules for AI assistants',
   '',
   ...rules.map(r => `- ${r}`),
+  '',
+  `### Avoiding AI slop (${SITE}/docs/resources/anti-slop)`,
+  '',
+  ...antiSlopRules.map(r => `- ${r}`),
   '',
   '### Nova theme rules',
   '',

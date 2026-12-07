@@ -43,8 +43,12 @@ export interface GradientTextProps extends PrimitiveProps {
   to?: string
   /** Direction of the gradient. */
   direction?: GradientTextDirection
-  /** Slowly shifts the gradient back and forth. Static under `prefers-reduced-motion`. */
-  animate?: boolean
+  /**
+   * Shifts the gradient. `true` loops back and forth forever, which is hard to read next to other content: avoid it in
+   * apps. `'once'` runs one pass and stops on the last frame, for a single brand moment. Both are static under
+   * `prefers-reduced-motion`.
+   */
+  animate?: boolean | 'once'
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']
 }
