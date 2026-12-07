@@ -1,0 +1,38 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "sidenote",
+  "title": "Sidenote",
+  "description": "A margin note beside the paragraph it belongs to from the lg breakpoint, and an inline toggle below it. The marker is tied to the note with aria-describedby.",
+  "dependencies": [
+    "@vueuse/core"
+  ],
+  "registryDependencies": [
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+    "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+    "https://xouyi.github.io/elfUI/r/footnote.json"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/ui/sidenote/Sidenote.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { SidenoteProps } from './index'\nimport { useMediaQuery } from '@vueuse/core'\nimport { computed, onBeforeUnmount, provide, ref, useId } from 'vue'\nimport { cn } from '@/lib/utils'\nimport { useNotes } from '../footnote/context'\nimport { sidenoteContextKey } from './context'\nimport SidenoteRef from './SidenoteRef.vue'\n\nconst props = withDefaults(defineProps<SidenoteProps>(), {\n  numbered: false,\n  marker: '*',\n  side: 'end',\n})\n\nconst generatedId = useId()\nconst noteId = computed(() => props.id ?? `sidenote-${generatedId}`)\nconst open = ref(false)\nconst wide = useMediaQuery('(min-width: 1024px)')\nconst notes = useNotes()\n\n// Registered during setup so numbers follow document order.\nif (props.numbered && notes) {\n  notes.registerSidenote(generatedId)\n  onBeforeUnmount(() => notes.unregisterSidenote(generatedId))\n}\n\nconst number = computed(() => {\n  if (!props.numbered || !notes) return undefined\n  const index = notes.sidenotes.indexOf(generatedId)\n  return index >= 0 ? index + 1 : undefined\n})\n\nprovide(sidenoteContextKey, {\n  noteId: noteId.value,\n  open,\n  wide,\n  marker: computed(() => (number.value !== undefined ? String(number.value) : props.marker)),\n  number,\n  toggle: () => {\n    open.value = !open.value\n  },\n})\n</script>\n\n<template>\n  <span data-slot=\"sidenote\" :data-side=\"props.side\" :data-open=\"open ? 'true' : 'false'\">\n    <SidenoteRef />\n    <span\n      :id=\"noteId\"\n      role=\"note\"\n      tabindex=\"-1\"\n      data-slot=\"sidenote-note\"\n      :data-open=\"open ? 'true' : 'false'\"\n      :class=\"cn(\n        'hidden rounded-sm border-s border-border py-1 ps-3 text-sm leading-normal text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[open=true]:my-2 data-[open=true]:block',\n        'lg:my-0 lg:block lg:w-(--elf-sidenote-width,15rem) lg:border-s-0 lg:py-0 lg:ps-0',\n        props.side === 'end'\n          ? 'lg:float-end lg:clear-end lg:-me-[calc(var(--elf-sidenote-width,15rem)+1.5rem)]'\n          : 'lg:float-start lg:clear-start lg:-ms-[calc(var(--elf-sidenote-width,15rem)+1.5rem)] lg:me-6',\n        props.class,\n      )\"\n    >\n      <span v-if=\"number !== undefined\" aria-hidden=\"true\" class=\"me-1 font-medium text-foreground tabular-nums\">{{ number }}</span>\n      <slot />\n    </span>\n  </span>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/sidenote/SidenoteRef.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { SidenoteRefProps } from './index'\nimport { useElfLocale } from '@/lib/use-elf-locale'\nimport { cn } from '@/lib/utils'\nimport VisuallyHidden from '../visually-hidden/VisuallyHidden.vue'\nimport { useSidenote } from './context'\n\nconst props = defineProps<SidenoteRefProps>()\nconst { t } = useElfLocale()\nconst note = useSidenote()\n\nfunction onClick() {\n  // In the margin the note is always visible, so the marker takes the reader to it. Inline, the marker opens and closes it.\n  if (note.wide.value) document.getElementById(note.noteId)?.focus()\n  else note.toggle()\n}\n</script>\n\n<template>\n  <sup data-slot=\"sidenote-ref\" class=\"text-[0.75em] leading-none\">\n    <button\n      type=\"button\"\n      :aria-describedby=\"note.noteId\"\n      :aria-controls=\"note.noteId\"\n      :aria-expanded=\"note.wide.value ? undefined : note.open.value\"\n      :class=\"cn('rounded-sm px-0.5 font-medium text-foreground underline decoration-primary underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50', props.class)\"\n      @click=\"onClick\"\n    ><VisuallyHidden>{{ t('sidenote') }} </VisuallyHidden>{{ note.marker.value }}</button>\n  </sup>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/sidenote/context.ts",
+      "content": "import type { ComputedRef, InjectionKey, Ref } from 'vue'\nimport { inject } from 'vue'\n\nexport interface SidenoteContext {\n  /** DOM id of the note element. */\n  noteId: string\n  /** Narrow layout only: whether the inline note is shown. */\n  open: Ref<boolean>\n  /** True from the `lg` breakpoint, where the note sits in the margin and is always visible. */\n  wide: Ref<boolean>\n  /** Visible marker text: the number, or the `marker` prop. */\n  marker: ComputedRef<string>\n  /** Spoken number, `undefined` for an unnumbered note. */\n  number: ComputedRef<number | undefined>\n  toggle: () => void\n}\n\nexport const sidenoteContextKey: InjectionKey<SidenoteContext> = Symbol('elf-sidenote')\n\nexport function useSidenote(): SidenoteContext {\n  const context = inject(sidenoteContextKey, null)\n  if (!context) throw new Error('ElfSidenoteRef must be used inside ElfSidenote.')\n  return context\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/sidenote/index.ts",
+      "content": "import type { HTMLAttributes } from 'vue'\n\nexport { sidenoteContextKey, useSidenote } from './context'\nexport type { SidenoteContext } from './context'\nexport { default as Sidenote } from './Sidenote.vue'\nexport { default as SidenoteRef } from './SidenoteRef.vue'\n\nexport interface SidenoteProps {\n  /** DOM id of the note, which the marker points at with `aria-describedby`. Generated when omitted. */\n  id?: string\n  /**\n   * Number the note in document order. Numbering needs an `ElfNotes` ancestor, which also numbers footnotes; without one\n   * the note keeps the `marker` symbol.\n   */\n  numbered?: boolean\n  /** Symbol shown as the marker of an unnumbered note. */\n  marker?: string\n  /** Margin the note sits in from the `lg` breakpoint: the end side (right in left-to-right text) or the start side. */\n  side?: 'end' | 'start'\n  /** Extra classes for the note, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface SidenoteRefProps {\n  /** Extra classes for the marker button. */\n  class?: HTMLAttributes['class']\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

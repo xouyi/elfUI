@@ -86,6 +86,16 @@ export interface ElfMessages {
   statusUnknown: string
   samplePlaceholder: string
   samplePlaceholderDescription: string
+  sidenote: string
+  footnote: string
+  footnoteBack: string
+  references: string
+  diff: string
+  diffAdded: string
+  diffRemoved: string
+  diffBefore: string
+  diffAfter: string
+  diffNoChanges: string
   value: string
   target: string
   point: string
@@ -195,6 +205,16 @@ export const elfLocaleEn: ElfLocale = {
     statusUnknown: 'Unknown',
     samplePlaceholder: 'Sample',
     samplePlaceholderDescription: 'This value is sample data, not a measurement.',
+    sidenote: 'Side note',
+    footnote: 'Footnote',
+    footnoteBack: 'Back to reference {number}',
+    references: 'References',
+    diff: 'Changes',
+    diffAdded: 'added',
+    diffRemoved: 'removed',
+    diffBefore: 'Before',
+    diffAfter: 'After',
+    diffNoChanges: 'No changes',
     value: 'Value',
     target: 'Target',
     point: 'Point',
@@ -296,6 +316,16 @@ export const elfLocaleTr: ElfLocale = {
     statusUnknown: 'Bilinmiyor',
     samplePlaceholder: 'Örnek',
     samplePlaceholderDescription: 'Bu değer bir ölçüm değil, örnek veridir.',
+    sidenote: 'Kenar notu',
+    footnote: 'Dipnot',
+    footnoteBack: '{number}. atfa dön',
+    references: 'Kaynaklar',
+    diff: 'Değişiklikler',
+    diffAdded: 'eklendi',
+    diffRemoved: 'silindi',
+    diffBefore: 'Önce',
+    diffAfter: 'Sonra',
+    diffNoChanges: 'Değişiklik yok',
     value: 'Değer',
     target: 'Hedef',
     point: 'Nokta',
