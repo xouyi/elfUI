@@ -863,7 +863,7 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 | Release | Theme | Components | Other work |
 | :--- | :--- | :--- | :--- |
 | v1.1 | Honest by default (shipped in 1.1.0) | Datum, Meter, Bullet Chart, Sparkline, Status Glyph | Anti-slop guide, agent skill and llms rules; docs site and Examples cleaned against the guide; `elfui design` writes a `DESIGN.md`; StatCard `placeholder`; Gradient Text `animate="once"` |
-| v1.2 | Editorial | Sidenote, Footnote and References, Diff, Annotated Image, Print Page | Long-form reading recipe; courses lesson layout |
+| v1.2 | Editorial and quiet controls | Sidenote, Footnote and References, Diff, Annotated Image, Print Page, Link | Quiet input and button variants (underline, soft, subtle, morph); clickability rules in the anti-slop guide; row-link pattern |
 | v1.3 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
 | v1.4 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
 
@@ -931,10 +931,21 @@ Foundation work first, so that the new components and our own site follow the ru
 - **Accessibility:** Text label always present (visible or visually hidden); `live` announces changes politely once.
 - **Complexity:** S. **Novatron:** HQ app health, presence, scout sync state.
 
-### v1.2: Editorial
+### v1.2: Editorial and quiet controls
 
 For long-form reading and reviewing: courses lessons, documentation, change review. Typography carries these components, so
 they read well in every theme without decoration.
+
+Feedback from the first apps built on 1.x added two themes to this release:
+
+- **Quiet controls.** The default Input and Button are deliberately sturdy, which reads as heavy in dense or editorial
+  screens. 1.2 adds quieter, additive options and keeps the defaults unchanged: Input, Textarea, Select and Input Group get
+  `variant="underline"` (bottom border only, label above) and `variant="soft"` (borderless muted fill) plus a `size`; Button
+  gets `variant="subtle"`, `variant="underline"` and a `morph` prop (rounded at rest, square corners on hover and focus).
+- **Clickable things look clickable.** In a real app a table title that opened a page looked like plain text. 1.2 adds
+  **ElfLink** (always underlined in running text, external links marked and announced), a documented row-link pattern for
+  Table and Data Table, and a "Make clickable things look clickable" section in the anti-slop guide, the agent skill and
+  `llms.txt`, so agents building with ElfUI do it by default.
 
 #### ElfSidenote
 
