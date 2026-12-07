@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "link",
+  "title": "Link",
+  "description": "Always-underlined text link with inline, muted and standalone variants, router support through as, and new-tab links that add rel, an icon and visually hidden text.",
+  "dependencies": [
+    "reka-ui",
+    "class-variance-authority",
+    "@lucide/vue"
+  ],
+  "registryDependencies": [
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/ui/link/Link.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { LinkProps } from './index'\nimport { ArrowRight, ExternalLink } from '@lucide/vue'\nimport { Primitive } from 'reka-ui'\nimport { useAttrs } from 'vue'\nimport { useElfLocale } from '@/lib/use-elf-locale'\nimport { cn } from '@/lib/utils'\nimport { linkVariants } from './index'\n\nconst props = withDefaults(defineProps<LinkProps>(), {\n  as: 'a',\n  variant: 'inline',\n  external: undefined,\n  arrow: false,\n})\n\ndefineSlots<{\n  /** The link text. Write text that says where the link goes (\"Match Q12 report\"), not \"click here\". */\n  default?: () => unknown\n}>()\n\nconst attrs = useAttrs()\nconst { t } = useElfLocale()\n\n// Read during render, so a changing `target` attribute is picked up when the parent re-renders.\nfunction isExternal() {\n  return props.external ?? attrs.target === '_blank'\n}\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"link\"\n    :data-variant=\"props.variant\"\n    :data-external=\"isExternal() ? '' : undefined\"\n    :target=\"props.external ? '_blank' : undefined\"\n    :rel=\"isExternal() ? 'noopener noreferrer' : undefined\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn(linkVariants({ variant: props.variant }), props.class)\"\n  >\n    <slot v-if=\"props.asChild\" />\n    <template v-else>\n      <slot />\n      <ExternalLink\n        v-if=\"isExternal()\"\n        aria-hidden=\"true\"\n        :class=\"props.variant === 'standalone' ? 'size-4' : 'ms-0.5 inline size-[0.875em] align-[-0.0625em]'\"\n      />\n      <span v-if=\"isExternal()\" class=\"sr-only\">{{ ` ${props.externalLabel ?? t('opensInNewTab')}` }}</span>\n      <ArrowRight v-else-if=\"props.arrow\" aria-hidden=\"true\" :class=\"props.variant === 'standalone' ? 'size-4' : 'ms-0.5 inline size-[0.875em] align-[-0.0625em]'\" />\n    </template>\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/link/index.ts",
+      "content": "import type { VariantProps } from 'class-variance-authority'\nimport type { PrimitiveProps } from 'reka-ui'\nimport type { HTMLAttributes } from 'vue'\nimport { cva } from 'class-variance-authority'\n\nexport { default as Link } from './Link.vue'\n\n/**\n * Link styles. Every variant is underlined at rest, because the underline is what tells people a piece of text goes\n * somewhere; hover thickens it to 2px. Keyboard focus draws a 2px `ring` outline, which forced-colors mode keeps.\n */\nexport const linkVariants = cva(\n  'rounded-sm underline decoration-1 underline-offset-4 transition-[color,text-decoration-color,text-decoration-thickness] outline-none hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0',\n  {\n    variants: {\n      variant: {\n        inline: 'text-primary',\n        muted: 'text-muted-foreground hover:text-foreground',\n        standalone: 'inline-flex items-center gap-1 font-medium text-primary',\n      },\n    },\n    defaultVariants: {\n      variant: 'inline',\n    },\n  },\n)\n\nexport type LinkVariants = VariantProps<typeof linkVariants>\n\nexport interface LinkProps extends PrimitiveProps {\n  /**\n   * `inline` (default) is a link inside running text: primary colour, always underlined. `muted` is for secondary links in\n   * captions, footers and metadata: muted colour, still underlined, foreground on hover. `standalone` is a link on its own\n   * line (\"View all matches\"): medium weight, underlined, with room for a trailing icon.\n   */\n  variant?: LinkVariants['variant']\n  /**\n   * Opens the link in a new tab: sets `target=\"_blank\"` and `rel=\"noopener noreferrer\"`, adds an external-link icon and a\n   * visually hidden \"(opens in a new tab)\" (locale message `opensInNewTab`). When it is not set, a `target=\"_blank\"`\n   * attribute turns the same behaviour on. Set it to `false` to opt out.\n   */\n  external?: boolean\n  /** Visually hidden text added to the accessible name of an external link. Defaults to the locale message `opensInNewTab`. */\n  externalLabel?: string\n  /** Adds a trailing arrow for a link that moves forward (a standalone \"View all\" link). Not shown on external links, which get their own icon. */\n  arrow?: boolean\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

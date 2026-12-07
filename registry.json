@@ -2907,6 +2907,31 @@
       ]
     },
     {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Always-underlined text link with inline, muted and standalone variants, router support through as, and new-tab links that add rel, an icon and visually hidden text.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/link/Link.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/link/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",

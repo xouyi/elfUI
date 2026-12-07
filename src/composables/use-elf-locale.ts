@@ -101,6 +101,7 @@ export interface ElfMessages {
   sparklineSpan: string
   sparklineExtremes: string
   sparklineWinLoss: string
+  opensInNewTab: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -210,6 +211,7 @@ export const elfLocaleEn: ElfLocale = {
     sparklineSpan: '{summary}, {first} to {last}',
     sparklineExtremes: '{summary}; low {min}, high {max}',
     sparklineWinLoss: '{wins} won, {losses} lost, {draws} drawn over {count} points',
+    opensInNewTab: '(opens in a new tab)',
   },
 }
 
@@ -311,6 +313,7 @@ export const elfLocaleTr: ElfLocale = {
     sparklineSpan: '{summary}, {first} - {last}',
     sparklineExtremes: '{summary}; en düşük {min}, en yüksek {max}',
     sparklineWinLoss: '{count} noktada {wins} galibiyet, {losses} mağlubiyet, {draws} beraberlik',
+    opensInNewTab: '(yeni sekmede açılır)',
   },
 }
 

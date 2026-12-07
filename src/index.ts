@@ -507,3 +507,6 @@ export { inputGroupVariantClasses } from './components/input-group'
 export type { InputGroupVariant } from './components/input-group'
 export { numberFieldVariantClasses } from './components/number-field'
 export type { NumberFieldVariant } from './components/number-field'
+
+export { Link as ElfLink, linkVariants } from './components/link'
+export type { LinkProps, LinkVariants } from './components/link'

@@ -108,6 +108,7 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   'status-glyph': { title: 'Status Glyph', description: 'A state shown by shape, colour and text together (ok, warning, error, info, pending, unknown), with an optional polite live announcement.', dependencies: ['reka-ui', 'class-variance-authority'], registryDependencies: [dep('visually-hidden'), dep('use-elf-locale')] },
   'bullet-chart': { title: 'Bullet Chart', description: 'One measure against a target and qualitative ranges in a single plain SVG bar, with a generated text alternative and no chart dependency.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
   sparkline: { title: 'Sparkline', description: 'Word-sized trend as a line, bar or win-loss graphic in plain SVG, with marked last, lowest and highest points, a generated summary sentence and an optional data table.', dependencies: [], registryDependencies: [dep('use-elf-locale'), dep('visually-hidden')] },
+  link: { title: 'Link', description: 'Always-underlined text link with inline, muted and standalone variants, router support through as, and new-tab links that add rel, an icon and visually hidden text.', dependencies: ['reka-ui', 'class-variance-authority', '@lucide/vue'], registryDependencies: [dep('use-elf-locale')] },
 }
 
 const items: unknown[] = [
