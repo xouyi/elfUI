@@ -862,12 +862,14 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 
 | Release | Theme | Components | Other work |
 | :--- | :--- | :--- | :--- |
-| v1.1 | Honest by default | Datum, Meter, Bullet Chart, Sparkline, Status Glyph | Anti-slop guide, agent skill and llms rules; docs site and Examples cleaned against the guide; `elfui design` writes a `DESIGN.md`; StatCard `placeholder`; Gradient Text `animate="once"` |
+| v1.1 | Honest by default (shipped in 1.1.0) | Datum, Meter, Bullet Chart, Sparkline, Status Glyph | Anti-slop guide, agent skill and llms rules; docs site and Examples cleaned against the guide; `elfui design` writes a `DESIGN.md`; StatCard `placeholder`; Gradient Text `animate="once"` |
 | v1.2 | Editorial | Sidenote, Footnote and References, Diff, Annotated Image, Print Page | Long-form reading recipe; courses lesson layout |
 | v1.3 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
 | v1.4 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
 
 ### v1.1: Honest by default
+
+**Status:** shipped (v1.1.0). Everything below is in the release.
 
 Foundation work first, so that the new components and our own site follow the rules they ship with.
 
