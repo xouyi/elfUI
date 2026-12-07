@@ -8,6 +8,9 @@
 - Add `ElfNotes`, `ElfFootnote` and `ElfReferences`: auto-numbered footnotes in document order with a references list (`doc-noteref`, `doc-endnotes`, `doc-backlink`), repeated citations with one back-link each, and focus returning to the reference.
 - Add `ElfDiff` and `diffText`: a render-only word or line difference (Myers) in `inline` or `split` mode with `ins` and `del` elements, visually hidden "added" and "removed" text and +/- glyphs.
 - Add locale messages `sidenote`, `footnote`, `footnoteBack`, `references`, `diff`, `diffAdded`, `diffRemoved`, `diffBefore`, `diffAfter` and `diffNoChanges` in English and Turkish.
+- `ElfAnnotatedImage`: an image or inline diagram with numbered hotspot buttons positioned in percentages, arrow-key movement, a Popover for the active note, `v-model:active` and a note list that carries the notes on small screens.
+- `ElfPrintPage`: an A4 or Letter page frame that looks like paper on screen and prints on the same size (`@page`, repeating `header` and `footer` slots, `pageNumbers`), scaled to fit narrow screens.
+- Locale: `annotatedImageNotes`, `printPage` and `printPageOf` messages (English and Turkish).
 
 ## 1.1.0
 

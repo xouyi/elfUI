@@ -1292,6 +1292,36 @@ export const components: ComponentMeta[] = [
     slots: [],
     a11y: ['The diff is a group named "Changes" (override with labels.diff). Each change starts with hidden text "added:" or "removed:".'],
   },
+  {
+    dir: 'annotated-image',
+    name: 'Annotated Image',
+    summary: 'An image (src) or any inline visual in the default slot, such as an SVG diagram, with numbered hotspot buttons placed in percentages (annotations: { x, y, title, body }[]), so the markers follow the image when it scales. The markers form one tab stop and move with the arrow keys, Home and End; Enter or Space opens a Popover with the note. The note list under (or beside) the image is the accessible source and carries the notes alone below the sm breakpoint. v-model:active is the index of the active note.',
+    parts: ['ElfAnnotatedImage'],
+    props: [
+      { name: 'annotations', type: '{ x: number, y: number, title: string, body?: string }[]', description: 'Hotspots in reading order, numbered from 1. x and y are percentages of the image.' },
+      { name: 'src / alt', type: 'string', description: 'Image URL and its text alternative. Omit src and put an inline SVG with its own role="img" and aria-label in the default slot.' },
+      { name: 'v-model:active', type: 'number | null', default: 'null', description: 'Index of the active annotation.' },
+      { name: 'ratio', type: 'number', default: '16 / 9', description: 'Width divided by height of the frame.' },
+      { name: 'label', type: 'string', description: 'Name of the marker group and the note list; defaults to the locale text.' },
+    ],
+    slots: ['default (the visual)', 'caption', 'note ({ annotation, index }) to replace the note text'],
+    a11y: ['Markers are buttons named by the annotation title, in array order, with one tab stop and arrow-key movement.', 'Each marker is described by its note in the list, so the list is the complete text alternative; the popover repeats it.'],
+  },
+  {
+    dir: 'print-page',
+    name: 'Print Page',
+    summary: 'A paper frame (size a4 or letter, orientation portrait or landscape, margin as a CSS length) that looks like a sheet of paper on screen and prints on the same size: it injects the @page size, repeats the header and footer slots on every printed page, adds a break after each sheet and scales down to fit narrow screens. pageNumbers adds "Page {page} of {pages}" to the footer; make a multi-page document from several sheets. Print output is real text in dark ink on white, whatever the theme.',
+    parts: ['ElfPrintPage'],
+    props: [
+      { name: 'size', type: '\'a4\' | \'letter\'', default: 'a4', description: 'Paper size. Use one size per document.' },
+      { name: 'orientation', type: '\'portrait\' | \'landscape\'', default: 'portrait', description: 'Paper orientation.' },
+      { name: 'margin', type: 'string', default: '20mm', description: 'Margin on every side, as a CSS length.' },
+      { name: 'pageNumbers / page / pages', type: 'boolean / number / number', default: 'false / 1', description: 'Show the page number in the footer; page and pages number this sheet in a document.' },
+      { name: 'label', type: 'string', description: 'Accessible name of the sheet.' },
+    ],
+    slots: ['default (content)', 'header (repeats on every printed page)', 'footer (repeats on every printed page)'],
+    a11y: ['The sheet is an article with plain document structure; nothing is rasterised, so printed and saved text stays real text.', 'Hide the surrounding app chrome with print:hidden so only the sheet prints.'],
+  },
 ]
 
 export const rules = [

@@ -506,3 +506,8 @@ export type { SidenoteContext, SidenoteProps, SidenoteRefProps } from './compone
 
 export { Diff as ElfDiff, diffText } from './components/diff'
 export type { DiffGranularity, DiffKind, DiffLabels, DiffMode, DiffProps, DiffSegment } from './components/diff'
+export { AnnotatedImage as ElfAnnotatedImage, clampPercent, nextAnnotationIndex } from './components/annotated-image'
+export type { AnnotatedImageAnnotation, AnnotatedImageProps } from './components/annotated-image'
+
+export { PrintPage as ElfPrintPage, fitPrintPage, printPageRule, printPageSizes, resolvePrintPage } from './components/print-page'
+export type { PrintPageOrientation, PrintPageProps, PrintPageSize } from './components/print-page'
