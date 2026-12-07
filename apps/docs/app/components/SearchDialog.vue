@@ -158,7 +158,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
             Search is unavailable right now.
           </template>
           <template v-else>
-            No results for "{{ query }}".
+            <AppMascot pose="sit-think" inline :height="120" class="mx-auto mb-3" />
+            No results for "{{ query }}". Try a component name, such as Button or Dialog.
           </template>
         </li>
         <li v-else-if="!query.trim()" class="px-3 py-8 text-center text-sm text-muted-foreground" role="presentation">

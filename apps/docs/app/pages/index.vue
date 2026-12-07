@@ -186,7 +186,8 @@ const add = `bunx ${site.name} add button dialog`
         </div>
       </div>
 
-      <ElfCard class="min-w-0">
+      <ElfCard class="relative min-w-0 lg:mt-28">
+        <AppMascot pose="sit-wave" :height="260" offset="20px" class="hidden lg:block" />
         <ElfCardHeader>
           <ElfCardTitle as="h3">
             Schedule a release
@@ -462,7 +463,8 @@ const add = `bunx ${site.name} add button dialog`
             </NuxtLink>
           </p>
         </div>
-        <div class="grid min-w-0 content-start">
+        <div class="relative grid min-w-0 content-start lg:mt-20">
+          <AppMascot pose="lie-top" :height="104" offset="32px" class="hidden lg:block" />
           <CodeSnippet :code="init" lang="bash" />
           <CodeSnippet :code="add" lang="bash" />
         </div>

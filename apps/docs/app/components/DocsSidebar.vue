@@ -24,5 +24,6 @@ const isActive = (path: string) => route.path.replace(/\/$/, '') === path
         </li>
       </ul>
     </div>
+    <AppMascot pose="sit-read" inline :height="150" class="mx-auto mt-2" />
   </nav>
 </template>

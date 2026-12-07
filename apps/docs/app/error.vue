@@ -10,6 +10,7 @@ useHead({ title: is404.value ? 'Page not found' : 'Something went wrong', meta: 
   <div class="flex min-h-dvh flex-col">
     <AppHeader />
     <main id="main" class="mx-auto flex w-full max-w-xl flex-1 flex-col items-start justify-center gap-4 px-4 py-24 sm:px-6">
+      <AppMascot pose="sit-sad" inline :height="180" class="-ml-2" />
       <p class="font-mono text-sm text-muted-foreground">
         {{ error.statusCode }}
       </p>
