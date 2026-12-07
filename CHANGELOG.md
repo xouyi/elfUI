@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Add `ElfSidenote` and `ElfSidenoteRef`: a margin note beside its paragraph from the `lg` breakpoint and an inline toggle below it, with `id`, `numbered`, `marker` and `side`; the marker is a button tied to the note with `aria-describedby`.
+- Add `ElfNotes`, `ElfFootnote` and `ElfReferences`: auto-numbered footnotes in document order with a references list (`doc-noteref`, `doc-endnotes`, `doc-backlink`), repeated citations with one back-link each, and focus returning to the reference.
+- Add `ElfDiff` and `diffText`: a render-only word or line difference (Myers) in `inline` or `split` mode with `ins` and `del` elements, visually hidden "added" and "removed" text and +/- glyphs.
+- Add locale messages `sidenote`, `footnote`, `footnoteBack`, `references`, `diff`, `diffAdded`, `diffRemoved`, `diffBefore`, `diffAfter` and `diffNoChanges` in English and Turkish.
+
 ## 1.1.0
 
 Honest by default: components that show where a value comes from and how it compares, a guide and an agent skill for building without AI slop, and a docs site rebuilt against that guide. No breaking changes.
