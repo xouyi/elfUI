@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Add `variant` (`default`, `underline`, `soft`) to `ElfInput`, `ElfTextarea`, `ElfSelectTrigger`, `ElfInputGroup` and `ElfNumberField`: `underline` is a bottom rule with no background, radius or horizontal padding that turns `ring` and 2px thick on keyboard focus; `soft` is a borderless muted fill. The default appearance is unchanged; `glass` does not apply to `underline`.
+- Add `size` (`sm`, `default`, `lg`) to `ElfInput` and the `lg` size to `ElfSelectTrigger`; export `inputVariants`, `textareaVariantClasses`, `inputGroupVariantClasses` and `numberFieldVariantClasses`.
+- Add the `subtle` (tinted fill, no border) and `underline` (always underlined text button that thickens on hover) variants and the `morph` prop (pill at rest, square on hover and focus, no transition under reduced motion) to `ElfButton`.
+- Add `ElfLink` (`linkVariants`): an always-underlined anchor with `inline`, `muted` and `standalone` variants, `arrow`, `as`/`as-child` for router links, and `external` (also from `target="_blank"`) that adds `rel="noopener noreferrer"`, an icon and visually hidden text.
+- Add the locale message `opensInNewTab` in English and Turkish.
+
+### Docs
+
+- Table and Data Table: the "rows that open a page" pattern, with a title link, an optional clickable row and labelled icon actions (new Table example `row-links`).
+- Designing without AI slop: new sections "Make clickable things look clickable" and "Quiet controls"; the agent skill and `llms-full.txt` carry the same rules.
+- Examples gallery: titles that open a view are underlined, and text actions use the `underline` button variant instead of `link`.
+
 ## 1.1.0
 
 Honest by default: components that show where a value comes from and how it compares, a guide and an agent skill for building without AI slop, and a docs site rebuilt against that guide. No breaking changes.
