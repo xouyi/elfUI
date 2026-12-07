@@ -27,6 +27,8 @@ export const components: ComponentMeta[] = [
     props: [
       { name: 'variant', type: 'variant union', default: 'default', description: 'Visual style.' },
       { name: 'size', type: 'size union', default: 'default', description: 'Size. Use icon for square icon-only buttons.' },
+      { name: 'variant="subtle" / variant="underline"', type: 'variant', description: 'Quiet secondary actions: subtle is a faint primary tint with foreground text and no border; underline is a text button with a visible underline that thickens on hover and no box padding. Use ElfLink, not an underline button, for navigation.' },
+      { name: 'morph', type: 'boolean', default: 'false', description: 'Pill at rest, square corners on hover and keyboard focus (200ms, none under reduced motion; no-op in nova where the pill radius is 0). Renders data-morph.' },
       { name: 'loading', type: 'boolean', default: 'false', description: 'Busy state: disables the button, sets aria-busy and data-loading, and shows an ElfSpinner before the label.' },
       { name: 'as', type: 'string | Component', default: 'button', description: 'Element to render.' },
       { name: 'asChild', type: 'boolean', default: 'false', description: 'Render the child element with Button styling (attribute: as-child).' },
@@ -44,6 +46,8 @@ export const components: ComponentMeta[] = [
       { name: 'modelValue', type: 'string | number', description: 'Bound with v-model.' },
       { name: 'defaultValue', type: 'string | number', description: 'Initial value when uncontrolled.' },
       { name: 'invalid', type: 'boolean', default: 'false', description: 'Sets aria-invalid="true" and the destructive border and ring; read from ElfField when inside one.' },
+      { name: 'variant', type: '\'default\' | \'underline\' | \'soft\'', default: 'default', description: 'underline: only a bottom rule, no background, radius or horizontal padding; focus turns it ring-coloured and 2px. Put the label above (ElfField). soft: borderless muted fill for dense forms. glass does not apply to underline.' },
+      { name: 'size', type: '\'sm\' | \'default\' | \'lg\'', default: 'default', description: 'Height 32, 36 or 40px.' },
       { name: 'class', type: 'string | array | object', description: 'Merged with base classes.' },
     ],
     a11y: ['Always provide a visible label (label for=) or aria-label; a placeholder is not a label.', 'Set aria-invalid="true" for errors and describe the error in text.'],
@@ -192,6 +196,7 @@ export const components: ComponentMeta[] = [
       { name: 'invalid', type: 'boolean', default: 'false', description: 'Sets aria-invalid="true" and the destructive border and ring.' },
       { name: 'rows', type: 'number', default: '3', description: 'Visible lines; the minimum height with autoResize.' },
       { name: 'maxlength', type: 'number', description: 'Maximum number of characters.' },
+      { name: 'variant', type: '\'default\' | \'underline\' | \'soft\'', default: 'default', description: 'Quiet surfaces, as on ElfInput.' },
       { name: 'class', type: 'string | array | object', description: 'Merged with base classes.' },
     ],
     a11y: ['Always provide a visible label (ElfLabel for=) or aria-label; a placeholder is not a label.', 'Describe errors in text and link them with aria-describedby (ElfField does this).'],
@@ -288,7 +293,8 @@ export const components: ComponentMeta[] = [
       { name: 'ElfSelect required', type: 'boolean', default: 'false', description: 'aria-required on the trigger. Inherited from ElfField required.' },
       { name: 'ElfSelect name', type: 'string', description: 'Form field name; renders a hidden native select.' },
       { name: 'ElfSelect multiple', type: 'boolean', default: 'false', description: 'Allow several values (v-model is an array).' },
-      { name: 'ElfSelectTrigger size', type: '\'default\' | \'sm\'', default: 'default', description: 'Trigger height (36px or 32px).' },
+      { name: 'ElfSelectTrigger size', type: '\'default\' | \'sm\' | \'lg\'', default: 'default', description: 'Trigger height (36px, 32px or 40px).' },
+      { name: 'ElfSelectTrigger variant', type: '\'default\' | \'underline\' | \'soft\'', default: 'default', description: 'Quiet trigger surfaces, as on ElfInput.' },
       { name: 'ElfSelectTrigger invalid', type: 'boolean', default: 'false', description: 'aria-invalid="true" and the destructive border and ring.' },
       { name: 'ElfSelectTrigger glass', type: 'boolean', default: 'false', description: 'Frosted-glass trigger surface (data-glass), matching ElfInput.' },
       { name: 'ElfSelectValue placeholder', type: 'string', description: 'Text shown while nothing is selected.' },
@@ -671,7 +677,7 @@ export const components: ComponentMeta[] = [
       { name: 'as / asChild', type: 'string | component / boolean', description: 'Accepted by every part except ElfTable: render another element or merge onto the child.' },
     ],
     slots: ['ElfTable default: header, body and footer sections', 'ElfTable caption: replaces the caption element'],
-    a11y: ['Always give the table a caption; hide it visually with caption-hidden if a heading already names it.', 'A table that overflows its container becomes a focusable named region so keyboard users can scroll it.', 'Use for tabular data, not for layout.'],
+    a11y: ['Always give the table a caption; hide it visually with caption-hidden if a heading already names it.', 'A table that overflows its container becomes a focusable named region so keyboard users can scroll it.', 'Use for tabular data, not for layout.', 'A row title that opens a page is an ElfLink (underlined, reachable with Tab). A clickable row (cursor-pointer, click handler that clicks the link) is only an extra pointer target, never the only way in. Icon-only row actions keep aria-label and a Tooltip.'],
   },
   {
     dir: 'empty',
@@ -877,6 +883,7 @@ export const components: ComponentMeta[] = [
       { name: 'showButtons', type: 'boolean', default: 'true', description: 'Show the buttons in the default layout (keyboard and wheel still work).' },
       { name: 'incrementLabel / decrementLabel', type: 'string', description: 'Button names; default to the locale texts increment and decrement.' },
       { name: 'glass', type: 'boolean', default: 'false', description: 'Frosted-glass field surface.' },
+      { name: 'variant', type: '\'default\' | \'underline\' | \'soft\'', default: 'default', description: 'Quiet surfaces, as on ElfInput.' },
       { name: 'class', type: 'string | array | object', description: 'Merged with base classes on the field surface.' },
     ],
     slots: ['default: replaces the buttons and input (slot props from Reka NumberField)'],
@@ -930,6 +937,7 @@ export const components: ComponentMeta[] = [
     parts: ['ElfInputGroup', 'ElfInputGroupAddon', 'ElfInputGroupButton', 'ElfInputGroupText'],
     props: [
       { name: 'ElfInputGroup glass', type: 'boolean', default: 'false', description: 'Frosted-glass surface for the whole group; the wrapped control stays transparent.' },
+      { name: 'ElfInputGroup variant', type: '\'default\' | \'underline\' | \'soft\'', default: 'default', description: 'Quiet surfaces for the whole group, as on ElfInput. Set it on the group, not the inner input.' },
       { name: 'ElfInputGroup disabled', type: 'boolean', default: 'false', description: 'Dims the group. Also disable the wrapped control.' },
       { name: 'ElfInputGroupAddon align', type: '\'start\' | \'end\' | \'block-start\' | \'block-end\'', default: 'start', description: 'Before or after the control on the same line, or a full-width row above or below (for ElfTextarea).' },
       { name: 'ElfInputGroupButton size', type: '\'xs\' | \'sm\' | \'icon-xs\' | \'icon-sm\'', default: 'xs', description: 'Compact ElfButton sizes. variant defaults to ghost, type to button.' },
@@ -1250,6 +1258,23 @@ export const components: ComponentMeta[] = [
     slots: [],
     a11y: ['The graphic is one image named by the generated sentence. Put the number it belongs to next to it as text, and the period in the surrounding copy.'],
   },
+  {
+    dir: 'link',
+    name: 'Link',
+    summary: 'Text link that looks like one: a native anchor (Primitive) that is always underlined, thicker on hover, with a 2px ring outline on focus. variant inline (primary, in running text), muted (secondary links in metadata, still underlined) or standalone (own line, optional arrow). Use as for router links (:as="NuxtLink" to="/x"). external, or target="_blank", adds rel="noopener noreferrer", an external icon and visually hidden "(opens in a new tab)".',
+    parts: ['ElfLink'],
+    variants: 'linkVariants',
+    props: [
+      { name: 'variant', type: 'variant union', default: 'inline', description: 'inline, muted or standalone.' },
+      { name: 'external', type: 'boolean', description: 'Open in a new tab and say so; defaults to true when target="_blank" is set, false opts out.' },
+      { name: 'externalLabel', type: 'string', description: 'Hidden new-tab text; defaults to the locale message opensInNewTab.' },
+      { name: 'arrow', type: 'boolean', default: 'false', description: 'Trailing forward arrow for standalone links.' },
+      { name: 'as / asChild', type: 'string | Component / boolean', default: 'a', description: 'Render a router component; with asChild no icon or hidden text is added.' },
+      { name: 'class', type: 'string | array | object', description: 'Merged with base classes.' },
+    ],
+    slots: ['default: link text that says where it goes'],
+    a11y: ['Links go somewhere, buttons do something. Never put click handlers on plain text or divs; a title that opens a page is an ElfLink.', 'Keep the underline: colour alone does not show a link.', 'Write link text that makes sense out of context, not "click here".'],
+  },
 ]
 
 export const rules = [
@@ -1279,6 +1304,8 @@ export const antiSlopRules = [
   'Never invent numbers, trends, testimonials, logos, people or activity. StatCard trend only with a real, named comparison period; chart titles state the question; Empty says why and offers one action; placeholders describe the format, never fake people.',
   'Build each screen around the decision the user makes there, not sidebar + four stat cards + chart + table. Group Sidebar links and mark the current page with isActive.',
   'No endless animation except loading indicators; no decorative status dots; no sparkle, star, lightning or robot feature icons; no emoji in UI text; trailing arrows only where something moves forward.',
+  'Make clickable things look clickable: links are underlined (ElfLink), buttons look like buttons (ElfButton), and nothing else gets a click handler (no clickable plain text or divs). A table or list title that opens a page is an ElfLink; a clickable row adds cursor-pointer and a hover background on top of that link. Icon-only actions get an aria-label and a Tooltip. Do not underline text that is not a link.',
+  'Quiet controls: use Input, Textarea, Select, InputGroup and NumberField variant="underline" (label above) or variant="soft" for light or dense forms, and Button variant="subtle" or variant="underline" for secondary actions next to the one default button. morph is a brand detail: one button style per product.',
 ]
 
 export const novaRules = [
