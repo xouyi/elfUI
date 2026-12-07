@@ -22,10 +22,18 @@ export const selectTriggerVariants = cva(
       size: {
         default: 'h-9',
         sm: 'h-8 py-1',
+        lg: 'h-10 px-4',
+      },
+      // After size, so that the underline's padding (none) wins. `default` adds nothing.
+      variant: {
+        default: '',
+        underline: 'rounded-none border-x-0 border-t-0 bg-transparent px-0 focus-visible:ring-0 focus-visible:shadow-[inset_0_-1px_0_var(--color-ring)] aria-invalid:focus-visible:shadow-[inset_0_-1px_0_var(--color-destructive)] forced-colors:focus-visible:border-b-2',
+        soft: 'border-transparent bg-muted',
       },
     },
     defaultVariants: {
       size: 'default',
+      variant: 'default',
     },
   },
 )
@@ -33,15 +41,22 @@ export const selectTriggerVariants = cva(
 export type SelectTriggerVariants = VariantProps<typeof selectTriggerVariants>
 
 export interface SelectTriggerProps extends RekaSelectTriggerProps {
-  /** Trigger height. */
+  /** Trigger height: `sm` (32px), `default` (36px) or `lg` (40px). */
   size?: SelectTriggerVariants['size']
+  /**
+   * Surface style. `default` is the bordered field. `underline` is a quiet field: only a bottom rule, no background, no
+   * radius and no horizontal padding; on focus the rule turns the `ring` colour and doubles to 2px. `soft` is a borderless
+   * muted fill. A non-default variant renders `data-variant`.
+   */
+  variant?: SelectTriggerVariants['variant']
   /** Marks the select as invalid: sets `aria-invalid="true"` and the destructive border and ring. */
   invalid?: boolean
   /**
    * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
    * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients and keep the text short. It falls back to the
    * opaque surface when `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors
-   * mode. The trigger renders `data-glass`.
+   * mode. The trigger renders `data-glass`. It replaces the `soft` fill and does not apply to `underline`, which has no
+   * surface.
    */
   glass?: boolean
   /** Extra classes, merged with the base classes through `cn()`. */

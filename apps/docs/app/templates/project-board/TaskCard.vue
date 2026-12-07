@@ -27,7 +27,7 @@ const targets = computed(() => columns.filter(column => column.id !== props.task
       <h3 class="text-sm leading-snug font-medium">
         <button
           type="button"
-          class="rounded-sm text-left outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          class="rounded-sm text-left underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-3 focus-visible:ring-ring/50"
           @click="emit('open')"
         >
           {{ task.title }}

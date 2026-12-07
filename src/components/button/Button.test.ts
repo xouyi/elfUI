@@ -152,4 +152,27 @@ describe('Button', () => {
       expect(w.find('[data-slot="spinner"]').exists()).toBe(false)
     })
   })
+
+  describe('quiet variants and morph', () => {
+    it('subtle is a tinted fill with no border', () => {
+      const w = mount(Button, { props: { variant: 'subtle' } })
+      expect(w.attributes('data-variant')).toBe('subtle')
+      expect(w.classes()).toEqual(expect.arrayContaining(['bg-primary/10', 'text-foreground', 'hover:bg-primary/20']))
+      expect(w.classes()).not.toContain('border')
+    })
+
+    it('underline is always underlined, thickens on hover and drops the box padding', () => {
+      const w = mount(Button, { props: { variant: 'underline' } })
+      expect(w.classes()).toEqual(expect.arrayContaining(['underline', 'decoration-1', 'hover:decoration-2', 'px-0', 'h-auto', 'focus-visible:ring-3']))
+      expect(w.classes()).not.toContain('px-4')
+    })
+
+    it('morph is a pill at rest and square on hover and focus, static under reduced motion', () => {
+      const w = mount(Button, { props: { morph: true } })
+      expect(w.attributes('data-morph')).toBe('')
+      expect(w.classes()).toEqual(expect.arrayContaining(['rounded-[min(var(--elf-radius-pill),1.25rem)]', 'hover:rounded-none', 'focus-visible:rounded-none', 'motion-reduce:transition-none']))
+      expect(w.classes()).not.toContain('rounded-md')
+      expect(mount(Button).attributes('data-morph')).toBeUndefined()
+    })
+  })
 })

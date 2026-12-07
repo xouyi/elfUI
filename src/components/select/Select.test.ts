@@ -145,4 +145,15 @@ describe('Select', () => {
     expect(tr.get('[data-slot="select-value"]').text()).toBe('Bir seçenek seçin')
     tr.unmount()
   })
+
+  it('supports the underline and soft variants and the lg size on the trigger', () => {
+    const w = select({}, { variant: 'underline', size: 'lg' })
+    const trigger = w.get('[data-slot="select-trigger"]')
+    expect(trigger.attributes('data-variant')).toBe('underline')
+    expect(trigger.attributes('data-size')).toBe('lg')
+    expect(trigger.classes()).toEqual(expect.arrayContaining(['h-10', 'border-x-0', 'border-t-0', 'bg-transparent', 'px-0']))
+    expect(trigger.attributes('variant')).toBeUndefined()
+    w.unmount()
+    expect(selectTriggerVariants({ variant: 'soft' })).toContain('bg-muted')
+  })
 })

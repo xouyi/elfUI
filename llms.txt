@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 1.1.0). Install with `bun add @xouyi/elfui` or `bunx @xouyi/elfui@latest init`. All Vue components use the `Elf` prefix. Use Bun for every command.
+ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 1.2.0). Install with `bun add @xouyi/elfui` or `bunx @xouyi/elfui@latest init`. All Vue components use the `Elf` prefix. Use Bun for every command.
 
 ## Docs
 
@@ -91,6 +91,7 @@ ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 1.
 - [Diff](https://xouyi.github.io/elfUI/docs/components/diff): Render-only difference between two strings (before, after), computed in the package with a Myers diff. mode inline shows one text with deletions and insertions in place, split shows two columns; granularity word marks changed words, line marks changed lines with a +/- gutter. Changes use del and ins elements with visually hidden "removed"/"added" text and - and + glyphs, so colour is never the only cue. diffText(before, after, granularity) returns the segments. Not an editor.
 - [Annotated Image](https://xouyi.github.io/elfUI/docs/components/annotated-image): An image (src) or any inline visual in the default slot, such as an SVG diagram, with numbered hotspot buttons placed in percentages (annotations: { x, y, title, body }[]), so the markers follow the image when it scales. The markers form one tab stop and move with the arrow keys, Home and End; Enter or Space opens a Popover with the note. The note list under (or beside) the image is the accessible source and carries the notes alone below the sm breakpoint. v-model:active is the index of the active note.
 - [Print Page](https://xouyi.github.io/elfUI/docs/components/print-page): A paper frame (size a4 or letter, orientation portrait or landscape, margin as a CSS length) that looks like a sheet of paper on screen and prints on the same size: it injects the @page size, repeats the header and footer slots on every printed page, adds a break after each sheet and scales down to fit narrow screens. pageNumbers adds "Page {page} of {pages}" to the footer; make a multi-page document from several sheets. Print output is real text in dark ink on white, whatever the theme.
+- [Link](https://xouyi.github.io/elfUI/docs/components/link): Text link that looks like one: a native anchor (Primitive) that is always underlined, thicker on hover, with a 2px ring outline on focus. variant inline (primary, in running text), muted (secondary links in metadata, still underlined) or standalone (own line, optional arrow). Use as for router links (:as="NuxtLink" to="/x"). external, or target="_blank", adds rel="noopener noreferrer", an external icon and visually hidden "(opens in a new tab)".
 
 ## Reference
 
@@ -127,6 +128,8 @@ ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 1.
 - Never invent numbers, trends, testimonials, logos, people or activity. StatCard trend only with a real, named comparison period; chart titles state the question; Empty says why and offers one action; placeholders describe the format, never fake people.
 - Build each screen around the decision the user makes there, not sidebar + four stat cards + chart + table. Group Sidebar links and mark the current page with isActive.
 - No endless animation except loading indicators; no decorative status dots; no sparkle, star, lightning or robot feature icons; no emoji in UI text; trailing arrows only where something moves forward.
+- Make clickable things look clickable: links are underlined (ElfLink), buttons look like buttons (ElfButton), and nothing else gets a click handler (no clickable plain text or divs). A table or list title that opens a page is an ElfLink; a clickable row adds cursor-pointer and a hover background on top of that link. Icon-only actions get an aria-label and a Tooltip. Do not underline text that is not a link.
+- Quiet controls: use Input, Textarea, Select, InputGroup and NumberField variant="underline" (label above) or variant="soft" for light or dense forms, and Button variant="subtle" or variant="underline" for secondary actions next to the one default button. morph is a brand detail: one button style per product.
 
 ## Optional
 

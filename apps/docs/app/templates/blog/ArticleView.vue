@@ -108,7 +108,7 @@ const mailHref = computed(() => `mailto:?subject=${encodeURIComponent(props.arti
                 <div class="grid">
                   <ElfHoverCard>
                     <ElfHoverCardTrigger as-child>
-                      <a href="#author-card" class="w-fit rounded-sm font-medium outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50" @click.prevent="jump('author-card')">{{ author.name }}</a>
+                      <a href="#author-card" class="w-fit rounded-sm font-medium underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-3 focus-visible:ring-ring/50" @click.prevent="jump('author-card')">{{ author.name }}</a>
                     </ElfHoverCardTrigger>
                     <ElfHoverCardContent>
                       <div class="flex gap-3">
@@ -190,7 +190,7 @@ const mailHref = computed(() => `mailto:?subject=${encodeURIComponent(props.arti
                   {{ item.category }} &middot; {{ item.minutes }} min read
                 </p>
                 <ElfCardTitle class="leading-snug">
-                  <button type="button" class="rounded-sm text-left outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50" @click="emit('open', item.slug)">
+                  <button type="button" class="rounded-sm text-left underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-3 focus-visible:ring-ring/50" @click="emit('open', item.slug)">
                     {{ item.title }}
                   </button>
                 </ElfCardTitle>

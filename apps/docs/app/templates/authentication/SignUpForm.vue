@@ -83,7 +83,7 @@ async function submit() {
 
     <p class="text-center text-sm text-muted-foreground">
       Already have an account?
-      <ElfButton variant="link" size="sm" type="button" class="h-auto p-0" @click="emit('go', 'signin')">
+      <ElfButton variant="underline" size="sm" type="button" class="h-auto p-0" @click="emit('go', 'signin')">
         Sign in
       </ElfButton>
     </p>

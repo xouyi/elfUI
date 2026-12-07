@@ -863,7 +863,7 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 | Release | Theme | Components | Other work |
 | :--- | :--- | :--- | :--- |
 | v1.1 | Honest by default (shipped in 1.1.0) | Datum, Meter, Bullet Chart, Sparkline, Status Glyph | Anti-slop guide, agent skill and llms rules; docs site and Examples cleaned against the guide; `elfui design` writes a `DESIGN.md`; StatCard `placeholder`; Gradient Text `animate="once"` |
-| v1.2 | Editorial and quiet controls | Sidenote, Footnote and References, Diff, Annotated Image, Print Page, Link | Quiet input and button variants (underline, soft, subtle, morph); clickability rules in the anti-slop guide; row-link pattern |
+| v1.2 | Editorial and quiet controls (shipped in 1.2.0) | Sidenote, Footnote and References, Diff, Annotated Image, Print Page, Link | Quiet input and button variants (underline, soft, subtle, morph); clickability rules in the anti-slop guide; row-link pattern |
 | v1.3 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
 | v1.4 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
 
@@ -932,6 +932,8 @@ Foundation work first, so that the new components and our own site follow the ru
 - **Complexity:** S. **Novatron:** HQ app health, presence, scout sync state.
 
 ### v1.2: Editorial and quiet controls
+
+**Status:** shipped (v1.2.0).
 
 For long-form reading and reviewing: courses lessons, documentation, change review. Typography carries these components, so
 they read well in every theme without decoration.

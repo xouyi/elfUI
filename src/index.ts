@@ -511,3 +511,15 @@ export type { AnnotatedImageAnnotation, AnnotatedImageProps } from './components
 
 export { PrintPage as ElfPrintPage, fitPrintPage, printPageRule, printPageSizes, resolvePrintPage } from './components/print-page'
 export type { PrintPageOrientation, PrintPageProps, PrintPageSize } from './components/print-page'
+// Quiet controls (1.2): field variants and sizes.
+export { inputVariants } from './components/input'
+export type { InputVariants } from './components/input'
+export { textareaVariantClasses } from './components/textarea'
+export type { TextareaVariant } from './components/textarea'
+export { inputGroupVariantClasses } from './components/input-group'
+export type { InputGroupVariant } from './components/input-group'
+export { numberFieldVariantClasses } from './components/number-field'
+export type { NumberFieldVariant } from './components/number-field'
+
+export { Link as ElfLink, linkVariants } from './components/link'
+export type { LinkProps, LinkVariants } from './components/link'

@@ -114,6 +114,7 @@ export interface ElfMessages {
   annotatedImageNotes: string
   printPage: string
   printPageOf: string
+  opensInNewTab: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -236,6 +237,7 @@ export const elfLocaleEn: ElfLocale = {
     annotatedImageNotes: 'Annotations',
     printPage: 'Page {page}',
     printPageOf: 'Page {page} of {pages}',
+    opensInNewTab: '(opens in a new tab)',
   },
 }
 
@@ -350,6 +352,7 @@ export const elfLocaleTr: ElfLocale = {
     annotatedImageNotes: 'Açıklamalar',
     printPage: 'Sayfa {page}',
     printPageOf: 'Sayfa {page} / {pages}',
+    opensInNewTab: '(yeni sekmede açılır)',
   },
 }
 
