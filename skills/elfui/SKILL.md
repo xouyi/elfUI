@@ -128,6 +128,14 @@ Expressive features in ElfUI are opt-in props. Use them only with a one-line rea
 - No emoji in UI text. No buzzwords ("seamless", "supercharge", "next-gen"). Say what the product does. Sentence case;
   no wide-tracked uppercase labels or monospace headings as decoration.
 
+## Typography
+
+- Do not leave the system sans on every heading. Each theme sets `--elf-font-sans`, `--elf-font-display` and `--elf-font-mono`
+  (Tailwind `font-sans`, `font-display`, `font-mono`); the library never downloads fonts, so load the theme's recommended web
+  font (`@nuxt/fonts` or `@fontsource/*`) and apply `font-sans` to the body and `font-display` to headings.
+- Decisive size jumps and weight contrast; body measure about 65ch; `tabular-nums` for aligned or changing figures; the real
+  "…" character; sentence case; emphasise with weight, not italics.
+
 ## Before you deliver
 
 Check every item and report any you could not meet:

@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Font tokens `--elf-font-sans`, `--elf-font-display` and `--elf-font-mono` in all ten themes (a considered pairing per theme, recommended web font first, local fallbacks after; the library downloads no fonts), exposed to Tailwind as `font-sans`, `font-display` and `font-mono`.
+
+### Changed
+
+- `.elf-prose` headings use `--elf-font-display`.
+- Tabular figures (`tabular-nums`) on pagination page numbers and status, timeline times, calendar days and the table example number cells.
+
+### Docs
+
+- New "Typography" page: font tokens per theme, recommended web fonts, how to load them, scale, measure and detail rules; a "Typography" section in the anti-slop guide, the agent skill and `llms-full.txt`; the numeric column pattern for Table and Data Table.
+- The docs site sets its own type pairing, self-hosted.
+
 ## 1.2.0
 
 Editorial components for long-form reading and review, quieter input and button options, and links that always look like links. No breaking changes.
