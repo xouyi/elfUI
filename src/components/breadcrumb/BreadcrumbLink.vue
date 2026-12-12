@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<BreadcrumbLinkProps>(), {
     data-slot="breadcrumb-link"
     :as="props.as"
     :as-child="props.asChild"
-    :class="cn('rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50', props.class)"
+    :class="cn('min-w-0 rounded-sm wrap-anywhere transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50', props.class)"
   >
     <slot />
   </Primitive>

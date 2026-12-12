@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 1.2.0). Install with `bun add @xouyi/elfui` or `bunx @xouyi/elfui@latest init`. All Vue components use the `Elf` prefix. Use Bun for every command.
+ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 1.3.0). Install with `bun add @xouyi/elfui` or `bunx @xouyi/elfui@latest init`. All Vue components use the `Elf` prefix. Use Bun for every command.
 
 ## Docs
 
@@ -133,6 +133,7 @@ ElfUI is source-distributed and published on npm as `@xouyi/elfui` (currently 1.
 - Make clickable things look clickable: links are underlined (ElfLink), buttons look like buttons (ElfButton), and nothing else gets a click handler (no clickable plain text or divs). A table or list title that opens a page is an ElfLink; a clickable row adds cursor-pointer and a hover background on top of that link. Icon-only actions get an aria-label and a Tooltip. Do not underline text that is not a link.
 - Quiet controls: use Input, Textarea, Select, InputGroup and NumberField variant="underline" (label above) or variant="soft" for light or dense forms, and Button variant="subtle" or variant="underline" for secondary actions next to the one default button. morph is a brand detail: one button style per product.
 - Typography: pick a deliberate pairing, not default Inter/system on every heading. Load the theme's recommended web font yourself (the library never downloads one), apply font-sans to body and font-display to headings, use tabular-nums for aligned or changing figures, cap body measure near 65ch, use the real "…" character and sentence case, and emphasise UI text with weight, not italics.
+- Break it before you ship it: test every screen with worst-case data (60-character names without spaces, one-letter names, 1,234,567,890, empty and one-row lists, missing images) at 360px, and leave a human review between generation and release instead of running until green and shipping. Read the Corrections section of DESIGN.md first and record each design correction with elfui design --add-correction "<rule>" --reason "<why>".
 
 ## Optional
 

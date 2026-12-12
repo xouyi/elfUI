@@ -1,12 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
+
+Motion, type and resilience: an anti-AI-slop polish release. A motion system with tokens and audited component animations, font tokens per theme and a Typography page, tabular figures, a stress-test suite with the fixes it found, and `elfui design --add-correction` to record design corrections. No breaking changes.
 
 ### Added
 
 - Motion tokens on `:root`: `--elf-ease-out`, `--elf-ease-in-out`, `--elf-ease` and `--elf-duration-instant`, `-fast`, `-base`, `-slow`, also exposed to Tailwind as `ease-elf-out`, `ease-elf-in-out` and `ease-elf`.
 - Press feedback: `ElfButton` (all variants except `link` and `underline`) and `ElfToggle` / `ElfToggleGroupItem` shrink to `scale(0.97)` while pressed; none under reduced motion.
 - Font tokens `--elf-font-sans`, `--elf-font-display` and `--elf-font-mono` in all ten themes (a considered pairing per theme, recommended web font first, local fallbacks after; the library downloads no fonts), exposed to Tailwind as `font-sans`, `font-display` and `font-mono`.
+- `elfui design`: the generated `DESIGN.md` ends with a `## Corrections` section that explains the convention (a dated "rule — because reason" line per reviewer correction), and `elfui design --add-correction "<rule>" --reason "<why>"` appends such a line to an existing `DESIGN.md`, creating the section if it is missing.
+- Browser stress tests (`tests/browser/stress.test.ts`) that mount components with worst-case content (long unbroken words, huge numbers, empty and one-row lists) at 360px and 1280px.
 
 ### Changed
 
@@ -15,12 +19,14 @@
 - `ElfButton` transitions a fixed list of properties instead of `transition-all`.
 - `.elf-prose` headings use `--elf-font-display`.
 - Tabular figures (`tabular-nums`) on pagination page numbers and status, timeline times, calendar days and the table example number cells.
+- Long and huge content stays inside components (found by the new stress tests): `ElfButton` and `ElfBadge` wrap long labels instead of overflowing (Button heights are now `min-h-*`; an explicit `h-*` in `class` still wins), `ElfCard` and `ElfCardHeader`, `ElfStatCard`, `ElfMeter`, `ElfLink`, `ElfTimeline` content, `ElfTabsContent`, `ElfDialog` content, `ElfTooltip` content and the breadcrumb parts break long unbroken words, `ElfTabsList` scrolls sideways when its tabs do not fit, and the `ElfSelect` and `ElfCombobox` panels stay within the available width and wrap long options.
 
 ### Docs
 
 - Designing without AI slop: the Motion section is now concrete rules (easing table, duration bands, exits faster than enters, scale from 0.95, origin at the trigger, transform and opacity only, no motion on high-frequency actions); the Theming page lists the motion tokens; the agent skill and `llms-full.txt` mirror the rules.
 - New "Typography" page: font tokens per theme, recommended web fonts, how to load them, scale, measure and detail rules; a "Typography" section in the anti-slop guide, the agent skill and `llms-full.txt`; the numeric column pattern for Table and Data Table.
 - The docs site sets its own type pairing, self-hosted.
+- Anti-slop guide: "Break it before you ship it" section, the Corrections convention under "Write it down", and a checklist line; mirrored in the agent skill and `antiSlopRules`.
 
 ## 1.2.0
 

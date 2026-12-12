@@ -24,8 +24,8 @@ describe('Button', () => {
   })
 
   it.each([
-    ['sm', 'h-8'],
-    ['lg', 'h-10'],
+    ['sm', 'min-h-8'],
+    ['lg', 'min-h-10'],
     ['icon', 'size-9'],
   ] as const)('applies the %s size', (size, cls) => {
     expect(mount(Button, { props: { size } }).classes()).toContain(cls)
@@ -60,7 +60,7 @@ describe('Button', () => {
   it('merges custom classes over variant classes', () => {
     const w = mount(Button, { props: { class: 'h-20' } })
     expect(w.classes()).toContain('h-20')
-    expect(w.classes()).not.toContain('h-9')
+    expect(w.classes()).not.toContain('min-h-9')
   })
 
   it('renders another element through as', () => {

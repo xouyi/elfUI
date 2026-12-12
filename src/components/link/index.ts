@@ -10,7 +10,7 @@ export { default as Link } from './Link.vue'
  * somewhere; hover thickens it to 2px. Keyboard focus draws a 2px `ring` outline, which forced-colors mode keeps.
  */
 export const linkVariants = cva(
-  'rounded-sm underline decoration-1 underline-offset-4 transition-[color,text-decoration-color,text-decoration-thickness] outline-none hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'rounded-sm underline decoration-1 wrap-anywhere underline-offset-4 transition-[color,text-decoration-color,text-decoration-thickness] outline-none hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {

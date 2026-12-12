@@ -29,6 +29,7 @@ ${c.bold('Options')}
   --audience <text>        design: who uses it and where ("students in the stands, on phones")
   --energy|--rhythm|--motion <1-3>  design: the three dials (default 1)
   --force                  design: replace an existing DESIGN.md
+  --add-correction <rule> --reason <why>  design: append a dated line to the Corrections section of DESIGN.md
   --path <dir>             add/diff: components directory below src (default: components/ui)
   --overwrite              add: replace files that differ from the registry
   --registry <url|dir>     Registry base URL or local directory (env: ELFUI_REGISTRY)
@@ -55,7 +56,7 @@ ${c.bold('Docs')}  https://xouyi.github.io/elfUI/docs/getting-started/cli`
 export const COMMAND_FLAGS: Record<string, readonly string[]> = {
   init: ['theme', 'yes', 'no-install', 'dry-run', 'cwd'],
   add: ['path', 'overwrite', 'registry', 'no-install', 'dry-run', 'yes', 'cwd'],
-  design: ['product', 'audience', 'theme', 'energy', 'rhythm', 'motion', 'yes', 'force', 'dry-run', 'cwd'],
+  design: ['product', 'audience', 'theme', 'energy', 'rhythm', 'motion', 'yes', 'force', 'add-correction', 'reason', 'dry-run', 'cwd'],
   list: ['registry', 'json', 'cwd'],
   diff: ['path', 'registry', 'dry-run', 'cwd'],
 }

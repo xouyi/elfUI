@@ -61,8 +61,8 @@ const tickStyle = (percent: number) => vertical.value ? { bottom: `${percent}%` 
     :class="cn('flex w-full flex-col gap-1.5 data-[orientation=vertical]:h-32 data-[orientation=vertical]:w-fit', props.class)"
   >
     <div v-if="props.showValue" class="flex items-baseline justify-between gap-3 text-sm">
-      <span :id="labelId" data-slot="meter-label" class="font-medium">{{ props.label }}</span>
-      <span data-slot="meter-value" class="text-muted-foreground tabular-nums">{{ reading }}</span>
+      <span :id="labelId" data-slot="meter-label" class="min-w-0 font-medium wrap-anywhere">{{ props.label }}</span>
+      <span data-slot="meter-value" class="min-w-0 text-right text-muted-foreground wrap-anywhere tabular-nums">{{ reading }}</span>
     </div>
     <div
       v-bind="$attrs"

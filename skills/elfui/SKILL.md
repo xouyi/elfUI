@@ -15,7 +15,10 @@ technique used because it is a default, not because it does something. The anti-
 
 ## Before you build
 
-1. Look for `DESIGN.md` (or `design.md`) in the app. If it exists, follow its theme, dials, accent moment and motif.
+1. Look for `DESIGN.md` (or `design.md`) in the app. If it exists, read its `## Corrections` section first (every line
+   is a rule a reviewer already gave) and follow it, then its theme, dials, accent moment and motif. When the user
+   corrects a design decision, offer to record it:
+   `bunx @xouyi/elfui design --add-correction "<rule>" --reason "<why>"`.
 2. If it does not exist and the task is shippable UI, ask the user ONE question to set the direction, for example
    "Should this feel calm and dense like an admin tool, or bold like a product page?". If you cannot ask, use the
    calm defaults below and say in your reply that the result has no design direction yet.
@@ -153,5 +156,6 @@ Check every item and report any you could not meet:
 - [ ] No decorative background patterns, eyebrow pills, stock AI icons, emoji or endless animation.
 - [ ] Every link and button works; links are underlined, actions are buttons, no click handlers on plain text.
 - [ ] Works in every theme the app ships, at 360px wide, with the keyboard only; no hard-coded colours or `dark:`.
+- [ ] Broken on purpose first: long unbroken names, a one-letter name, huge numbers, empty and one-row lists, missing images. Do not run until green and ship; leave the result for human review.
 
 Docs: https://xouyi.github.io/elfUI/docs/resources/anti-slop
