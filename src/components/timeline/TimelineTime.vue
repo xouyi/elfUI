@@ -20,7 +20,7 @@ const formatted = computed(() => (date.value ? new Intl.DateTimeFormat(locale.va
 </script>
 
 <template>
-  <Primitive data-slot="timeline-time" :as="props.as" :as-child="props.asChild" :datetime="iso" :class="cn('block text-xs text-muted-foreground', props.class)">
+  <Primitive data-slot="timeline-time" :as="props.as" :as-child="props.asChild" :datetime="iso" :class="cn('block text-xs text-muted-foreground tabular-nums', props.class)">
     <slot>{{ formatted }}</slot>
   </Primitive>
 </template>

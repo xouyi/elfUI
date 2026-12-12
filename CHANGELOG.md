@@ -6,16 +6,21 @@
 
 - Motion tokens on `:root`: `--elf-ease-out`, `--elf-ease-in-out`, `--elf-ease` and `--elf-duration-instant`, `-fast`, `-base`, `-slow`, also exposed to Tailwind as `ease-elf-out`, `ease-elf-in-out` and `ease-elf`.
 - Press feedback: `ElfButton` (all variants except `link` and `underline`) and `ElfToggle` / `ElfToggleGroupItem` shrink to `scale(0.97)` while pressed; none under reduced motion.
+- Font tokens `--elf-font-sans`, `--elf-font-display` and `--elf-font-mono` in all ten themes (a considered pairing per theme, recommended web font first, local fallbacks after; the library downloads no fonts), exposed to Tailwind as `font-sans`, `font-display` and `font-mono`.
 
 ### Changed
 
 - Every component animation uses the motion tokens: enter and exit use ease-out instead of ease-in, moving parts (chevrons, sidebar width, progress and meter fill, collapsible height, `morph` radius) use ease-in-out, exits are faster than enters and nothing exceeds 300ms.
 - Select, Combobox and Tooltip now scale in from 0.96 at the trigger like the other popups; a tooltip shown right after another appears instantly.
 - `ElfButton` transitions a fixed list of properties instead of `transition-all`.
+- `.elf-prose` headings use `--elf-font-display`.
+- Tabular figures (`tabular-nums`) on pagination page numbers and status, timeline times, calendar days and the table example number cells.
 
 ### Docs
 
 - Designing without AI slop: the Motion section is now concrete rules (easing table, duration bands, exits faster than enters, scale from 0.95, origin at the trigger, transform and opacity only, no motion on high-frequency actions); the Theming page lists the motion tokens; the agent skill and `llms-full.txt` mirror the rules.
+- New "Typography" page: font tokens per theme, recommended web fonts, how to load them, scale, measure and detail rules; a "Typography" section in the anti-slop guide, the agent skill and `llms-full.txt`; the numeric column pattern for Table and Data Table.
+- The docs site sets its own type pairing, self-hosted.
 
 ## 1.2.0
 

@@ -58,6 +58,9 @@
   --radius-xl: calc(var(--elf-radius) + 4px);
   --radius-badge: var(--elf-radius-pill);
 
+  --font-sans: var(--elf-font-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-display: var(--elf-font-display, var(--elf-font-sans, ui-sans-serif, system-ui, sans-serif));
+  --font-mono: var(--elf-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   /* Motion curves: ease-elf-out, ease-elf-in-out and ease-elf utilities. Durations: duration-(--elf-duration-base) and so on. */
   --ease-elf-out: var(--elf-ease-out);
   --ease-elf-in-out: var(--elf-ease-in-out);
@@ -282,6 +285,7 @@
   }
   .elf-prose :where(h1, h2, h3, h4, h5, h6) {
     color: var(--elf-foreground);
+    font-family: var(--elf-font-display, inherit);
     font-weight: 600;
     line-height: 1.3;
     margin-block: 1.75em 0.6em;

@@ -38,6 +38,9 @@
   --elf-chart-3: oklch(0.72 0.16 150);
   --elf-chart-4: oklch(0.72 0.16 325);
   --elf-chart-5: oklch(0.72 0.16 30);
+  --elf-font-sans: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --elf-font-display: "Barlow Condensed", var(--elf-font-sans);
+  --elf-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --elf-radius: 0px;
   --elf-radius-pill: 0px;
   --elf-glow: 45%;

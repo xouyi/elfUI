@@ -28,8 +28,8 @@ export const elfRequiredTokens = [
   'overlay',
 ] as const
 
-/** Tokens a theme may leave out: components fall back to `--elf-input` (outline) and `transparent` (field-bg). */
-export const elfOptionalTokens = ['outline', 'field-bg'] as const
+/** Tokens a theme may leave out: components fall back to `--elf-input` (outline) and `transparent` (field-bg); the three font stacks fall back to the system fonts. */
+export const elfOptionalTokens = ['outline', 'field-bg', 'font-sans', 'font-display', 'font-mono'] as const
 
 export type ElfRequiredTokenName = (typeof elfRequiredTokens)[number]
 export type ElfOptionalTokenName = (typeof elfOptionalTokens)[number]
@@ -60,7 +60,7 @@ export interface DefineElfThemeOptions {
   extends?: ElfThemeDefinition
 }
 
-const tokenOrder: readonly string[] = elfRequiredTokens.flatMap(name => (name === 'input' ? [name, 'outline'] : name === 'field' ? [name, 'field-bg'] : [name]))
+const tokenOrder: readonly string[] = elfRequiredTokens.flatMap(name => (name === 'input' ? [name, 'outline'] : name === 'field' ? [name, 'field-bg'] : name === 'radius' ? ['font-sans', 'font-display', 'font-mono', name] : [name]))
 
 function canonicalOrder(tokens: Record<string, string>): Record<string, string> {
   const rank = (name: string) => {
