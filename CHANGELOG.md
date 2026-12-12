@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `elfui design`: the generated `DESIGN.md` ends with a `## Corrections` section that explains the convention (a dated "rule — because reason" line per reviewer correction), and `elfui design --add-correction "<rule>" --reason "<why>"` appends such a line to an existing `DESIGN.md`, creating the section if it is missing.
+- Browser stress tests (`tests/browser/stress.test.ts`) that mount components with worst-case content (long unbroken words, huge numbers, empty and one-row lists) at 360px and 1280px.
+
+### Docs
+
+- Anti-slop guide: "Break it before you ship it" section, the Corrections convention under "Write it down", and a checklist line; mirrored in the agent skill and `antiSlopRules`.
+
 ## 1.2.0
 
 Editorial components for long-form reading and review, quieter input and button options, and links that always look like links. No breaking changes.

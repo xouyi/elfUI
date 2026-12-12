@@ -33,6 +33,7 @@ Version 1.2.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com
 - No endless animation except loading indicators; no decorative status dots; no sparkle, star, lightning or robot feature icons; no emoji in UI text; trailing arrows only where something moves forward.
 - Make clickable things look clickable: links are underlined (ElfLink), buttons look like buttons (ElfButton), and nothing else gets a click handler (no clickable plain text or divs). A table or list title that opens a page is an ElfLink; a clickable row adds cursor-pointer and a hover background on top of that link. Icon-only actions get an aria-label and a Tooltip. Do not underline text that is not a link.
 - Quiet controls: use Input, Textarea, Select, InputGroup and NumberField variant="underline" (label above) or variant="soft" for light or dense forms, and Button variant="subtle" or variant="underline" for secondary actions next to the one default button. morph is a brand detail: one button style per product.
+- Break it before you ship it: test every screen with worst-case data (60-character names without spaces, one-letter names, 1,234,567,890, empty and one-row lists, missing images) at 360px, and leave a human review between generation and release instead of running until green and shipping. Read the Corrections section of DESIGN.md first and record each design correction with elfui design --add-correction "<rule>" --reason "<why>".
 
 ### Nova theme rules
 
