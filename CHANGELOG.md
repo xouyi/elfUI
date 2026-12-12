@@ -14,6 +14,7 @@ Motion, type and resilience: an anti-AI-slop polish release. A motion system wit
 
 ### Changed
 
+- `ElfAnnotatedImage`: below the `sm` breakpoint, where no popover opens, markers no longer announce `aria-haspopup="dialog"`.
 - Every component animation uses the motion tokens: enter and exit use ease-out instead of ease-in, moving parts (chevrons, sidebar width, progress and meter fill, collapsible height, `morph` radius) use ease-in-out, exits are faster than enters and nothing exceeds 300ms.
 - Select, Combobox and Tooltip now scale in from 0.96 at the trigger like the other popups; a tooltip shown right after another appears instantly.
 - `ElfButton` transitions a fixed list of properties instead of `transition-all`.
