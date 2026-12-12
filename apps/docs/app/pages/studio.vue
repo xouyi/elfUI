@@ -7,7 +7,7 @@
 -->
 <script setup lang="ts">
 import type { ElfGeneratedTheme, ElfPalette, ElfThemeDirection, ElfThemeTokens } from '@xouyi/elfui'
-import { Check, Code2, Download, Link2, Palette, PenLine, Redo2, Shuffle, Undo2 } from '@lucide/vue'
+import { Check, Code2, Download, Link2, Palette, Redo2, Shuffle, Undo2 } from '@lucide/vue'
 import { checkElfTheme, defineElfTheme, elfClassicPalettes, elfGoogleFontsUrl, elfThemeDirections, elfThemeToCss, fetchElfPalette, generateElfTheme, randomElfThemeSeed } from '@xouyi/elfui'
 
 type Scheme = 'light' | 'dark'
@@ -30,7 +30,7 @@ interface Entry {
 
 useSeoMeta({
   title: 'Theme Studio',
-  description: 'Shuffle a complete ElfUI theme within design rules, or build one around a palette from Coolors, Color Hunt or Lospec. Every result passes WCAG 2.2 AA contrast; copy the CSS or keep editing in the theme builder.',
+  description: 'Shuffle a complete ElfUI theme within design rules, or build one around a palette from Coolors, Color Hunt or Lospec. Every result passes WCAG 2.2 AA contrast; copy the CSS or download it.',
 })
 
 const route = useRoute()
@@ -249,15 +249,6 @@ function downloadCss() {
   a.remove()
   URL.revokeObjectURL(url)
 }
-function editInBuilder() {
-  try {
-    sessionStorage.setItem('elfui:builder-import', JSON.stringify({ name: current.value.name, scheme: current.value.scheme, tokens: current.value.tokens }))
-  }
-  catch {
-    // Storage can be blocked; the builder then opens with its own defaults.
-  }
-  void router.push({ path: '/docs/getting-started/create-a-theme', hash: '#theme-builder' })
-}
 
 // ---- keyboard: S or Space shuffles, arrows or Z / Shift+Z walk the history
 function onKey(event: KeyboardEvent) {
@@ -332,9 +323,6 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
       <span aria-hidden="true" class="text-muted-foreground">/</span>
       <span class="text-sm font-medium">Theme Studio</span>
       <nav aria-label="Studio" class="ml-auto flex items-center gap-4 text-sm">
-        <NuxtLink to="/docs/getting-started/create-a-theme" class="underline underline-offset-4">
-          Theme builder
-        </NuxtLink>
         <NuxtLink to="/docs/getting-started/introduction" class="underline underline-offset-4">
           Docs
         </NuxtLink>
@@ -508,10 +496,6 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
                 <Link2 aria-hidden="true" />
                 Copy link
               </ElfButton>
-              <ElfButton variant="outline" size="sm" @click="editInBuilder">
-                <PenLine aria-hidden="true" />
-                Edit in builder
-              </ElfButton>
               <ElfButton size="sm" variant="secondary" @click="outputOpen = true">
                 <Code2 aria-hidden="true" />
                 Get the CSS
@@ -582,10 +566,6 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
                   <Link2 aria-hidden="true" />
                   Copy share link
                 </ElfButton>
-                <ElfButton variant="outline" size="sm" @click="editInBuilder">
-                  <PenLine aria-hidden="true" />
-                  Edit in builder
-                </ElfButton>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
@@ -616,9 +596,7 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
 
               <ElfCodeBlock :code="css" lang="css" :filename="`${current.name}.css`" header copyable max-height="24rem" />
               <p class="text-xs text-muted-foreground">
-                Register it as described in <NuxtLink to="/docs/getting-started/create-a-theme#register-the-theme" class="font-medium text-foreground underline underline-offset-4" @click="outputOpen = false">
-                  Create a theme
-                </NuxtLink>.
+                Save it as <code>assets/css/{{ current.name }}.css</code>, add it to <code>css</code> in <code>nuxt.config.ts</code> and list <code>'{{ current.name }}'</code> in <code>elfui.themes</code>.
               </p>
             </div>
           </ElfSheetContent>

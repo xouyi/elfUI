@@ -42,26 +42,6 @@ watch(base, (next) => {
   scheme.value = schemes[next] ?? 'dark'
 })
 
-// ---- import from the Theme Studio (sessionStorage, written by "Edit in builder")
-const imported = ref(false)
-onMounted(() => {
-  try {
-    const raw = sessionStorage.getItem('elfui:builder-import')
-    if (!raw) return
-    sessionStorage.removeItem('elfui:builder-import')
-    const data = JSON.parse(raw) as { name?: string, scheme?: Scheme, tokens?: Record<string, string> }
-    if (!data.tokens || typeof data.tokens !== 'object') return
-    for (const key of Object.keys(values)) delete values[key]
-    Object.assign(values, data.tokens)
-    if (data.scheme === 'light' || data.scheme === 'dark') scheme.value = data.scheme
-    if (typeof data.name === 'string') name.value = data.name
-    imported.value = true
-  }
-  catch {
-    // Unreadable or blocked storage: keep the defaults.
-  }
-})
-
 const nameValid = computed(() => /^[a-z][a-z0-9-]*$/.test(name.value))
 const safeName = computed(() => (nameValid.value ? name.value : 'my-theme'))
 
@@ -170,10 +150,6 @@ const alertText: Record<string, [string, string]> = {
 
 <template>
   <div id="theme-builder" class="not-prose my-6 grid gap-6">
-    <aside v-if="imported" class="border border-l-4 border-l-primary bg-card p-3 text-sm" role="status">
-      Imported from the Theme Studio: <span class="font-mono">{{ name }}</span>. Edit the tokens below.
-    </aside>
-
     <!-- 1. Start and edit -->
     <section aria-labelledby="tb-edit" class="grid gap-4 border bg-card p-4 sm:p-6">
       <h2 id="tb-edit" class="doc-heading text-lg font-semibold">
