@@ -8,7 +8,7 @@ export { toast, toastManager, useToast } from './use-toast'
 export type { ElfToastObject, ToastActionOptions, ToastData, ToastFunction, ToastOptions, ToastPromiseOptions, ToastVariant } from './use-toast'
 
 export const toastVariants = cva(
-  'group/toast pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg border bg-popover p-4 pr-12 text-sm text-popover-foreground shadow-lg outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[limited]:hidden data-[state=closed]:animate-[elf-toast-out_100ms_ease-in_forwards] data-[state=open]:animate-[elf-toast-in_150ms_ease-out] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:translate-y-0 data-[swipe=end]:animate-[elf-toast-swipe-out_100ms_ease-out_forwards] data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=move]:translate-y-(--reka-toast-swipe-move-y) data-[swipe=cancel]:transition-transform',
+  'group/toast pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg border bg-popover p-4 pr-12 text-sm text-popover-foreground shadow-lg outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[limited]:hidden data-[state=closed]:animate-[elf-toast-out_var(--elf-duration-fast)_var(--elf-ease-out)_forwards] data-[state=open]:animate-[elf-toast-in_var(--elf-duration-base)_var(--elf-ease-out)] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:translate-y-0 data-[swipe=end]:animate-[elf-toast-swipe-out_var(--elf-duration-instant)_var(--elf-ease-out)_forwards] data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=move]:translate-y-(--reka-toast-swipe-move-y) data-[swipe=cancel]:transition-transform',
   {
     variants: {
       glass: {

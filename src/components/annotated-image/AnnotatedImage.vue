@@ -93,6 +93,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
                 data-slot="annotated-image-marker"
                 :data-active="active === index ? '' : undefined"
                 :aria-describedby="noteId(index)"
+                :aria-haspopup="popoverFits ? 'dialog' : 'false'"
                 :tabindex="tabbable === index ? 0 : -1"
                 class="absolute flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-(--elf-radius-pill) border-2 border-background bg-primary text-xs font-semibold text-primary-foreground tabular-nums shadow-sm transition-transform hover:scale-110 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-active:ring-3 data-active:ring-ring motion-reduce:transition-none motion-reduce:hover:scale-100 forced-colors:border-[CanvasText]"
                 :style="{ left: `${clampPercent(annotation.x)}%`, top: `${clampPercent(annotation.y)}%` }"

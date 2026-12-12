@@ -37,6 +37,9 @@
   --elf-chart-3: oklch(0.55 0.14 150);
   --elf-chart-4: oklch(0.55 0.14 55);
   --elf-chart-5: oklch(0.55 0.14 350);
+  --elf-font-sans: "Nunito Sans", ui-rounded, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --elf-font-display: "Nunito", ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --elf-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --elf-radius: 1rem;
   --elf-radius-pill: 9999px;
   --elf-glow: 22%;

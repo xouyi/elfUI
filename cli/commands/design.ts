@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { flagString } from '../lib/args'
 import type { ParsedArgs } from '../lib/args'
@@ -64,6 +64,14 @@ function clean(text: string): string {
   return text.replaceAll(/\s+/g, ' ').trim().replace(/[.\s]+$/, '')
 }
 
+const CORRECTIONS_HEADING = '## Corrections'
+
+/** Closing section of every generated DESIGN.md: explains the convention so agents follow what reviewers corrected. */
+const CORRECTIONS_SECTION = `${CORRECTIONS_HEADING}
+
+When a reviewer corrects a design decision, add a dated line below: "- YYYY-MM-DD: <rule> — because <reason>".
+Agents read this section first and follow every line. Add one with \`elfui design --add-correction "<rule>" --reason "<why>"\`.`
+
 export interface DesignAnswers {
   product: string
   audience: string
@@ -90,7 +98,49 @@ export function renderDesign(a: DesignAnswers): string {
     `- Identity motif: ${d.motif}. ${a.rhythm === 1 ? 'Sections follow one uniform rhythm.' : a.rhythm === 2 ? 'Sections stay consistent with a few deliberate breaks.' : 'Sections vary on purpose: asymmetric and mixed compositions.'}`,
     `- Motion: ${MOTION[a.motion]}. Nothing animates forever.`,
     '- Numbers: every figure comes from a real source and names its period. Empty screens say what to do first.',
+    '',
+    CORRECTIONS_SECTION,
   ].join('\n')}\n`
+}
+
+/** Formats one dated correction line. */
+export function renderCorrection(rule: string, reason: string, date = new Date()): string {
+  return `- ${date.toISOString().slice(0, 10)}: ${rule} — because ${reason}`
+}
+
+/** Appends a correction line to the Corrections section of a DESIGN.md text, creating the section when it is missing. */
+export function appendCorrection(text: string, line: string): string {
+  const lines = text.replace(/\n+$/, '').split('\n')
+  const start = lines.findIndex(l => l.trim().toLowerCase() === CORRECTIONS_HEADING.toLowerCase())
+  if (start === -1) return `${lines.join('\n')}\n\n${CORRECTIONS_SECTION}\n\n${line}\n`
+  let end = lines.length
+  for (let i = start + 1; i < lines.length; i++) {
+    if (/^#{1,2}\s/.test(lines[i]!)) {
+      end = i
+      break
+    }
+  }
+  let last = end - 1
+  while (last > start && lines[last]!.trim() === '') last--
+  const needsGap = !lines[last]!.startsWith('- ')
+  const before = lines.slice(0, last + 1)
+  if (needsGap) before.push('')
+  before.push(line)
+  const after = lines.slice(end)
+  return `${[...before, ...(after.length ? ['', ...after] : [])].join('\n')}\n`
+}
+
+function addCorrection(args: ParsedArgs, ctx: Ctx): number {
+  const file = join(ctx.cwd, 'DESIGN.md')
+  const rule = clean(flagString(args.flags, 'add-correction') ?? '')
+  const reason = clean(flagString(args.flags, 'reason') ?? '')
+  if (!rule) throw new CliError('--add-correction cannot be empty. Pass the rule, for example --add-correction "Tables never wrap names" --reason "long names broke the layout".')
+  if (!reason) throw new CliError('Missing --reason. A correction needs the reason it exists: --reason "<why>".')
+  if (!existsSync(file)) throw new CliError(`${rel(ctx, file)} does not exist. Run \`elfui design\` first, then record corrections.`)
+  const line = renderCorrection(rule, reason)
+  writeFile(ctx, file, appendCorrection(readFileSync(file, 'utf8'), line), 'update')
+  log.info(`Recorded: ${line.slice(2)}`)
+  return 0
 }
 
 async function required(flag: string, value: string | undefined, question: string, interactive: boolean): Promise<string> {
@@ -104,6 +154,8 @@ async function required(flag: string, value: string | undefined, question: strin
 }
 
 export async function design(args: ParsedArgs, ctx: Ctx): Promise<number> {
+  if (args.flags['add-correction'] !== undefined) return addCorrection(args, ctx)
+  if (args.flags.reason !== undefined) throw new CliError('--reason belongs to --add-correction.')
   const file = join(ctx.cwd, 'DESIGN.md')
   const force = args.flags.force === true
   if (existsSync(file) && !force) throw new CliError(`${rel(ctx, file)} already exists. Edit it by hand, or pass --force to replace it.`)

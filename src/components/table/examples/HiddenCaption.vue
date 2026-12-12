@@ -19,13 +19,13 @@ import { ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, Elf
       <ElfTableBody>
         <ElfTableRow selected>
           <ElfTableCell>B-01</ElfTableCell>
-          <ElfTableCell class="text-right">
+          <ElfTableCell class="text-right tabular-nums">
             12.4 V
           </ElfTableCell>
         </ElfTableRow>
         <ElfTableRow>
           <ElfTableCell>B-02</ElfTableCell>
-          <ElfTableCell class="text-right">
+          <ElfTableCell class="text-right tabular-nums">
             12.1 V
           </ElfTableCell>
         </ElfTableRow>

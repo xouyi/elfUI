@@ -7,18 +7,18 @@ import { glassClasses } from '../../lib/glass'
 export { default as Button } from './Button.vue'
 
 export const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
+  'inline-flex shrink-0 items-center justify-center max-w-full gap-2 rounded-md text-center text-sm font-medium wrap-anywhere transition-[color,background-color,border-color,box-shadow,border-radius,scale,text-decoration-color] duration-(--elf-duration-fast) ease-(--elf-ease) outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        outline: 'border border-outline bg-background hover:bg-accent hover:text-accent-foreground',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
-        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/40',
+        default: 'bg-primary text-primary-foreground hover:bg-primary-hover active:scale-[0.97] active:duration-(--elf-duration-instant) active:ease-(--elf-ease-out) motion-reduce:active:scale-100',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-[0.97] active:duration-(--elf-duration-instant) active:ease-(--elf-ease-out) motion-reduce:active:scale-100',
+        outline: 'border border-outline bg-background hover:bg-accent hover:text-accent-foreground active:scale-[0.97] active:duration-(--elf-duration-instant) active:ease-(--elf-ease-out) motion-reduce:active:scale-100',
+        ghost: 'hover:bg-accent hover:text-accent-foreground active:scale-[0.97] active:duration-(--elf-duration-instant) active:ease-(--elf-ease-out) motion-reduce:active:scale-100',
+        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/40 active:scale-[0.97] active:duration-(--elf-duration-instant) active:ease-(--elf-ease-out) motion-reduce:active:scale-100',
         link: 'text-primary underline-offset-4 hover:underline',
         // Quiet: a faint primary tint and no border. Text stays `foreground`, so it reads in every theme.
-        subtle: 'bg-primary/10 text-foreground hover:bg-primary/20 active:bg-primary/25',
+        subtle: 'bg-primary/10 text-foreground hover:bg-primary/20 active:bg-primary/25 active:scale-[0.97] active:duration-(--elf-duration-instant) active:ease-(--elf-ease-out) motion-reduce:active:scale-100',
         // A text button that always shows it is clickable: a 1px underline that thickens to 2px on hover.
         underline: 'text-foreground underline decoration-1 underline-offset-4 hover:decoration-2 active:text-muted-foreground',
       },
@@ -36,13 +36,13 @@ export const buttonVariants = cva(
       morph: {
         // The radius is capped at half the tallest button height, so the transition moves from the first frame instead of
         // sitting at a clamped 9999px. In nova the pill token is 0px, so the button stays square.
-        true: 'rounded-[min(var(--elf-radius-pill),1.25rem)] duration-200 hover:rounded-none focus-visible:rounded-none motion-reduce:transition-none',
+        true: 'rounded-[min(var(--elf-radius-pill),1.25rem)] duration-(--elf-duration-base) ease-(--elf-ease-in-out) hover:rounded-none focus-visible:rounded-none motion-reduce:transition-none',
         false: '',
       },
       size: {
-        default: 'h-9 px-4 py-2 has-[>svg]:px-3',
-        sm: 'h-8 gap-1.5 px-3 has-[>svg]:px-2.5',
-        lg: 'h-10 px-6 has-[>svg]:px-4',
+        default: 'min-h-9 px-4 py-2 has-[>svg]:px-3',
+        sm: 'min-h-8 gap-1.5 px-3 has-[>svg]:px-2.5',
+        lg: 'min-h-10 px-6 has-[>svg]:px-4',
         icon: 'size-9',
       },
     },

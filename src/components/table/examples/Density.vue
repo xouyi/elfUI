@@ -22,7 +22,7 @@ const rows = [
       <ElfTableBody>
         <ElfTableRow v-for="r in rows" :key="r.part">
           <ElfTableCell>{{ r.part }}</ElfTableCell>
-          <ElfTableCell class="text-right">
+          <ElfTableCell class="text-right tabular-nums">
             {{ r.stock }}
           </ElfTableCell>
         </ElfTableRow>

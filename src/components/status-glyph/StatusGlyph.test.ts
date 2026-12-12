@@ -47,7 +47,7 @@ describe('StatusGlyph', () => {
     expect(w.get('svg').classes().join(' ')).not.toContain('elf-status-change')
     await w.setProps({ status: 'ok' })
     await nextTick()
-    expect(w.get('svg').classes().join(' ')).toContain('animate-[elf-status-change_400ms_ease-out_1]')
+    expect(w.get('svg').classes().join(' ')).toContain('animate-[elf-status-change_var(--elf-duration-slow)_var(--elf-ease-out)_1]')
     expect(w.get('svg').classes()).toContain('motion-reduce:animate-none')
     expect(w.get('svg').classes().join(' ')).not.toContain('infinite')
     expect(w.text()).toBe('OK')

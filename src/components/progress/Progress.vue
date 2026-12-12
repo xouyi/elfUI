@@ -49,7 +49,7 @@ function percent(value: number | null | undefined) {
       data-slot="progress-indicator"
       :style="percent(modelValue) === null ? undefined : { width: `${percent(modelValue)}%` }"
       :class="cn(
-        'h-full rounded-(--elf-radius-pill) bg-primary transition-[width] duration-300 motion-reduce:transition-none',
+        'h-full rounded-(--elf-radius-pill) bg-primary transition-[width] duration-(--elf-duration-slow) ease-(--elf-ease-in-out) motion-reduce:transition-none',
         'data-[state=indeterminate]:absolute data-[state=indeterminate]:w-2/5 data-[state=indeterminate]:animate-[elf-progress-indeterminate_1.4s_ease-in-out_infinite]',
         'motion-reduce:data-[state=indeterminate]:inset-0 motion-reduce:data-[state=indeterminate]:w-full motion-reduce:data-[state=indeterminate]:animate-none motion-reduce:data-[state=indeterminate]:opacity-50',
         props.indicatorClass,

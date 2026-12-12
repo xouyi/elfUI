@@ -35,7 +35,7 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
     :class="cn(statCardVariants({ variant: props.variant, glass: props.glass }), props.placeholder && 'border-dashed', props.class)"
   >
     <div :class="props.placeholder ? 'flex items-start justify-between gap-2' : 'contents'">
-      <p :id="labelId" data-slot="stat-card-label" class="text-sm font-medium text-muted-foreground">
+      <p :id="labelId" data-slot="stat-card-label" class="text-sm font-medium wrap-anywhere text-muted-foreground">
         <slot name="label">
           {{ props.label }}
         </slot>
@@ -61,7 +61,7 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
       <Skeleton class="mt-1 h-4 w-32" />
     </template>
     <template v-else>
-      <p data-slot="stat-card-value" class="text-3xl font-semibold tracking-tight tabular-nums">
+      <p data-slot="stat-card-value" class="text-3xl font-semibold tracking-tight wrap-anywhere tabular-nums">
         <slot>
           {{ props.value }}
         </slot>
@@ -77,7 +77,7 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
           <VisuallyHidden v-if="props.trendLabel">{{ props.trendLabel }}</VisuallyHidden>
           <span :aria-hidden="props.trendLabel ? 'true' : undefined">{{ props.trend }}</span>
         </span>
-        <span v-if="props.hint || $slots.hint" data-slot="stat-card-hint">
+        <span v-if="props.hint || $slots.hint" data-slot="stat-card-hint" class="wrap-anywhere">
           <slot name="hint">{{ props.hint }}</slot>
         </span>
       </div>

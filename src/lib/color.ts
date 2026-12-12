@@ -100,7 +100,7 @@ export const uiPairs: Array<[string, string]> = [
 ]
 
 /** Tokens whose value is not a plain color: geometry, the glow strength and the glass tokens (percentage, blur, translucent values). */
-export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg', 'glass', 'glass-bg', 'glass-border', 'glass-blur', 'glass-highlight', 'glass-sheen', 'glass-muted-foreground'])
+export const NON_COLOR_TOKENS = new Set(['radius', 'radius-pill', 'glow', 'overlay', 'field-bg', 'font-sans', 'font-display', 'font-mono', 'glass', 'glass-bg', 'glass-border', 'glass-blur', 'glass-highlight', 'glass-sheen', 'glass-muted-foreground'])
 
 /** Text tokens that must stay readable on the glass surface (`--elf-glass-bg`). */
 export const glassTextTokens = ['foreground', 'card-foreground', 'muted-foreground']

@@ -11,7 +11,7 @@ const props = defineProps<BreadcrumbPageProps>()
     role="link"
     aria-disabled="true"
     aria-current="page"
-    :class="cn('font-normal text-foreground', props.class)"
+    :class="cn('min-w-0 font-normal text-foreground wrap-anywhere', props.class)"
   >
     <slot />
   </span>

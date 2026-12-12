@@ -15,7 +15,10 @@ technique used because it is a default, not because it does something. The anti-
 
 ## Before you build
 
-1. Look for `DESIGN.md` (or `design.md`) in the app. If it exists, follow its theme, dials, accent moment and motif.
+1. Look for `DESIGN.md` (or `design.md`) in the app. If it exists, read its `## Corrections` section first (every line
+   is a rule a reviewer already gave) and follow it, then its theme, dials, accent moment and motif. When the user
+   corrects a design decision, offer to record it:
+   `bunx @xouyi/elfui design --add-correction "<rule>" --reason "<why>"`.
 2. If it does not exist and the task is shippable UI, ask the user ONE question to set the direction, for example
    "Should this feel calm and dense like an admin tool, or bold like a product page?". If you cannot ask, use the
    calm defaults below and say in your reply that the result has no design direction yet.
@@ -121,12 +124,25 @@ Expressive features in ElfUI are opt-in props. Use them only with a one-line rea
 
 - No endless animation (pulse, float, bounce, shimmer) except loading indicators while loading. Everything you add stops
   under `prefers-reduced-motion`.
+- Motion rules: ease-out (`--elf-ease-out`) for enter and exit, ease-in-out (`--elf-ease-in-out`) for things that move
+  or morph, `--elf-ease` for hover. Durations from the tokens (instant 100, fast 150, base 200, slow 250ms), never over
+  300ms, exits about 20% faster than enters. Popups scale from 0.95 (never 0) with `transform-origin` at the trigger.
+  Animate transform and opacity only. Buttons press to `scale(0.97)`. No motion on what is used hundreds of times a day
+  (command palette opened by keyboard).
 - A status dot marks a real live state; no glow, no endless pulse.
 - Icons name the thing next to them. No sparkles, stars, lightning, robots or magic wands as feature icons. If no icon
   fits, use none.
 - Trailing arrows only on links that leave the page or move a flow forward.
 - No emoji in UI text. No buzzwords ("seamless", "supercharge", "next-gen"). Say what the product does. Sentence case;
   no wide-tracked uppercase labels or monospace headings as decoration.
+
+## Typography
+
+- Do not leave the system sans on every heading. Each theme sets `--elf-font-sans`, `--elf-font-display` and `--elf-font-mono`
+  (Tailwind `font-sans`, `font-display`, `font-mono`); the library never downloads fonts, so load the theme's recommended web
+  font (`@nuxt/fonts` or `@fontsource/*`) and apply `font-sans` to the body and `font-display` to headings.
+- Decisive size jumps and weight contrast; body measure about 65ch; `tabular-nums` for aligned or changing figures; the real
+  "…" character; sentence case; emphasise with weight, not italics.
 
 ## Before you deliver
 
@@ -140,5 +156,6 @@ Check every item and report any you could not meet:
 - [ ] No decorative background patterns, eyebrow pills, stock AI icons, emoji or endless animation.
 - [ ] Every link and button works; links are underlined, actions are buttons, no click handlers on plain text.
 - [ ] Works in every theme the app ships, at 360px wide, with the keyboard only; no hard-coded colours or `dark:`.
+- [ ] Broken on purpose first: long unbroken names, a one-letter name, huge numbers, empty and one-row lists, missing images. Do not run until green and ship; leave the result for human review.
 
 Docs: https://xouyi.github.io/elfUI/docs/resources/anti-slop

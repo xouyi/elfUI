@@ -31,7 +31,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       <ChevronLeft aria-hidden="true" />
       <span class="hidden sm:inline">{{ props.previousLabel ?? t('previous') }}</span>
     </PaginationPrev>
-    <p data-slot="simple-pagination-status" class="text-sm text-muted-foreground" aria-live="polite">
+    <p data-slot="simple-pagination-status" class="text-sm text-muted-foreground tabular-nums" aria-live="polite">
       <slot name="status" :page="page" :page-count="pageCount">
         {{ t('pageOf', { page, pageCount }) }}
       </slot>

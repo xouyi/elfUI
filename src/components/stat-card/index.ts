@@ -8,7 +8,7 @@ export { default as StatCard } from './StatCard.vue'
 export { default as StatCardLink } from './StatCardLink.vue'
 
 export const statCardVariants = cva(
-  'group/stat relative flex flex-col gap-1 rounded-xl border bg-card p-5 text-card-foreground shadow-sm has-[[data-slot=stat-card-link]]:transition-colors has-[[data-slot=stat-card-link]]:hover:bg-accent/50 has-[[data-slot=stat-card-link]:focus-visible]:border-ring has-[[data-slot=stat-card-link]:focus-visible]:ring-3 has-[[data-slot=stat-card-link]:focus-visible]:ring-ring/50',
+  'group/stat relative flex min-w-0 flex-col gap-1 rounded-xl border bg-card p-5 text-card-foreground shadow-sm has-[[data-slot=stat-card-link]]:transition-colors has-[[data-slot=stat-card-link]]:hover:bg-accent/50 has-[[data-slot=stat-card-link]:focus-visible]:border-ring has-[[data-slot=stat-card-link]:focus-visible]:ring-3 has-[[data-slot=stat-card-link]:focus-visible]:ring-ring/50',
   {
     variants: {
       variant: {

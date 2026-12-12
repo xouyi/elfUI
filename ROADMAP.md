@@ -51,7 +51,7 @@ Reka UI 2.11 (the version in this repo) already ships primitives for almost ever
 | v0.9 | Layout and utilities | 4 | 3 / 1 / 0 |
 | v0.10 | App-level composites | 4 | 0 / 2 / 2 |
 | v1.0 | Stabilisation (shipped in 1.0.0: library only) | 0 | API freeze, accessibility docs, upgrade and migration guides; app migration follows in 1.x |
-| v1.1 to v1.4 | Distinctive and honest (see [1.x](#1x-distinctive-and-honest)) | 17 planned | Anti-slop guide and tooling, editorial and field components |
+| v1.1 to v1.5 | Distinctive and honest (see [1.x](#1x-distinctive-and-honest)) | 19 (12 shipped) | Anti-slop guide and tooling, editorial and field components |
 | **Total** | | **66** | |
 
 Why this order: v0.3 delivers the form primitives every screen uses and the feedback states (loading, error, progress). v0.4 replaces the three hand-rolled overlay patterns (confirm dialog, sheet, toast host). v0.5 delivers the admin table stack that is duplicated verbatim in courses and stock. v0.6 delivers the inputs that are most costly to hand-roll. v0.7 to v0.9 are content-heavy or optional.
@@ -864,8 +864,9 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 | :--- | :--- | :--- | :--- |
 | v1.1 | Honest by default (shipped in 1.1.0) | Datum, Meter, Bullet Chart, Sparkline, Status Glyph | Anti-slop guide, agent skill and llms rules; docs site and Examples cleaned against the guide; `elfui design` writes a `DESIGN.md`; StatCard `placeholder`; Gradient Text `animate="once"` |
 | v1.2 | Editorial and quiet controls (shipped in 1.2.0) | Sidenote, Footnote and References, Diff, Annotated Image, Print Page, Link | Quiet input and button variants (underline, soft, subtle, morph); clickability rules in the anti-slop guide; row-link pattern |
-| v1.3 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
-| v1.4 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
+| v1.3 | Motion, type and resilience | none new | Motion tokens and rules, theme font tokens and a Typography page, tabular figures, a stress-test suite, `elfui design --add-correction` |
+| v1.4 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
+| v1.5 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
 
 ### v1.1: Honest by default
 
@@ -994,7 +995,26 @@ Feedback from the first apps built on 1.x added two themes to this release:
 - **Accessibility:** Plain document structure; print output keeps real text, not images.
 - **Complexity:** M. **Novatron:** course certificates, stock reports.
 
-### v1.3: Field tools
+### v1.3: Motion, type and resilience
+
+**Status:** shipped (v1.3.0).
+
+An anti-slop polish release, driven by research into why generated interfaces look alike (Anthropic's frontend design
+skill write-up, Emil Kowalski's design-engineering skills, and practitioner guides on "vibe-coded" tells). No new
+components; the existing ones get the details that separate a designed interface from a default one.
+
+- **Motion system.** Easing and duration tokens (`--elf-ease-*`, `--elf-duration-*`); every component animation audited:
+  ease-out for enter and exit, ease-in-out for movement, exits faster than enters, popups scale from 0.95 at their trigger,
+  transform and opacity only, a reduced-motion path for each. A subtle press scale on Button and Toggle.
+- **Typography.** Font tokens per theme (`--elf-font-sans`, `--elf-font-display`, `--elf-font-mono`) with a recommended pairing
+  that fits each theme's character, a Typography page, tabular figures wherever numbers line up or change, and a deliberate
+  pairing for the docs site itself.
+- **Resilience.** A stress-test suite that mounts components with worst-case content (long, short, huge, empty) at phone and
+  desktop widths, the fixes it found, and a "Break it before you ship it" section in the anti-slop guide.
+- **Taste capture.** `elfui design --add-correction` records a reviewer's correction with its reason in `DESIGN.md`, so agents
+  follow it next time.
+
+### v1.4: Field tools
 
 For work done standing up, on a phone, in bright light or with gloves: competitions, workshops, warehouses. Large targets,
 no hover dependence, undo instead of confirm where it is safe.
@@ -1065,7 +1085,7 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Accessibility:** APG Feed pattern (Page Up/Down between entries); times use `<time datetime>`.
 - **Complexity:** M. **Novatron:** pit notes in scout, stock change notes.
 
-### v1.4: Shape language and tooling
+### v1.5: Shape language and tooling
 
 - **Theme signature tokens.** `--elf-corner` (`round`, `cut`, `square`) adds a cut corner taken from the notch in the logo as
   an opt-in shape for Card, Button and Badge; `--elf-rule` sets the hairline style of separators; `--elf-focus-style` lets
