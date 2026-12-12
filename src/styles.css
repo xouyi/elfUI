@@ -57,6 +57,26 @@
   --radius-lg: var(--elf-radius);
   --radius-xl: calc(var(--elf-radius) + 4px);
   --radius-badge: var(--elf-radius-pill);
+
+  /* Motion curves: ease-elf-out, ease-elf-in-out and ease-elf utilities. Durations: duration-(--elf-duration-base) and so on. */
+  --ease-elf-out: var(--elf-ease-out);
+  --ease-elf-in-out: var(--elf-ease-in-out);
+  --ease-elf: var(--elf-ease);
+}
+
+/*
+ * Motion tokens (theme independent; a theme may override them). Enter and exit use ease-out, moving or morphing uses
+ * ease-in-out, hover and colour use the gentle ease. Exits run about 20% faster than the matching enter. UI motion stays
+ * under 300ms. Every animation also has a prefers-reduced-motion path.
+ */
+:root {
+  --elf-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --elf-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --elf-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --elf-duration-instant: 100ms;
+  --elf-duration-fast: 150ms;
+  --elf-duration-base: 200ms;
+  --elf-duration-slow: 250ms;
 }
 
 @layer base {
