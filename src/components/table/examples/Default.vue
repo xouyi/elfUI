@@ -31,7 +31,7 @@ const matches = [
             {{ m.result }}
           </ElfBadge>
         </ElfTableCell>
-        <ElfTableCell class="text-right">
+        <ElfTableCell class="text-right tabular-nums">
           {{ m.score }}
         </ElfTableCell>
       </ElfTableRow>
@@ -41,7 +41,7 @@ const matches = [
         <ElfTableCell :colspan="3">
           Total points
         </ElfTableCell>
-        <ElfTableCell class="text-right">
+        <ElfTableCell class="text-right tabular-nums">
           391
         </ElfTableCell>
       </ElfTableRow>

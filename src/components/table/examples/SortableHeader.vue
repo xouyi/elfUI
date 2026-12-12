@@ -57,7 +57,7 @@ function toggle(k: Key) {
     <ElfTableBody>
       <ElfTableRow v-for="r in sorted" :key="r.name">
         <ElfTableCell>{{ r.name }}</ElfTableCell>
-        <ElfTableCell class="text-right">
+        <ElfTableCell class="text-right tabular-nums">
           {{ r.points }}
         </ElfTableCell>
       </ElfTableRow>
