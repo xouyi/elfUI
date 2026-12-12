@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "registry/_generated/ui/card/Card.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { CardProps } from './index'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\nimport { Primitive } from 'reka-ui'\n\nconst props = withDefaults(defineProps<CardProps>(), { as: 'div' })\n</script>\n\n<template>\n  <Primitive\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    data-slot=\"card\"\n    :data-glass=\"props.glass ? '' : undefined\"\n    :class=\"cn('flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm', props.glass && glassClasses, props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { CardProps } from './index'\nimport { glassClasses } from '../../lib/glass'\nimport { cn } from '@/lib/utils'\nimport { Primitive } from 'reka-ui'\n\nconst props = withDefaults(defineProps<CardProps>(), { as: 'div' })\n</script>\n\n<template>\n  <Primitive\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    data-slot=\"card\"\n    :data-glass=\"props.glass ? '' : undefined\"\n    :class=\"cn('flex min-w-0 flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground wrap-break-word shadow-sm', props.glass && glassClasses, props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
       "type": "registry:ui"
     },
     {
@@ -36,7 +36,7 @@
     },
     {
       "path": "registry/_generated/ui/card/CardHeader.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { CardHeaderProps } from './index'\nimport { cn } from '@/lib/utils'\nimport { Primitive } from 'reka-ui'\n\nconst props = withDefaults(defineProps<CardHeaderProps>(), { as: 'div' })\n</script>\n\n<template>\n  <Primitive\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    data-slot=\"card-header\"\n    :class=\"cn('@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { CardHeaderProps } from './index'\nimport { cn } from '@/lib/utils'\nimport { Primitive } from 'reka-ui'\n\nconst props = withDefaults(defineProps<CardHeaderProps>(), { as: 'div' })\n</script>\n\n<template>\n  <Primitive\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    data-slot=\"card-header\"\n    :class=\"cn('@container/card-header grid auto-rows-min grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[minmax(0,1fr)_auto] [.border-b]:pb-6', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
       "type": "registry:ui"
     },
     {

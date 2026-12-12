@@ -24,12 +24,12 @@
     },
     {
       "path": "registry/_generated/ui/breadcrumb/BreadcrumbItem.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { BreadcrumbItemProps } from './index'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<BreadcrumbItemProps>()\n</script>\n\n<template>\n  <li\n    data-slot=\"breadcrumb-item\"\n    :class=\"cn('inline-flex items-center gap-1.5', props.class)\"\n  >\n    <slot />\n  </li>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { BreadcrumbItemProps } from './index'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<BreadcrumbItemProps>()\n</script>\n\n<template>\n  <li\n    data-slot=\"breadcrumb-item\"\n    :class=\"cn('inline-flex max-w-full min-w-0 items-center gap-1.5', props.class)\"\n  >\n    <slot />\n  </li>\n</template>\n",
       "type": "registry:ui"
     },
     {
       "path": "registry/_generated/ui/breadcrumb/BreadcrumbLink.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { BreadcrumbLinkProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<BreadcrumbLinkProps>(), {\n  as: 'a',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"breadcrumb-link\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { BreadcrumbLinkProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<BreadcrumbLinkProps>(), {\n  as: 'a',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"breadcrumb-link\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('min-w-0 rounded-sm wrap-anywhere transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
       "type": "registry:ui"
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "path": "registry/_generated/ui/breadcrumb/BreadcrumbPage.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { BreadcrumbPageProps } from './index'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<BreadcrumbPageProps>()\n</script>\n\n<template>\n  <span\n    data-slot=\"breadcrumb-page\"\n    role=\"link\"\n    aria-disabled=\"true\"\n    aria-current=\"page\"\n    :class=\"cn('font-normal text-foreground', props.class)\"\n  >\n    <slot />\n  </span>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { BreadcrumbPageProps } from './index'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<BreadcrumbPageProps>()\n</script>\n\n<template>\n  <span\n    data-slot=\"breadcrumb-page\"\n    role=\"link\"\n    aria-disabled=\"true\"\n    aria-current=\"page\"\n    :class=\"cn('min-w-0 font-normal text-foreground wrap-anywhere', props.class)\"\n  >\n    <slot />\n  </span>\n</template>\n",
       "type": "registry:ui"
     },
     {

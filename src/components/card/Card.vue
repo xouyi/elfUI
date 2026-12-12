@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<CardProps>(), { as: 'div' })
     :as-child="props.asChild"
     data-slot="card"
     :data-glass="props.glass ? '' : undefined"
-    :class="cn('flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm', props.glass && glassClasses, props.class)"
+    :class="cn('flex min-w-0 flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground wrap-break-word shadow-sm', props.glass && glassClasses, props.class)"
   >
     <slot />
   </Primitive>

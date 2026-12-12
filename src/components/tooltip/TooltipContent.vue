@@ -28,7 +28,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(
-        'z-50 w-fit max-w-[min(20rem,calc(100vw-1rem))] origin-(--reka-tooltip-content-transform-origin) rounded-md border bg-popover px-3 py-1.5 text-xs text-balance text-popover-foreground shadow-md',
+        'z-50 w-fit max-w-[min(20rem,calc(100vw-1rem))] origin-(--reka-tooltip-content-transform-origin) rounded-md border bg-popover px-3 py-1.5 text-xs text-balance wrap-anywhere text-popover-foreground shadow-md',
         'data-[state=closed]:animate-[elf-fade-out_100ms_ease-in_forwards] data-[state=delayed-open]:animate-[elf-fade-in_120ms_ease-out] data-[state=instant-open]:animate-[elf-fade-in_120ms_ease-out] motion-reduce:animate-none!',
         props.glass && [glassClasses, 'text-foreground'],
         props.class,

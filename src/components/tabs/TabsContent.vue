@@ -12,7 +12,7 @@ const delegatedProps = reactiveOmit(props, 'class')
   <TabsContent
     data-slot="tabs-content"
     v-bind="delegatedProps"
-    :class="cn('flex-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/50', props.class)"
+    :class="cn('flex-1 wrap-break-word outline-none focus-visible:ring-3 focus-visible:ring-ring/50', props.class)"
   >
     <slot />
   </TabsContent>

@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry/_generated/lib/utils.ts",
-      "content": "import type { ClassValue } from 'clsx'\nimport { clsx } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
+      "content": "import type { ClassValue } from 'clsx'\nimport { clsx } from 'clsx'\nimport { extendTailwindMerge } from 'tailwind-merge'\n\n// An explicit `h-*` in a consumer's `class` replaces a component's `min-h-*` (for example the Button size), so\n// `class=\"h-7\"` keeps working on components that use a minimum height to let long content grow.\nconst twMerge = extendTailwindMerge({ extend: { conflictingClassGroups: { h: ['min-h'] } } })\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
       "type": "registry:lib",
       "target": "lib/utils.ts"
     }
