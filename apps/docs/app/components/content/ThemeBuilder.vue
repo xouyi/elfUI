@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ElfGeneratedTheme, ElfThemeTokens } from '@xouyi/elfui'
+import type { ElfThemeTokens } from '@xouyi/elfui'
 import data from '~/generated/tokens.json'
 import { Shuffle } from '@lucide/vue'
-import { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfGoogleFontsUrl, elfThemeDirections, elfThemeToCss, generateElfTheme, randomElfThemeSeed } from '@xouyi/elfui'
+import { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfThemeToCss } from '@xouyi/elfui'
 
 type Scheme = 'light' | 'dark'
 interface Row { name: string, values: Record<string, { css?: string }> }
@@ -43,45 +43,25 @@ watch(base, (next) => {
   scheme.value = schemes[next] ?? 'dark'
 })
 
-// ---- shuffle: a rule-based random theme (generateElfTheme), with locks for the parts to keep
-const directionChoice = ref('any')
-const schemeChoice = ref<'any' | Scheme>('any')
-const seed = ref('')
-const keep = reactive({ colours: false, fonts: false, shape: false })
-const generated = shallowRef<ElfGeneratedTheme>()
-const fontTokens = ['font-sans', 'font-display', 'font-mono']
-const shapeTokens = ['radius', 'radius-pill', 'glow', 'glass-blur']
-
-function loadFonts(result: ElfGeneratedTheme) {
-  if (!import.meta.client) return
-  const href = elfGoogleFontsUrl([result.fonts.display, result.fonts.sans, result.fonts.mono])
-  if (document.head.querySelector(`link[href="${CSS.escape(href)}"]`)) return
-  const link = document.createElement('link')
-  link.rel = 'stylesheet'
-  link.href = href
-  document.head.append(link)
-}
-
-function shuffle(newSeed = true) {
-  if (newSeed || !seed.value.trim()) seed.value = randomElfThemeSeed()
-  const result = generateElfTheme({
-    seed: seed.value,
-    direction: directionChoice.value === 'any' ? undefined : directionChoice.value,
-    // Kept colours keep their scheme, so the new fonts and shape are chosen for it.
-    scheme: keep.colours ? scheme.value : schemeChoice.value === 'any' ? undefined : schemeChoice.value,
-  })
-  const next = result.theme.tokens as unknown as Record<string, string>
-  for (const [token, value] of Object.entries(next)) {
-    const isFont = fontTokens.includes(token)
-    const isShape = shapeTokens.includes(token)
-    if ((isFont && keep.fonts) || (isShape && keep.shape) || (!isFont && !isShape && keep.colours)) continue
-    values[token] = value
+// ---- import from the Theme Studio (sessionStorage, written by "Edit in builder")
+const imported = ref(false)
+onMounted(() => {
+  try {
+    const raw = sessionStorage.getItem('elfui:builder-import')
+    if (!raw) return
+    sessionStorage.removeItem('elfui:builder-import')
+    const data = JSON.parse(raw) as { name?: string, scheme?: Scheme, tokens?: Record<string, string> }
+    if (!data.tokens || typeof data.tokens !== 'object') return
+    for (const key of Object.keys(values)) delete values[key]
+    Object.assign(values, data.tokens)
+    if (data.scheme === 'light' || data.scheme === 'dark') scheme.value = data.scheme
+    if (typeof data.name === 'string') name.value = data.name
+    imported.value = true
   }
-  if (!keep.colours) scheme.value = result.theme.scheme
-  name.value = result.theme.name
-  generated.value = result
-  if (!keep.fonts) loadFonts(result)
-}
+  catch {
+    // Unreadable or blocked storage: keep the defaults.
+  }
+})
 
 const nameValid = computed(() => /^[a-z][a-z0-9-]*$/.test(name.value))
 const safeName = computed(() => (nameValid.value ? name.value : 'my-theme'))
@@ -191,92 +171,21 @@ const alertText: Record<string, [string, string]> = {
 
 <template>
   <div id="theme-builder" class="not-prose my-6 grid gap-6">
-    <!-- 0. Shuffle -->
-    <section aria-labelledby="tb-shuffle" class="grid gap-4 border bg-card p-4 sm:p-6">
-      <div class="grid gap-1">
-        <h2 id="tb-shuffle" class="doc-heading text-lg font-semibold">
-          Shuffle a starting point
-        </h2>
-        <p class="text-sm text-muted-foreground">
-          Random within rules: a direction picks the font pair, the corners and the colour families, and every result passes the contrast checks. Keep what you like and shuffle the rest.
-        </p>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div class="grid content-start gap-2">
-          <ElfLabel :for="`${uid}-direction`">
-            Direction
-          </ElfLabel>
-          <ElfSelect v-model="directionChoice">
-            <ElfSelectTrigger :id="`${uid}-direction`">
-              <span class="truncate">{{ directionChoice === 'any' ? 'Any' : elfThemeDirections.find(d => d.id === directionChoice)?.label }}</span>
-            </ElfSelectTrigger>
-            <ElfSelectContent>
-              <ElfSelectItem value="any">
-                Any
-              </ElfSelectItem>
-              <ElfSelectItem v-for="d in elfThemeDirections" :key="d.id" :value="d.id">
-                {{ d.label }}
-              </ElfSelectItem>
-            </ElfSelectContent>
-          </ElfSelect>
-        </div>
-        <div class="grid content-start gap-2">
-          <ElfLabel :for="`${uid}-scheme-choice`">
-            Scheme
-          </ElfLabel>
-          <ElfSelect v-model="schemeChoice" :disabled="keep.colours">
-            <ElfSelectTrigger :id="`${uid}-scheme-choice`">
-              <span>{{ schemeChoice === 'any' ? 'Any' : schemeChoice }}</span>
-            </ElfSelectTrigger>
-            <ElfSelectContent>
-              <ElfSelectItem value="any">
-                Any
-              </ElfSelectItem>
-              <ElfSelectItem value="dark">
-                dark
-              </ElfSelectItem>
-              <ElfSelectItem value="light">
-                light
-              </ElfSelectItem>
-            </ElfSelectContent>
-          </ElfSelect>
-        </div>
-        <div class="grid content-start gap-2">
-          <ElfLabel :for="`${uid}-seed`">
-            Seed
-          </ElfLabel>
-          <ElfInput :id="`${uid}-seed`" v-model="seed" class="font-mono" placeholder="Random" autocomplete="off" spellcheck="false" @keydown.enter="shuffle(false)" />
-        </div>
-      </div>
-      <fieldset class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <legend class="mb-2 text-sm font-medium">
-          Keep
-        </legend>
-        <div v-for="(label, key) in { colours: 'Colours', fonts: 'Fonts', shape: 'Corners and glow' }" :key="key" class="flex items-center gap-2">
-          <ElfCheckbox :id="`${uid}-keep-${key}`" v-model="keep[key]" />
-          <ElfLabel :for="`${uid}-keep-${key}`">
-            {{ label }}
-          </ElfLabel>
-        </div>
-      </fieldset>
-      <div class="flex flex-wrap gap-2">
-        <ElfButton @click="shuffle()">
-          <Shuffle aria-hidden="true" />
-          Shuffle
-        </ElfButton>
-        <ElfButton variant="outline" :disabled="!seed.trim()" @click="shuffle(false)">
-          Use this seed
-        </ElfButton>
-      </div>
-      <ul v-if="generated" class="grid gap-1 border-t pt-3 text-sm text-muted-foreground" aria-label="Why it looks like this">
-        <li v-for="note in generated.notes" :key="note">
-          {{ note }}
-        </li>
-      </ul>
-      <p class="text-xs text-muted-foreground">
-        The preview loads the fonts from Google Fonts. In your app, self-host them (for example with Fontsource).
+    <aside v-if="imported" class="border border-l-4 border-l-primary bg-card p-3 text-sm" role="status">
+      Imported from the Theme Studio: <span class="font-mono">{{ name }}</span>. Edit the tokens below.
+    </aside>
+    <aside class="flex flex-wrap items-center justify-between gap-3 border border-l-4 border-l-primary bg-card p-4">
+      <p class="text-sm">
+        <span class="font-medium">Want a starting point?</span>
+        <span class="text-muted-foreground"> Shuffle a complete theme, or build one around a palette from Coolors, Color Hunt or Lospec.</span>
       </p>
-    </section>
+      <ElfButton as-child size="sm">
+        <NuxtLink to="/studio">
+          <Shuffle aria-hidden="true" />
+          Open the Theme Studio
+        </NuxtLink>
+      </ElfButton>
+    </aside>
 
     <!-- 1. Start and edit -->
     <section aria-labelledby="tb-edit" class="grid gap-4 border bg-card p-4 sm:p-6">

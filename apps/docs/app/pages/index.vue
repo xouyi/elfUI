@@ -323,6 +323,9 @@ const add = `bunx ${site.name} add button dialog`
             <NuxtLink to="/docs/getting-started/theming" class="ml-1 font-medium text-foreground underline underline-offset-4">
               How theming works
             </NuxtLink>
+            <NuxtLink to="/studio" class="ml-3 font-medium text-foreground underline underline-offset-4">
+              Shuffle your own theme in the Studio
+            </NuxtLink>
           </dd>
         </dl>
       </div>

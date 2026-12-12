@@ -21,6 +21,14 @@ watch(() => route.path, () => (open.value = false))
           Documentation navigation
         </ElfDialogDescription>
       </ElfDialogHeader>
+      <nav aria-label="Site" class="grid gap-1 border-b px-4 pb-3 text-sm">
+        <NuxtLink to="/studio" class="font-medium underline underline-offset-4" @click="open = false">
+          Theme Studio
+        </NuxtLink>
+        <NuxtLink to="/examples" class="font-medium underline underline-offset-4" @click="open = false">
+          Examples
+        </NuxtLink>
+      </nav>
       <DocsSidebar :groups="groups" @navigate="open = false" />
     </ElfDialogContent>
   </ElfDialog>

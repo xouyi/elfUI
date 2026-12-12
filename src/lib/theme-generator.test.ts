@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseColor } from './color'
+import { colorToOklch, elfClassicPalettes } from './palette'
 import { elfGoogleFontsUrl, elfSlopFonts, elfSlopHues, elfThemeDirections, generateElfTheme } from './theme-generator'
 import { checkElfTheme, elfOptionalTokens, elfRequiredTokens, elfThemeToCss, parseElfThemeCss } from './theme-kit'
 
@@ -81,5 +82,48 @@ describe('generateElfTheme', () => {
     expect(url).toMatch(/^https:\/\/fonts\.googleapis\.com\/css2\?family=/)
     expect(url.match(/family=/g)!.length).toBe(new Set([fonts.display.family, fonts.sans.family, fonts.mono.family]).size)
     expect(url).toContain('display=swap')
+  })
+})
+
+describe('generateElfTheme with a palette', () => {
+  const palettes = elfClassicPalettes.filter((_, i) => i % 2 === 0)
+  const hueGap = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b))
+
+  it('passes checkElfTheme for classic palettes in both schemes', () => {
+    expect(palettes.length).toBeGreaterThanOrEqual(150)
+    for (const p of palettes) {
+      for (const scheme of ['light', 'dark'] as const) {
+        const result = generateElfTheme({ seed: p.name, palette: p.colors, scheme })
+        const check = checkElfTheme(result.theme)
+        expect(check.ok, `${p.name} ${scheme}`).toBe(true)
+        expect(result.palette).toEqual(p.colors)
+      }
+    }
+  })
+
+  it('takes the primary hue from the most saturated palette colour', () => {
+    for (const p of palettes) {
+      const best = p.colors.map(c => colorToOklch(c)!).filter(c => c[1] >= 0.05).sort((a, b) => b[1] - a[1])[0]
+      if (!best) continue
+      const { theme } = generateElfTheme({ seed: 'hue', palette: p.colors })
+      const primary = colorToOklch(theme.tokens.primary)!
+      expect(hueGap(primary[2], best[2]), p.name).toBeLessThan(12)
+    }
+  })
+
+  it('keeps a violet primary and adds a note', () => {
+    const { theme, notes } = generateElfTheme({ seed: 'v', palette: ['#6d28d9', '#f5f5f4', '#1c1917'] })
+    expect(checkElfTheme(theme).ok).toBe(true)
+    expect(notes.some(n => n.startsWith('Primary is in the violet band'))).toBe(true)
+    expect(notes.some(n => n.startsWith('Palette: 3 colours, primary from #6d28d9'))).toBe(true)
+  })
+
+  it('handles greyscale palettes and is deterministic', () => {
+    const grey = ['#111111', '#777777', '#eeeeee']
+    for (const scheme of ['light', 'dark'] as const) expect(checkElfTheme(generateElfTheme({ seed: 'g', palette: grey, scheme }).theme).ok).toBe(true)
+    const a = generateElfTheme({ seed: 'same', palette: elfClassicPalettes[3]!.colors })
+    const b = generateElfTheme({ seed: 'same', palette: elfClassicPalettes[3]!.colors })
+    expect(elfThemeToCss(a.theme)).toBe(elfThemeToCss(b.theme))
+    expect(a.notes).toEqual(b.notes)
   })
 })

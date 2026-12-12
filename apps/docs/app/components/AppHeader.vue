@@ -28,6 +28,11 @@ const { open: searchOpen, shortcut } = useSearchState()
           </NuxtLink>
         </ElfButton>
         <ElfButton as-child variant="ghost" size="sm" class="text-muted-foreground has-[[aria-current=page]]:bg-accent has-[[aria-current=page]]:text-foreground">
+          <NuxtLink to="/studio">
+            Studio
+          </NuxtLink>
+        </ElfButton>
+        <ElfButton as-child variant="ghost" size="sm" class="text-muted-foreground has-[[aria-current=page]]:bg-accent has-[[aria-current=page]]:text-foreground">
           <NuxtLink to="/examples">
             Examples
           </NuxtLink>

@@ -15,6 +15,7 @@
 import type { RGB } from './color'
 import type { ElfThemeDefinition, ElfThemeTokens } from './theme-kit'
 import { luminance, oklchToLinearSrgb, oklchToSrgb, toHex } from './color'
+import { colorToOklch, normalizeColor } from './palette'
 import { checkElfTheme, defineElfTheme } from './theme-kit'
 
 type Scheme = 'light' | 'dark'
@@ -49,6 +50,12 @@ export interface GenerateElfThemeOptions {
   scheme?: Scheme
   /** Force a direction by id (see `elfThemeDirections`); random by default. */
   direction?: string
+  /**
+   * Colours from a palette (hex, `rgb()` or `oklch()`), for example from `parseElfPalette()`. The most saturated colour becomes the
+   * primary, the least saturated tints the neutrals, the rest feed the chart colours, and the direction and scheme follow the
+   * palette's mood unless forced. Violet colours are kept (you chose them) and only noted. Always passes `checkElfTheme()`.
+   */
+  palette?: string[]
 }
 
 export interface ElfGeneratedTheme {
@@ -58,6 +65,8 @@ export interface ElfGeneratedTheme {
   fonts: { sans: ElfFontChoice, display: ElfFontChoice, mono: ElfFontChoice }
   /** Human-readable decisions, for example `Primary: oxblood red, hue 24°, chroma 0.12`. */
   notes: string[]
+  /** The input palette normalised to `#rrggbb`, when one was given. */
+  palette?: string[]
 }
 
 /** Hues the generator never uses for the accent colour: the indigo-violet-purple band of the generic AI default. */
@@ -340,11 +349,26 @@ const colorTokens = [
 /** Generates a theme from a seed and a set of design rules. See the module comment. */
 export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGeneratedTheme {
   const seed = options.seed?.trim() || randomElfThemeSeed()
-  const rnd = random(`${seed}|${options.direction ?? ''}|${options.scheme ?? ''}`)
+  const palette = [...new Set((options.palette ?? []).map(c => normalizeColor(c)).filter((c): c is string => !!c))]
+  const pal = palette.map(hex => ({ hex, lch: colorToOklch(hex)! }))
+  const rnd = random(`${seed}|${options.direction ?? ''}|${options.scheme ?? ''}${palette.length ? `|${palette.join('')}` : ''}`)
 
-  const rules = (options.direction && directions.find(d => d.id === options.direction)) || rnd.pick(directions)
-  if (options.direction && rules.id !== options.direction) throw new Error(`Unknown direction "${options.direction}". Use one of: ${directions.map(d => d.id).join(', ')}.`)
-  const scheme: Scheme = options.scheme ?? (rnd.next() < rules.dark ? 'dark' : 'light')
+  const forced = options.direction ? directions.find(d => d.id === options.direction) : undefined
+  if (options.direction && !forced) throw new Error(`Unknown direction "${options.direction}". Use one of: ${directions.map(d => d.id).join(', ')}.`)
+  const meanL = pal.length ? pal.reduce((sum, p) => sum + p.lch[0], 0) / pal.length : 0.5
+  const meanC = pal.length ? pal.reduce((sum, p) => sum + p.lch[1], 0) / pal.length : 0
+  const moodIds = meanC > 0.14 ? ['field', 'swiss', 'technical'] : meanC < 0.07 ? ['editorial', 'archive'] : ['humanist', 'editorial', 'swiss']
+  const rules = forced ?? (pal.length ? rnd.pick(directions.filter(d => moodIds.includes(d.id))) : rnd.pick(directions))
+  const schemeRoll = rnd.next()
+  // With a palette, pick the scheme its accent survives unchanged in: a light accent reads on dark, a deep one on light.
+  const accentL = pal.filter(p => p.lch[1] >= 0.05).sort((a, b) => b.lch[1] - a.lch[1])[0]?.lch[0]
+  const paletteScheme = (): Scheme => {
+    if (rules.dark === 1) return 'dark'
+    if (accentL !== undefined && accentL >= 0.64) return 'dark'
+    if (accentL !== undefined && accentL <= 0.55) return 'light'
+    return meanL < 0.5 || schemeRoll < rules.dark * 0.4 ? 'dark' : 'light'
+  }
+  const scheme: Scheme = options.scheme ?? (pal.length ? paletteScheme() : (schemeRoll < rules.dark ? 'dark' : 'light'))
   const dark = scheme === 'dark'
 
   // Type
@@ -361,10 +385,27 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
   // Colour: one accent, everything else neutral
   let hue = rnd.between(rnd.pick(rules.hues))
   if (inSlopBand(hue)) hue = hue < 287 ? elfSlopHues[0] - 5 : elfSlopHues[1] + 5
-  const chroma = rnd.between(rules.chroma)
-  const nHue = rules.neutralHue === 'primary' ? hue : rnd.between(rules.neutralHue)
-  const nC = rnd.between(rules.neutralChroma)
-  const bgL = rnd.between(rules.backgroundL[scheme])
+  let chroma = rnd.between(rules.chroma)
+  let nHue = rules.neutralHue === 'primary' ? hue : rnd.between(rules.neutralHue)
+  let nC = rnd.between(rules.neutralChroma)
+  let bgL = rnd.between(rules.backgroundL[scheme])
+
+  // A palette overrides the random picks: accent, neutral tint and background come from its colours.
+  let primarySource: { hex: string, lch: Lch } | undefined
+  if (pal.length) {
+    primarySource = pal.filter(p => p.lch[1] >= 0.05).sort((a, b) => b.lch[1] - a.lch[1])[0]
+    if (primarySource) {
+      hue = primarySource.lch[2]
+      chroma = primarySource.lch[1]
+    }
+    const minC = Math.min(...pal.map(p => p.lch[1]))
+    const quiet = pal.filter(p => p.lch[1] <= minC + 0.02).sort((a, b) => (dark ? a.lch[0] - b.lch[0] : b.lch[0] - a.lch[0]))[0]!
+    nHue = quiet.lch[2]
+    nC = clamp(quiet.lch[1], 0, 0.03)
+    const extreme = dark ? pal.reduce((a, b) => (b.lch[0] < a.lch[0] ? b : a)) : pal.reduce((a, b) => (b.lch[0] > a.lch[0] ? b : a))
+    if (dark && extreme.lch[0] < 0.25) bgL = clamp(extreme.lch[0], 0.1, 0.24)
+    else if (!dark && extreme.lch[0] > 0.93) bgL = clamp(extreme.lch[0], 0.93, 1)
+  }
   const n = (L: number, cScale = 1): Lch => [clamp(L), nC * cScale, nHue]
   const step = (d: number) => clamp(dark ? bgL + d : bgL - d) // away from the background
 
@@ -388,7 +429,8 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
 
   // Yellows and ambers only look like themselves near the top of the lightness range.
   const yellowish = hue >= 65 && hue <= 115
-  T.primary = [dark ? (yellowish ? 0.87 : 0.7) : 0.5, chroma, hue]
+  // A palette accent starts at its own lightness; the repair pass only moves it as far as contrast needs.
+  T.primary = primarySource ? [dark ? Math.max(primarySource.lch[0], 0.6) : Math.min(primarySource.lch[0], 0.62), chroma, hue] : [dark ? (yellowish ? 0.87 : 0.7) : 0.5, chroma, hue]
   T.ring = T.primary
   T['primary-foreground'] = dark ? n(0.16) : n(0.99, 0.3)
   T['primary-hover'] = [T.primary[0] - 0.05, chroma, hue]
@@ -410,10 +452,17 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
   }
 
   // Charts: five hues stepped by the golden angle from the primary, same lightness and chroma.
+  // With a palette, its other chromatic colours come first.
+  const chartPalette = pal.filter(p => p !== primarySource && p.lch[1] >= 0.03)
   for (let i = 0; i < 5; i++) {
+    const fromPalette = i === 0 ? undefined : chartPalette[i - 1]
+    if (fromPalette) {
+      T[`chart-${i + 1}`] = [dark ? 0.74 : 0.55, clamp(fromPalette.lch[1], 0.08, 0.2), fromPalette.lch[2]]
+      continue
+    }
     let h = (hue + i * 137.5) % 360
-    if (i > 0 && inSlopBand(h)) h = (h + 50) % 360
-    T[`chart-${i + 1}`] = [dark ? 0.74 : 0.55, clamp(chroma, 0.11, 0.16), h]
+    if (i > 0 && inSlopBand(h) && !primarySource) h = (h + 50) % 360
+    T[`chart-${i + 1}`] = [dark ? 0.74 : 0.55, clamp(chroma, pal.length ? 0.08 : 0.11, pal.length ? 0.2 : 0.16), h]
   }
 
   const name = (options.name ?? `${rules.id}-${seed}`).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^[^a-z]+/, '') || 'generated'
@@ -485,7 +534,11 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
     `Primary: ${hueName(hue)}, hue ${Math.round(hue)}°, chroma ${chroma.toFixed(2)}; the only saturated colour, hover ${hoverDarker ? 'darker' : 'lighter'}.`,
     `Neutrals: ${nC < 0.004 ? 'untinted' : `${nC < 0.012 ? 'faintly tinted' : 'tinted'} ${hueName(nHue)} (chroma ${nC.toFixed(3)})`}.`,
   ]
-  return { theme, seed, direction: { id: rules.id, label: rules.label, summary: rules.summary }, fonts: { sans, display, mono }, notes }
+  if (pal.length) {
+    notes.push(`Palette: ${pal.length} colour${pal.length === 1 ? '' : 's'}, primary from ${primarySource?.hex ?? 'a direction hue (no chromatic colour)'}.`)
+    if (primarySource && inSlopBand(hue)) notes.push('Primary is in the violet band most generated UIs use; consider another palette colour.')
+  }
+  return { theme, seed, direction: { id: rules.id, label: rules.label, summary: rules.summary }, fonts: { sans, display, mono }, notes, ...(pal.length ? { palette } : {}) }
 }
 
 /** A Google Fonts stylesheet URL for the fonts of a generated theme, for previews. Ship the fonts yourself in production. */
