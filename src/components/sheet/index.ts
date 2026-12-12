@@ -18,10 +18,10 @@ export const sheetVariants = cva(
   {
     variants: {
       side: {
-        right: 'inset-y-0 right-0 h-full w-[calc(100%-2.5rem)] border-l data-[state=closed]:animate-[elf-slide-out-right_150ms_ease-in_forwards] data-[state=open]:animate-[elf-slide-in-right_250ms_ease-out]',
-        left: 'inset-y-0 left-0 h-full w-[calc(100%-2.5rem)] border-r data-[state=closed]:animate-[elf-slide-out-left_150ms_ease-in_forwards] data-[state=open]:animate-[elf-slide-in-left_250ms_ease-out]',
-        top: 'inset-x-0 top-0 h-auto w-full rounded-b-lg border-b data-[state=closed]:animate-[elf-slide-out-top_150ms_ease-in_forwards] data-[state=open]:animate-[elf-slide-in-top_250ms_ease-out]',
-        bottom: 'inset-x-0 bottom-0 h-auto w-full rounded-t-lg border-t pb-[max(1rem,env(safe-area-inset-bottom))] data-[state=closed]:animate-[elf-slide-out-bottom_150ms_ease-in_forwards] data-[state=open]:animate-[elf-slide-in-bottom_250ms_ease-out] sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]',
+        right: 'inset-y-0 right-0 h-full w-[calc(100%-2.5rem)] border-l data-[state=closed]:animate-[elf-slide-out-right_var(--elf-duration-base)_var(--elf-ease-out)_forwards] data-[state=open]:animate-[elf-slide-in-right_var(--elf-duration-slow)_var(--elf-ease-out)]',
+        left: 'inset-y-0 left-0 h-full w-[calc(100%-2.5rem)] border-r data-[state=closed]:animate-[elf-slide-out-left_var(--elf-duration-base)_var(--elf-ease-out)_forwards] data-[state=open]:animate-[elf-slide-in-left_var(--elf-duration-slow)_var(--elf-ease-out)]',
+        top: 'inset-x-0 top-0 h-auto w-full rounded-b-lg border-b data-[state=closed]:animate-[elf-slide-out-top_var(--elf-duration-base)_var(--elf-ease-out)_forwards] data-[state=open]:animate-[elf-slide-in-top_var(--elf-duration-slow)_var(--elf-ease-out)]',
+        bottom: 'inset-x-0 bottom-0 h-auto w-full rounded-t-lg border-t pb-[max(1rem,env(safe-area-inset-bottom))] data-[state=closed]:animate-[elf-slide-out-bottom_var(--elf-duration-base)_var(--elf-ease-out)_forwards] data-[state=open]:animate-[elf-slide-in-bottom_var(--elf-duration-slow)_var(--elf-ease-out)] sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]',
       },
       size: {
         sm: '',

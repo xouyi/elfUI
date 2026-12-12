@@ -49,7 +49,7 @@ watch(() => props.status, () => {
       fill="none"
       aria-hidden="true"
       focusable="false"
-      :class="cn('shrink-0', props.live && changed && 'animate-[elf-status-change_400ms_ease-out_1] motion-reduce:animate-none')"
+      :class="cn('shrink-0', props.live && changed && 'animate-[elf-status-change_var(--elf-duration-slow)_var(--elf-ease-out)_1] motion-reduce:animate-none')"
     >
       <template v-if="props.status === 'ok'">
         <circle cx="8" cy="8" r="7" fill="currentColor" />

@@ -19,7 +19,7 @@ const forwarded = useForwardProps(delegatedProps)
   >
     <slot />
     <ChevronDown
-      class="relative top-px ml-0.5 size-3 transition-transform duration-200 group-data-[state=open]/navigation-trigger:rotate-180 motion-reduce:transition-none"
+      class="relative top-px ml-0.5 size-3 transition-transform duration-(--elf-duration-base) ease-(--elf-ease-in-out) group-data-[state=open]/navigation-trigger:rotate-180 motion-reduce:transition-none"
       aria-hidden="true"
     />
   </NavigationMenuTrigger>
