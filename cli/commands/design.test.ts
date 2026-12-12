@@ -110,3 +110,62 @@ describe('renderDesign', () => {
     expect(renderDesign({ ...base, theme: 'woodelf' })).toContain('it is light')
   })
 })
+
+describe('elfui design corrections', () => {
+  const add = (cwd: string, rule: string, reason: string) => run(['design', '--add-correction', rule, '--reason', reason, '--cwd', cwd])
+
+  it('ends a generated DESIGN.md with the Corrections section', async () => {
+    const cwd = tmp()
+    quiet()
+    await run(['design', ...flags, '--cwd', cwd])
+    const text = readFileSync(join(cwd, 'DESIGN.md'), 'utf8')
+    expect(text).toContain('\n## Corrections\n')
+    expect(text).toContain('— because <reason>')
+    expect(text.trimEnd().split('\n').at(-1)).toContain('--add-correction')
+  })
+
+  it('appends dated lines in order and keeps the rest of the file', async () => {
+    const cwd = tmp()
+    quiet()
+    await run(['design', ...flags, '--cwd', cwd])
+    expect(await add(cwd, 'Tables never wrap names', 'long names broke the row height')).toBe(0)
+    expect(await add(cwd, 'Primary only on the save button.', 'two filled buttons confused testers')).toBe(0)
+    const text = readFileSync(join(cwd, 'DESIGN.md'), 'utf8')
+    expect(text).toContain('# Design direction')
+    const lines = text.trimEnd().split('\n')
+    expect(lines.at(-2)).toMatch(/^- \d{4}-\d{2}-\d{2}: Tables never wrap names — because long names broke the row height$/)
+    expect(lines.at(-1)).toMatch(/^- \d{4}-\d{2}-\d{2}: Primary only on the save button — because two filled buttons confused testers$/)
+    expect(text.match(/## Corrections/g)).toHaveLength(1)
+  })
+
+  it('creates the section when the file has none and keeps a section that follows', async () => {
+    const cwd = tmp()
+    quiet()
+    writeFileSync(join(cwd, 'DESIGN.md'), '# Mine\n\n- Theme: elf\n')
+    await add(cwd, 'No glass on tables', 'unreadable')
+    expect(readFileSync(join(cwd, 'DESIGN.md'), 'utf8')).toMatch(/- Theme: elf\n\n## Corrections\n[\s\S]*\n\n- \d{4}-\d{2}-\d{2}: No glass on tables — because unreadable\n$/)
+    writeFileSync(join(cwd, 'DESIGN.md'), '# Mine\n\n## Corrections\n\n- 2026-01-01: a — because b\n\n## Notes\n\nkeep\n')
+    await add(cwd, 'c', 'd')
+    const text = readFileSync(join(cwd, 'DESIGN.md'), 'utf8')
+    expect(text).toMatch(/- 2026-01-01: a — because b\n- \d{4}-\d{2}-\d{2}: c — because d\n\n## Notes\n\nkeep\n$/)
+  })
+
+  it('refuses without a DESIGN.md, a rule or a reason', async () => {
+    const cwd = tmp()
+    await expect(add(cwd, 'rule', 'reason')).rejects.toThrow('does not exist')
+    writeFileSync(join(cwd, 'DESIGN.md'), '# Mine\n')
+    await expect(add(cwd, ' ', 'reason')).rejects.toThrow('cannot be empty')
+    await expect(run(['design', '--add-correction', 'rule', '--cwd', cwd])).rejects.toThrow('Missing --reason')
+    await expect(run(['design', '--reason', 'x', ...flags, '--cwd', cwd])).rejects.toThrow('belongs to --add-correction')
+    expect(readFileSync(join(cwd, 'DESIGN.md'), 'utf8')).toBe('# Mine\n')
+  })
+
+  it('writes nothing on --dry-run and allows the flags', async () => {
+    const cwd = tmp()
+    quiet()
+    writeFileSync(join(cwd, 'DESIGN.md'), '# Mine\n')
+    await run(['design', '--add-correction', 'a', '--reason', 'b', '--dry-run', '--cwd', cwd])
+    expect(readFileSync(join(cwd, 'DESIGN.md'), 'utf8')).toBe('# Mine\n')
+    for (const f of ['add-correction', 'reason']) expect(COMMAND_FLAGS.design).toContain(f)
+  })
+})
