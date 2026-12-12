@@ -2,7 +2,7 @@ import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 
 /** Classes of the floating menu panel, shared by DropdownMenu and ContextMenu (and their sub menus). */
-export const menuContentClass = 'z-50 min-w-40 overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=closed]:animate-[elf-fade-out_100ms_ease-in_forwards] data-[state=open]:animate-[elf-zoom-in_120ms_ease-out] motion-reduce:animate-none!'
+export const menuContentClass = 'z-50 min-w-40 overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=closed]:animate-[elf-fade-out_var(--elf-duration-instant)_var(--elf-ease-out)_forwards] data-[state=open]:animate-[elf-zoom-in_var(--elf-duration-fast)_var(--elf-ease-out)] motion-reduce:animate-none!'
 
 /** Classes of a group label inside a menu. */
 export const menuLabelClass = 'px-2 py-1.5 text-xs font-medium text-muted-foreground data-[inset]:pl-8'

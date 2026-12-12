@@ -83,7 +83,7 @@ const tickStyle = (percent: number) => vertical.value ? { bottom: `${percent}%` 
         data-slot="meter-indicator"
         :style="fillStyle"
         :class="cn(
-          'absolute transition-[width,height] duration-300 motion-reduce:transition-none',
+          'absolute transition-[width,height] duration-(--elf-duration-slow) ease-(--elf-ease-in-out) motion-reduce:transition-none',
           vertical ? 'inset-x-0 bottom-0' : 'inset-y-0 start-0',
           fillClass,
         )"

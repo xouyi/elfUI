@@ -19,7 +19,7 @@ const forwardedProps = useForwardProps(delegatedProps)
     >
       <slot />
       <slot name="icon">
-        <ChevronDown aria-hidden="true" class="pointer-events-none mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none" />
+        <ChevronDown aria-hidden="true" class="pointer-events-none mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-(--elf-duration-base) ease-(--elf-ease-in-out) motion-reduce:transition-none" />
       </slot>
     </AccordionTrigger>
   </AccordionHeader>

@@ -14,7 +14,7 @@ const forwarded = useForwardProps(delegatedProps)
     data-slot="navigation-menu-indicator"
     v-bind="forwarded"
     :class="cn(
-      'top-full z-1 flex h-2 items-end justify-center overflow-hidden data-[orientation=horizontal]:absolute data-[orientation=horizontal]:left-(--reka-navigation-menu-indicator-position) data-[orientation=horizontal]:w-(--reka-navigation-menu-indicator-size) data-[state=hidden]:animate-[elf-fade-out_100ms_ease-in_forwards] data-[state=visible]:animate-[elf-fade-in_150ms_ease-out] motion-reduce:animate-none!',
+      'top-full z-1 flex h-2 items-end justify-center overflow-hidden data-[orientation=horizontal]:absolute data-[orientation=horizontal]:left-(--reka-navigation-menu-indicator-position) data-[orientation=horizontal]:w-(--reka-navigation-menu-indicator-size) data-[state=hidden]:animate-[elf-fade-out_var(--elf-duration-instant)_var(--elf-ease-out)_forwards] data-[state=visible]:animate-[elf-fade-in_var(--elf-duration-fast)_var(--elf-ease-out)] motion-reduce:animate-none!',
       props.class,
     )"
   >
