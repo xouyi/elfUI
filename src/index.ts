@@ -483,6 +483,8 @@ export type { AutocompleteSuggestion } from './components/autocomplete'
 
 export { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfOptionalTokens, elfRequiredTokens, elfThemeToCss, parseElfThemeCss } from './lib/theme-kit'
 export type { DefineElfThemeOptions, ElfContrastResult, ElfOptionalTokenName, ElfRequiredTokenName, ElfThemeDefinition, ElfThemeReport, ElfThemeTokens, ElfTokenName } from './lib/theme-kit'
+export { elfGoogleFontsUrl, elfSlopFonts, elfSlopHues, elfThemeDirections, generateElfTheme, randomElfThemeSeed } from './lib/theme-generator'
+export type { ElfFontCategory, ElfFontChoice, ElfGeneratedTheme, ElfThemeDirection, GenerateElfThemeOptions } from './lib/theme-generator'
 
 export { Datum as ElfDatum, datumMoment, formatDatumAge, formatDatumMoment, isDatumStale } from './components/datum'
 export type { DatumMoment, DatumProps } from './components/datum'
