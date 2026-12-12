@@ -121,6 +121,11 @@ Expressive features in ElfUI are opt-in props. Use them only with a one-line rea
 
 - No endless animation (pulse, float, bounce, shimmer) except loading indicators while loading. Everything you add stops
   under `prefers-reduced-motion`.
+- Motion rules: ease-out (`--elf-ease-out`) for enter and exit, ease-in-out (`--elf-ease-in-out`) for things that move
+  or morph, `--elf-ease` for hover. Durations from the tokens (instant 100, fast 150, base 200, slow 250ms), never over
+  300ms, exits about 20% faster than enters. Popups scale from 0.95 (never 0) with `transform-origin` at the trigger.
+  Animate transform and opacity only. Buttons press to `scale(0.97)`. No motion on what is used hundreds of times a day
+  (command palette opened by keyboard).
 - A status dot marks a real live state; no glow, no endless pulse.
 - Icons name the thing next to them. No sparkles, stars, lightning, robots or magic wands as feature icons. If no icon
   fits, use none.
