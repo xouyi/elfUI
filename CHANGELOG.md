@@ -7,6 +7,10 @@
 - `elfui design`: the generated `DESIGN.md` ends with a `## Corrections` section that explains the convention (a dated "rule — because reason" line per reviewer correction), and `elfui design --add-correction "<rule>" --reason "<why>"` appends such a line to an existing `DESIGN.md`, creating the section if it is missing.
 - Browser stress tests (`tests/browser/stress.test.ts`) that mount components with worst-case content (long unbroken words, huge numbers, empty and one-row lists) at 360px and 1280px.
 
+### Changed
+
+- Long and huge content stays inside components (found by the new stress tests): `ElfButton` and `ElfBadge` wrap long labels instead of overflowing (Button heights are now `min-h-*`; an explicit `h-*` in `class` still wins), `ElfCard` and `ElfCardHeader`, `ElfStatCard`, `ElfMeter`, `ElfLink`, `ElfTimeline` content, `ElfTabsContent`, `ElfDialog` content, `ElfTooltip` content and the breadcrumb parts break long unbroken words, `ElfTabsList` scrolls sideways when its tabs do not fit, and the `ElfSelect` and `ElfCombobox` panels stay within the available width and wrap long options.
+
 ### Docs
 
 - Anti-slop guide: "Break it before you ship it" section, the Corrections convention under "Write it down", and a checklist line; mirrored in the agent skill and `antiSlopRules`.
