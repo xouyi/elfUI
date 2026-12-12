@@ -133,6 +133,9 @@ const F = {
   firaCode: font('Fira Code', 'mono'),
 }
 
+/** Every font the generator can pick, for editors that let people swap one. None is in `elfSlopFonts`. */
+export const elfThemeFonts: readonly ElfFontChoice[] = Object.values(F)
+
 const monos = [F.jetbrains, F.plexMono, F.spaceMono, F.martian, F.firaCode]
 
 interface DirectionRules extends ElfThemeDirection {

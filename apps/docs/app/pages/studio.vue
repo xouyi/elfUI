@@ -7,7 +7,7 @@
 -->
 <script setup lang="ts">
 import type { ElfGeneratedTheme, ElfPalette, ElfThemeDirection, ElfThemeTokens } from '@xouyi/elfui'
-import { Check, Code2, Download, Link2, Palette, Redo2, Shuffle, Undo2 } from '@lucide/vue'
+import { Check, Code2, Download, Link2, Palette, PenLine, Redo2, Shuffle, SlidersHorizontal, Undo2 } from '@lucide/vue'
 import { checkElfTheme, defineElfTheme, elfClassicPalettes, elfGoogleFontsUrl, elfThemeDirections, elfThemeToCss, fetchElfPalette, generateElfTheme, randomElfThemeSeed } from '@xouyi/elfui'
 
 type Scheme = 'light' | 'dark'
@@ -25,6 +25,8 @@ interface Entry {
   /** The options that reproduce this result from a link (locks are not part of it). */
   opts: { dir?: string, scheme?: Scheme, palette?: string[] }
   paletteLabel?: string
+  /** Changed by hand in the editor: the seed no longer reproduces it. */
+  edited?: boolean
   headline: string
 }
 
@@ -49,6 +51,8 @@ const keep = reactive({ colours: false, fonts: false, shape: false })
 const seedInput = ref(defaultSeed)
 const scene = ref('app')
 const outputOpen = ref(false)
+/** The rail shows the shuffle settings or the editor for the current result. */
+const mode = ref<'shuffle' | 'edit'>('shuffle')
 
 const directionSummary = computed(() => elfThemeDirections.find(d => d.id === directionChoice.value)?.summary ?? `Any direction: the seed picks one of the ${elfThemeDirections.length}.`)
 
@@ -122,6 +126,23 @@ function shuffle() {
 }
 function applySeed() {
   commit(build(seedInput.value.trim() || randomElfThemeSeed(), current.value))
+}
+// ---- hand edits: the first edit adds a new history entry, later ones update it, so undo returns to the generated result
+function applyEdit(tokens: Record<string, string>, fonts: Fonts) {
+  const entry = current.value
+  const notes = entry.edited ? entry.notes : ['Edited by hand after generating.', ...entry.notes]
+  const base = { ...entry, tokens, fonts, notes, edited: true }
+  const next = { ...base, headline: `${headlineOf(base)} (edited)` }
+  if (entry.edited) {
+    const list = [...history.value]
+    list[cursor.value] = next
+    history.value = list
+    announcement.value = ''
+    loadFonts(fonts)
+  }
+  else {
+    commit({ ...next, id: nextId++ })
+  }
 }
 function go(index: number) {
   if (index < 0 || index >= history.value.length) return
@@ -232,7 +253,7 @@ function shareUrl() {
 async function copyLink() {
   try {
     await navigator.clipboard.writeText(shareUrl())
-    toast.success('Link copied', { description: 'Anyone who opens it gets this theme.' })
+    toast.success('Link copied', { description: current.value.edited ? 'The link rebuilds the generated theme without your edits. Use Get the CSS to keep them.' : 'Anyone who opens it gets this theme.' })
   }
   catch {
     toast.error('Could not copy the link', { description: 'Copy the address from the browser bar instead.' })
@@ -360,123 +381,145 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
 
         <!-- Controls rail -->
         <div class="grid content-start gap-5 border-t pt-4 order-3 lg:order-none lg:[grid-area:controls] lg:overflow-y-auto lg:pr-2">
-          <fieldset class="grid gap-2">
-            <legend class="mb-1 text-sm font-medium">
-              Direction
-            </legend>
-            <ElfToggleGroup :model-value="directionChoice" type="single" variant="outline" size="sm" class="flex flex-wrap justify-start gap-1.5" aria-label="Design direction" @update:model-value="(v: unknown) => { if (typeof v === 'string' && v) directionChoice = v }">
-              <ElfToggleGroupItem value="any" class="data-[state=on]:border-primary">
-                Any
-              </ElfToggleGroupItem>
-              <ElfToggleGroupItem v-for="d in elfThemeDirections" :key="d.id" :value="d.id" :title="d.summary" class="data-[state=on]:border-primary">
-                {{ d.label }}
-              </ElfToggleGroupItem>
-            </ElfToggleGroup>
-            <p class="text-xs text-muted-foreground" aria-live="polite">
-              {{ directionSummary }}
-            </p>
-          </fieldset>
+          <ElfToggleGroup :model-value="mode" type="single" variant="outline" class="grid grid-cols-2 gap-1.5" aria-label="Rail" @update:model-value="(v: unknown) => { if (v === 'shuffle' || v === 'edit') mode = v }">
+            <ElfToggleGroupItem value="shuffle" class="data-[state=on]:border-primary">
+              <SlidersHorizontal aria-hidden="true" />
+              Shuffle settings
+            </ElfToggleGroupItem>
+            <ElfToggleGroupItem value="edit" class="data-[state=on]:border-primary">
+              <PenLine aria-hidden="true" />
+              Edit this theme
+            </ElfToggleGroupItem>
+          </ElfToggleGroup>
 
-          <fieldset class="grid gap-2">
-            <legend class="mb-1 text-sm font-medium">
-              Scheme
-            </legend>
-            <ElfToggleGroup :model-value="schemeChoice" type="single" variant="outline" size="sm" class="flex justify-start gap-1.5" aria-label="Colour scheme" :disabled="keep.colours" @update:model-value="(v: unknown) => { if (v === 'any' || v === 'light' || v === 'dark') schemeChoice = v }">
-              <ElfToggleGroupItem v-for="[value, label] in schemeItems" :key="value" :value="value" class="data-[state=on]:border-primary">
-                {{ label }}
-              </ElfToggleGroupItem>
-            </ElfToggleGroup>
-          </fieldset>
+          <StudioEditor
+            v-if="mode === 'edit'"
+            :tokens="current.tokens"
+            :fonts="current.fonts"
+            :scheme="current.scheme"
+            :failing="failing"
+            :checks="report.contrast.length"
+            @change="applyEdit"
+          />
+          <template v-else>
+            <fieldset class="grid gap-2">
+              <legend class="mb-1 text-sm font-medium">
+                Direction
+              </legend>
+              <ElfToggleGroup :model-value="directionChoice" type="single" variant="outline" size="sm" class="flex flex-wrap justify-start gap-1.5" aria-label="Design direction" @update:model-value="(v: unknown) => { if (typeof v === 'string' && v) directionChoice = v }">
+                <ElfToggleGroupItem value="any" class="data-[state=on]:border-primary">
+                  Any
+                </ElfToggleGroupItem>
+                <ElfToggleGroupItem v-for="d in elfThemeDirections" :key="d.id" :value="d.id" :title="d.summary" class="data-[state=on]:border-primary">
+                  {{ d.label }}
+                </ElfToggleGroupItem>
+              </ElfToggleGroup>
+              <p class="text-xs text-muted-foreground" aria-live="polite">
+                {{ directionSummary }}
+              </p>
+            </fieldset>
 
-          <!-- Palette -->
-          <section aria-labelledby="studio-palette" class="grid gap-2 border bg-card p-3">
-            <h2 id="studio-palette" class="flex items-center gap-2 text-sm font-medium">
-              <Palette class="size-4" aria-hidden="true" />
-              Colours from a palette
-            </h2>
-            <div v-if="palette" class="grid gap-2">
-              <div class="flex h-8 border" role="img" :aria-label="`${palette.name}: ${palette.colors.join(', ')}`">
-                <span v-for="c in palette.colors" :key="c" class="flex-1" :style="{ background: c }" :title="c" />
+            <fieldset class="grid gap-2">
+              <legend class="mb-1 text-sm font-medium">
+                Scheme
+              </legend>
+              <ElfToggleGroup :model-value="schemeChoice" type="single" variant="outline" size="sm" class="flex justify-start gap-1.5" aria-label="Colour scheme" :disabled="keep.colours" @update:model-value="(v: unknown) => { if (v === 'any' || v === 'light' || v === 'dark') schemeChoice = v }">
+                <ElfToggleGroupItem v-for="[value, label] in schemeItems" :key="value" :value="value" class="data-[state=on]:border-primary">
+                  {{ label }}
+                </ElfToggleGroupItem>
+              </ElfToggleGroup>
+            </fieldset>
+
+            <!-- Palette -->
+            <section aria-labelledby="studio-palette" class="grid gap-2 border bg-card p-3">
+              <h2 id="studio-palette" class="flex items-center gap-2 text-sm font-medium">
+                <Palette class="size-4" aria-hidden="true" />
+                Colours from a palette
+              </h2>
+              <div v-if="palette" class="grid gap-2">
+                <div class="flex h-8 border" role="img" :aria-label="`${palette.name}: ${palette.colors.join(', ')}`">
+                  <span v-for="c in palette.colors" :key="c" class="flex-1" :style="{ background: c }" :title="c" />
+                </div>
+                <p class="text-xs text-muted-foreground">
+                  <span class="font-medium text-foreground">{{ palette.name }}</span>, {{ palette.colors.length }} colours.
+                  <template v-if="palette.credit">
+                    {{ palette.credit }}.
+                  </template>
+                  Shuffle keeps this palette and varies direction, fonts and shape.
+                </p>
+                <ElfButton variant="outline" size="sm" class="justify-self-start" @click="clearPalette">
+                  Clear palette
+                </ElfButton>
+              </div>
+              <template v-else>
+                <ElfLabel :for="`${uid}-paste`" class="text-xs text-muted-foreground">
+                  Paste a Coolors, Color Hunt or Lospec link, or a list of colours.
+                </ElfLabel>
+              </template>
+              <ElfTextarea
+                :id="`${uid}-paste`"
+                v-model="pasteText"
+                :rows="2"
+                class="min-h-0 font-mono text-xs"
+                placeholder="https://coolors.co/264653-2a9d8f-e9c46a-f4a261-e76f51"
+                spellcheck="false"
+                autocomplete="off"
+                :aria-invalid="pasteError ? true : undefined"
+                :aria-describedby="pasteError ? `${uid}-paste-error` : undefined"
+                :aria-label="palette ? 'Paste another palette' : undefined"
+                @paste="onPaste"
+                @input="pasteError = ''"
+                @keydown.enter.exact.prevent="applyPaste"
+              />
+              <p v-if="pasteError" :id="`${uid}-paste-error`" role="alert" class="text-xs text-destructive-text">
+                {{ pasteError }}
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <ElfButton size="sm" :disabled="pasteBusy" @click="applyPaste">
+                  {{ pasteBusy ? 'Fetching...' : 'Use palette' }}
+                </ElfButton>
+                <ElfButton variant="outline" size="sm" @click="classicPalette">
+                  Classic palette
+                </ElfButton>
               </div>
               <p class="text-xs text-muted-foreground">
-                <span class="font-medium text-foreground">{{ palette.name }}</span>, {{ palette.colors.length }} colours.
-                <template v-if="palette.credit">
-                  {{ palette.credit }}.
-                </template>
-                Shuffle keeps this palette and varies direction, fonts and shape.
+                Find one on
+                <a href="https://coolors.co/palettes/trending" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">coolors.co</a>,
+                <a href="https://colorhunt.co/" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">colorhunt.co</a> or
+                <a href="https://lospec.com/palette-list" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">lospec.com/palette-list</a>
+                and paste it back here.
               </p>
-              <ElfButton variant="outline" size="sm" class="justify-self-start" @click="clearPalette">
-                Clear palette
-              </ElfButton>
-            </div>
-            <template v-else>
-              <ElfLabel :for="`${uid}-paste`" class="text-xs text-muted-foreground">
-                Paste a Coolors, Color Hunt or Lospec link, or a list of colours.
-              </ElfLabel>
-            </template>
-            <ElfTextarea
-              :id="`${uid}-paste`"
-              v-model="pasteText"
-              :rows="2"
-              class="min-h-0 font-mono text-xs"
-              placeholder="https://coolors.co/264653-2a9d8f-e9c46a-f4a261-e76f51"
-              spellcheck="false"
-              autocomplete="off"
-              :aria-invalid="pasteError ? true : undefined"
-              :aria-describedby="pasteError ? `${uid}-paste-error` : undefined"
-              :aria-label="palette ? 'Paste another palette' : undefined"
-              @paste="onPaste"
-              @input="pasteError = ''"
-              @keydown.enter.exact.prevent="applyPaste"
-            />
-            <p v-if="pasteError" :id="`${uid}-paste-error`" role="alert" class="text-xs text-destructive-text">
-              {{ pasteError }}
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <ElfButton size="sm" :disabled="pasteBusy" @click="applyPaste">
-                {{ pasteBusy ? 'Fetching...' : 'Use palette' }}
-              </ElfButton>
-              <ElfButton variant="outline" size="sm" @click="classicPalette">
-                Classic palette
-              </ElfButton>
-            </div>
-            <p class="text-xs text-muted-foreground">
-              Find one on
-              <a href="https://coolors.co/palettes/trending" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">coolors.co</a>,
-              <a href="https://colorhunt.co/" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">colorhunt.co</a> or
-              <a href="https://lospec.com/palette-list" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">lospec.com/palette-list</a>
-              and paste it back here.
-            </p>
-          </section>
+            </section>
 
-          <fieldset class="grid gap-2">
-            <legend class="mb-1 text-sm font-medium">
-              Keep when shuffling
-            </legend>
-            <div class="flex flex-wrap gap-x-5 gap-y-2">
-              <div v-for="item in keepItems" :key="item.key" class="flex items-center gap-2">
-                <ElfCheckbox :id="`${uid}-keep-${item.key}`" :model-value="isKept(item.key)" @update:model-value="setKept(item.key, $event)" />
-                <ElfLabel :for="`${uid}-keep-${item.key}`">
-                  {{ item.label }}
-                </ElfLabel>
+            <fieldset class="grid gap-2">
+              <legend class="mb-1 text-sm font-medium">
+                Keep when shuffling
+              </legend>
+              <div class="flex flex-wrap gap-x-5 gap-y-2">
+                <div v-for="item in keepItems" :key="item.key" class="flex items-center gap-2">
+                  <ElfCheckbox :id="`${uid}-keep-${item.key}`" :model-value="isKept(item.key)" @update:model-value="setKept(item.key, $event)" />
+                  <ElfLabel :for="`${uid}-keep-${item.key}`">
+                    {{ item.label }}
+                  </ElfLabel>
+                </div>
               </div>
-            </div>
-          </fieldset>
+            </fieldset>
 
-          <div class="grid gap-2">
-            <ElfLabel :for="`${uid}-seed`" class="text-sm font-medium">
-              Seed
-            </ElfLabel>
-            <div class="flex gap-2">
-              <ElfInput :id="`${uid}-seed`" v-model="seedInput" class="font-mono" autocomplete="off" spellcheck="false" aria-describedby="studio-seed-hint" @keydown.enter="applySeed" />
-              <ElfButton variant="outline" @click="applySeed">
-                Apply
-              </ElfButton>
+            <div class="grid gap-2">
+              <ElfLabel :for="`${uid}-seed`" class="text-sm font-medium">
+                Seed
+              </ElfLabel>
+              <div class="flex gap-2">
+                <ElfInput :id="`${uid}-seed`" v-model="seedInput" class="font-mono" autocomplete="off" spellcheck="false" aria-describedby="studio-seed-hint" @keydown.enter="applySeed" />
+                <ElfButton variant="outline" @click="applySeed">
+                  Apply
+                </ElfButton>
+              </div>
+              <p id="studio-seed-hint" class="text-xs text-muted-foreground">
+                The same seed and options give the same theme. Press Enter to apply.
+              </p>
             </div>
-            <p id="studio-seed-hint" class="text-xs text-muted-foreground">
-              The same seed and options give the same theme. Press Enter to apply.
-            </p>
-          </div>
+          </template>
         </div>
 
         <!-- Preview -->
@@ -488,10 +531,14 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
               </ElfToggleGroupItem>
             </ElfToggleGroup>
             <p class="min-w-0 flex-1 truncate text-sm text-muted-foreground" :title="current.headline">
-              <span class="font-medium text-foreground">{{ current.direction.label }}, {{ current.scheme }}</span>
+              <span class="font-medium text-foreground">{{ current.direction.label }}, {{ current.scheme }}<template v-if="current.edited">, edited</template></span>
               <span class="hidden xl:inline">: {{ current.fonts.display.family }} / {{ current.fonts.sans.family }}</span>
             </p>
             <div class="flex flex-wrap gap-2">
+              <ElfButton variant="outline" size="sm" :aria-pressed="mode === 'edit'" @click="mode = mode === 'edit' ? 'shuffle' : 'edit'">
+                <PenLine aria-hidden="true" />
+                {{ mode === 'edit' ? 'Done editing' : 'Edit' }}
+              </ElfButton>
               <ElfButton variant="outline" size="sm" @click="copyLink">
                 <Link2 aria-hidden="true" />
                 Copy link
@@ -554,7 +601,7 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
           <ElfSheetContent side="right" class="w-full gap-0 overflow-y-auto sm:max-w-xl">
             <ElfSheetHeader>
               <ElfSheetTitle>{{ current.name }}</ElfSheetTitle>
-              <ElfSheetDescription>{{ current.headline }}. Seed {{ current.seed }}.</ElfSheetDescription>
+              <ElfSheetDescription>{{ current.headline }}. {{ current.edited ? `Generated from seed ${current.seed}, then edited.` : `Seed ${current.seed}.` }}</ElfSheetDescription>
             </ElfSheetHeader>
             <div class="grid gap-5 px-4 pb-6">
               <div class="flex flex-wrap gap-2">
