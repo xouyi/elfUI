@@ -20,7 +20,8 @@ export function parseColor(value: string): RGB {
   throw new Error(`Unsupported color: ${value}`)
 }
 
-export function oklchToSrgb(L: number, C: number, hDeg: number): RGB {
+/** OKLCH to linear sRGB without clamping: a channel outside 0..1 means the colour is outside the sRGB gamut. */
+export function oklchToLinearSrgb(L: number, C: number, hDeg: number): RGB {
   const h = (hDeg * Math.PI) / 180
   const a = C * Math.cos(h)
   const b = C * Math.sin(h)
@@ -32,6 +33,11 @@ export function oklchToSrgb(L: number, C: number, hDeg: number): RGB {
     -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
     -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ]
+  return lin
+}
+
+export function oklchToSrgb(L: number, C: number, hDeg: number): RGB {
+  const lin = oklchToLinearSrgb(L, C, hDeg)
   const enc = (x: number) => {
     const c = Math.min(1, Math.max(0, x))
     return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055

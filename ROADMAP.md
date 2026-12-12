@@ -51,7 +51,7 @@ Reka UI 2.11 (the version in this repo) already ships primitives for almost ever
 | v0.9 | Layout and utilities | 4 | 3 / 1 / 0 |
 | v0.10 | App-level composites | 4 | 0 / 2 / 2 |
 | v1.0 | Stabilisation (shipped in 1.0.0: library only) | 0 | API freeze, accessibility docs, upgrade and migration guides; app migration follows in 1.x |
-| v1.1 to v1.5 | Distinctive and honest (see [1.x](#1x-distinctive-and-honest)) | 19 (12 shipped) | Anti-slop guide and tooling, editorial and field components |
+| v1.1 to v1.6 | Distinctive and honest (see [1.x](#1x-distinctive-and-honest)) | 19 (12 shipped) | Anti-slop guide and tooling, editorial and field components |
 | **Total** | | **66** | |
 
 Why this order: v0.3 delivers the form primitives every screen uses and the feedback states (loading, error, progress). v0.4 replaces the three hand-rolled overlay patterns (confirm dialog, sheet, toast host). v0.5 delivers the admin table stack that is duplicated verbatim in courses and stock. v0.6 delivers the inputs that are most costly to hand-roll. v0.7 to v0.9 are content-heavy or optional.
@@ -864,9 +864,10 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 | :--- | :--- | :--- | :--- |
 | v1.1 | Honest by default (shipped in 1.1.0) | Datum, Meter, Bullet Chart, Sparkline, Status Glyph | Anti-slop guide, agent skill and llms rules; docs site and Examples cleaned against the guide; `elfui design` writes a `DESIGN.md`; StatCard `placeholder`; Gradient Text `animate="once"` |
 | v1.2 | Editorial and quiet controls (shipped in 1.2.0) | Sidenote, Footnote and References, Diff, Annotated Image, Print Page, Link | Quiet input and button variants (underline, soft, subtle, morph); clickability rules in the anti-slop guide; row-link pattern |
-| v1.3 | Motion, type and resilience | none new | Motion tokens and rules, theme font tokens and a Typography page, tabular figures, a stress-test suite, `elfui design --add-correction` |
-| v1.4 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
-| v1.5 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
+| v1.3 | Motion, type and resilience (shipped in 1.3.0) | none new | Motion tokens and rules, theme font tokens and a Typography page, tabular figures, a stress-test suite, `elfui design --add-correction` |
+| v1.4 | Theme generator and Studio (shipped in 1.4.0) | none new | `generateElfTheme` with eight design directions and anti-slop rules; palette import (Coolors, Color Hunt, Lospec, Sanzo Wada); the Theme Studio page with an in-page editor |
+| v1.5 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
+| v1.6 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
 
 ### v1.1: Honest by default
 
@@ -1014,7 +1015,21 @@ components; the existing ones get the details that separate a designed interface
 - **Taste capture.** `elfui design --add-correction` records a reviewer's correction with its reason in `DESIGN.md`, so agents
   follow it next time.
 
-### v1.4: Field tools
+### v1.4: Theme generator and Studio
+
+**Status:** shipped (v1.4.0).
+
+A theme that is random but not generic. Rule sets stand in for a designer's taste, and every result is checked.
+
+- **`generateElfTheme`.** A seeded generator with eight design directions (Editorial, Field, Technical, Humanist, Swiss,
+  Archive, Nocturne, Brutalist). Each direction fixes font pairs, radius, hue families, chroma, neutrals and glass. Primary
+  hues avoid the violet band, the default AI fonts are never picked, and every result passes WCAG 2.2 AA (`checkElfTheme`).
+- **Palette import.** `parseElfPalette` and `fetchElfPalette` read Coolors, Color Hunt and Lospec links or a list of colours;
+  `elfClassicPalettes` ships the Sanzo Wada combinations. The generator builds a full theme around a palette.
+- **Theme Studio.** A standalone page (`/studio`): shuffle with keyboard shortcuts and history, keep colours, fonts or shape,
+  preview three realistic scenes, edit colours, fonts and shape in place with the contrast check live, and export the CSS.
+
+### v1.5: Field tools
 
 For work done standing up, on a phone, in bright light or with gloves: competitions, workshops, warehouses. Large targets,
 no hover dependence, undo instead of confirm where it is safe.
@@ -1085,7 +1100,7 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Accessibility:** APG Feed pattern (Page Up/Down between entries); times use `<time datetime>`.
 - **Complexity:** M. **Novatron:** pit notes in scout, stock change notes.
 
-### v1.5: Shape language and tooling
+### v1.6: Shape language and tooling
 
 - **Theme signature tokens.** `--elf-corner` (`round`, `cut`, `square`) adds a cut corner taken from the notch in the logo as
   an opt-in shape for Card, Button and Badge; `--elf-rule` sets the hairline style of separators; `--elf-focus-style` lets

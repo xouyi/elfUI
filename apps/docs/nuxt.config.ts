@@ -78,7 +78,7 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    prerender: { crawlLinks: true, routes: ['/', '/docs', '/sitemap.xml', '/search.json', '/404.html', ...exampleRoutes], failOnError: true },
+    prerender: { crawlLinks: true, routes: ['/', '/docs', '/studio', '/sitemap.xml', '/search.json', '/404.html', ...exampleRoutes], failOnError: true },
   },
   experimental: { payloadExtraction: true },
   telemetry: false,

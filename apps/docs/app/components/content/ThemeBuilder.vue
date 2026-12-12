@@ -129,6 +129,10 @@ const previewStyle = computed(() => {
   for (const [token, value] of Object.entries(theme.value.tokens)) {
     if (value) style[`--elf-${token}`] = value
   }
+  // The docs site sets its own --font-* at the root; point them back at the theme inside the preview.
+  for (const role of ['sans', 'display', 'mono']) {
+    if (theme.value.tokens[`font-${role}` as keyof ElfThemeTokens]) style[`--font-${role}`] = `var(--elf-font-${role})`
+  }
   return style
 })
 
@@ -251,7 +255,15 @@ const alertText: Record<string, [string, string]> = {
       <h2 id="tb-preview" class="doc-heading text-lg font-semibold">
         2. Preview
       </h2>
-      <div :data-theme="safeName" :style="previewStyle" class="grid gap-6 border bg-background p-4 text-foreground sm:p-6">
+      <div :data-theme="safeName" :style="previewStyle" class="grid gap-6 border bg-background p-4 font-sans text-foreground sm:p-6">
+        <div class="grid max-w-prose gap-2">
+          <p class="font-display text-3xl leading-tight font-semibold text-balance">
+            Qualification day, field 2
+          </p>
+          <p class="text-sm text-muted-foreground">
+            Match 14 starts at 10:40. Bring the spare battery and check the bumpers before queueing. Telemetry: <code class="font-mono text-foreground">vbat=12.6 cycle=18ms</code>
+          </p>
+        </div>
         <div class="flex flex-wrap items-center gap-2">
           <ElfButton>Primary</ElfButton>
           <ElfButton variant="secondary">

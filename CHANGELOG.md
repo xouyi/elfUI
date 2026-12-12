@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.0
+
+Theme generator and Studio: random themes that follow design rules instead of looking generated. No breaking changes.
+
+### Added
+
+- `generateElfTheme(options)`: a seeded, rule-based theme generator. Eight design directions (`elfThemeDirections`: Editorial, Field, Technical, Humanist, Swiss, Archive, Nocturne, Brutalist) fix the font pair, radius, hue families, chroma, neutral tint, glow and glass. The primary hue never falls in the violet band (`elfSlopHues`), none of the default AI fonts (`elfSlopFonts`) is picked, status colours keep their conventional hues, and every result passes WCAG 2.2 AA. The result carries the theme, the fonts, the seed and plain-language notes on why it looks the way it does.
+- `randomElfThemeSeed()`, `elfGoogleFontsUrl(fonts)` for previews, and `elfThemeFonts`, the font catalogue the generator picks from.
+- Palette import: `parseElfPalette(input)` reads Coolors and Color Hunt links or any list of colours, `fetchElfPalette(input)` also resolves Lospec palette links, and `elfClassicPalettes` ships 348 combinations from Sanzo Wada's *A Dictionary of Color Combinations* (dataset by Matt DesLauriers, MIT). Pass `palette` to `generateElfTheme` to build a theme around one.
+
+### Docs
+
+- Theme Studio (`/studio`), a standalone page that opens in a new tab: shuffle with Space or S and walk the history with the arrow keys, keep colours, fonts or shape, choose a direction and scheme, paste a palette link, preview an app, an article and the controls, edit colours, fonts and shape in place with the contrast check live, copy a share link and download the CSS.
+- Create a theme: a "Generate a theme" section for the generator and palette API.
+- Roadmap: v1.4 is the theme generator; field tools move to v1.5 and shape language to v1.6.
+
 ## 1.3.0
 
 Motion, type and resilience: an anti-AI-slop polish release. A motion system with tokens and audited component animations, font tokens per theme and a Typography page, tabular figures, a stress-test suite with the fixes it found, and `elfui design --add-correction` to record design corrections. No breaking changes.
