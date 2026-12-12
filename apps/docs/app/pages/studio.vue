@@ -50,7 +50,7 @@ const seedInput = ref(defaultSeed)
 const scene = ref('app')
 const outputOpen = ref(false)
 
-const directionSummary = computed(() => elfThemeDirections.find(d => d.id === directionChoice.value)?.summary ?? 'Any direction: the seed picks one of the six.')
+const directionSummary = computed(() => elfThemeDirections.find(d => d.id === directionChoice.value)?.summary ?? `Any direction: the seed picks one of the ${elfThemeDirections.length}.`)
 
 // ---- palette
 const palette = ref<ElfPalette>()
@@ -323,287 +323,307 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
 </script>
 
 <template>
-  <div class="mx-auto grid w-full max-w-[100rem] gap-4 p-3 sm:p-4 lg:h-[calc(100dvh-3.5rem)] lg:grid-cols-[22rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:[grid-template-areas:'top_preview''controls_preview']">
-    <!-- Primary action -->
-    <section aria-labelledby="studio-title" class="grid content-start gap-3 lg:[grid-area:top]">
-      <div class="grid gap-1">
-        <h1 id="studio-title" class="doc-heading text-2xl font-semibold tracking-tight">
-          Theme Studio
-        </h1>
-        <p class="text-sm text-muted-foreground">
-          Random within design rules, and every result passes WCAG 2.2 AA contrast.
-        </p>
-      </div>
-      <div class="flex gap-2">
-        <ElfButton size="lg" class="flex-1" @click="shuffle">
-          <Shuffle aria-hidden="true" />
-          Shuffle
-        </ElfButton>
-        <ElfButton variant="outline" size="icon" class="size-10" aria-label="Previous result" :disabled="!canBack" @click="go(cursor - 1)">
-          <Undo2 aria-hidden="true" />
-        </ElfButton>
-        <ElfButton variant="outline" size="icon" class="size-10" aria-label="Next result" :disabled="!canForward" @click="go(cursor + 1)">
-          <Redo2 aria-hidden="true" />
-        </ElfButton>
-      </div>
-      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground" aria-label="Keyboard shortcuts">
-        <span class="inline-flex items-center gap-1"><ElfKbd>Space</ElfKbd> or <ElfKbd>S</ElfKbd> shuffle</span>
-        <span class="inline-flex items-center gap-1"><ElfKbd>←</ElfKbd><ElfKbd>→</ElfKbd> or <ElfKbd>Z</ElfKbd> history</span>
-      </p>
-    </section>
-
-    <!-- Controls rail -->
-    <div class="grid content-start gap-5 border-t pt-4 order-3 lg:order-none lg:[grid-area:controls] lg:overflow-y-auto lg:pr-2">
-      <fieldset class="grid gap-2">
-        <legend class="mb-1 text-sm font-medium">
-          Direction
-        </legend>
-        <ElfToggleGroup :model-value="directionChoice" type="single" variant="outline" size="sm" class="flex flex-wrap justify-start gap-1.5" aria-label="Design direction" @update:model-value="(v: unknown) => { if (typeof v === 'string' && v) directionChoice = v }">
-          <ElfToggleGroupItem value="any" class="data-[state=on]:border-primary">
-            Any
-          </ElfToggleGroupItem>
-          <ElfToggleGroupItem v-for="d in elfThemeDirections" :key="d.id" :value="d.id" :title="d.summary" class="data-[state=on]:border-primary">
-            {{ d.label }}
-          </ElfToggleGroupItem>
-        </ElfToggleGroup>
-        <p class="text-xs text-muted-foreground" aria-live="polite">
-          {{ directionSummary }}
-        </p>
-      </fieldset>
-
-      <fieldset class="grid gap-2">
-        <legend class="mb-1 text-sm font-medium">
-          Scheme
-        </legend>
-        <ElfToggleGroup :model-value="schemeChoice" type="single" variant="outline" size="sm" class="flex justify-start gap-1.5" aria-label="Colour scheme" :disabled="keep.colours" @update:model-value="(v: unknown) => { if (v === 'any' || v === 'light' || v === 'dark') schemeChoice = v }">
-          <ElfToggleGroupItem v-for="[value, label] in schemeItems" :key="value" :value="value" class="data-[state=on]:border-primary">
-            {{ label }}
-          </ElfToggleGroupItem>
-        </ElfToggleGroup>
-      </fieldset>
-
-      <!-- Palette -->
-      <section aria-labelledby="studio-palette" class="grid gap-2 border bg-card p-3">
-        <h2 id="studio-palette" class="flex items-center gap-2 text-sm font-medium">
-          <Palette class="size-4" aria-hidden="true" />
-          Colours from a palette
-        </h2>
-        <div v-if="palette" class="grid gap-2">
-          <div class="flex h-8 border" role="img" :aria-label="`${palette.name}: ${palette.colors.join(', ')}`">
-            <span v-for="c in palette.colors" :key="c" class="flex-1" :style="{ background: c }" :title="c" />
-          </div>
-          <p class="text-xs text-muted-foreground">
-            <span class="font-medium text-foreground">{{ palette.name }}</span>, {{ palette.colors.length }} colours.
-            <template v-if="palette.credit">
-              {{ palette.credit }}.
-            </template>
-            Shuffle keeps this palette and varies direction, fonts and shape.
-          </p>
-          <ElfButton variant="outline" size="sm" class="justify-self-start" @click="clearPalette">
-            Clear palette
-          </ElfButton>
-        </div>
-        <template v-else>
-          <ElfLabel :for="`${uid}-paste`" class="text-xs text-muted-foreground">
-            Paste a Coolors, Color Hunt or Lospec link, or a list of colours.
-          </ElfLabel>
-        </template>
-        <ElfTextarea
-          :id="`${uid}-paste`"
-          v-model="pasteText"
-          :rows="2"
-          class="min-h-0 font-mono text-xs"
-          placeholder="https://coolors.co/264653-2a9d8f-e9c46a-f4a261-e76f51"
-          spellcheck="false"
-          autocomplete="off"
-          :aria-invalid="pasteError ? true : undefined"
-          :aria-describedby="pasteError ? `${uid}-paste-error` : undefined"
-          :aria-label="palette ? 'Paste another palette' : undefined"
-          @paste="onPaste"
-          @input="pasteError = ''"
-          @keydown.enter.exact.prevent="applyPaste"
-        />
-        <p v-if="pasteError" :id="`${uid}-paste-error`" role="alert" class="text-xs text-destructive-text">
-          {{ pasteError }}
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <ElfButton size="sm" :disabled="pasteBusy" @click="applyPaste">
-            {{ pasteBusy ? 'Fetching...' : 'Use palette' }}
-          </ElfButton>
-          <ElfButton variant="outline" size="sm" @click="classicPalette">
-            Classic palette
-          </ElfButton>
-        </div>
-        <p class="text-xs text-muted-foreground">
-          Find one on
-          <a href="https://coolors.co/palettes/trending" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">coolors.co</a>,
-          <a href="https://colorhunt.co/" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">colorhunt.co</a> or
-          <a href="https://lospec.com/palette-list" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">lospec.com/palette-list</a>
-          and paste it back here.
-        </p>
-      </section>
-
-      <fieldset class="grid gap-2">
-        <legend class="mb-1 text-sm font-medium">
-          Keep when shuffling
-        </legend>
-        <div class="flex flex-wrap gap-x-5 gap-y-2">
-          <div v-for="item in keepItems" :key="item.key" class="flex items-center gap-2">
-            <ElfCheckbox :id="`${uid}-keep-${item.key}`" :model-value="isKept(item.key)" @update:model-value="setKept(item.key, $event)" />
-            <ElfLabel :for="`${uid}-keep-${item.key}`">
-              {{ item.label }}
-            </ElfLabel>
-          </div>
-        </div>
-      </fieldset>
-
-      <div class="grid gap-2">
-        <ElfLabel :for="`${uid}-seed`" class="text-sm font-medium">
-          Seed
-        </ElfLabel>
-        <div class="flex gap-2">
-          <ElfInput :id="`${uid}-seed`" v-model="seedInput" class="font-mono" autocomplete="off" spellcheck="false" aria-describedby="studio-seed-hint" @keydown.enter="applySeed" />
-          <ElfButton variant="outline" @click="applySeed">
-            Apply
-          </ElfButton>
-        </div>
-        <p id="studio-seed-hint" class="text-xs text-muted-foreground">
-          The same seed and options give the same theme. Press Enter to apply.
-        </p>
-      </div>
-    </div>
-
-    <!-- Preview -->
-    <section aria-label="Preview" class="grid min-h-0 min-w-0 gap-3 order-2 lg:order-none lg:[grid-area:preview] lg:grid-rows-[auto_minmax(0,1fr)_auto]">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ElfToggleGroup :model-value="scene" type="single" variant="outline" size="sm" aria-label="Preview scene" @update:model-value="(v: unknown) => { if (typeof v === 'string' && v) scene = v }">
-          <ElfToggleGroupItem v-for="[value, label] in sceneItems" :key="value" :value="value" class="data-[state=on]:border-primary">
-            {{ label }}
-          </ElfToggleGroupItem>
-        </ElfToggleGroup>
-        <p class="min-w-0 flex-1 truncate text-sm text-muted-foreground" :title="current.headline">
-          <span class="font-medium text-foreground">{{ current.direction.label }}, {{ current.scheme }}</span>
-          <span class="hidden xl:inline">: {{ current.fonts.display.family }} / {{ current.fonts.sans.family }}</span>
-        </p>
-        <div class="flex flex-wrap gap-2">
-          <ElfButton variant="outline" size="sm" @click="copyLink">
-            <Link2 aria-hidden="true" />
-            Copy link
-          </ElfButton>
-          <ElfButton variant="outline" size="sm" @click="editInBuilder">
-            <PenLine aria-hidden="true" />
-            Edit in builder
-          </ElfButton>
-          <ElfButton size="sm" variant="secondary" @click="outputOpen = true">
-            <Code2 aria-hidden="true" />
-            Get the CSS
-          </ElfButton>
-        </div>
-      </div>
-
-      <div
-        :data-theme="current.name"
-        :style="previewStyle"
-        class="min-h-[28rem] min-w-0 overflow-auto border bg-background font-sans text-foreground lg:min-h-0"
-        role="region"
-        aria-label="Theme preview"
-      >
-        <StudioSceneApp v-if="scene === 'app'" />
-        <StudioSceneArticle v-else-if="scene === 'article'" />
-        <StudioSceneControls v-else />
-      </div>
-
-      <div class="grid gap-1.5">
-        <div class="flex items-center gap-2">
-          <h2 class="text-sm font-medium">
-            History
-          </h2>
-          <p class="text-xs text-muted-foreground">
-            Last {{ historyLimit }} results. Click one to restore it.
-          </p>
-        </div>
-        <ul class="flex flex-wrap gap-1.5">
-          <li v-for="(entry, i) in history" :key="entry.id">
-            <button
-              type="button"
-              class="flex h-9 w-14 overflow-hidden border outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
-              :class="i === cursor ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : 'opacity-80 hover:opacity-100'"
-              :aria-label="`Result ${i + 1} of ${history.length}: ${entry.headline}`"
-              :aria-current="i === cursor ? 'true' : undefined"
-              :title="entry.headline"
-              @click="go(i)"
-            >
-              <span v-for="(c, j) in swatches(entry)" :key="j" class="h-full flex-1" :style="{ background: c }" aria-hidden="true" />
-            </button>
-          </li>
-        </ul>
-        <p class="text-xs text-muted-foreground">
-          The preview loads fonts from Google Fonts. In production, self-host them (for example with Fontsource).
-        </p>
-      </div>
-    </section>
-
-    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
-      {{ announcement }}
-    </p>
-
-    <!-- Output -->
-    <ElfSheet v-model:open="outputOpen">
-      <ElfSheetContent side="right" class="w-full gap-0 overflow-y-auto sm:max-w-xl">
-        <ElfSheetHeader>
-          <ElfSheetTitle>{{ current.name }}</ElfSheetTitle>
-          <ElfSheetDescription>{{ current.headline }}. Seed {{ current.seed }}.</ElfSheetDescription>
-        </ElfSheetHeader>
-        <div class="grid gap-5 px-4 pb-6">
-          <div class="flex flex-wrap gap-2">
-            <ElfButton size="sm" @click="downloadCss">
-              <Download aria-hidden="true" />
-              Download .css
-            </ElfButton>
-            <ElfButton variant="outline" size="sm" @click="copyLink">
-              <Link2 aria-hidden="true" />
-              Copy share link
-            </ElfButton>
-            <ElfButton variant="outline" size="sm" @click="editInBuilder">
-              <PenLine aria-hidden="true" />
-              Edit in builder
-            </ElfButton>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <ElfBadge :variant="report.ok ? 'success' : 'destructive'">
-              <Check v-if="report.ok" aria-hidden="true" />
-              {{ report.ok ? 'Pass' : 'Check' }}
-            </ElfBadge>
-            <p class="text-sm tabular-nums">
-              <template v-if="report.ok">
-                All {{ report.contrast.length }} checks pass.
-              </template>
-              <template v-else>
-                {{ failing.length }} of {{ report.contrast.length }} checks fail. Kept parts can clash with the new ones; shuffle with nothing kept to repair them.
-              </template>
+  <!-- Standalone tool: its own slim bar instead of the docs header, sidebar and footer. -->
+  <div class="flex min-h-dvh flex-col">
+    <header class="flex h-14 shrink-0 items-center gap-3 border-b px-4 sm:px-6">
+      <NuxtLink to="/" class="flex items-center gap-2 rounded-md" aria-label="ElfUI home">
+        <AppLogo />
+      </NuxtLink>
+      <span aria-hidden="true" class="text-muted-foreground">/</span>
+      <span class="text-sm font-medium">Theme Studio</span>
+      <nav aria-label="Studio" class="ml-auto flex items-center gap-4 text-sm">
+        <NuxtLink to="/docs/getting-started/create-a-theme" class="underline underline-offset-4">
+          Theme builder
+        </NuxtLink>
+        <NuxtLink to="/docs/getting-started/introduction" class="underline underline-offset-4">
+          Docs
+        </NuxtLink>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <div class="mx-auto grid w-full max-w-[100rem] gap-4 p-3 sm:p-4 lg:h-[calc(100dvh-3.5rem)] lg:grid-cols-[22rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:[grid-template-areas:'top_preview''controls_preview']">
+        <!-- Primary action -->
+        <section aria-labelledby="studio-title" class="grid content-start gap-3 lg:[grid-area:top]">
+          <div class="grid gap-1">
+            <h1 id="studio-title" class="doc-heading text-2xl font-semibold tracking-tight">
+              Theme Studio
+            </h1>
+            <p class="text-sm text-muted-foreground">
+              Random within design rules, and every result passes WCAG 2.2 AA contrast.
             </p>
           </div>
+          <div class="flex gap-2">
+            <ElfButton size="lg" class="flex-1" @click="shuffle">
+              <Shuffle aria-hidden="true" />
+              Shuffle
+            </ElfButton>
+            <ElfButton variant="outline" size="icon" class="size-10" aria-label="Previous result" :disabled="!canBack" @click="go(cursor - 1)">
+              <Undo2 aria-hidden="true" />
+            </ElfButton>
+            <ElfButton variant="outline" size="icon" class="size-10" aria-label="Next result" :disabled="!canForward" @click="go(cursor + 1)">
+              <Redo2 aria-hidden="true" />
+            </ElfButton>
+          </div>
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground" aria-label="Keyboard shortcuts">
+            <span class="inline-flex items-center gap-1"><ElfKbd>Space</ElfKbd> or <ElfKbd>S</ElfKbd> shuffle</span>
+            <span class="inline-flex items-center gap-1"><ElfKbd>←</ElfKbd><ElfKbd>→</ElfKbd> or <ElfKbd>Z</ElfKbd> history</span>
+          </p>
+        </section>
+
+        <!-- Controls rail -->
+        <div class="grid content-start gap-5 border-t pt-4 order-3 lg:order-none lg:[grid-area:controls] lg:overflow-y-auto lg:pr-2">
+          <fieldset class="grid gap-2">
+            <legend class="mb-1 text-sm font-medium">
+              Direction
+            </legend>
+            <ElfToggleGroup :model-value="directionChoice" type="single" variant="outline" size="sm" class="flex flex-wrap justify-start gap-1.5" aria-label="Design direction" @update:model-value="(v: unknown) => { if (typeof v === 'string' && v) directionChoice = v }">
+              <ElfToggleGroupItem value="any" class="data-[state=on]:border-primary">
+                Any
+              </ElfToggleGroupItem>
+              <ElfToggleGroupItem v-for="d in elfThemeDirections" :key="d.id" :value="d.id" :title="d.summary" class="data-[state=on]:border-primary">
+                {{ d.label }}
+              </ElfToggleGroupItem>
+            </ElfToggleGroup>
+            <p class="text-xs text-muted-foreground" aria-live="polite">
+              {{ directionSummary }}
+            </p>
+          </fieldset>
+
+          <fieldset class="grid gap-2">
+            <legend class="mb-1 text-sm font-medium">
+              Scheme
+            </legend>
+            <ElfToggleGroup :model-value="schemeChoice" type="single" variant="outline" size="sm" class="flex justify-start gap-1.5" aria-label="Colour scheme" :disabled="keep.colours" @update:model-value="(v: unknown) => { if (v === 'any' || v === 'light' || v === 'dark') schemeChoice = v }">
+              <ElfToggleGroupItem v-for="[value, label] in schemeItems" :key="value" :value="value" class="data-[state=on]:border-primary">
+                {{ label }}
+              </ElfToggleGroupItem>
+            </ElfToggleGroup>
+          </fieldset>
+
+          <!-- Palette -->
+          <section aria-labelledby="studio-palette" class="grid gap-2 border bg-card p-3">
+            <h2 id="studio-palette" class="flex items-center gap-2 text-sm font-medium">
+              <Palette class="size-4" aria-hidden="true" />
+              Colours from a palette
+            </h2>
+            <div v-if="palette" class="grid gap-2">
+              <div class="flex h-8 border" role="img" :aria-label="`${palette.name}: ${palette.colors.join(', ')}`">
+                <span v-for="c in palette.colors" :key="c" class="flex-1" :style="{ background: c }" :title="c" />
+              </div>
+              <p class="text-xs text-muted-foreground">
+                <span class="font-medium text-foreground">{{ palette.name }}</span>, {{ palette.colors.length }} colours.
+                <template v-if="palette.credit">
+                  {{ palette.credit }}.
+                </template>
+                Shuffle keeps this palette and varies direction, fonts and shape.
+              </p>
+              <ElfButton variant="outline" size="sm" class="justify-self-start" @click="clearPalette">
+                Clear palette
+              </ElfButton>
+            </div>
+            <template v-else>
+              <ElfLabel :for="`${uid}-paste`" class="text-xs text-muted-foreground">
+                Paste a Coolors, Color Hunt or Lospec link, or a list of colours.
+              </ElfLabel>
+            </template>
+            <ElfTextarea
+              :id="`${uid}-paste`"
+              v-model="pasteText"
+              :rows="2"
+              class="min-h-0 font-mono text-xs"
+              placeholder="https://coolors.co/264653-2a9d8f-e9c46a-f4a261-e76f51"
+              spellcheck="false"
+              autocomplete="off"
+              :aria-invalid="pasteError ? true : undefined"
+              :aria-describedby="pasteError ? `${uid}-paste-error` : undefined"
+              :aria-label="palette ? 'Paste another palette' : undefined"
+              @paste="onPaste"
+              @input="pasteError = ''"
+              @keydown.enter.exact.prevent="applyPaste"
+            />
+            <p v-if="pasteError" :id="`${uid}-paste-error`" role="alert" class="text-xs text-destructive-text">
+              {{ pasteError }}
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <ElfButton size="sm" :disabled="pasteBusy" @click="applyPaste">
+                {{ pasteBusy ? 'Fetching...' : 'Use palette' }}
+              </ElfButton>
+              <ElfButton variant="outline" size="sm" @click="classicPalette">
+                Classic palette
+              </ElfButton>
+            </div>
+            <p class="text-xs text-muted-foreground">
+              Find one on
+              <a href="https://coolors.co/palettes/trending" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">coolors.co</a>,
+              <a href="https://colorhunt.co/" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">colorhunt.co</a> or
+              <a href="https://lospec.com/palette-list" target="_blank" rel="noopener" class="font-medium text-foreground underline underline-offset-4">lospec.com/palette-list</a>
+              and paste it back here.
+            </p>
+          </section>
+
+          <fieldset class="grid gap-2">
+            <legend class="mb-1 text-sm font-medium">
+              Keep when shuffling
+            </legend>
+            <div class="flex flex-wrap gap-x-5 gap-y-2">
+              <div v-for="item in keepItems" :key="item.key" class="flex items-center gap-2">
+                <ElfCheckbox :id="`${uid}-keep-${item.key}`" :model-value="isKept(item.key)" @update:model-value="setKept(item.key, $event)" />
+                <ElfLabel :for="`${uid}-keep-${item.key}`">
+                  {{ item.label }}
+                </ElfLabel>
+              </div>
+            </div>
+          </fieldset>
 
           <div class="grid gap-2">
-            <h3 class="text-sm font-medium">
-              Why it looks like this
-            </h3>
-            <ul class="grid gap-1 text-sm text-muted-foreground">
-              <li v-for="note in current.notes" :key="note">
-                {{ note }}
-              </li>
-            </ul>
+            <ElfLabel :for="`${uid}-seed`" class="text-sm font-medium">
+              Seed
+            </ElfLabel>
+            <div class="flex gap-2">
+              <ElfInput :id="`${uid}-seed`" v-model="seedInput" class="font-mono" autocomplete="off" spellcheck="false" aria-describedby="studio-seed-hint" @keydown.enter="applySeed" />
+              <ElfButton variant="outline" @click="applySeed">
+                Apply
+              </ElfButton>
+            </div>
+            <p id="studio-seed-hint" class="text-xs text-muted-foreground">
+              The same seed and options give the same theme. Press Enter to apply.
+            </p>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <section aria-label="Preview" class="grid min-h-0 min-w-0 gap-3 order-2 lg:order-none lg:[grid-area:preview] lg:grid-rows-[auto_minmax(0,1fr)_auto]">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <ElfToggleGroup :model-value="scene" type="single" variant="outline" size="sm" aria-label="Preview scene" @update:model-value="(v: unknown) => { if (typeof v === 'string' && v) scene = v }">
+              <ElfToggleGroupItem v-for="[value, label] in sceneItems" :key="value" :value="value" class="data-[state=on]:border-primary">
+                {{ label }}
+              </ElfToggleGroupItem>
+            </ElfToggleGroup>
+            <p class="min-w-0 flex-1 truncate text-sm text-muted-foreground" :title="current.headline">
+              <span class="font-medium text-foreground">{{ current.direction.label }}, {{ current.scheme }}</span>
+              <span class="hidden xl:inline">: {{ current.fonts.display.family }} / {{ current.fonts.sans.family }}</span>
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <ElfButton variant="outline" size="sm" @click="copyLink">
+                <Link2 aria-hidden="true" />
+                Copy link
+              </ElfButton>
+              <ElfButton variant="outline" size="sm" @click="editInBuilder">
+                <PenLine aria-hidden="true" />
+                Edit in builder
+              </ElfButton>
+              <ElfButton size="sm" variant="secondary" @click="outputOpen = true">
+                <Code2 aria-hidden="true" />
+                Get the CSS
+              </ElfButton>
+            </div>
           </div>
 
-          <ElfCodeBlock :code="css" lang="css" :filename="`${current.name}.css`" header copyable max-height="24rem" />
-          <p class="text-xs text-muted-foreground">
-            Register it as described in <NuxtLink to="/docs/getting-started/create-a-theme#register-the-theme" class="font-medium text-foreground underline underline-offset-4" @click="outputOpen = false">
-              Create a theme
-            </NuxtLink>.
-          </p>
-        </div>
-      </ElfSheetContent>
-    </ElfSheet>
+          <div
+            :data-theme="current.name"
+            :style="previewStyle"
+            class="min-h-[28rem] min-w-0 overflow-auto border bg-background font-sans text-foreground lg:min-h-0"
+            role="region"
+            aria-label="Theme preview"
+          >
+            <StudioSceneApp v-if="scene === 'app'" />
+            <StudioSceneArticle v-else-if="scene === 'article'" />
+            <StudioSceneControls v-else />
+          </div>
+
+          <div class="grid gap-1.5">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-medium">
+                History
+              </h2>
+              <p class="text-xs text-muted-foreground">
+                Last {{ historyLimit }} results. Click one to restore it.
+              </p>
+            </div>
+            <ul class="flex flex-wrap gap-1.5">
+              <li v-for="(entry, i) in history" :key="entry.id">
+                <button
+                  type="button"
+                  class="flex h-9 w-14 overflow-hidden border outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
+                  :class="i === cursor ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : 'opacity-80 hover:opacity-100'"
+                  :aria-label="`Result ${i + 1} of ${history.length}: ${entry.headline}`"
+                  :aria-current="i === cursor ? 'true' : undefined"
+                  :title="entry.headline"
+                  @click="go(i)"
+                >
+                  <span v-for="(c, j) in swatches(entry)" :key="j" class="h-full flex-1" :style="{ background: c }" aria-hidden="true" />
+                </button>
+              </li>
+            </ul>
+            <p class="text-xs text-muted-foreground">
+              The preview loads fonts from Google Fonts. In production, self-host them (for example with Fontsource).
+            </p>
+          </div>
+        </section>
+
+        <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {{ announcement }}
+        </p>
+
+        <!-- Output -->
+        <ElfSheet v-model:open="outputOpen">
+          <ElfSheetContent side="right" class="w-full gap-0 overflow-y-auto sm:max-w-xl">
+            <ElfSheetHeader>
+              <ElfSheetTitle>{{ current.name }}</ElfSheetTitle>
+              <ElfSheetDescription>{{ current.headline }}. Seed {{ current.seed }}.</ElfSheetDescription>
+            </ElfSheetHeader>
+            <div class="grid gap-5 px-4 pb-6">
+              <div class="flex flex-wrap gap-2">
+                <ElfButton size="sm" @click="downloadCss">
+                  <Download aria-hidden="true" />
+                  Download .css
+                </ElfButton>
+                <ElfButton variant="outline" size="sm" @click="copyLink">
+                  <Link2 aria-hidden="true" />
+                  Copy share link
+                </ElfButton>
+                <ElfButton variant="outline" size="sm" @click="editInBuilder">
+                  <PenLine aria-hidden="true" />
+                  Edit in builder
+                </ElfButton>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <ElfBadge :variant="report.ok ? 'success' : 'destructive'">
+                  <Check v-if="report.ok" aria-hidden="true" />
+                  {{ report.ok ? 'Pass' : 'Check' }}
+                </ElfBadge>
+                <p class="text-sm tabular-nums">
+                  <template v-if="report.ok">
+                    All {{ report.contrast.length }} checks pass.
+                  </template>
+                  <template v-else>
+                    {{ failing.length }} of {{ report.contrast.length }} checks fail. Kept parts can clash with the new ones; shuffle with nothing kept to repair them.
+                  </template>
+                </p>
+              </div>
+
+              <div class="grid gap-2">
+                <h3 class="text-sm font-medium">
+                  Why it looks like this
+                </h3>
+                <ul class="grid gap-1 text-sm text-muted-foreground">
+                  <li v-for="note in current.notes" :key="note">
+                    {{ note }}
+                  </li>
+                </ul>
+              </div>
+
+              <ElfCodeBlock :code="css" lang="css" :filename="`${current.name}.css`" header copyable max-height="24rem" />
+              <p class="text-xs text-muted-foreground">
+                Register it as described in <NuxtLink to="/docs/getting-started/create-a-theme#register-the-theme" class="font-medium text-foreground underline underline-offset-4" @click="outputOpen = false">
+                  Create a theme
+                </NuxtLink>.
+              </p>
+            </div>
+          </ElfSheetContent>
+        </ElfSheet>
+      </div>
+    </main>
   </div>
 </template>

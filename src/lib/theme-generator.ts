@@ -126,6 +126,8 @@ const F = {
   jetbrains: font('JetBrains Mono', 'mono'),
   plexMono: font('IBM Plex Mono', 'mono'),
   spaceMono: font('Space Mono', 'mono'),
+  spaceGrotesk: font('Space Grotesk', 'sans'),
+  archivoBlack: font('Archivo Black', 'sans', '400'),
   martian: font('Martian Mono', 'mono'),
   dmMono: font('DM Mono', 'mono', '400;500'),
   firaCode: font('Fira Code', 'mono'),
@@ -152,6 +154,10 @@ interface DirectionRules extends ElfThemeDirection {
   glow: Range
   glass: Range
   blur: Range
+  /** Chance that the surfaces are coloured (sand, sage, sky, navy, oxblood…) instead of near-neutral. */
+  tint?: { chance: number, chroma: Range }
+  /** Borders and input outlines close to the text colour: the hard-edged, printed look. */
+  hardBorders?: boolean
   /** Glass border tinted with the primary colour instead of white. */
   tintedGlass?: boolean
 }
@@ -161,11 +167,11 @@ const directions: DirectionRules[] = [
     id: 'editorial',
     label: 'Editorial',
     summary: 'Reading-first: a serif display face, ink colours, warm paper neutrals and tight corners.',
-    dark: 0.3,
+    dark: 0.5,
     pairs: [[F.fraunces, F.sourceSans], [F.newsreader, F.instrumentSans], [F.instrumentSerif, F.publicSans], [F.sourceSerif, F.sourceSans], [F.bodoni, F.workSans], [F.spectral, F.atkinson]],
     radius: ['0px', '2px', '4px'],
     roundPills: false,
-    hues: [[18, 32], [145, 165], [232, 250], [40, 55]],
+    hues: [[18, 32], [145, 165], [232, 250], [40, 55], [195, 210], [345, 358]],
     chroma: [0.09, 0.14],
     neutralHue: [60, 85],
     neutralChroma: [0.006, 0.016],
@@ -178,11 +184,11 @@ const directions: DirectionRules[] = [
     id: 'field',
     label: 'Field',
     summary: 'Built for the pit and the shop floor: condensed type, square corners and one loud signal colour on near-black.',
-    dark: 0.8,
+    dark: 0.7,
     pairs: [[F.barlowCondensed, F.barlow], [F.bigShoulders, F.archivo], [F.archivoNarrow, F.publicSans], [F.sairaCondensed, F.plexSans]],
     radius: ['0px'],
     roundPills: false,
-    hues: [[85, 100], [45, 62], [118, 132], [22, 30]],
+    hues: [[85, 100], [45, 62], [118, 132], [22, 30], [200, 215]],
     chroma: [0.16, 0.2],
     neutralHue: [0, 360],
     neutralChroma: [0, 0.006],
@@ -215,7 +221,7 @@ const directions: DirectionRules[] = [
     id: 'humanist',
     label: 'Humanist',
     summary: 'Friendly without being childish: rounded or soft-serif type, earthy muted colours and generous corners.',
-    dark: 0.35,
+    dark: 0.5,
     pairs: [[F.nunito, F.nunitoSans], [F.youngSerif, F.dmSans], [F.figtree, F.figtree], [F.gelasio, F.atkinson], [F.bricolage, F.albert]],
     radius: ['0.625rem', '0.75rem', '1rem'],
     roundPills: true,
@@ -232,11 +238,11 @@ const directions: DirectionRules[] = [
     id: 'swiss',
     label: 'Swiss',
     summary: 'Civic and plain: one grotesk family in two weights, pure neutrals, a strong red or cobalt, almost no radius.',
-    dark: 0.25,
+    dark: 0.45,
     pairs: [[F.schibsted, F.schibsted], [F.hanken, F.hanken], [F.archivo, F.archivo], [F.publicSans, F.publicSans], [F.onest, F.onest]],
     radius: ['0px', '0.125rem', '0.25rem'],
     roundPills: false,
-    hues: [[24, 30], [250, 262], [55, 65]],
+    hues: [[24, 30], [250, 262], [55, 65], [150, 160], [210, 225]],
     chroma: [0.17, 0.22],
     neutralHue: [0, 360],
     neutralChroma: [0, 0.004],
@@ -249,11 +255,11 @@ const directions: DirectionRules[] = [
     id: 'archive',
     label: 'Archive',
     summary: 'Paper and typewriter: warm tinted backgrounds, a serif or mono display face, sepia or teal ink and square corners.',
-    dark: 0.3,
+    dark: 0.45,
     pairs: [[F.plexMono, F.sourceSerif], [F.caslon, F.publicSans], [F.dmMono, F.literata], [F.newsreader, F.plexSans]],
     radius: ['0px', '2px'],
     roundPills: false,
-    hues: [[45, 60], [180, 200], [20, 30]],
+    hues: [[45, 60], [180, 200], [20, 30], [140, 155], [235, 252]],
     chroma: [0.06, 0.1],
     neutralHue: [70, 90],
     neutralChroma: [0.018, 0.032],
@@ -262,7 +268,49 @@ const directions: DirectionRules[] = [
     glass: [74, 82],
     blur: [16, 22],
   },
+  {
+    id: 'nocturne',
+    label: 'Nocturne',
+    summary: 'After hours: deep coloured backgrounds (navy, forest, oxblood, teal) instead of black, a high-contrast serif and a warm metal accent.',
+    dark: 1,
+    pairs: [[F.fraunces, F.instrumentSans], [F.bodoni, F.publicSans], [F.instrumentSerif, F.hanken], [F.spectral, F.sourceSans], [F.youngSerif, F.albert]],
+    radius: ['2px', '4px', '0.375rem'],
+    roundPills: false,
+    hues: [[78, 95], [50, 62], [160, 175], [10, 22]],
+    chroma: [0.09, 0.14],
+    neutralHue: [0, 360],
+    neutralChroma: [0.004, 0.01],
+    backgroundL: { dark: [0.18, 0.24], light: [0.975, 0.99] },
+    glow: [6, 16],
+    glass: [72, 80],
+    blur: [18, 26],
+    tint: { chance: 1, chroma: [0.035, 0.06] },
+  },
+  {
+    id: 'brutalist',
+    label: 'Brutalist',
+    summary: 'Printed poster: coloured paper, borders as dark as the text, heavy grotesk or mono type, square corners and one loud colour.',
+    dark: 0.25,
+    pairs: [[F.archivoBlack, F.spaceGrotesk], [F.spaceGrotesk, F.spaceGrotesk], [F.archivoBlack, F.plexMono], [F.spaceMono, F.spaceGrotesk], [F.bigShoulders, F.workSans]],
+    radius: ['0px'],
+    roundPills: false,
+    hues: [[25, 35], [95, 108], [140, 150], [235, 255], [345, 358], [55, 65]],
+    chroma: [0.17, 0.22],
+    neutralHue: [0, 360],
+    neutralChroma: [0, 0.01],
+    backgroundL: { dark: [0.16, 0.2], light: [0.92, 0.96] },
+    glow: [0, 4],
+    glass: [80, 88],
+    blur: [8, 12],
+    tint: { chance: 0.85, chroma: [0.035, 0.07] },
+    hardBorders: true,
+  },
 ]
+
+/** Background colour families for tinted surfaces: blush, sand, butter, sage, mint, sky, navy, rose. Never violet. */
+const surfaceHues: Range[] = [[15, 35], [60, 80], [90, 105], [135, 160], [175, 200], [215, 250], [345, 360]]
+/** Default chance of coloured surfaces per direction, when the direction does not set `tint`. */
+const defaultTint = { chance: 0.3, chroma: [0.02, 0.04] as Range }
 
 /** The directions `generateElfTheme()` chooses from. */
 export const elfThemeDirections: readonly ElfThemeDirection[] = directions.map(({ id, label, summary }) => ({ id, label, summary }))
@@ -388,6 +436,11 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
   let chroma = rnd.between(rules.chroma)
   let nHue = rules.neutralHue === 'primary' ? hue : rnd.between(rules.neutralHue)
   let nC = rnd.between(rules.neutralChroma)
+  const tint = rules.tint ?? (rules.id === 'technical' ? undefined : defaultTint)
+  if (tint && rnd.next() < tint.chance) {
+    nHue = rnd.between(rnd.pick(surfaceHues))
+    nC = rnd.between(tint.chroma)
+  }
   let bgL = rnd.between(rules.backgroundL[scheme])
 
   // A palette overrides the random picks: accent, neutral tint and background come from its colours.
@@ -406,7 +459,7 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
     if (dark && extreme.lch[0] < 0.25) bgL = clamp(extreme.lch[0], 0.1, 0.24)
     else if (!dark && extreme.lch[0] > 0.93) bgL = clamp(extreme.lch[0], 0.93, 1)
   }
-  const n = (L: number, cScale = 1): Lch => [clamp(L), nC * cScale, nHue]
+  const n = (L: number, cScale = 1): Lch => [clamp(L), Math.min(nC * cScale, 0.07), nHue]
   const step = (d: number) => clamp(dark ? bgL + d : bgL - d) // away from the background
 
   const T: Record<string, Lch> = {}
@@ -422,8 +475,8 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
   T.muted = n(step(0.06))
   T.accent = n(step(0.1))
   T['muted-foreground'] = n(dark ? 0.74 : 0.48, 2)
-  T.border = n(step(0.11))
-  T.input = n(step(dark ? 0.3 : 0.38))
+  T.border = rules.hardBorders ? n(dark ? 0.82 : 0.24) : n(step(0.11))
+  T.input = rules.hardBorders ? T.border : n(step(dark ? 0.3 : 0.38))
   T.outline = n(step(0.18))
   T.field = T.input
 

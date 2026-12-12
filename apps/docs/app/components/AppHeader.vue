@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Search } from '@lucide/vue'
+import { ExternalLink, Search } from '@lucide/vue'
 
 const site = useSite()
 const route = useRoute()
@@ -28,8 +28,10 @@ const { open: searchOpen, shortcut } = useSearchState()
           </NuxtLink>
         </ElfButton>
         <ElfButton as-child variant="ghost" size="sm" class="text-muted-foreground has-[[aria-current=page]]:bg-accent has-[[aria-current=page]]:text-foreground">
-          <NuxtLink to="/studio">
+          <NuxtLink to="/studio" target="_blank">
             Studio
+            <ExternalLink class="size-3.5" aria-hidden="true" />
+            <span class="sr-only">(opens in a new tab)</span>
           </NuxtLink>
         </ElfButton>
         <ElfButton as-child variant="ghost" size="sm" class="text-muted-foreground has-[[aria-current=page]]:bg-accent has-[[aria-current=page]]:text-foreground">

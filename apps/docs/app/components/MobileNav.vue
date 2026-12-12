@@ -22,8 +22,8 @@ watch(() => route.path, () => (open.value = false))
         </ElfDialogDescription>
       </ElfDialogHeader>
       <nav aria-label="Site" class="grid gap-1 border-b px-4 pb-3 text-sm">
-        <NuxtLink to="/studio" class="font-medium underline underline-offset-4" @click="open = false">
-          Theme Studio
+        <NuxtLink to="/studio" target="_blank" class="font-medium underline underline-offset-4" @click="open = false">
+          Theme Studio <span class="sr-only">(opens in a new tab)</span>
         </NuxtLink>
         <NuxtLink to="/examples" class="font-medium underline underline-offset-4" @click="open = false">
           Examples

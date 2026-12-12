@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { ElfThemeTokens } from '@xouyi/elfui'
 import data from '~/generated/tokens.json'
-import { Shuffle } from '@lucide/vue'
 import { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfThemeToCss } from '@xouyi/elfui'
 
 type Scheme = 'light' | 'dark'
@@ -173,18 +172,6 @@ const alertText: Record<string, [string, string]> = {
   <div id="theme-builder" class="not-prose my-6 grid gap-6">
     <aside v-if="imported" class="border border-l-4 border-l-primary bg-card p-3 text-sm" role="status">
       Imported from the Theme Studio: <span class="font-mono">{{ name }}</span>. Edit the tokens below.
-    </aside>
-    <aside class="flex flex-wrap items-center justify-between gap-3 border border-l-4 border-l-primary bg-card p-4">
-      <p class="text-sm">
-        <span class="font-medium">Want a starting point?</span>
-        <span class="text-muted-foreground"> Shuffle a complete theme, or build one around a palette from Coolors, Color Hunt or Lospec.</span>
-      </p>
-      <ElfButton as-child size="sm">
-        <NuxtLink to="/studio">
-          <Shuffle aria-hidden="true" />
-          Open the Theme Studio
-        </NuxtLink>
-      </ElfButton>
     </aside>
 
     <!-- 1. Start and edit -->
