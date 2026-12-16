@@ -67,6 +67,12 @@ describe('generateElfTheme', () => {
     expect(elfSlopHues).toEqual([265, 310])
   })
 
+  it('uses a non-mono display font in the technical direction and never the slop fonts', () => {
+    expect(elfSlopFonts).toContain('Fraunces')
+    expect(elfSlopFonts).toContain('Space Grotesk')
+    for (const seed of seeds) expect(generateElfTheme({ seed, direction: 'technical' }).fonts.display.category).not.toBe('mono')
+  })
+
   it('keeps sharp directions sharp and puts the family first in the font stacks', () => {
     for (let i = 0; i < 20; i++) {
       const { theme, fonts } = generateElfTheme({ seed: `${i}`, direction: 'field' })

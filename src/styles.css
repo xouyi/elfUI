@@ -97,6 +97,15 @@
     background-color: var(--elf-background);
     color: var(--elf-foreground);
   }
+
+  ::selection {
+    background: color-mix(in oklab, var(--elf-primary) 35%, transparent);
+    color: var(--elf-foreground);
+  }
+
+  :where(input, textarea, [contenteditable]) {
+    caret-color: var(--elf-primary);
+  }
 }
 
 /* Button glow: rest and lifted (hover, focus) shadows derived from the variant colour and the theme's --elf-glow strength. */
@@ -284,6 +293,7 @@
     margin-block: 1em;
   }
   .elf-prose :where(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
     color: var(--elf-foreground);
     font-family: var(--elf-font-display, inherit);
     font-weight: 600;
@@ -297,6 +307,7 @@
   .elf-prose :where(h5, h6) { font-size: 0.9375rem; }
   .elf-prose :where(ul) { list-style: disc; padding-inline-start: 1.5em; }
   .elf-prose :where(ol) { list-style: decimal; padding-inline-start: 1.5em; }
+  .elf-prose :where(p, li) { text-wrap: pretty; }
   .elf-prose :where(li) { margin-block: 0.25em; }
   .elf-prose :where(li)::marker { color: var(--elf-muted-foreground); }
   .elf-prose :where(li > ul, li > ol) { margin-block: 0.25em; }

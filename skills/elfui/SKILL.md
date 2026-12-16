@@ -11,7 +11,21 @@ https://xouyi.github.io/elfUI/llms-full.txt . Read it before using a component y
 
 This skill has two parts: how to use the library correctly, and how to use it without producing AI slop. Slop is a
 technique used because it is a default, not because it does something. The anti-slop part is adapted from antislop
-(https://github.com/miqdadbadjuber/anti-slop, MIT); if that skill is installed, apply both.
+(https://github.com/miqdadbadjuber/anti-slop, MIT); if that skill is installed, apply both. The page-mode idea comes
+from Impeccable (https://github.com/pbakaus/impeccable, Apache 2.0).
+
+## What job does the page do?
+
+Pick a mode per page, not per product:
+
+- Operate (apps, dashboards, settings): one font family is often enough, fixed rem scale with steps of about 1.125 to
+  1.2, motion 150 to 250 ms for state change only, accent only for the primary action, selection and state.
+- Read (docs, articles, changelogs): the frame carries the identity; the reading column stays calm, a reading face,
+  real contrast, 60 to 75 characters. Monospace is for code and data only.
+- Persuade (landing, pricing): display type, colour and one authored motion moment get full commitment.
+- A theme lends four things on Operate and Read pages: type, palette, density and one signature move (typically one
+  glass surface). Layout, navigation and controls stay standard. Imitating a terminal, instrument panel or newspaper
+  is a costume.
 
 ## Before you build
 
@@ -100,6 +114,8 @@ Expressive features in ElfUI are opt-in props. Use them only with a one-line rea
 - `ElfSidebar`: group links with `ElfSidebarGroupLabel`, mark the current page with `isActive`, keep `tooltip` on items
   for the icon rail, include `ElfSidebarTrigger` for mobile.
 - Vary section composition only as much as the RHYTHM dial allows.
+- At most about four choices at a decision point (one primary, one or two secondary, the rest in a menu); group
+  navigation beyond about five top-level items.
 
 ## Clickable things look clickable
 
@@ -143,13 +159,15 @@ Expressive features in ElfUI are opt-in props. Use them only with a one-line rea
   font (`@nuxt/fonts` or `@fontsource/*`) and apply `font-sans` to the body and `font-display` to headings.
 - Decisive size jumps and weight contrast; body measure about 65ch; `tabular-nums` for aligned or changing figures; the real
   "…" character; sentence case; emphasise with weight, not italics.
+- Light text on a dark ground: slightly more line height and, for a thin face, one step more weight.
 
 ## Before you deliver
 
-Check every item and report any you could not meet:
+Check every item and report any you could not meet, each with evidence (a file, a selector or a measured value):
 
 - [ ] Direction stated (theme, dials) and taken from `DESIGN.md` or the user.
 - [ ] One focal point per screen; primary colour only at the key moment.
+- [ ] Squint test: blurred, the primary element, the secondary element and the main groups are still recognisable in order.
 - [ ] Glass only as the floating layer over real content, no glass on glass; glow ≤ 1, Gradient Text ≤ 1, each with a reason.
 - [ ] No invented data; placeholders are labelled.
 - [ ] Empty, loading and error states name the cause and the next action.
