@@ -505,6 +505,13 @@ export type { SparklineMark, SparklineProps, SparklineVariant } from './componen
 export { ImageCompare as ElfImageCompare } from './components/image-compare'
 export type { ImageCompareOrientation, ImageCompareProps } from './components/image-compare'
 
+export { Tally as ElfTally } from './components/tally'
+export type { TallyProps, TallyVariants } from './components/tally'
+export { tallyVariants } from './components/tally'
+
+export { HoldButton as ElfHoldButton } from './components/hold-button'
+export type { HoldButtonProps } from './components/hold-button'
+
 export { Notes as ElfNotes, Footnote as ElfFootnote, References as ElfReferences } from './components/footnote'
 export type { FootnoteEntry, FootnoteProps, NotesContext, NotesProps, ReferencesProps } from './components/footnote'
 

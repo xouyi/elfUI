@@ -119,6 +119,9 @@ export interface ElfMessages {
   imageCompareBefore: string
   imageCompareAfter: string
   imageCompareValue: string
+  tallyUndo: string
+  holdButtonConfirm: string
+  holdButtonHint: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -246,6 +249,9 @@ export const elfLocaleEn: ElfLocale = {
     imageCompareBefore: 'Before',
     imageCompareAfter: 'After',
     imageCompareValue: '{before}% {beforeLabel}, {after}% {afterLabel}',
+    tallyUndo: 'Undo',
+    holdButtonConfirm: 'Press again to confirm',
+    holdButtonHint: 'Press and hold to confirm, or press twice.',
   },
 }
 
@@ -365,6 +371,9 @@ export const elfLocaleTr: ElfLocale = {
     imageCompareBefore: 'Önce',
     imageCompareAfter: 'Sonra',
     imageCompareValue: '%{before} {beforeLabel}, %{after} {afterLabel}',
+    tallyUndo: 'Geri al',
+    holdButtonConfirm: 'Onaylamak için tekrar basın',
+    holdButtonHint: 'Onaylamak için basılı tutun veya iki kez basın.',
   },
 }
 

@@ -2905,6 +2905,59 @@
       ]
     },
     {
+      "name": "tally",
+      "type": "registry:ui",
+      "title": "Tally",
+      "description": "A counter with large tap targets, press-and-hold repeat, optional haptic feedback and an undo history, built on the Reka UI Number Field.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/number-field.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/tally/Tally.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/tally/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold Button",
+      "description": "Press and hold to confirm a risky action without a dialog: a ring fills while held, with keyboard hold and a press-twice fallback for people who cannot hold.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/hold-button/HoldButton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/hold-button/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
