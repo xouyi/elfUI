@@ -86,11 +86,8 @@ function submit() {
     </div>
     <div v-else role="feed" data-slot="logbook-feed" :aria-label="props.label ?? t('logbook')" class="flex flex-col" @keydown="onFeedKeydown">
       <template v-for="(group, g) in groups" :key="g">
-        <h3 v-if="group.label !== undefined" data-slot="logbook-group" class="pt-3 pb-1 text-xs font-medium text-muted-foreground first:pt-0">
-          {{ group.label }}
-        </h3>
         <article
-          v-for="{ entry, index } in group.items"
+          v-for="({ entry, index }, i) in group.items"
           :key="entry.id"
           tabindex="0"
           data-slot="logbook-entry"
@@ -99,6 +96,10 @@ function submit() {
           :aria-label="[entry.author, when(entry).text].filter(Boolean).join(', ')"
           :class="logbookEntryVariants()"
         >
+          <!-- A feed may only own articles, so the heading of a group sits inside its first entry. -->
+          <h3 v-if="i === 0 && group.label !== undefined" data-slot="logbook-group" class="mt-2 text-xs font-medium text-muted-foreground">
+            {{ group.label }}
+          </h3>
           <slot name="entry" :entry="entry" :index="index">
             <header class="flex flex-wrap items-baseline gap-x-2">
               <span v-if="entry.author" data-slot="logbook-author" class="font-medium">{{ entry.author }}</span>
