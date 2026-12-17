@@ -867,7 +867,7 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 | v1.3 | Motion, type and resilience (shipped in 1.3.0) | none new | Motion tokens and rules, theme font tokens and a Typography page, tabular figures, a stress-test suite, `elfui design --add-correction` |
 | v1.4 | Theme generator and Studio (shipped in 1.4.0) | none new | `generateElfTheme` with eight design directions and anti-slop rules; palette import (Coolors, Color Hunt, Lospec, Sanzo Wada); the Theme Studio page with an in-page editor |
 | v1.5 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
-| v1.6 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata |
+| v1.6 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata; second neutral surface token (`sidebar`/panel) |
 
 ### v1.1: Honest by default
 
@@ -1109,6 +1109,7 @@ no hover dependence, undo instead of confirm where it is safe.
   file, looping Gradient Text, hard-coded colours and `dark:` variants, emoji in templates, stock AI icons, fake-person
   placeholders, stat cards with a `trend` but no `hint`. Runs in CI with `--strict`.
 - **Theme metadata.** `themeMeta` exports each theme's character, intended use and default dials for tools and agents.
+- **Second neutral surface.** A `sidebar`/panel surface token per theme (slightly cooler or warmer than the content background) so app shells get a tinted rail or toolbar without hard-coded colours. A new token, so it ships with the other signature tokens.
 
 ### Deliberately not building
 
@@ -1176,6 +1177,7 @@ Copy this checklist into the pull request. All boxes are required unless marked 
 - Nuxt UI v4 components (UApp, UDashboard*, UTable, UCommandPalette, UStepper, UTimeline, UFileUpload, UChip and others): <https://ui.nuxt.com/docs/components>
 - Radix Themes components: <https://www.radix-ui.com/themes/docs/components/overview>
 - WAI-ARIA Authoring Practices Guide patterns: <https://www.w3.org/WAI/ARIA/apg/patterns/>
+- Impeccable (Apache 2.0), the source of the page-mode idea (Operate, Read, Persuade) in the anti-slop guide: <https://github.com/pbakaus/impeccable>
 - Novatron apps: `courses/app/components` (admin/ui, layout, lesson, chat), `stock/app/components` (ui, add, item, admin), `forum/app/components` (post, comment, stats, layout).
 
 Note: the shadcn-vue, Nuxt UI and Radix lists were compared from memory of their documented catalogues at the time of writing and the Reka list was verified against the installed package; re-verify the external catalogues when starting each milestone.

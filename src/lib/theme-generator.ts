@@ -73,7 +73,7 @@ export interface ElfGeneratedTheme {
 export const elfSlopHues: Range = [265, 310]
 
 /** Fonts the generator never picks: the defaults that make interfaces look interchangeable. */
-export const elfSlopFonts = ['Inter', 'Roboto', 'Open Sans', 'Poppins', 'Montserrat', 'Lato', 'Arial', 'Helvetica'] as const
+export const elfSlopFonts = ['Inter', 'Roboto', 'Open Sans', 'Poppins', 'Montserrat', 'Lato', 'Arial', 'Helvetica', 'Fraunces', 'Space Grotesk'] as const
 
 const fallbacks: Record<ElfFontCategory, string> = {
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
@@ -89,7 +89,6 @@ function font(family: string, category: ElfFontCategory, weights = '400;700'): E
 
 const F = {
   // serif
-  fraunces: font('Fraunces', 'serif'),
   newsreader: font('Newsreader', 'serif'),
   instrumentSerif: font('Instrument Serif', 'serif', '400'),
   sourceSerif: font('Source Serif 4', 'serif'),
@@ -126,7 +125,6 @@ const F = {
   jetbrains: font('JetBrains Mono', 'mono'),
   plexMono: font('IBM Plex Mono', 'mono'),
   spaceMono: font('Space Mono', 'mono'),
-  spaceGrotesk: font('Space Grotesk', 'sans'),
   archivoBlack: font('Archivo Black', 'sans', '400'),
   martian: font('Martian Mono', 'mono'),
   dmMono: font('DM Mono', 'mono', '400;500'),
@@ -141,9 +139,8 @@ const monos = [F.jetbrains, F.plexMono, F.spaceMono, F.martian, F.firaCode]
 interface DirectionRules extends ElfThemeDirection {
   /** Weight of `dark`; the rest is `light`. */
   dark: number
-  /** `[display, sans]` pairs; a technical direction also uses the display font as the mono font. */
+  /** `[display, sans]` pairs. */
   pairs: Array<[ElfFontChoice, ElfFontChoice]>
-  monoIsDisplay?: boolean
   radius: string[]
   /** `true`: pills are round (9999px). `false`: pills follow the radius, so badges and switches stay square. */
   roundPills: boolean
@@ -171,7 +168,7 @@ const directions: DirectionRules[] = [
     label: 'Editorial',
     summary: 'Reading-first: a serif display face, ink colours, warm paper neutrals and tight corners.',
     dark: 0.5,
-    pairs: [[F.fraunces, F.sourceSans], [F.newsreader, F.instrumentSans], [F.instrumentSerif, F.publicSans], [F.sourceSerif, F.sourceSans], [F.bodoni, F.workSans], [F.spectral, F.atkinson]],
+    pairs: [[F.literata, F.sourceSans], [F.newsreader, F.instrumentSans], [F.instrumentSerif, F.publicSans], [F.sourceSerif, F.sourceSans], [F.bodoni, F.workSans], [F.spectral, F.atkinson]],
     radius: ['0px', '2px', '4px'],
     roundPills: false,
     hues: [[18, 32], [145, 165], [232, 250], [40, 55], [195, 210], [345, 358]],
@@ -204,10 +201,9 @@ const directions: DirectionRules[] = [
   {
     id: 'technical',
     label: 'Technical',
-    summary: 'For dashboards and tools: a monospace display face, neutrals tinted toward one acid accent, almost square corners.',
+    summary: 'For dashboards and tools: a sans or condensed display face with monospace for code, neutrals tinted toward one acid accent, almost square corners.',
     dark: 1,
-    pairs: [[F.jetbrains, F.plexSans], [F.plexMono, F.plexSans], [F.spaceMono, F.hanken], [F.martian, F.albert], [F.dmMono, F.dmSans]],
-    monoIsDisplay: true,
+    pairs: [[F.archivo, F.plexSans], [F.schibsted, F.hanken], [F.sairaCondensed, F.albert], [F.archivoNarrow, F.plexSans], [F.hanken, F.dmSans]],
     radius: ['0px', '2px', '3px'],
     roundPills: false,
     hues: [[140, 152], [190, 205], [70, 85], [340, 355]],
@@ -276,7 +272,7 @@ const directions: DirectionRules[] = [
     label: 'Nocturne',
     summary: 'After hours: deep coloured backgrounds (navy, forest, oxblood, teal) instead of black, a high-contrast serif and a warm metal accent.',
     dark: 1,
-    pairs: [[F.fraunces, F.instrumentSans], [F.bodoni, F.publicSans], [F.instrumentSerif, F.hanken], [F.spectral, F.sourceSans], [F.youngSerif, F.albert]],
+    pairs: [[F.caslon, F.instrumentSans], [F.bodoni, F.publicSans], [F.instrumentSerif, F.hanken], [F.spectral, F.sourceSans], [F.youngSerif, F.albert]],
     radius: ['2px', '4px', '0.375rem'],
     roundPills: false,
     hues: [[78, 95], [50, 62], [160, 175], [10, 22]],
@@ -294,7 +290,7 @@ const directions: DirectionRules[] = [
     label: 'Brutalist',
     summary: 'Printed poster: coloured paper, borders as dark as the text, heavy grotesk or mono type, square corners and one loud colour.',
     dark: 0.25,
-    pairs: [[F.archivoBlack, F.spaceGrotesk], [F.spaceGrotesk, F.spaceGrotesk], [F.archivoBlack, F.plexMono], [F.spaceMono, F.spaceGrotesk], [F.bigShoulders, F.workSans]],
+    pairs: [[F.archivoBlack, F.schibsted], [F.schibsted, F.schibsted], [F.archivoBlack, F.plexMono], [F.spaceMono, F.schibsted], [F.bigShoulders, F.workSans]],
     radius: ['0px'],
     roundPills: false,
     hues: [[25, 35], [95, 108], [140, 150], [235, 255], [345, 358], [55, 65]],
@@ -424,7 +420,7 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
 
   // Type
   const [display, sans] = rnd.pick(rules.pairs)
-  const mono = rules.monoIsDisplay && display.category === 'mono' ? display : rnd.pick(monos)
+  const mono = rnd.pick(monos)
 
   // Shape
   const radius = rnd.pick(rules.radius)

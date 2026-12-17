@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.1
+
+Mode-aware polish: rules and defaults taken from a review of Impeccable's design skill. No breaking changes; a generator seed now gives a different theme than in 1.4.0.
+
+### Changed
+
+- `generateElfTheme`: the Technical direction no longer sets headings in a monospace face; it pairs a sans or condensed display face with a monospace face for code only. Fraunces and Space Grotesk are no longer picked and are listed in `elfSlopFonts`; Editorial, Nocturne and Brutalist use Literata, Libre Caslon Text and Schibsted Grotesk in their place.
+- `.elf-prose`: headings use `text-wrap: balance`, paragraphs and list items use `text-wrap: pretty`.
+- Base styles: `::selection` and the text caret (`caret-color` on inputs, textareas and editable content) take the theme's primary colour instead of the browser default.
+
+### Docs
+
+- Designing without AI slop: a "What job does the page do?" section (Operate, Read, Persuade), the rule that a theme lends only type, palette, density and one signature move on working and reading pages, at most four options at a decision point, more line height for light text on dark, and a checklist that asks for evidence plus a squint test. Mirrored in the agent skill and `llms-full.txt`. The page-mode idea is credited to Impeccable (Apache 2.0).
+- Roadmap: a second neutral surface token for app shells joins v1.6.
+
 ## 1.4.0
 
 Theme generator and Studio: random themes that follow design rules instead of looking generated. No breaking changes.
