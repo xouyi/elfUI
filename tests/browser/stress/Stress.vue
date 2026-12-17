@@ -11,7 +11,7 @@ import {
   ElfSidebarGroup, ElfSidebarGroupContent, ElfSidebarGroupLabel, ElfSidebarInset, ElfSidebarMenu, ElfSidebarMenuBadge, ElfSidebarMenuButton,
   ElfSidebarMenuItem, ElfSidebarProvider, ElfStatCard, ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger, ElfTagsInput, ElfTimeline,
   ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle, ElfToaster, ElfTooltip,
-  ElfTooltipContent, ElfTooltipTrigger, useToast,
+  ElfTooltipContent, ElfTooltipTrigger, useToast, ElfBracket,
 } from '@xouyi/elfui'
 import { onMounted, ref } from 'vue'
 
@@ -292,6 +292,20 @@ const events = [
           </ElfTimelineContent>
         </ElfTimelineItem>
       </ElfTimeline>
+    </template>
+
+    <template v-else-if="name === 'bracket'">
+      <ElfBracket
+        class="w-full"
+        :rounds="[
+          { matches: [
+            { participants: [{ id: 'a', name: WORD, seed: 1 }, { id: 'b', name: SENTENCE, seed: 16 }], scores: [9999999999, 0] },
+            { participants: [{ id: 'c', name: WORD }, null], bye: true },
+          ] },
+          { matches: [{ participants: [{ id: 'a', name: WORD }, null] }] },
+          { matches: [] },
+        ]"
+      />
     </template>
 
     <template v-else-if="name === 'tooltip'">
