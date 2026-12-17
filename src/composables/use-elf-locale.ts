@@ -119,6 +119,14 @@ export interface ElfMessages {
   imageCompareBefore: string
   imageCompareAfter: string
   imageCompareValue: string
+  unitInputUnit: string
+  rankListHint: string
+  rankListMoved: string
+  rankListMoveTop: string
+  rankListMoveUp: string
+  rankListMoveDown: string
+  rankListMoveBottom: string
+  rankListEmpty: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -246,6 +254,14 @@ export const elfLocaleEn: ElfLocale = {
     imageCompareBefore: 'Before',
     imageCompareAfter: 'After',
     imageCompareValue: '{before}% {beforeLabel}, {after}% {afterLabel}',
+    unitInputUnit: 'Unit',
+    rankListHint: 'Press Alt and the up or down arrow to move the focused item. Alt and Home or End moves it to the top or bottom.',
+    rankListMoved: '{item} moved to position {position} of {total}',
+    rankListMoveTop: 'Move to top',
+    rankListMoveUp: 'Move up',
+    rankListMoveDown: 'Move down',
+    rankListMoveBottom: 'Move to bottom',
+    rankListEmpty: 'Nothing to rank yet.',
   },
 }
 
@@ -365,6 +381,14 @@ export const elfLocaleTr: ElfLocale = {
     imageCompareBefore: 'Önce',
     imageCompareAfter: 'Sonra',
     imageCompareValue: '%{before} {beforeLabel}, %{after} {afterLabel}',
+    unitInputUnit: 'Birim',
+    rankListHint: 'Odaklanan öğeyi taşımak için Alt ile yukarı veya aşağı oku kullanın. Alt ile Home veya End öğeyi başa ya da sona taşır.',
+    rankListMoved: '{item}, {total} öğe içinde {position}. sıraya taşındı',
+    rankListMoveTop: 'En üste taşı',
+    rankListMoveUp: 'Yukarı taşı',
+    rankListMoveDown: 'Aşağı taşı',
+    rankListMoveBottom: 'En alta taşı',
+    rankListEmpty: 'Henüz sıralanacak bir şey yok.',
   },
 }
 

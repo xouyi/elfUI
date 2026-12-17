@@ -530,3 +530,9 @@ export type { NumberFieldVariant } from './components/number-field'
 
 export { Link as ElfLink, linkVariants } from './components/link'
 export type { LinkProps, LinkVariants } from './components/link'
+
+export { UnitInput as ElfUnitInput, unitInputVariants } from './components/unit-input'
+export type { UnitInputProps, UnitInputUnit, UnitInputVariants } from './components/unit-input'
+
+export { RankList as ElfRankList, rankListItemVariants } from './components/rank-list'
+export type { RankListItemVariants, RankListProps } from './components/rank-list'

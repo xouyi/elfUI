@@ -3094,6 +3094,56 @@
       ]
     },
     {
+      "name": "unit-input",
+      "type": "registry:ui",
+      "title": "Unit Input",
+      "description": "A number in a base unit shown in a chosen unit, converted for display only, formatted for the locale, with the unit in the accessible name.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/number-field.json",
+        "https://xouyi.github.io/elfUI/r/select.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/unit-input/UnitInput.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/unit-input/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rank-list",
+      "type": "registry:ui",
+      "title": "Rank List",
+      "description": "An ordered list ranked by pointer drag, Alt+Arrow keys or move buttons, with every move announced in a live region. No drag-and-drop dependency.",
+      "dependencies": [
+        "class-variance-authority",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/rank-list/RankList.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/rank-list/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",
