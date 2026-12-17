@@ -4,6 +4,6 @@ import { ElfGradientText } from '@xouyi/elfui'
 
 <template>
   <p class="text-2xl font-semibold tracking-tight">
-    Build the next <ElfGradientText>robot</ElfGradientText> together.
+    Build the next <ElfGradientText>idea</ElfGradientText> together.
   </p>
 </template>

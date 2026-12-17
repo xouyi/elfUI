@@ -5,10 +5,10 @@ const { toast } = useToast()
 
 function upload(ok: boolean) {
   const task = new Promise<string>((resolve, reject) => {
-    setTimeout(() => (ok ? resolve('match-12.csv') : reject(new Error('Network error'))), 1500)
+    setTimeout(() => (ok ? resolve('bookings-12.csv') : reject(new Error('Network error'))), 1500)
   })
   toast.promise(task, {
-    loading: 'Uploading scouting data',
+    loading: 'Uploading booking data',
     success: name => `${name} uploaded`,
     error: 'Upload failed',
   }).catch(() => {})

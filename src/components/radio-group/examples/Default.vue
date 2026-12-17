@@ -2,27 +2,27 @@
 import { ElfLabel, ElfRadioGroup, ElfRadioGroupItem } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const subteam = ref('software')
+const studio = ref('weaving')
 </script>
 
 <template>
-  <ElfRadioGroup v-model="subteam" aria-label="Subteam">
+  <ElfRadioGroup v-model="studio" aria-label="Studio">
     <div class="flex items-center gap-3">
-      <ElfRadioGroupItem id="radio-mechanical" value="mechanical" />
-      <ElfLabel for="radio-mechanical">
-        Mechanical
+      <ElfRadioGroupItem id="radio-pottery" value="pottery" />
+      <ElfLabel for="radio-pottery">
+        Pottery
       </ElfLabel>
     </div>
     <div class="flex items-center gap-3">
-      <ElfRadioGroupItem id="radio-electrical" value="electrical" />
-      <ElfLabel for="radio-electrical">
-        Electrical
+      <ElfRadioGroupItem id="radio-printmaking" value="printmaking" />
+      <ElfLabel for="radio-printmaking">
+        Printmaking
       </ElfLabel>
     </div>
     <div class="flex items-center gap-3">
-      <ElfRadioGroupItem id="radio-software" value="software" />
-      <ElfLabel for="radio-software">
-        Software
+      <ElfRadioGroupItem id="radio-weaving" value="weaving" />
+      <ElfLabel for="radio-weaving">
+        Weaving
       </ElfLabel>
     </div>
   </ElfRadioGroup>

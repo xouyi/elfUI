@@ -18,7 +18,7 @@ import {
       <ElfContextMenuTrigger as-child>
         <div
           role="group"
-          aria-label="Battery card. Press Shift+F10 or the context menu key for actions."
+          aria-label="Document card. Press Shift+F10 or the context menu key for actions."
           tabindex="0"
           class="flex h-32 w-full max-w-sm items-center justify-center rounded-md border border-dashed border-foreground/60 bg-card p-4 text-center text-sm text-card-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         >
@@ -26,7 +26,7 @@ import {
         </div>
       </ElfContextMenuTrigger>
       <ElfContextMenuContent glass class="w-56">
-        <ElfContextMenuLabel>Battery 12V</ElfContextMenuLabel>
+        <ElfContextMenuLabel>Quarterly report</ElfContextMenuLabel>
         <ElfContextMenuItem>Open</ElfContextMenuItem>
         <ElfContextMenuItem>Rename</ElfContextMenuItem>
         <ElfContextMenuSeparator />

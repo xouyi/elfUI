@@ -171,8 +171,8 @@ export async function design(args: ParsedArgs, ctx: Ctx): Promise<number> {
     motion: parseDial('motion', flagString(args.flags, 'motion')),
   }
 
-  const product = await required('product', flagString(args.flags, 'product'), 'What is the product? (for example: a match-scouting tool)', interactive)
-  const audience = await required('audience', flagString(args.flags, 'audience'), 'Who uses it, and where? (for example: students in the stands, on phones)', interactive)
+  const product = await required('product', flagString(args.flags, 'product'), 'What is the product? (for example: a field inspection tool)', interactive)
+  const audience = await required('audience', flagString(args.flags, 'audience'), 'Who uses it, and where? (for example: building surveyors, on phones)', interactive)
 
   let chosen = theme as Theme | undefined
   if (!chosen) {

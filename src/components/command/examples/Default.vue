@@ -2,7 +2,7 @@
 import { ElfCommand, ElfCommandEmpty, ElfCommandInput, ElfCommandItem, ElfCommandList } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const pages = ['Schedule', 'Roster', 'Pit checklist', 'Scouting reports', 'Inventory']
+const pages = ['Schedule', 'Roster', 'Gear checklist', 'Scenic routes', 'Inventory']
 const chosen = ref('')
 </script>
 

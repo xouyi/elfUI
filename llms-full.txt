@@ -39,13 +39,6 @@ Version 1.5.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com
 - Typography: pick a deliberate pairing, not default Inter/system on every heading. Load the theme's recommended web font yourself (the library never downloads one), apply font-sans to body and font-display to headings, use tabular-nums for aligned or changing figures, cap body measure near 65ch, use the real "…" character and sentence case, and emphasise UI text with weight, not italics. Light text on a dark ground needs slightly more line height and, for a thin face, one step more weight.
 - Break it before you ship it: test every screen with worst-case data (60-character names without spaces, one-letter names, 1,234,567,890, empty and one-row lists, missing images) at 360px, and leave a human review between generation and release instead of running until green and shipping. Read the Corrections section of DESIGN.md first and record each design correction with elfui design --add-correction "<rule>" --reason "<why>". Answer each checklist item with evidence (a file, a selector or a measured value), and run the squint test: blurred, the primary element, the secondary element and the main groups are still recognisable in order.
 
-### Nova theme rules
-
-- Use data-theme="nova" (or the `elfui: { theme: "nova" }` option in nuxt.config; the config key stays `elfui`) for anything representing Novatron Robotics (FRC Team 10202).
-- Palette: obsidian black background (#050505 / #09090b) and Novatron gold (#ffcc00) primary. 100% dark mode.
-- Geometry is sharp: 0px border radius everywhere. Never add rounded-* overrides or rounded arbitrary values.
-- Downstream user-facing copy for Novatron apps is Turkish; code, identifiers and comments are English.
-
 ## Install (Nuxt 4)
 
 Requirements: Bun, Nuxt 4, Tailwind CSS v4 with @tailwindcss/vite, typescript 5 or 6 as a dev dependency (`typescript@5`; the Vue compiler needs its JavaScript API to resolve Reka UI prop types, which TypeScript 7 no longer exposes).
@@ -343,7 +336,7 @@ import { ElfButton } from '@xouyi/elfui'
 <template>
   <div class="flex flex-wrap items-center gap-3">
     <ElfButton morph>
-      Submit match
+      Submit order
     </ElfButton>
     <ElfButton morph variant="outline">
       Save draft
@@ -372,7 +365,7 @@ import { Filter } from '@lucide/vue'
       Clear
     </ElfButton>
     <ElfButton variant="underline">
-      Show all matches
+      Show all orders
     </ElfButton>
   </div>
 </template>
@@ -553,8 +546,8 @@ import { ElfInput } from '@xouyi/elfui'
 
 <template>
   <div class="flex w-72 max-w-full flex-col gap-3">
-    <ElfInput variant="soft" size="sm" type="search" aria-label="Filter matches" placeholder="Filter by match or team" />
-    <ElfInput variant="soft" size="sm" aria-label="Match note" placeholder="Short note, under 80 characters" />
+    <ElfInput variant="soft" size="sm" type="search" aria-label="Filter classes" placeholder="Filter by class or teacher" />
+    <ElfInput variant="soft" size="sm" aria-label="Class note" placeholder="Short note, under 80 characters" />
   </div>
 </template>
 ```
@@ -566,15 +559,15 @@ import { ElfInput } from '@xouyi/elfui'
 import { ElfField, ElfFieldControl, ElfInput } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const team = ref('10202')
-const email = ref('scout@')
+const locker = ref('1042')
+const email = ref('sam@')
 </script>
 
 <template>
   <div class="grid w-72 max-w-full gap-6">
-    <ElfField label="Team number">
+    <ElfField label="Locker number">
       <ElfFieldControl>
-        <ElfInput v-model="team" variant="underline" inputmode="numeric" />
+        <ElfInput v-model="locker" variant="underline" inputmode="numeric" />
       </ElfFieldControl>
     </ElfField>
     <ElfField label="Email" error="Enter a full address, for example name@example.com.">
@@ -720,8 +713,8 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
 <template>
   <ElfCard class="w-full max-w-sm">
     <ElfCardHeader>
-      <ElfCardTitle>Robot status</ElfCardTitle>
-      <ElfCardDescription>Drivetrain diagnostics for the last match.</ElfCardDescription>
+      <ElfCardTitle>Parcel status</ElfCardTitle>
+      <ElfCardDescription>Tracking summary for the last delivery.</ElfCardDescription>
       <ElfCardAction>
         <ElfBadge variant="success">
           Ready
@@ -730,7 +723,7 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
     </ElfCardHeader>
     <ElfCardContent>
       <p class="text-sm">
-        All swerve modules calibrated. Battery at 12.4 V.
+        All checkpoints scanned. Expected arrival 14:20.
       </p>
     </ElfCardContent>
     <ElfCardFooter class="gap-2">
@@ -759,8 +752,8 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <ElfCard glass class="w-full max-w-sm">
       <ElfCardHeader>
-        <ElfCardTitle>Robot status</ElfCardTitle>
-        <ElfCardDescription>Last match diagnostics.</ElfCardDescription>
+        <ElfCardTitle>Parcel status</ElfCardTitle>
+        <ElfCardDescription>Last delivery summary.</ElfCardDescription>
         <ElfCardAction>
           <ElfBadge variant="success" glass>
             Ready
@@ -769,7 +762,7 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
       </ElfCardHeader>
       <ElfCardContent>
         <p class="text-sm">
-          All swerve modules calibrated.
+          All checkpoints scanned.
         </p>
       </ElfCardContent>
       <ElfCardFooter class="gap-2">
@@ -880,12 +873,12 @@ import { ElfButton, ElfDialog, ElfDialogContent, ElfDialogDescription, ElfDialog
   <ElfDialog>
     <ElfDialogTrigger as-child>
       <ElfButton variant="destructive">
-        Delete match log
+        Delete booking
       </ElfButton>
     </ElfDialogTrigger>
     <ElfDialogContent>
       <ElfDialogHeader>
-        <ElfDialogTitle>Delete match log?</ElfDialogTitle>
+        <ElfDialogTitle>Delete booking?</ElfDialogTitle>
         <ElfDialogDescription>This action cannot be undone.</ElfDialogDescription>
       </ElfDialogHeader>
       <ElfDialogFooter show-close-button>
@@ -918,8 +911,8 @@ import { ElfButton, ElfDialog, ElfDialogClose, ElfDialogContent, ElfDialogDescri
       </ElfDialogTrigger>
       <ElfDialogContent glass>
         <ElfDialogHeader>
-          <ElfDialogTitle>Match schedule</ElfDialogTitle>
-          <ElfDialogDescription>Your next match starts in 20 minutes.</ElfDialogDescription>
+          <ElfDialogTitle>Class schedule</ElfDialogTitle>
+          <ElfDialogDescription>Your next class starts in 20 minutes.</ElfDialogDescription>
         </ElfDialogHeader>
         <ElfDialogFooter>
           <ElfDialogClose as-child>
@@ -1121,16 +1114,16 @@ import { ElfInput, ElfVisuallyHidden } from '@xouyi/elfui'
 import { ElfVisuallyHidden } from '@xouyi/elfui'
 
 const rows = [
-  { name: 'Ayşe Demir', role: 'Captain', status: 'Active' },
+  { name: 'Ayşe Demir', role: 'Chair', status: 'Active' },
   { name: 'Mert Kaya', role: 'Programming lead', status: 'Active' },
-  { name: 'Elif Yıldız', role: 'Mentor', status: 'On leave' },
+  { name: 'Elif Yıldız', role: 'Treasurer', status: 'On leave' },
 ]
 </script>
 
 <template>
   <table class="w-full max-w-md border-collapse text-left text-sm">
     <ElfVisuallyHidden as="caption">
-      Team roster with role and status
+      Club members with role and status
     </ElfVisuallyHidden>
     <thead>
       <tr class="border-b border-border text-muted-foreground">
@@ -1213,7 +1206,7 @@ import { ElfInput, ElfLabel } from '@xouyi/elfui'
 <template>
   <!-- The input comes first and carries `peer`, so the label can dim itself with `peer-disabled`. -->
   <div class="flex w-72 flex-col-reverse gap-2">
-    <ElfInput id="label-member-id" class="peer" disabled model-value="FRC-10202" />
+    <ElfInput id="label-member-id" class="peer" disabled model-value="MBR-20418" />
     <ElfLabel for="label-member-id">
       Member ID
     </ElfLabel>
@@ -1230,11 +1223,11 @@ import { ElfInput, ElfLabel } from '@xouyi/elfui'
 
 <template>
   <div class="grid w-72 gap-2">
-    <ElfLabel for="label-team-name">
-      Team name
+    <ElfLabel for="label-club-name">
+      Club name
       <span aria-hidden="true" class="text-destructive-text">*</span>
     </ElfLabel>
-    <ElfInput id="label-team-name" required placeholder="Novatron Robotics" />
+    <ElfInput id="label-club-name" required placeholder="Harbour Walking Club" />
   </div>
 </template>
 ```
@@ -1290,15 +1283,15 @@ import { ElfSeparator } from '@xouyi/elfui'
   <div class="w-72">
     <div class="space-y-1">
       <h4 class="text-sm leading-none font-medium">
-        Novatron Robotics
+        Hillside Hiking Club
       </h4>
       <p class="text-sm text-muted-foreground">
-        FIRST Robotics Competition team 10202.
+        Weekend walks for every pace since 2009.
       </p>
     </div>
     <ElfSeparator class="my-4" />
     <p class="text-sm">
-      Istanbul, Turkey
+      Meets at the old station, Saturdays
     </p>
   </div>
 </template>
@@ -1548,9 +1541,9 @@ import { ElfSpinner } from '@xouyi/elfui'
 
 <template>
   <div class="flex w-72 flex-col items-center gap-3 border border-border p-8 text-sm text-muted-foreground">
-    <ElfSpinner size="xl" class="text-primary" label="Loading the match schedule" />
+    <ElfSpinner size="xl" class="text-primary" label="Loading the class timetable" />
     <p aria-hidden="true">
-      Loading the match schedule
+      Loading the class timetable
     </p>
   </div>
 </template>
@@ -1601,7 +1594,7 @@ import { ElfCard, ElfCardContent, ElfCardHeader, ElfSkeleton, ElfVisuallyHidden 
 <template>
   <ElfCard class="w-full max-w-sm" aria-busy="true">
     <ElfVisuallyHidden role="status">
-      Loading robot status
+      Loading parcel status
     </ElfVisuallyHidden>
     <ElfCardHeader>
       <ElfSkeleton class="h-5 w-32" />
@@ -1678,7 +1671,7 @@ const loading = ref(true)
           Ayşe Demir
         </h4>
         <p class="text-sm text-muted-foreground">
-          Team captain, Istanbul
+          Club secretary, Leeds
         </p>
       </template>
     </div>
@@ -1720,13 +1713,13 @@ Examples:
 import { ElfLabel, ElfTextarea } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const notes = ref('Swerve module 3 drifts under load.\nCheck the encoder offset before the next match.')
+const notes = ref('Wheel 3 wobbles under load.\nCheck the spoke tension before the next ride.')
 </script>
 
 <template>
   <div class="grid w-80 gap-2">
     <ElfLabel for="textarea-notes">
-      Pit notes
+      Workshop notes
     </ElfLabel>
     <ElfTextarea id="textarea-notes" v-model="notes" auto-resize :rows="2" class="max-h-48" />
     <p class="text-sm text-muted-foreground">
@@ -1804,7 +1797,7 @@ import { ElfTextarea } from '@xouyi/elfui'
     <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <div class="flex max-w-sm flex-col gap-3">
-      <ElfTextarea glass placeholder="Match notes" aria-label="Match notes" />
+      <ElfTextarea glass placeholder="Session notes" aria-label="Session notes" />
       <ElfTextarea glass invalid model-value="Too short" aria-label="Invalid notes" />
     </div>
   </div>
@@ -1845,7 +1838,7 @@ import { ElfField, ElfFieldControl, ElfTextarea } from '@xouyi/elfui'
 
 <template>
   <div class="grid w-72 max-w-full gap-6">
-    <ElfField label="Match notes" description="What the drive team should know before the next match.">
+    <ElfField label="Session notes" description="What the next instructor should know before the next class.">
       <ElfFieldControl>
         <ElfTextarea variant="underline" auto-resize />
       </ElfFieldControl>
@@ -1896,7 +1889,7 @@ import { ElfField, ElfFieldControl, ElfInput } from '@xouyi/elfui'
 </script>
 
 <template>
-  <ElfField label="Email" description="We only use it to send match reminders." class="w-80">
+  <ElfField label="Email" description="We only use it to send class reminders." class="w-80">
     <ElfFieldControl>
       <ElfInput type="email" placeholder="you@example.com" />
     </ElfFieldControl>
@@ -1913,14 +1906,14 @@ import { ElfField, ElfFieldControl, ElfInput } from '@xouyi/elfui'
 
 <template>
   <div class="grid w-full max-w-xl gap-5">
-    <ElfField label="Display name" description="Visible to other team members." orientation="horizontal">
+    <ElfField label="Display name" description="Visible to other members." orientation="horizontal">
       <ElfFieldControl>
         <ElfInput model-value="Ayşe Demir" />
       </ElfFieldControl>
     </ElfField>
-    <ElfField label="Member ID" description="Assigned by the team lead." orientation="horizontal" disabled>
+    <ElfField label="Member ID" description="Assigned by the club admin." orientation="horizontal" disabled>
       <ElfFieldControl>
-        <ElfInput model-value="FRC-10202-014" />
+        <ElfInput model-value="MBR-20418-014" />
       </ElfFieldControl>
     </ElfField>
   </div>
@@ -1935,9 +1928,9 @@ import { ElfField, ElfFieldControl, ElfInput } from '@xouyi/elfui'
 </script>
 
 <template>
-  <ElfField label="Team number" description="The FRC team you are registering for." required class="w-80">
+  <ElfField label="Room number" description="The room you are booking." required class="w-80">
     <ElfFieldControl>
-      <ElfInput inputmode="numeric" model-value="10202" />
+      <ElfInput inputmode="numeric" model-value="204" />
     </ElfFieldControl>
   </ElfField>
 </template>
@@ -2072,13 +2065,13 @@ import { ElfCheckbox, ElfLabel } from '@xouyi/elfui'
     <div class="flex items-center gap-3">
       <ElfCheckbox id="checkbox-off" disabled />
       <ElfLabel for="checkbox-off">
-        Receive match reminders
+        Receive trip reminders
       </ElfLabel>
     </div>
     <div class="flex items-center gap-3">
       <ElfCheckbox id="checkbox-on" disabled default-value />
       <ElfLabel for="checkbox-on">
-        Member of the pit crew
+        Member of the committee
       </ElfLabel>
     </div>
   </div>
@@ -2238,27 +2231,27 @@ Examples:
 import { ElfLabel, ElfRadioGroup, ElfRadioGroupItem } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const subteam = ref('software')
+const studio = ref('weaving')
 </script>
 
 <template>
-  <ElfRadioGroup v-model="subteam" aria-label="Subteam">
+  <ElfRadioGroup v-model="studio" aria-label="Studio">
     <div class="flex items-center gap-3">
-      <ElfRadioGroupItem id="radio-mechanical" value="mechanical" />
-      <ElfLabel for="radio-mechanical">
-        Mechanical
+      <ElfRadioGroupItem id="radio-pottery" value="pottery" />
+      <ElfLabel for="radio-pottery">
+        Pottery
       </ElfLabel>
     </div>
     <div class="flex items-center gap-3">
-      <ElfRadioGroupItem id="radio-electrical" value="electrical" />
-      <ElfLabel for="radio-electrical">
-        Electrical
+      <ElfRadioGroupItem id="radio-printmaking" value="printmaking" />
+      <ElfLabel for="radio-printmaking">
+        Printmaking
       </ElfLabel>
     </div>
     <div class="flex items-center gap-3">
-      <ElfRadioGroupItem id="radio-software" value="software" />
-      <ElfLabel for="radio-software">
-        Software
+      <ElfRadioGroupItem id="radio-weaving" value="weaving" />
+      <ElfLabel for="radio-weaving">
+        Weaving
       </ElfLabel>
     </div>
   </ElfRadioGroup>
@@ -2338,9 +2331,9 @@ import { ref } from 'vue'
 
 const plan = ref('standard')
 const plans = [
-  { value: 'standard', label: 'Standard', text: 'Practice sessions on weekdays after school.' },
-  { value: 'extended', label: 'Extended', text: 'Weekdays plus Saturday build days.' },
-  { value: 'competition', label: 'Competition', text: 'Everything above, plus travel to events.' },
+  { value: 'standard', label: 'Standard', text: 'Classes on weekday evenings.' },
+  { value: 'extended', label: 'Extended', text: 'Weekday evenings plus Saturday workshops.' },
+  { value: 'full', label: 'Full', text: 'Everything above, plus weekend trips.' },
 ]
 </script>
 
@@ -2461,7 +2454,7 @@ const reminders = ref(true)
   <div class="flex items-center gap-3">
     <ElfSwitch id="switch-reminders" v-model="reminders" />
     <ElfLabel for="switch-reminders">
-      Match reminders
+      Appointment reminders
     </ElfLabel>
   </div>
 </template>
@@ -2534,7 +2527,7 @@ const publicProfile = ref(false)
         Public profile
       </ElfLabel>
       <p id="switch-profile-help" class="text-sm text-muted-foreground">
-        Other teams can see your name and subteam.
+        Other members can see your name and studio.
       </p>
     </div>
     <ElfSwitch
@@ -2630,30 +2623,30 @@ Examples:
 import { ElfLabel, ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const subteam = ref('')
+const studio = ref('')
 </script>
 
 <template>
   <div class="grid w-64 gap-2">
-    <ElfLabel for="select-subteam">
-      Subteam
+    <ElfLabel for="select-studio">
+      Studio
     </ElfLabel>
-    <ElfSelect v-model="subteam">
-      <ElfSelectTrigger id="select-subteam">
-        <ElfSelectValue placeholder="Choose a subteam" />
+    <ElfSelect v-model="studio">
+      <ElfSelectTrigger id="select-studio">
+        <ElfSelectValue placeholder="Choose a studio" />
       </ElfSelectTrigger>
       <ElfSelectContent>
-        <ElfSelectItem value="mechanical">
-          Mechanical
+        <ElfSelectItem value="pottery">
+          Pottery
         </ElfSelectItem>
-        <ElfSelectItem value="electrical">
-          Electrical
+        <ElfSelectItem value="printmaking">
+          Printmaking
         </ElfSelectItem>
-        <ElfSelectItem value="software">
-          Software
+        <ElfSelectItem value="weaving">
+          Weaving
         </ElfSelectItem>
-        <ElfSelectItem value="business">
-          Business and outreach
+        <ElfSelectItem value="shop">
+          Shop and events
         </ElfSelectItem>
       </ElfSelectContent>
     </ElfSelect>
@@ -2668,7 +2661,7 @@ const subteam = ref('')
 import { ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const subteam = ref('')
+const studio = ref('')
 </script>
 
 <template>
@@ -2677,19 +2670,19 @@ const subteam = ref('')
     <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <div class="grid w-64 gap-2 rounded-md bg-card p-3">
-      <ElfSelect v-model="subteam">
-        <ElfSelectTrigger aria-label="Subteam" glass>
-          <ElfSelectValue placeholder="Choose a subteam" />
+      <ElfSelect v-model="studio">
+        <ElfSelectTrigger aria-label="Studio" glass>
+          <ElfSelectValue placeholder="Choose a studio" />
         </ElfSelectTrigger>
         <ElfSelectContent glass>
-          <ElfSelectItem value="mechanical">
-            Mechanical
+          <ElfSelectItem value="pottery">
+            Pottery
           </ElfSelectItem>
-          <ElfSelectItem value="electrical">
-            Electrical
+          <ElfSelectItem value="printmaking">
+            Printmaking
           </ElfSelectItem>
-          <ElfSelectItem value="software">
-            Software
+          <ElfSelectItem value="weaving">
+            Weaving
           </ElfSelectItem>
         </ElfSelectContent>
       </ElfSelect>
@@ -2715,28 +2708,28 @@ import {
 </script>
 
 <template>
-  <ElfSelect default-value="istanbul">
-    <ElfSelectTrigger class="w-64" aria-label="Event location">
-      <ElfSelectValue placeholder="Choose an event" />
+  <ElfSelect default-value="lisbon">
+    <ElfSelectTrigger class="w-64" aria-label="Festival location">
+      <ElfSelectValue placeholder="Choose a festival" />
     </ElfSelectTrigger>
     <ElfSelectContent>
       <ElfSelectGroup>
-        <ElfSelectLabel>Turkey</ElfSelectLabel>
-        <ElfSelectItem value="istanbul">
-          Istanbul Regional
+        <ElfSelectLabel>Portugal</ElfSelectLabel>
+        <ElfSelectItem value="lisbon">
+          Lisbon Film Days
         </ElfSelectItem>
-        <ElfSelectItem value="ankara">
-          Ankara Regional
+        <ElfSelectItem value="porto">
+          Porto Short Films
         </ElfSelectItem>
       </ElfSelectGroup>
       <ElfSelectSeparator />
       <ElfSelectGroup>
         <ElfSelectLabel>Europe</ElfSelectLabel>
         <ElfSelectItem value="rotterdam">
-          Rotterdam District
+          Rotterdam Documentary Week
         </ElfSelectItem>
         <ElfSelectItem value="lyon" disabled>
-          Lyon District (full)
+          Lyon Night Screenings (full)
         </ElfSelectItem>
       </ElfSelectGroup>
     </ElfSelectContent>
@@ -2751,25 +2744,25 @@ import {
 import { ElfField, ElfFieldControl, ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const alliance = ref('red')
-const sort = ref('match')
+const branch = ref('central')
+const sort = ref('title')
 </script>
 
 <template>
   <div class="grid w-72 max-w-full gap-6">
-    <ElfField label="Alliance">
-      <ElfSelect v-model="alliance">
+    <ElfField label="Branch">
+      <ElfSelect v-model="branch">
         <ElfFieldControl>
           <ElfSelectTrigger variant="underline">
             <ElfSelectValue />
           </ElfSelectTrigger>
         </ElfFieldControl>
         <ElfSelectContent>
-          <ElfSelectItem value="red">
-            Red
+          <ElfSelectItem value="central">
+            Central
           </ElfSelectItem>
-          <ElfSelectItem value="blue">
-            Blue
+          <ElfSelectItem value="riverside">
+            Riverside
           </ElfSelectItem>
         </ElfSelectContent>
       </ElfSelect>
@@ -2779,11 +2772,11 @@ const sort = ref('match')
         <ElfSelectValue />
       </ElfSelectTrigger>
       <ElfSelectContent>
-        <ElfSelectItem value="match">
-          Match number
+        <ElfSelectItem value="title">
+          Title
         </ElfSelectItem>
-        <ElfSelectItem value="score">
-          Score
+        <ElfSelectItem value="year">
+          Year published
         </ElfSelectItem>
       </ElfSelectContent>
     </ElfSelect>
@@ -2806,7 +2799,7 @@ const timezones = [
   'UTC+00:00 London',
   'UTC+01:00 Berlin',
   'UTC+02:00 Athens',
-  'UTC+03:00 Istanbul',
+  'UTC+03:00 Cairo',
   'UTC+04:00 Dubai',
   'UTC+05:30 Mumbai',
   'UTC+08:00 Singapore',
@@ -2817,7 +2810,7 @@ const timezones = [
 </script>
 
 <template>
-  <ElfSelect default-value="UTC+03:00 Istanbul">
+  <ElfSelect default-value="UTC+03:00 Cairo">
     <ElfSelectTrigger class="w-64" aria-label="Time zone">
       <ElfSelectValue />
     </ElfSelectTrigger>
@@ -2894,7 +2887,7 @@ function submit() {
   <form class="grid w-80 gap-5" novalidate @submit.prevent="submit">
     <ElfField
       label="Role"
-      description="Pick the role you will fill at events."
+      description="Pick the role you will fill at the festival."
       required
       :error="submitted && !role ? 'Choose a role.' : ''"
     >
@@ -2905,17 +2898,17 @@ function submit() {
           </ElfSelectTrigger>
         </ElfFieldControl>
         <ElfSelectContent>
-          <ElfSelectItem value="driver">
-            Driver
+          <ElfSelectItem value="usher">
+            Usher
           </ElfSelectItem>
-          <ElfSelectItem value="operator">
-            Operator
+          <ElfSelectItem value="projectionist">
+            Projectionist
           </ElfSelectItem>
-          <ElfSelectItem value="coach">
-            Human player
+          <ElfSelectItem value="host">
+            Host
           </ElfSelectItem>
-          <ElfSelectItem value="scout">
-            Scout
+          <ElfSelectItem value="ticketing">
+            Ticketing
           </ElfSelectItem>
         </ElfSelectContent>
       </ElfSelect>
@@ -3060,8 +3053,8 @@ import { Rocket } from '@lucide/vue'
       <template #icon>
         <Rocket />
       </template>
-      <ElfAlertTitle>New season kickoff</ElfAlertTitle>
-      <ElfAlertDescription>The game manual is out. Read it before Thursday's meeting.</ElfAlertDescription>
+      <ElfAlertTitle>New autumn menu</ElfAlertTitle>
+      <ElfAlertDescription>The recipe cards are out. Read them before Thursday's meeting.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert :show-icon="false" role="none">
       <ElfAlertTitle>Title only, no icon</ElfAlertTitle>
@@ -3116,10 +3109,10 @@ function save(ok: boolean) {
     <!-- Inserted after the page loaded, so the live region role announces it. -->
     <ElfAlert v-if="failed" variant="destructive">
       <ElfAlertTitle>Save failed</ElfAlertTitle>
-      <ElfAlertDescription>The roster could not be saved. Try again in a moment.</ElfAlertDescription>
+      <ElfAlertDescription>The schedule could not be saved. Try again in a moment.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert v-if="saved" variant="success">
-      <ElfAlertTitle>Roster saved</ElfAlertTitle>
+      <ElfAlertTitle>Schedule saved</ElfAlertTitle>
     </ElfAlert>
   </div>
 </template>
@@ -3143,12 +3136,12 @@ import { ElfAlert, ElfAlertDescription, ElfAlertTitle } from '@xouyi/elfui'
         <ElfAlertDescription>Registration opens next week.</ElfAlertDescription>
       </ElfAlert>
       <ElfAlert variant="success" glass>
-        <ElfAlertTitle>Inspection passed</ElfAlertTitle>
-        <ElfAlertDescription>You can queue for your first match.</ElfAlertDescription>
+        <ElfAlertTitle>Return confirmed</ElfAlertTitle>
+        <ElfAlertDescription>Your books are checked in.</ElfAlertDescription>
       </ElfAlert>
       <ElfAlert variant="warning" glass>
-        <ElfAlertTitle>Battery 3 is low</ElfAlertTitle>
-        <ElfAlertDescription>Swap it before the next match.</ElfAlertDescription>
+        <ElfAlertTitle>Your loan ends soon</ElfAlertTitle>
+        <ElfAlertDescription>Renew it before it falls due.</ElfAlertDescription>
       </ElfAlert>
       <ElfAlert variant="destructive" glass>
         <ElfAlertTitle>Could not save</ElfAlertTitle>
@@ -3170,19 +3163,19 @@ import { ElfAlert, ElfAlertDescription, ElfAlertTitle } from '@xouyi/elfui'
   <div class="grid max-w-lg gap-4">
     <ElfAlert>
       <ElfAlertTitle>Heads up</ElfAlertTitle>
-      <ElfAlertDescription>Registration for the Istanbul Regional opens next week.</ElfAlertDescription>
+      <ElfAlertDescription>Registration for the spring reading challenge opens next week.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="success">
-      <ElfAlertTitle>Robot inspection passed</ElfAlertTitle>
-      <ElfAlertDescription>You are cleared to queue for your first match.</ElfAlertDescription>
+      <ElfAlertTitle>Return confirmed</ElfAlertTitle>
+      <ElfAlertDescription>Your books are checked in and your account is clear.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="warning">
-      <ElfAlertTitle>Battery 3 is below 12 V</ElfAlertTitle>
-      <ElfAlertDescription>Swap it for a charged battery before the next match.</ElfAlertDescription>
+      <ElfAlertTitle>Your loan ends in 2 days</ElfAlertTitle>
+      <ElfAlertDescription>Renew it online or return it to any branch before it falls due.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="info">
-      <ElfAlertTitle>Scouting data syncs at 18:00</ElfAlertTitle>
-      <ElfAlertDescription>Entries made offline are uploaded automatically.</ElfAlertDescription>
+      <ElfAlertTitle>The catalogue syncs at 18:00</ElfAlertTitle>
+      <ElfAlertDescription>Changes made offline are uploaded automatically.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="destructive">
       <ElfAlertTitle>Could not save the schedule</ElfAlertTitle>
@@ -3368,7 +3361,7 @@ const power = ref([50])
 <template>
   <div class="grid w-80 max-w-full gap-2">
     <div class="flex items-center justify-between text-sm">
-      <span id="power-label" class="font-medium">Shooter power</span>
+      <span id="power-label" class="font-medium">Blender speed</span>
       <output class="text-muted-foreground tabular-nums">{{ power[0] }}%</output>
     </div>
     <ElfSlider v-model="power" :step="25" aria-labelledby="power-label" />
@@ -3389,9 +3382,9 @@ import { ElfSlider } from '@xouyi/elfui'
 <template>
   <div class="grid w-80 max-w-full gap-6">
     <ElfSlider :default-value="[40]" aria-label="Default" />
-    <ElfSlider variant="success" :default-value="[55]" aria-label="Battery charge" />
-    <ElfSlider variant="warning" :default-value="[75]" aria-label="Motor temperature" />
-    <ElfSlider variant="destructive" :default-value="[90]" aria-label="Current draw" />
+    <ElfSlider variant="success" :default-value="[55]" aria-label="Phone charge" />
+    <ElfSlider variant="warning" :default-value="[75]" aria-label="Oven temperature" />
+    <ElfSlider variant="destructive" :default-value="[90]" aria-label="Power draw" />
   </div>
 </template>
 ```
@@ -3551,7 +3544,7 @@ import { ElfProgress } from '@xouyi/elfui'
 </script>
 
 <template>
-  <ElfProgress :model-value="64" label="Robot build progress" class="w-80 max-w-full" />
+  <ElfProgress :model-value="64" label="Kitchen renovation progress" class="w-80 max-w-full" />
 </template>
 ```
 
@@ -3565,7 +3558,7 @@ import { ElfProgress } from '@xouyi/elfui'
 <template>
   <div class="grid w-80 max-w-full gap-2">
     <p id="progress-sync-label" class="text-sm font-medium">
-      Syncing the match schedule
+      Syncing the class timetable
     </p>
     <!-- No value: the bar animates and exposes no aria-valuenow, because the duration is unknown. -->
     <ElfProgress :model-value="null" aria-labelledby="progress-sync-label" />
@@ -3736,7 +3729,7 @@ const sizes = ['sm', 'default', 'lg', 'xl'] as const
 <template>
   <div class="flex items-end gap-4">
     <ElfAvatar v-for="size in sizes" :key="size" :size="size" :label="`Avatar, ${size} size`">
-      <ElfAvatarFallback name="Novatron Robotics" />
+      <ElfAvatarFallback name="Harbour Bikes" />
     </ElfAvatar>
   </div>
 </template>
@@ -3816,7 +3809,7 @@ import { ElfGradientText } from '@xouyi/elfui'
 
 <template>
   <p class="text-2xl font-semibold tracking-tight">
-    Build the next <ElfGradientText>robot</ElfGradientText> together.
+    Build the next <ElfGradientText>idea</ElfGradientText> together.
   </p>
 </template>
 ```
@@ -4144,7 +4137,7 @@ import { ElfButton, ElfInput, ElfLabel, ElfPopover, ElfPopoverContent, ElfPopove
           <ElfLabel for="popover-name">
             Name
           </ElfLabel>
-          <ElfInput id="popover-name" default-value="Battery 12V" />
+          <ElfInput id="popover-name" default-value="Inner tube 700c" />
         </div>
       </div>
     </ElfPopoverContent>
@@ -4276,11 +4269,11 @@ const open = ref(false)
   <div class="flex flex-wrap items-center gap-3">
     <ElfHoverCard v-model:open="open">
       <ElfHoverCardTrigger as-child>
-        <a href="#team" class="text-sm text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">Team Novatron</a>
+        <a href="#shop" class="text-sm text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">Harbour Bikes</a>
       </ElfHoverCardTrigger>
       <ElfHoverCardContent class="w-64">
         <p class="text-sm">
-          FRC Team 10202, Istanbul.
+          Bike shop and repair workshop.
         </p>
       </ElfHoverCardContent>
     </ElfHoverCard>
@@ -4362,15 +4355,15 @@ import { ElfButton, ElfHoverCard, ElfHoverCardContent, ElfHoverCardTrigger } fro
     <ElfHoverCard default-open>
       <ElfHoverCardTrigger as-child>
         <ElfButton variant="outline" glass>
-          @novatron
+          @harbourbikes
         </ElfButton>
       </ElfHoverCardTrigger>
       <ElfHoverCardContent glass side="bottom">
         <p class="text-sm font-medium">
-          Novatron Robotics
+          Harbour Bikes
         </p>
         <p class="text-sm text-muted-foreground">
-          FRC Team 10202, Istanbul.
+          Bike shop and repair workshop.
         </p>
       </ElfHoverCardContent>
     </ElfHoverCard>
@@ -4670,11 +4663,11 @@ const last = ref('none')
 <template>
   <div class="flex items-center gap-3">
     <p class="text-sm">
-      Battery 12V
+      Quarterly report
     </p>
     <ElfDropdownMenu>
       <ElfDropdownMenuTrigger as-child>
-        <ElfButton variant="ghost" size="icon" aria-label="Actions for Battery 12V">
+        <ElfButton variant="ghost" size="icon" aria-label="Actions for Quarterly report">
           <Ellipsis />
         </ElfButton>
       </ElfDropdownMenuTrigger>
@@ -4803,7 +4796,7 @@ const last = ref('none')
         </div>
       </ElfContextMenuTrigger>
       <ElfContextMenuContent class="w-56">
-        <ElfContextMenuLabel>Battery 12V</ElfContextMenuLabel>
+        <ElfContextMenuLabel>Quarterly report</ElfContextMenuLabel>
         <ElfContextMenuItem @select="last = 'open'">
           Open
           <ElfContextMenuShortcut>
@@ -4855,7 +4848,7 @@ import {
       <ElfContextMenuTrigger as-child>
         <div
           role="group"
-          aria-label="Battery card. Press Shift+F10 or the context menu key for actions."
+          aria-label="Document card. Press Shift+F10 or the context menu key for actions."
           tabindex="0"
           class="flex h-32 w-full max-w-sm items-center justify-center rounded-md border border-dashed border-foreground/60 bg-card p-4 text-center text-sm text-card-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         >
@@ -4863,7 +4856,7 @@ import {
         </div>
       </ElfContextMenuTrigger>
       <ElfContextMenuContent glass class="w-56">
-        <ElfContextMenuLabel>Battery 12V</ElfContextMenuLabel>
+        <ElfContextMenuLabel>Quarterly report</ElfContextMenuLabel>
         <ElfContextMenuItem>Open</ElfContextMenuItem>
         <ElfContextMenuItem>Rename</ElfContextMenuItem>
         <ElfContextMenuSeparator />
@@ -4985,7 +4978,7 @@ const cols = Array.from({ length: 12 }, (_, c) => c + 1)
   <ElfScrollArea orientation="both" label="Score grid" class="h-56 w-full max-w-md rounded-md border">
     <table class="text-sm">
       <caption class="sr-only">
-        Match scores by round and station
+        Bakery orders by week and shop
       </caption>
       <thead>
         <tr>
@@ -5143,7 +5136,7 @@ function remove() {
       <ElfAlertDialogContent>
         <ElfAlertDialogHeader>
           <ElfAlertDialogTitle>Remove this member?</ElfAlertDialogTitle>
-          <ElfAlertDialogDescription>They lose access to every team app immediately.</ElfAlertDialogDescription>
+          <ElfAlertDialogDescription>They lose access to every shared folder immediately.</ElfAlertDialogDescription>
         </ElfAlertDialogHeader>
         <ElfAlertDialogFooter>
           <ElfAlertDialogCancel>Cancel</ElfAlertDialogCancel>
@@ -5196,14 +5189,14 @@ import { ElfAlertDialog, ElfAlertDialogAction, ElfAlertDialogCancel, ElfAlertDia
   <ElfAlertDialog>
     <ElfAlertDialogTrigger as-child>
       <ElfButton variant="destructive">
-        Delete match log
+        Delete draft story
       </ElfButton>
     </ElfAlertDialogTrigger>
     <ElfAlertDialogContent>
       <ElfAlertDialogHeader>
-        <ElfAlertDialogTitle>Delete this match log?</ElfAlertDialogTitle>
+        <ElfAlertDialogTitle>Delete this draft?</ElfAlertDialogTitle>
         <ElfAlertDialogDescription>
-          This permanently removes the log and its scouting notes. This action cannot be undone.
+          This permanently removes the draft and its editor notes. This action cannot be undone.
         </ElfAlertDialogDescription>
       </ElfAlertDialogHeader>
       <ElfAlertDialogFooter>
@@ -5232,13 +5225,13 @@ import { ElfAlertDialog, ElfAlertDialogAction, ElfAlertDialogCancel, ElfAlertDia
     <ElfAlertDialog>
       <ElfAlertDialogTrigger as-child>
         <ElfButton glass>
-          Reset robot
+          Reset layout
         </ElfButton>
       </ElfAlertDialogTrigger>
       <ElfAlertDialogContent glass>
         <ElfAlertDialogHeader>
-          <ElfAlertDialogTitle>Reset the robot?</ElfAlertDialogTitle>
-          <ElfAlertDialogDescription>Calibration data is cleared.</ElfAlertDialogDescription>
+          <ElfAlertDialogTitle>Reset the layout?</ElfAlertDialogTitle>
+          <ElfAlertDialogDescription>Custom column widths are cleared.</ElfAlertDialogDescription>
         </ElfAlertDialogHeader>
         <ElfAlertDialogFooter>
           <ElfAlertDialogCancel>Cancel</ElfAlertDialogCancel>
@@ -5367,7 +5360,7 @@ import { ElfButton, ElfField, ElfFieldControl, ElfInput, ElfSheet, ElfSheetClose
       </ElfSheetHeader>
       <ElfField label="Name">
         <ElfFieldControl>
-          <ElfInput default-value="Swerve module" />
+          <ElfInput default-value="Studio mug" />
         </ElfFieldControl>
       </ElfField>
       <ElfField label="Quantity">
@@ -5409,7 +5402,7 @@ import { ElfButton, ElfSheet, ElfSheetContent, ElfSheetDescription, ElfSheetHead
       <ElfSheetContent glass>
         <ElfSheetHeader>
           <ElfSheetTitle>Filters</ElfSheetTitle>
-          <ElfSheetDescription>Narrow the match list.</ElfSheetDescription>
+          <ElfSheetDescription>Narrow the film list.</ElfSheetDescription>
         </ElfSheetHeader>
       </ElfSheetContent>
     </ElfSheet>
@@ -5563,10 +5556,10 @@ const { toast } = useToast()
 
 function upload(ok: boolean) {
   const task = new Promise<string>((resolve, reject) => {
-    setTimeout(() => (ok ? resolve('match-12.csv') : reject(new Error('Network error'))), 1500)
+    setTimeout(() => (ok ? resolve('bookings-12.csv') : reject(new Error('Network error'))), 1500)
   })
   toast.promise(task, {
-    loading: 'Uploading scouting data',
+    loading: 'Uploading booking data',
     success: name => `${name} uploaded`,
     error: 'Upload failed',
   }).catch(() => {})
@@ -5599,16 +5592,16 @@ const { toast } = useToast()
     <ElfButton variant="outline" @click="toast('New message', { description: 'Mentor Aylin replied to your post.' })">
       Default
     </ElfButton>
-    <ElfButton variant="outline" @click="toast.success('Roster saved')">
+    <ElfButton variant="outline" @click="toast.success('Schedule saved')">
       Success
     </ElfButton>
-    <ElfButton variant="outline" @click="toast.warning('Battery 3 is low', { description: 'Swap it before the next match.' })">
+    <ElfButton variant="outline" @click="toast.warning('Locker 3 is full', { description: 'Empty it before the next class.' })">
       Warning
     </ElfButton>
-    <ElfButton variant="outline" @click="toast.info('Scouting data syncs at 18:00')">
+    <ElfButton variant="outline" @click="toast.info('Bookings sync at 18:00')">
       Info
     </ElfButton>
-    <ElfButton variant="outline" @click="toast.error('Save failed', { description: 'The roster could not be saved.' })">
+    <ElfButton variant="outline" @click="toast.error('Save failed', { description: 'The schedule could not be saved.' })">
       Destructive
     </ElfButton>
   </div>
@@ -5689,7 +5682,7 @@ const open = ref(false)
       <span class="text-sm text-muted-foreground">open = {{ open }}</span>
     </div>
     <ElfCollapsibleContent class="rounded-md border px-4 py-3 text-sm">
-      Season, event and alliance filters live here.
+      Category, price and availability filters live here.
     </ElfCollapsibleContent>
   </ElfCollapsible>
 </template>
@@ -5716,14 +5709,14 @@ import { ElfButton, ElfCollapsible, ElfCollapsibleContent, ElfCollapsibleTrigger
       </ElfCollapsibleTrigger>
     </div>
     <div class="rounded-md border px-4 py-2 text-sm">
-      novatron/hq
+      harbour/api
     </div>
     <ElfCollapsibleContent class="space-y-2">
       <div class="rounded-md border px-4 py-2 text-sm">
-        novatron/kit
+        harbour/web
       </div>
       <div class="rounded-md border px-4 py-2 text-sm">
-        novatron/scout
+        harbour/docs
       </div>
     </ElfCollapsibleContent>
   </ElfCollapsible>
@@ -5816,16 +5809,16 @@ import { ElfAccordion, ElfAccordionContent, ElfAccordionItem, ElfAccordionTrigge
 <template>
   <ElfAccordion type="single" collapsible default-value="rules" class="w-full max-w-lg">
     <ElfAccordionItem value="rules">
-      <ElfAccordionTrigger>Who can join the team?</ElfAccordionTrigger>
-      <ElfAccordionContent>Any high-school student in Istanbul can apply. Members are provisioned by an admin.</ElfAccordionContent>
+      <ElfAccordionTrigger>Who can join the club?</ElfAccordionTrigger>
+      <ElfAccordionContent>Anyone over 16 can apply. Members are approved by a volunteer.</ElfAccordionContent>
     </ElfAccordionItem>
     <ElfAccordionItem value="meetings">
       <ElfAccordionTrigger>When do we meet?</ElfAccordionTrigger>
-      <ElfAccordionContent>Tuesday and Thursday evenings, plus Saturdays during build season.</ElfAccordionContent>
+      <ElfAccordionContent>Tuesday evenings, plus Saturdays during the summer season.</ElfAccordionContent>
     </ElfAccordionItem>
     <ElfAccordionItem value="dues">
       <ElfAccordionTrigger>Is there a fee?</ElfAccordionTrigger>
-      <ElfAccordionContent>No. Sponsors and fundraisers cover registration and parts.</ElfAccordionContent>
+      <ElfAccordionContent>No. Donations and fundraisers cover maps and gear.</ElfAccordionContent>
     </ElfAccordionItem>
   </ElfAccordion>
 </template>
@@ -5870,12 +5863,12 @@ import { ElfAccordion, ElfAccordionContent, ElfAccordionItem, ElfAccordionTrigge
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <ElfAccordion glass type="single" collapsible default-value="rules" class="w-full max-w-md text-foreground">
       <ElfAccordionItem value="rules">
-        <ElfAccordionTrigger>Match rules</ElfAccordionTrigger>
-        <ElfAccordionContent>Two alliances of three robots compete for 2 minutes and 30 seconds.</ElfAccordionContent>
+        <ElfAccordionTrigger>Trip rules</ElfAccordionTrigger>
+        <ElfAccordionContent>Groups of up to ten walk together for about four hours.</ElfAccordionContent>
       </ElfAccordionItem>
-      <ElfAccordionItem value="pit">
-        <ElfAccordionTrigger>Pit checklist</ElfAccordionTrigger>
-        <ElfAccordionContent>Battery, bumpers, radio and a clean bill of health.</ElfAccordionContent>
+      <ElfAccordionItem value="gear">
+        <ElfAccordionTrigger>Gear checklist</ElfAccordionTrigger>
+        <ElfAccordionContent>Boots, water, a rain jacket and a charged phone.</ElfAccordionContent>
       </ElfAccordionItem>
     </ElfAccordion>
   </div>
@@ -5890,18 +5883,18 @@ import { ElfAccordion, ElfAccordionContent, ElfAccordionItem, ElfAccordionTrigge
 </script>
 
 <template>
-  <ElfAccordion type="multiple" :default-value="['build', 'code']" class="w-full max-w-lg">
-    <ElfAccordionItem value="build">
-      <ElfAccordionTrigger>Build</ElfAccordionTrigger>
-      <ElfAccordionContent>Chassis, mechanisms and wiring.</ElfAccordionContent>
+  <ElfAccordion type="multiple" :default-value="['routes', 'gear']" class="w-full max-w-lg">
+    <ElfAccordionItem value="routes">
+      <ElfAccordionTrigger>Routes</ElfAccordionTrigger>
+      <ElfAccordionContent>Day walks, ridge paths and overnight treks.</ElfAccordionContent>
     </ElfAccordionItem>
-    <ElfAccordionItem value="code">
-      <ElfAccordionTrigger>Code</ElfAccordionTrigger>
-      <ElfAccordionContent>Autonomous routines and vision.</ElfAccordionContent>
+    <ElfAccordionItem value="gear">
+      <ElfAccordionTrigger>Gear</ElfAccordionTrigger>
+      <ElfAccordionContent>Boots, packs and navigation.</ElfAccordionContent>
     </ElfAccordionItem>
-    <ElfAccordionItem value="outreach">
-      <ElfAccordionTrigger>Outreach</ElfAccordionTrigger>
-      <ElfAccordionContent>Workshops, sponsors and social media.</ElfAccordionContent>
+    <ElfAccordionItem value="community">
+      <ElfAccordionTrigger>Community</ElfAccordionTrigger>
+      <ElfAccordionContent>Workshops, partners and social media.</ElfAccordionContent>
     </ElfAccordionItem>
   </ElfAccordion>
 </template>
@@ -6059,7 +6052,7 @@ import { ElfBreadcrumb, ElfBreadcrumbItem, ElfBreadcrumbLink, ElfBreadcrumbList,
 <script setup lang="ts">
 import { ElfBreadcrumb, ElfBreadcrumbItem, ElfBreadcrumbLink, ElfBreadcrumbList, ElfBreadcrumbPage, ElfBreadcrumbSeparator } from '@xouyi/elfui'
 
-const trail = ['Courses', 'Robotics basics', 'Sensors and actuators', 'Reading an encoder signal']
+const trail = ['Courses', 'Baking basics', 'Doughs and ferments', 'Judging a starter rise']
 </script>
 
 <template>
@@ -6612,33 +6605,33 @@ Examples:
 <script setup lang="ts">
 import { ElfBadge, ElfTable, ElfTableBody, ElfTableCell, ElfTableFooter, ElfTableHead, ElfTableHeader, ElfTableRow } from '@xouyi/elfui'
 
-const matches = [
-  { id: 'Q12', opponent: 'Team 6328', score: 142, result: 'Won' },
-  { id: 'Q18', opponent: 'Team 254', score: 118, result: 'Lost' },
-  { id: 'Q24', opponent: 'Team 1678', score: 131, result: 'Won' },
+const orders = [
+  { id: 'B12', customer: 'Maple Street Cafe', score: 142, result: 'Shipped' },
+  { id: 'B18', customer: 'Harbour Deli', score: 118, result: 'Pending' },
+  { id: 'B24', customer: 'Oak Lane School', score: 131, result: 'Shipped' },
 ]
 </script>
 
 <template>
-  <ElfTable caption="Qualification matches" class="min-w-[28rem]">
+  <ElfTable caption="Wholesale orders" class="min-w-[28rem]">
     <ElfTableHeader>
       <ElfTableRow>
-        <ElfTableHead>Match</ElfTableHead>
-        <ElfTableHead>Opponent</ElfTableHead>
-        <ElfTableHead>Result</ElfTableHead>
+        <ElfTableHead>Order</ElfTableHead>
+        <ElfTableHead>Customer</ElfTableHead>
+        <ElfTableHead>Status</ElfTableHead>
         <ElfTableHead class="text-right">
-          Score
+          Loaves
         </ElfTableHead>
       </ElfTableRow>
     </ElfTableHeader>
     <ElfTableBody>
-      <ElfTableRow v-for="m in matches" :key="m.id">
+      <ElfTableRow v-for="m in orders" :key="m.id">
         <ElfTableCell class="font-medium">
           {{ m.id }}
         </ElfTableCell>
-        <ElfTableCell>{{ m.opponent }}</ElfTableCell>
+        <ElfTableCell>{{ m.customer }}</ElfTableCell>
         <ElfTableCell>
-          <ElfBadge :variant="m.result === 'Won' ? 'success' : 'secondary'">
+          <ElfBadge :variant="m.result === 'Shipped' ? 'success' : 'secondary'">
             {{ m.result }}
           </ElfBadge>
         </ElfTableCell>
@@ -6650,7 +6643,7 @@ const matches = [
     <ElfTableFooter>
       <ElfTableRow>
         <ElfTableCell :colspan="3">
-          Total points
+          Total loaves
         </ElfTableCell>
         <ElfTableCell class="text-right tabular-nums">
           391
@@ -6669,8 +6662,8 @@ import { ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, Elf
 
 const densities = ['compact', 'default', 'comfortable'] as const
 const rows = [
-  { part: 'Swerve module', stock: 8 },
-  { part: 'Battery 12 V', stock: 14 },
+  { part: 'Brake pads', stock: 8 },
+  { part: 'Inner tube', stock: 14 },
 ]
 </script>
 
@@ -6708,28 +6701,28 @@ import { ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, Elf
 <template>
   <div class="grid gap-2">
     <h3 class="text-sm font-medium">
-      Battery log
+      Fridge log
     </h3>
-    <ElfTable caption="Battery log" caption-hidden>
+    <ElfTable caption="Fridge log" caption-hidden>
       <ElfTableHeader>
         <ElfTableRow>
-          <ElfTableHead>Battery</ElfTableHead>
+          <ElfTableHead>Fridge</ElfTableHead>
           <ElfTableHead class="text-right">
-            Voltage
+            Temperature
           </ElfTableHead>
         </ElfTableRow>
       </ElfTableHeader>
       <ElfTableBody>
         <ElfTableRow selected>
-          <ElfTableCell>B-01</ElfTableCell>
+          <ElfTableCell>F-01</ElfTableCell>
           <ElfTableCell class="text-right tabular-nums">
-            12.4 V
+            3.4 °C
           </ElfTableCell>
         </ElfTableRow>
         <ElfTableRow>
-          <ElfTableCell>B-02</ElfTableCell>
+          <ElfTableCell>F-02</ElfTableCell>
           <ElfTableCell class="text-right tabular-nums">
-            12.1 V
+            4.1 °C
           </ElfTableCell>
         </ElfTableRow>
       </ElfTableBody>
@@ -6746,10 +6739,10 @@ import { Flag } from '@lucide/vue'
 import { ElfButton, ElfLink, ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, ElfTableRow, ElfTooltip, ElfTooltipContent, ElfTooltipTrigger } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const matches = [
-  { id: 'Q12', opponent: 'Team 6328', score: 142 },
-  { id: 'Q18', opponent: 'Team 254', score: 118 },
-  { id: 'Q24', opponent: 'Team 1678', score: 131 },
+const orders = [
+  { id: 'B12', customer: 'Maple Street Cafe', score: 142 },
+  { id: 'B18', customer: 'Harbour Deli', score: 118 },
+  { id: 'B24', customer: 'Oak Lane School', score: 131 },
 ]
 const flagged = ref<string[]>([])
 
@@ -6771,13 +6764,13 @@ function openFromRow(event: MouseEvent) {
 </script>
 
 <template>
-  <ElfTable caption="Qualification matches" class="min-w-[24rem]">
+  <ElfTable caption="Wholesale orders" class="min-w-[24rem]">
     <ElfTableHeader>
       <ElfTableRow>
-        <ElfTableHead>Match</ElfTableHead>
-        <ElfTableHead>Opponent</ElfTableHead>
+        <ElfTableHead>Order</ElfTableHead>
+        <ElfTableHead>Customer</ElfTableHead>
         <ElfTableHead class="text-right">
-          Score
+          Loaves
         </ElfTableHead>
         <ElfTableHead class="w-12">
           <span class="sr-only">Actions</span>
@@ -6785,11 +6778,11 @@ function openFromRow(event: MouseEvent) {
       </ElfTableRow>
     </ElfTableHeader>
     <ElfTableBody>
-      <ElfTableRow v-for="m in matches" :key="m.id" class="cursor-pointer" @click="openFromRow">
+      <ElfTableRow v-for="m in orders" :key="m.id" class="cursor-pointer" @click="openFromRow">
         <ElfTableCell class="font-medium">
-          <ElfLink :href="`#match-${m.id.toLowerCase()}`">Match {{ m.id }}</ElfLink>
+          <ElfLink :href="`#order-${m.id.toLowerCase()}`">Order {{ m.id }}</ElfLink>
         </ElfTableCell>
-        <ElfTableCell>{{ m.opponent }}</ElfTableCell>
+        <ElfTableCell>{{ m.customer }}</ElfTableCell>
         <ElfTableCell class="text-right tabular-nums">
           {{ m.score }}
         </ElfTableCell>
@@ -6799,7 +6792,7 @@ function openFromRow(event: MouseEvent) {
               <ElfButton
                 variant="ghost"
                 size="icon"
-                :aria-label="`Flag match ${m.id} for the drive team`"
+                :aria-label="`Flag order ${m.id} for the packing team`"
                 :aria-pressed="flagged.includes(m.id)"
                 @click="toggleFlag(m.id)"
               >
@@ -6807,7 +6800,7 @@ function openFromRow(event: MouseEvent) {
               </ElfButton>
             </ElfTooltipTrigger>
             <ElfTooltipContent>
-              Flag for the drive team
+              Flag for the packing team
             </ElfTooltipContent>
           </ElfTooltip>
         </ElfTableCell>
@@ -6826,11 +6819,11 @@ import { ArrowDown, ArrowUp, ChevronsUpDown } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import { ElfButton, ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, ElfTableRow } from '@xouyi/elfui'
 
-type Key = 'name' | 'points'
+type Key = 'name' | 'sold'
 const rows = [
-  { name: 'Swerve drive', points: 40 },
-  { name: 'Climber', points: 25 },
-  { name: 'Intake', points: 18 },
+  { name: 'Sourdough loaf', sold: 40 },
+  { name: 'Croissant', sold: 25 },
+  { name: 'Focaccia', sold: 18 },
 ]
 const key = ref<Key>('name')
 const asc = ref(true)
@@ -6855,22 +6848,22 @@ function toggle(k: Key) {
 </script>
 
 <template>
-  <ElfTable caption="Subsystems by points">
+  <ElfTable caption="Bakery items by sales">
     <ElfTableHeader>
       <ElfTableRow>
         <ElfTableHead :sort="sortOf('name')">
           <ElfButton variant="ghost" size="sm" class="-ml-3" @click="toggle('name')">
-            Subsystem
+            Item
             <ArrowUp v-if="sortOf('name') === 'ascending'" aria-hidden="true" />
             <ArrowDown v-else-if="sortOf('name') === 'descending'" aria-hidden="true" />
             <ChevronsUpDown v-else aria-hidden="true" />
           </ElfButton>
         </ElfTableHead>
-        <ElfTableHead :sort="sortOf('points')" class="text-right">
-          <ElfButton variant="ghost" size="sm" class="-mr-3" @click="toggle('points')">
-            Points
-            <ArrowUp v-if="sortOf('points') === 'ascending'" aria-hidden="true" />
-            <ArrowDown v-else-if="sortOf('points') === 'descending'" aria-hidden="true" />
+        <ElfTableHead :sort="sortOf('sold')" class="text-right">
+          <ElfButton variant="ghost" size="sm" class="-mr-3" @click="toggle('sold')">
+            Sold
+            <ArrowUp v-if="sortOf('sold') === 'ascending'" aria-hidden="true" />
+            <ArrowDown v-else-if="sortOf('sold') === 'descending'" aria-hidden="true" />
             <ChevronsUpDown v-else aria-hidden="true" />
           </ElfButton>
         </ElfTableHead>
@@ -6880,7 +6873,7 @@ function toggle(k: Key) {
       <ElfTableRow v-for="r in sorted" :key="r.name">
         <ElfTableCell>{{ r.name }}</ElfTableCell>
         <ElfTableCell class="text-right tabular-nums">
-          {{ r.points }}
+          {{ r.sold }}
         </ElfTableCell>
       </ElfTableRow>
     </ElfTableBody>
@@ -7061,7 +7054,7 @@ import { ElfButton, ElfEmpty, ElfEmptyContent, ElfEmptyDescription, ElfEmptyHead
       <ElfEmptyMedia>
         <SearchX />
       </ElfEmptyMedia>
-      <ElfEmptyTitle>No results for "swerve"</ElfEmptyTitle>
+      <ElfEmptyTitle>No results for "tent pegs"</ElfEmptyTitle>
       <ElfEmptyDescription>Try a different keyword or clear the filters.</ElfEmptyDescription>
     </ElfEmptyHeader>
     <ElfEmptyContent>
@@ -7196,7 +7189,7 @@ import { ElfStatCard } from '@xouyi/elfui'
 
 <template>
   <div class="grid w-full max-w-xl gap-4 sm:grid-cols-2">
-    <ElfStatCard label="Matches scouted" value="24" hint="sample value" placeholder />
+    <ElfStatCard label="Books returned" value="24" hint="sample value" placeholder />
     <ElfStatCard label="Parts in stock" value="1,284" hint="counted on 10 March 2026" />
   </div>
 </template>
@@ -7399,7 +7392,7 @@ import {
       </ElfNavigationMenuItem>
       <ElfNavigationMenuItem>
         <ElfNavigationMenuLink href="#" variant="trigger">
-          Stock
+          Shop
         </ElfNavigationMenuLink>
       </ElfNavigationMenuItem>
     </ElfNavigationMenuList>
@@ -7432,7 +7425,7 @@ import {
             <li>
               <ElfNavigationMenuLink href="#">
                 <span class="font-medium">Courses</span>
-                <span class="text-muted-foreground">Training for every subteam.</span>
+                <span class="text-muted-foreground">Classes for every level.</span>
               </ElfNavigationMenuLink>
             </li>
             <li>
@@ -7445,17 +7438,17 @@ import {
         </ElfNavigationMenuContent>
       </ElfNavigationMenuItem>
       <ElfNavigationMenuItem>
-        <ElfNavigationMenuTrigger>Build</ElfNavigationMenuTrigger>
+        <ElfNavigationMenuTrigger>Shop</ElfNavigationMenuTrigger>
         <ElfNavigationMenuContent>
           <ul class="grid w-48 gap-1">
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Robot</span>
+                <span class="font-medium">Bikes</span>
               </ElfNavigationMenuLink>
             </li>
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Scouting app</span>
+                <span class="font-medium">Repair kits</span>
               </ElfNavigationMenuLink>
             </li>
           </ul>
@@ -7485,22 +7478,22 @@ import {
   <ElfNavigationMenu :viewport="false">
     <ElfNavigationMenuList>
       <ElfNavigationMenuItem>
-        <ElfNavigationMenuTrigger>Teams</ElfNavigationMenuTrigger>
+        <ElfNavigationMenuTrigger>Studios</ElfNavigationMenuTrigger>
         <ElfNavigationMenuContent>
           <ul class="grid w-56 gap-1">
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Mechanics</span>
+                <span class="font-medium">Pottery</span>
               </ElfNavigationMenuLink>
             </li>
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Software</span>
+                <span class="font-medium">Weaving</span>
               </ElfNavigationMenuLink>
             </li>
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Outreach</span>
+                <span class="font-medium">Events</span>
               </ElfNavigationMenuLink>
             </li>
           </ul>
@@ -7768,7 +7761,7 @@ Examples:
 import { ChevronRight, FolderKanban, LayoutDashboard } from '@lucide/vue'
 import { ElfCollapsible, ElfCollapsibleContent, ElfCollapsibleTrigger, ElfSidebar, ElfSidebarContent, ElfSidebarGroup, ElfSidebarGroupContent, ElfSidebarGroupLabel, ElfSidebarInset, ElfSidebarMenu, ElfSidebarMenuButton, ElfSidebarMenuItem, ElfSidebarMenuSub, ElfSidebarMenuSubButton, ElfSidebarMenuSubItem, ElfSidebarProvider, ElfSidebarTrigger } from '@xouyi/elfui'
 
-const projects = ['Swerve drive', 'Vision', 'Outreach']
+const projects = ['Trail maps', 'Gear list', 'Trip reports']
 </script>
 
 <template>
@@ -7812,7 +7805,7 @@ const projects = ['Swerve drive', 'Vision', 'Outreach']
                       <ElfCollapsibleContent>
                         <ElfSidebarMenuSub>
                           <ElfSidebarMenuSubItem v-for="project in projects" :key="project">
-                            <ElfSidebarMenuSubButton :is-active="project === 'Vision'" as="a" href="#" @click.prevent>
+                            <ElfSidebarMenuSubButton :is-active="project === 'Gear list'" as="a" href="#" @click.prevent>
                               <span>{{ project }}</span>
                             </ElfSidebarMenuSubButton>
                           </ElfSidebarMenuSubItem>
@@ -7907,7 +7900,7 @@ const platform = [
   { title: 'Dashboard', icon: LayoutDashboard },
   { title: 'Inbox', icon: Inbox, badge: '12' },
   { title: 'Team', icon: Users },
-  { title: 'Scouting bot', icon: Bot },
+  { title: 'Assistant', icon: Bot },
 ]
 </script>
 
@@ -7917,10 +7910,10 @@ const platform = [
       <ElfSidebarHeader>
         <ElfSidebarMenu>
           <ElfSidebarMenuItem>
-            <ElfSidebarMenuButton size="lg" tooltip="Novatron" as-child>
+            <ElfSidebarMenuButton size="lg" tooltip="Harbor" as-child>
               <a href="#" @click.prevent>
-                <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">N</span>
-                <span class="font-semibold">Novatron</span>
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">H</span>
+                <span class="font-semibold">Harbor</span>
               </a>
             </ElfSidebarMenuButton>
           </ElfSidebarMenuItem>
@@ -8448,24 +8441,24 @@ interface Part {
 }
 
 const parts: Part[] = [
-  { id: 'p1', name: 'Swerve module', subsystem: 'Drive', weight: 4.2 },
-  { id: 'p2', name: 'Elevator carriage', subsystem: 'Lift', weight: 3.1 },
-  { id: 'p3', name: 'Intake roller', subsystem: 'Intake', weight: 0.8 },
-  { id: 'p4', name: 'Climber hook', subsystem: 'Climber', weight: 1.4 },
-  { id: 'p5', name: 'Wrist gearbox', subsystem: 'Arm', weight: 2.6 },
-  { id: 'p6', name: 'Battery mount', subsystem: 'Frame', weight: 0.5 },
-  { id: 'p7', name: 'Bumper bracket', subsystem: 'Frame', weight: 0.3 },
-  { id: 'p8', name: 'Camera mast', subsystem: 'Vision', weight: 0.9 },
-  { id: 'p9', name: 'Shooter flywheel', subsystem: 'Shooter', weight: 1.7 },
-  { id: 'p10', name: 'Hood actuator', subsystem: 'Shooter', weight: 0.6 },
-  { id: 'p11', name: 'Wheel hub', subsystem: 'Drive', weight: 0.7 },
-  { id: 'p12', name: 'Cable chain', subsystem: 'Frame', weight: 0.4 },
+  { id: 'p1', name: 'Alloy frame', subsystem: 'Frame', weight: 4.2 },
+  { id: 'p2', name: 'Wheelset', subsystem: 'Wheels', weight: 3.1 },
+  { id: 'p3', name: 'Saddle', subsystem: 'Cockpit', weight: 0.8 },
+  { id: 'p4', name: 'Handlebar', subsystem: 'Cockpit', weight: 1.4 },
+  { id: 'p5', name: 'Crankset', subsystem: 'Gears', weight: 2.6 },
+  { id: 'p6', name: 'Chain guard', subsystem: 'Frame', weight: 0.5 },
+  { id: 'p7', name: 'Mudguard bracket', subsystem: 'Frame', weight: 0.3 },
+  { id: 'p8', name: 'Front light', subsystem: 'Lights', weight: 0.9 },
+  { id: 'p9', name: 'Rear cassette', subsystem: 'Gears', weight: 1.7 },
+  { id: 'p10', name: 'Derailleur', subsystem: 'Gears', weight: 0.6 },
+  { id: 'p11', name: 'Wheel hub', subsystem: 'Wheels', weight: 0.7 },
+  { id: 'p12', name: 'Cable guide', subsystem: 'Frame', weight: 0.4 },
 ]
 
 const col = createDataTableColumnHelper<Part>()
 const columns = [
   col.accessor('name', { header: 'Part' }),
-  col.accessor('subsystem', { header: 'Subsystem' }),
+  col.accessor('subsystem', { header: 'Group' }),
   col.accessor('weight', { header: 'Weight (kg)' }),
 ]
 
@@ -8475,7 +8468,7 @@ const sorting = ref([{ id: 'weight', desc: true }])
 <template>
   <ElfDataTable
     v-model:sorting="sorting"
-    caption="Robot parts"
+    caption="Bike parts"
     :columns="columns"
     :data="parts"
     row-key="id"
@@ -8532,50 +8525,50 @@ const tasks: Task[] = []
 import { createDataTableColumnHelper, ElfButton, ElfDataTable } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-interface Match {
+interface Parcel {
   id: string
-  event: string
-  opponent: string
-  score: number
-  result: string
+  depot: string
+  recipient: string
+  weight: number
+  status: string
 }
 
-const matches: Match[] = [
-  { id: 'Q12', event: 'Istanbul Regional', opponent: 'Team 6328', score: 142, result: 'Won' },
-  { id: 'Q18', event: 'Istanbul Regional', opponent: 'Team 254', score: 118, result: 'Lost' },
-  { id: 'Q24', event: 'Istanbul Regional', opponent: 'Team 1678', score: 131, result: 'Won' },
-  { id: 'Q31', event: 'Istanbul Regional', opponent: 'Team 2910', score: 125, result: 'Won' },
-  { id: 'P2', event: 'Playoffs', opponent: 'Team 118', score: 99, result: 'Lost' },
-  { id: 'P5', event: 'Playoffs', opponent: 'Team 1114', score: 150, result: 'Won' },
+const parcels: Parcel[] = [
+  { id: 'P101', depot: 'North hub', recipient: 'Amara Okafor', weight: 2.4, status: 'Delivered' },
+  { id: 'P118', depot: 'North hub', recipient: 'Jonas Weber', weight: 1.1, status: 'Delayed' },
+  { id: 'P124', depot: 'North hub', recipient: 'Carlos Mendes', weight: 3.8, status: 'Delivered' },
+  { id: 'P131', depot: 'North hub', recipient: 'Mei Lin', weight: 0.6, status: 'Delivered' },
+  { id: 'R2', depot: 'Returns', recipient: 'Marta Silva', weight: 5.2, status: 'Delayed' },
+  { id: 'R5', depot: 'Returns', recipient: 'Ivan Petrov', weight: 1.9, status: 'Delivered' },
 ]
 
-const col = createDataTableColumnHelper<Match>()
+const col = createDataTableColumnHelper<Parcel>()
 const columns = [
-  col.accessor('id', { header: 'Match' }),
-  col.accessor('event', { header: 'Event' }),
-  col.accessor('opponent', { header: 'Opponent' }),
-  col.accessor('result', { header: 'Result' }),
-  col.accessor('score', { header: 'Score' }),
+  col.accessor('id', { header: 'Parcel' }),
+  col.accessor('depot', { header: 'Depot' }),
+  col.accessor('recipient', { header: 'Recipient' }),
+  col.accessor('status', { header: 'Status' }),
+  col.accessor('weight', { header: 'Weight' }),
 ]
 
 const search = ref('')
-const visibility = ref<Record<string, boolean>>({ event: false })
+const visibility = ref<Record<string, boolean>>({ depot: false })
 </script>
 
 <template>
   <ElfDataTable
     v-model:global-filter="search"
     v-model:column-visibility="visibility"
-    caption="Match results"
+    caption="Parcel tracking"
     :columns="columns"
-    :data="matches"
+    :data="parcels"
     row-key="id"
     searchable
     column-toggle
   >
     <template #actions>
-      <ElfButton variant="outline" @click="search = 'Won'">
-        Wins only
+      <ElfButton variant="outline" @click="search = 'Delivered'">
+        Delivered only
       </ElfButton>
     </template>
   </ElfDataTable>
@@ -8617,22 +8610,22 @@ import { ref } from 'vue'
 interface Member {
   id: string
   name: string
-  team: string
+  department: string
   status: 'Active' | 'Away'
 }
 
 const members: Member[] = [
-  { id: 'm1', name: 'Ayşe Demir', team: 'Software', status: 'Active' },
-  { id: 'm2', name: 'Mert Kaya', team: 'Mechanical', status: 'Active' },
-  { id: 'm3', name: 'Elif Yıldız', team: 'Design', status: 'Away' },
-  { id: 'm4', name: 'Can Öztürk', team: 'Electrical', status: 'Active' },
-  { id: 'm5', name: 'Deniz Arslan', team: 'Software', status: 'Away' },
+  { id: 'm1', name: 'Ayşe Demir', department: 'Support', status: 'Active' },
+  { id: 'm2', name: 'Mert Kaya', department: 'Sales', status: 'Active' },
+  { id: 'm3', name: 'Elif Yıldız', department: 'Design', status: 'Away' },
+  { id: 'm4', name: 'Can Öztürk', department: 'Finance', status: 'Active' },
+  { id: 'm5', name: 'Deniz Arslan', department: 'Support', status: 'Away' },
 ]
 
 const col = createDataTableColumnHelper<Member>()
 const columns = [
   col.accessor('name', { header: 'Name' }),
-  col.accessor('team', { header: 'Team' }),
+  col.accessor('department', { header: 'Department' }),
   col.accessor('status', { header: 'Status', enableSorting: false }),
 ]
 
@@ -8643,7 +8636,7 @@ const selection = ref<DataTableSelection>({ m2: true })
   <div class="grid w-full gap-3">
     <ElfDataTable
       v-model:selection="selection"
-      caption="Team members"
+      caption="Staff"
       :columns="columns"
       :data="members"
       row-key="id"
@@ -8670,38 +8663,38 @@ import type { DataTablePagination, DataTableSorting } from '@xouyi/elfui'
 import { createDataTableColumnHelper, ElfDataTable } from '@xouyi/elfui'
 import { ref, watch } from 'vue'
 
-interface Sponsor {
+interface Supplier {
   id: number
   name: string
   amount: number
 }
 
 // A stand-in for an HTTP call: the "server" filters, sorts and slices 47 rows.
-const database: Sponsor[] = Array.from({ length: 47 }, (_, i) => ({
+const database: Supplier[] = Array.from({ length: 47 }, (_, i) => ({
   id: i + 1,
-  name: `Sponsor ${String.fromCharCode(65 + (i * 7) % 26)}${i + 1}`,
+  name: `Supplier ${String.fromCharCode(65 + (i * 7) % 26)}${i + 1}`,
   amount: ((i * 37) % 50) * 100 + 500,
 }))
 
-async function fetchSponsors(query: { search: string, sorting: DataTableSorting, pageIndex: number, pageSize: number }) {
+async function fetchSuppliers(query: { search: string, sorting: DataTableSorting, pageIndex: number, pageSize: number }) {
   await new Promise(resolve => setTimeout(resolve, 250))
   let rows = database.filter(r => r.name.toLowerCase().includes(query.search.toLowerCase()))
   const sort = query.sorting[0]
   if (sort) {
-    const key = sort.id as keyof Sponsor
+    const key = sort.id as keyof Supplier
     rows = [...rows].sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0) * (sort.desc ? -1 : 1))
   }
   const start = query.pageIndex * query.pageSize
   return { rows: rows.slice(start, start + query.pageSize), total: rows.length }
 }
 
-const col = createDataTableColumnHelper<Sponsor>()
+const col = createDataTableColumnHelper<Supplier>()
 const columns = [
-  col.accessor('name', { header: 'Sponsor' }),
-  col.accessor('amount', { header: 'Amount (TRY)' }),
+  col.accessor('name', { header: 'Supplier' }),
+  col.accessor('amount', { header: 'Amount (EUR)' }),
 ]
 
-const rows = ref<Sponsor[]>([])
+const rows = ref<Supplier[]>([])
 const total = ref(0)
 const loading = ref(false)
 const sorting = ref<DataTableSorting>([])
@@ -8713,7 +8706,7 @@ let request = 0
 watch([sorting, search, pagination], async () => {
   const id = ++request
   loading.value = true
-  const result = await fetchSponsors({ search: search.value, sorting: sorting.value, ...pagination.value })
+  const result = await fetchSuppliers({ search: search.value, sorting: sorting.value, ...pagination.value })
   if (id !== request) return
   rows.value = result.rows
   total.value = result.total
@@ -8726,7 +8719,7 @@ watch([sorting, search, pagination], async () => {
     v-model:sorting="sorting"
     v-model:global-filter="search"
     v-model:pagination="pagination"
-    caption="Sponsors"
+    caption="Suppliers"
     :columns="columns"
     :data="rows"
     row-key="id"
@@ -9091,15 +9084,15 @@ const member = ref('Elif Demir')
 import { ElfCombobox, ElfComboboxAnchor, ElfComboboxCancel, ElfComboboxEmpty, ElfComboboxInput, ElfComboboxItem, ElfComboboxItemIndicator, ElfComboboxList, ElfComboboxTrigger } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const events = ['Istanbul Regional', 'Bosphorus District', 'Marmara Event', 'Aegean Cup']
-const event = ref('Marmara Event')
+const events = ['Spring Shorts', 'Harbour Documentary Week', 'Midnight Cinema', 'Autumn Animation']
+const event = ref('Midnight Cinema')
 </script>
 
 <template>
   <div class="w-full max-w-xs">
     <ElfCombobox v-model="event">
       <ElfComboboxAnchor>
-        <ElfComboboxInput aria-label="Event" placeholder="Pick an event" />
+        <ElfComboboxInput aria-label="Festival" placeholder="Pick a festival" />
         <ElfComboboxCancel v-if="event" />
         <ElfComboboxTrigger />
       </ElfComboboxAnchor>
@@ -9209,7 +9202,7 @@ Examples:
 import { ElfCommand, ElfCommandEmpty, ElfCommandInput, ElfCommandItem, ElfCommandList } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const pages = ['Schedule', 'Roster', 'Pit checklist', 'Scouting reports', 'Inventory']
+const pages = ['Schedule', 'Roster', 'Gear checklist', 'Scenic routes', 'Inventory']
 const chosen = ref('')
 </script>
 
@@ -9280,9 +9273,9 @@ function run(name: string) {
             Roster
             <ElfCommandShortcut>G R</ElfCommandShortcut>
           </ElfCommandItem>
-          <ElfCommandItem value="Pit checklist" @select="run('Pit checklist')">
+          <ElfCommandItem value="Gear checklist" @select="run('Gear checklist')">
             <ClipboardList />
-            Pit checklist
+            Gear checklist
             <ElfCommandShortcut>G P</ElfCommandShortcut>
           </ElfCommandItem>
         </ElfCommandGroup>
@@ -9318,9 +9311,9 @@ import { Calendar, ClipboardList, Users } from '@lucide/vue'
             <Users />
             Roster
           </ElfCommandItem>
-          <ElfCommandItem value="Pit checklist">
+          <ElfCommandItem value="Gear checklist">
             <ClipboardList />
-            Pit checklist
+            Gear checklist
           </ElfCommandItem>
         </ElfCommandGroup>
       </ElfCommandList>
@@ -9347,9 +9340,9 @@ import { Calendar, ClipboardList, Settings, User, Wrench } from '@lucide/vue'
           <Calendar />
           Schedule
         </ElfCommandItem>
-        <ElfCommandItem value="Pit checklist" :keywords="['robot', 'inspection']">
+        <ElfCommandItem value="Gear checklist" :keywords="['equipment', 'inspection']">
           <ClipboardList />
-          Pit checklist
+          Gear checklist
         </ElfCommandItem>
         <ElfCommandItem value="Tools">
           <Wrench />
@@ -9394,13 +9387,13 @@ import { Calendar, ClipboardList, Users } from '@lucide/vue'
             <Calendar />
             Takvim
           </ElfCommandItem>
-          <ElfCommandItem value="Takım listesi">
+          <ElfCommandItem value="Üye listesi">
             <Users />
-            Takım listesi
+            Üye listesi
           </ElfCommandItem>
-          <ElfCommandItem value="Pit kontrol listesi">
+          <ElfCommandItem value="Ekipman kontrol listesi">
             <ClipboardList />
-            Pit kontrol listesi
+            Ekipman kontrol listesi
           </ElfCommandItem>
         </ElfCommandGroup>
       </ElfCommandList>
@@ -9690,7 +9683,7 @@ import { ElfTagsInput } from '@xouyi/elfui'
 import { ElfButton, ElfField, ElfFieldControl, ElfTagsInput } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const tags = ref(['frc', 'robotics'])
+const tags = ref(['hiking', 'photography'])
 const submitted = ref('')
 
 function onSubmit(event: Event) {
@@ -9767,7 +9760,7 @@ import { ElfConfigProvider, ElfTagsInput } from '@xouyi/elfui'
 
 <template>
   <ElfConfigProvider locale="tr">
-    <ElfTagsInput :default-value="['Robotik', 'Yazılım']" clearable aria-label="Etiketler" class="max-w-sm" />
+    <ElfTagsInput :default-value="['Bisiklet', 'Yürüyüş']" clearable aria-label="Etiketler" class="max-w-sm" />
   </ElfConfigProvider>
 </template>
 ```
@@ -10326,7 +10319,7 @@ const date = shallowRef<DateValue>()
 </script>
 
 <template>
-  <ElfDatePicker v-model="date" clearable aria-label="Match date" />
+  <ElfDatePicker v-model="date" clearable aria-label="Booking date" />
 </template>
 ```
 
@@ -10550,8 +10543,8 @@ const copies = ref(0)
 <script setup lang="ts">
 import { ElfCodeBlock } from '@xouyi/elfui'
 
-const code = `const alliance = 'blue'
-console.log(\`Playing as \${alliance}\`)`
+const code = `const theme = 'dark'
+console.log(\`Using the \${theme} theme\`)`
 </script>
 
 <template>
@@ -10559,7 +10552,7 @@ console.log(\`Playing as \${alliance}\`)`
     <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
     <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
-    <ElfCodeBlock glass :code="code" lang="ts" filename="match.ts" />
+    <ElfCodeBlock glass :code="code" lang="ts" filename="theme.ts" />
   </div>
 </template>
 ```
@@ -10570,18 +10563,18 @@ console.log(\`Playing as \${alliance}\`)`
 <script setup lang="ts">
 import { ElfCodeBlock } from '@xouyi/elfui'
 
-const code = `const drive = new SwerveDrive({
-  modules: 4,
-  maxSpeed: 4.5,
-  gyro: 'navx',
+const code = `const climate = new Greenhouse({
+  zones: 4,
+  maxTemp: 28,
+  sensor: 'dht22',
 })
 
-drive.setHeading(0)
-drive.enable()`
+climate.setTarget(21)
+climate.enable()`
 </script>
 
 <template>
-  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" filename="robot.ts" line-numbers :highlight-lines="[2, '4-6']" />
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" filename="greenhouse.ts" line-numbers :highlight-lines="[2, '4-6']" />
 </template>
 ```
 
@@ -10658,7 +10651,7 @@ bun run dev`
 <script setup lang="ts">
 import { ElfCodeBlock } from '@xouyi/elfui'
 
-const code = `curl -X POST https://hq.example.com/api/v1/notifications -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"title":"Match starts in 10 minutes"}'`
+const code = `curl -X POST https://hq.example.com/api/v1/notifications -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"title":"Your parcel arrives in 10 minutes"}'`
 </script>
 
 <template>
@@ -10697,11 +10690,11 @@ Examples:
 <script setup lang="ts">
 import { ElfMarkdown } from '@xouyi/elfui'
 
-const source = `Create the drive subsystem and run it in the \`robotInit\` method:
+const source = `Create the order queue and start it in the \`setup\` method:
 
-\`\`\`ts title="robot.ts"
-const drive = new SwerveDrive({ modules: 4 })
-drive.enable()
+\`\`\`ts title="queue.ts"
+const queue = new OrderQueue({ workers: 4 })
+queue.start()
 \`\`\`
 
 Then start the dev server:
@@ -10722,25 +10715,25 @@ bun run dev
 <script setup lang="ts">
 import { ElfMarkdown } from '@xouyi/elfui'
 
-const source = `# Lesson 2: Driving a swerve module
+const source = `# Lesson 2: Adjusting a rear derailleur
 
-A swerve module has **two motors**: one steers the wheel and one drives it. Read the [WPILib docs](https://docs.wpilib.org) for the full API.
+A rear derailleur has **two screws**: one sets the low limit and one sets the high limit. Read the [Park Tool guide](https://www.parktool.com) for the full steps.
 
 ## Before you start
 
-- Charge the battery
-- Check the \`CAN\` wiring
-- Tell the pit crew
+- Clean the chain
+- Check the \`B-tension\` screw
+- Tell the workshop lead
 
-1. Enable the robot
-2. Rotate the module to \`0\` degrees
-3. Drive forward slowly
+1. Put the bike on the stand
+2. Shift to the smallest cog
+3. Turn the pedals slowly
 
-> Never test a swerve drive on the floor without the robot on blocks.
+> Never adjust a derailleur with the bike held only by the saddle.
 
 ---
 
-Next: field-oriented control.`
+Next: indexing the shifter.`
 </script>
 
 <template>
@@ -10754,11 +10747,11 @@ Next: field-oriented control.`
 <script setup lang="ts">
 import { ElfMarkdown } from '@xouyi/elfui'
 
-const source = `## Match notes
+const source = `## Workshop notes
 
-Keep the **intake** clear and check the \`bumpers\`.
+Keep the **bench** clear and check the \`torque wrench\`.
 
-- Alliance: blue
+- Station: blue
 - Queue: 12 minutes`
 </script>
 
@@ -10778,17 +10771,17 @@ Keep the **intake** clear and check the \`bumpers\`.
 <script setup lang="ts">
 import { ElfMarkdown } from '@xouyi/elfui'
 
-const source = `| Module | Motor | Status |
+const source = `| Wheel | Hub | Status |
 | :-- | :-- | :-- |
-| Front left | NEO | Ready |
-| Front right | NEO | Ready |
-| Back left | Kraken | Calibrating |
+| Front | Dynamo | Ready |
+| Rear | Standard | Ready |
+| Spare | Fixed gear | Truing |
 
-- [x] Mount the modules
-- [x] Wire the CAN bus
-- [ ] Tune the PID gains
+- [x] Mount the tyres
+- [x] Fit the brake pads
+- [ ] Tension the spokes
 
-![A robot icon](data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==)`
+![A bicycle icon](data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==)`
 </script>
 
 <template>
@@ -10878,12 +10871,12 @@ interface Node {
 const items: Node[] = [
   {
     id: 'tasks',
-    label: 'Build tasks',
+    label: 'Kitchen tasks',
     count: 3,
     children: [
-      { id: 'chassis', label: 'Chassis' },
+      { id: 'cabinets', label: 'Cabinets' },
       { id: 'wiring', label: 'Wiring' },
-      { id: 'pneumatics', label: 'Pneumatics' },
+      { id: 'plumbing', label: 'Plumbing' },
     ],
   },
   { id: 'inspection', label: 'Inspection', count: 1 },
@@ -10891,7 +10884,7 @@ const items: Node[] = [
 </script>
 
 <template>
-  <ElfTree :items="items" :default-expanded="['tasks']" aria-label="Build tasks" class="w-full max-w-xs">
+  <ElfTree :items="items" :default-expanded="['tasks']" aria-label="Kitchen tasks" class="w-full max-w-xs">
     <template #icon="{ hasChildren }">
       <Wrench v-if="hasChildren" class="size-4" />
       <Cpu v-else class="size-4" />
@@ -10925,23 +10918,23 @@ const files: FileNode[] = [
     label: 'src',
     children: [
       {
-        id: 'src/subsystems',
-        label: 'subsystems',
+        id: 'src/services',
+        label: 'services',
         children: [
-          { id: 'src/subsystems/Drive.java', label: 'Drive.java' },
-          { id: 'src/subsystems/Arm.java', label: 'Arm.java' },
+          { id: 'src/services/Orders.ts', label: 'Orders.ts' },
+          { id: 'src/services/Billing.ts', label: 'Billing.ts' },
         ],
       },
-      { id: 'src/Robot.java', label: 'Robot.java' },
-      { id: 'src/Constants.java', label: 'Constants.java' },
+      { id: 'src/App.ts', label: 'App.ts' },
+      { id: 'src/Config.ts', label: 'Config.ts' },
     ],
   },
   {
-    id: 'vendordeps',
-    label: 'vendordeps',
-    children: [{ id: 'vendordeps/Phoenix6.json', label: 'Phoenix6.json' }],
+    id: 'vendor',
+    label: 'vendor',
+    children: [{ id: 'vendor/Locale.json', label: 'Locale.json' }],
   },
-  { id: 'build.gradle', label: 'build.gradle' },
+  { id: 'package.json', label: 'package.json' },
 ]
 
 const expanded = ref(['src'])
@@ -10951,7 +10944,7 @@ const expanded = ref(['src'])
   <ElfTree
     v-model:expanded="expanded"
     :items="files"
-    aria-label="Robot project files"
+    aria-label="Project files"
     class="w-full max-w-xs"
   />
 </template>
@@ -11001,19 +10994,19 @@ interface Node {
 
 const items: Node[] = [
   {
-    id: 'mechanical',
-    label: 'Mechanical',
+    id: 'frames',
+    label: 'Frames',
     children: [
-      { id: 'drivetrain', label: 'Drivetrain' },
-      { id: 'intake', label: 'Intake' },
+      { id: 'steel', label: 'Steel' },
+      { id: 'carbon', label: 'Carbon' },
     ],
   },
   {
-    id: 'software',
-    label: 'Software',
+    id: 'wheels',
+    label: 'Wheels',
     children: [
-      { id: 'vision', label: 'Vision' },
-      { id: 'autonomous', label: 'Autonomous' },
+      { id: 'road', label: 'Road' },
+      { id: 'gravel', label: 'Gravel' },
     ],
   },
 ]
@@ -11027,8 +11020,8 @@ const selected = ref<Node[]>([])
       v-model="selected"
       multiple
       :items="items"
-      :default-expanded="['mechanical', 'software']"
-      aria-label="Subteams"
+      :default-expanded="['frames', 'wheels']"
+      aria-label="Bike parts"
     />
     <p class="text-sm text-muted-foreground">
       {{ selected.length }} selected
@@ -11053,13 +11046,13 @@ interface Node {
 const items: Node[] = [
   {
     id: 'season',
-    label: 'Season 2026',
+    label: 'Summer 2026',
     children: [
-      { id: 'istanbul', label: 'Istanbul Regional' },
-      { id: 'izmir', label: 'Izmir Regional' },
+      { id: 'lisbon', label: 'Lisbon Film Days' },
+      { id: 'porto', label: 'Porto Short Films' },
     ],
   },
-  { id: 'offseason', label: 'Off-season events' },
+  { id: 'offseason', label: 'Winter events' },
 ]
 
 const selected = ref<Node | undefined>(items[0]!.children![0])
@@ -11067,7 +11060,7 @@ const selected = ref<Node | undefined>(items[0]!.children![0])
 
 <template>
   <div class="grid w-full max-w-xs gap-2">
-    <ElfTree v-model="selected" :items="items" :default-expanded="['season']" aria-label="Events" :icons="false" />
+    <ElfTree v-model="selected" :items="items" :default-expanded="['season']" aria-label="Festivals" :icons="false" />
     <p class="text-sm text-muted-foreground">
       Selected: {{ selected?.label ?? 'nothing' }}
     </p>
@@ -11183,13 +11176,13 @@ import { ElfSplitterGroup, ElfSplitterHandle, ElfSplitterPanel } from '@xouyi/el
   <ElfSplitterGroup direction="horizontal" class="h-40 w-full max-w-lg">
     <ElfSplitterPanel :default-size="35" :min-size="20" class="p-4">
       <p class="text-sm font-medium">
-        Scouting list
+        Route list
       </p>
     </ElfSplitterPanel>
     <ElfSplitterHandle />
     <ElfSplitterPanel :default-size="65" :min-size="30" class="p-4">
       <p class="text-sm font-medium">
-        Match details
+        Route details
       </p>
     </ElfSplitterPanel>
   </ElfSplitterGroup>
@@ -11316,7 +11309,7 @@ import { Heart } from '@lucide/vue'
 </script>
 
 <template>
-  <ElfRating :default-value="3" :max="5" aria-label="Favourite robot">
+  <ElfRating :default-value="3" :max="5" aria-label="Favourite recipe">
     <template #icon="{ active }">
       <Heart :stroke-width="1.5" :class="active ? 'fill-current' : ''" />
     </template>
@@ -11336,7 +11329,7 @@ const rating = ref(3)
 
 <template>
   <div class="grid gap-2">
-    <ElfRating v-model="rating" aria-label="Match experience" hoverable />
+    <ElfRating v-model="rating" aria-label="Festival experience" hoverable />
     <p class="text-sm text-muted-foreground">
       You rated this event {{ rating }} out of 5.
     </p>
@@ -11368,7 +11361,7 @@ const rating = ref(3.5)
 
 <template>
   <div class="grid gap-2">
-    <ElfRating v-model="rating" allow-half aria-label="Scouting score" />
+    <ElfRating v-model="rating" allow-half aria-label="Film score" />
     <p class="text-sm text-muted-foreground">
       Score: {{ rating }}
     </p>
@@ -11457,15 +11450,15 @@ Examples:
 import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
 
 const steps = [
-  { id: 'design', title: 'Design', datetime: '2026-01-15' },
-  { id: 'prototype', title: 'Prototype', datetime: '2026-02-05' },
-  { id: 'test', title: 'Test', datetime: '2026-02-25' },
-  { id: 'ship', title: 'Ship', datetime: '2026-03-10' },
+  { id: 'design', title: 'Sketch', datetime: '2026-01-15' },
+  { id: 'prototype', title: 'Throw', datetime: '2026-02-05' },
+  { id: 'test', title: 'Glaze', datetime: '2026-02-25' },
+  { id: 'ship', title: 'Fire', datetime: '2026-03-10' },
 ]
 </script>
 
 <template>
-  <ElfTimeline align="alternate" class="w-full max-w-md" aria-label="Robot milestones">
+  <ElfTimeline align="alternate" class="w-full max-w-md" aria-label="Pottery project milestones">
     <ElfTimelineItem v-for="step in steps" :key="step.id">
       <ElfTimelineMarker />
       <ElfTimelineConnector />
@@ -11485,14 +11478,14 @@ const steps = [
 import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
 
 const events = [
-  { id: 'kickoff', title: 'Kickoff', datetime: '2026-01-10', text: 'The game is revealed and the team reads the manual.' },
-  { id: 'build', title: 'Build season', datetime: '2026-02-01', text: 'Drivetrain and mechanisms take shape.' },
-  { id: 'regional', title: 'Istanbul Regional', datetime: '2026-03-20', text: 'Twelve qualification matches and the playoffs.' },
+  { id: 'call', title: 'Call for entries', datetime: '2026-01-10', text: 'Submissions open and the jury reads the guidelines.' },
+  { id: 'selection', title: 'Selection', datetime: '2026-02-01', text: 'The programme takes shape.' },
+  { id: 'opening', title: 'Opening night', datetime: '2026-03-20', text: 'Twelve screenings and the awards ceremony.' },
 ]
 </script>
 
 <template>
-  <ElfTimeline class="w-full max-w-sm" aria-label="Season events">
+  <ElfTimeline class="w-full max-w-sm" aria-label="Festival schedule">
     <ElfTimelineItem v-for="event in events" :key="event.id">
       <ElfTimelineMarker />
       <ElfTimelineConnector />
@@ -11520,12 +11513,12 @@ import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem,
     <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
     <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
-    <ElfTimeline aria-label="Match log" class="w-full max-w-xs">
+    <ElfTimeline aria-label="Class log" class="w-full max-w-xs">
       <ElfTimelineItem>
         <ElfTimelineMarker />
         <ElfTimelineConnector />
         <ElfTimelineContent glass>
-          <ElfTimelineTitle>Autonomous</ElfTimelineTitle>
+          <ElfTimelineTitle>Warm-up</ElfTimelineTitle>
           <ElfTimelineTime datetime="2026-03-20" />
         </ElfTimelineContent>
       </ElfTimelineItem>
@@ -11533,7 +11526,7 @@ import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem,
         <ElfTimelineMarker />
         <ElfTimelineConnector />
         <ElfTimelineContent glass>
-          <ElfTimelineTitle>Teleop</ElfTimelineTitle>
+          <ElfTimelineTitle>Main session</ElfTimelineTitle>
           <ElfTimelineTime datetime="2026-03-20" />
         </ElfTimelineContent>
       </ElfTimelineItem>
@@ -11549,14 +11542,14 @@ import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem,
 import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
 
 const stages = [
-  { id: 'q', title: 'Qualification', datetime: '2026-03-20' },
-  { id: 'p', title: 'Playoffs', datetime: '2026-03-21' },
+  { id: 'q', title: 'Heats', datetime: '2026-03-20' },
+  { id: 'p', title: 'Semifinals', datetime: '2026-03-21' },
   { id: 'f', title: 'Finals', datetime: '2026-03-22' },
 ]
 </script>
 
 <template>
-  <ElfTimeline orientation="horizontal" class="w-full max-w-lg" aria-label="Event schedule">
+  <ElfTimeline orientation="horizontal" class="w-full max-w-lg" aria-label="Swim meet schedule">
     <ElfTimelineItem v-for="stage in stages" :key="stage.id">
       <ElfTimelineMarker />
       <ElfTimelineConnector />
@@ -11609,14 +11602,14 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
 </script>
 
 <template>
-  <ElfTimeline class="w-full max-w-sm" aria-label="Inspection history">
+  <ElfTimeline class="w-full max-w-sm" aria-label="Delivery history">
     <ElfTimelineItem>
       <ElfTimelineMarker variant="success">
         <Check />
       </ElfTimelineMarker>
       <ElfTimelineConnector />
       <ElfTimelineContent>
-        <ElfTimelineTitle>Weight check passed</ElfTimelineTitle>
+        <ElfTimelineTitle>Parcel scanned</ElfTimelineTitle>
         <ElfTimelineTime datetime="2026-03-20T09:30:00Z" />
       </ElfTimelineContent>
     </ElfTimelineItem>
@@ -11626,7 +11619,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
       </ElfTimelineMarker>
       <ElfTimelineConnector />
       <ElfTimelineContent>
-        <ElfTimelineTitle>Bumper fix required</ElfTimelineTitle>
+        <ElfTimelineTitle>Address fix required</ElfTimelineTitle>
         <ElfTimelineTime datetime="2026-03-20T10:15:00Z" />
       </ElfTimelineContent>
     </ElfTimelineItem>
@@ -11636,7 +11629,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
       </ElfTimelineMarker>
       <ElfTimelineConnector />
       <ElfTimelineContent>
-        <ElfTimelineTitle>Battery rejected</ElfTimelineTitle>
+        <ElfTimelineTitle>Delivery rejected</ElfTimelineTitle>
         <ElfTimelineTime datetime="2026-03-20T11:00:00Z" />
       </ElfTimelineContent>
     </ElfTimelineItem>
@@ -11687,15 +11680,15 @@ Examples:
 import { ElfAreaChart } from '@xouyi/elfui'
 
 const data = [
-  { month: 'Sep', cubes: 120, cones: 80 },
-  { month: 'Oct', cubes: 150, cones: 95 },
-  { month: 'Nov', cubes: 135, cones: 110 },
-  { month: 'Dec', cubes: 180, cones: 120 },
-  { month: 'Jan', cubes: 210, cones: 160 },
+  { month: 'Sep', sourdough: 120, rye: 80 },
+  { month: 'Oct', sourdough: 150, rye: 95 },
+  { month: 'Nov', sourdough: 135, rye: 110 },
+  { month: 'Dec', sourdough: 180, rye: 120 },
+  { month: 'Jan', sourdough: 210, rye: 160 },
 ]
 const config = {
-  cubes: { label: 'Cubes' },
-  cones: { label: 'Cones' },
+  sourdough: { label: 'Sourdough' },
+  rye: { label: 'Rye' },
 }
 </script>
 
@@ -11704,11 +11697,11 @@ const config = {
     class="w-full max-w-2xl"
     :data="data"
     index="month"
-    :categories="['cubes', 'cones']"
+    :categories="['sourdough', 'rye']"
     :config="config"
     stacked
-    title="Game piece stock by month"
-    description="Cube and cone stock grows every month, stacked."
+    title="Loaves baked by month"
+    description="Sourdough and rye output rises from 200 in September to 370 in January, stacked."
   />
 </template>
 ```
@@ -11720,14 +11713,14 @@ const config = {
 import { ElfBarChart } from '@xouyi/elfui'
 
 const data = [
-  { team: '10202', auto: 24, teleop: 41 },
-  { team: '254', auto: 31, teleop: 55 },
-  { team: '1678', auto: 28, teleop: 52 },
-  { team: '118', auto: 22, teleop: 47 },
+  { branch: 'Harbour', collect: 24, delivery: 41 },
+  { branch: 'Mill Lane', collect: 31, delivery: 55 },
+  { branch: 'Old Town', collect: 28, delivery: 52 },
+  { branch: 'Hillcrest', collect: 22, delivery: 47 },
 ]
 const config = {
-  auto: { label: 'Autonomous' },
-  teleop: { label: 'Teleop' },
+  collect: { label: 'Collection' },
+  delivery: { label: 'Delivery' },
 }
 </script>
 
@@ -11735,12 +11728,12 @@ const config = {
   <ElfBarChart
     class="w-full max-w-2xl"
     :data="data"
-    index="team"
-    :categories="['auto', 'teleop']"
+    index="branch"
+    :categories="['collect', 'delivery']"
     :config="config"
-    index-label="Team"
-    title="Average points by team"
-    description="Teleop points exceed autonomous points for every team."
+    index-label="Branch"
+    title="Average weekly orders by branch"
+    description="Delivery orders exceed collection orders at every branch."
   />
 </template>
 ```
@@ -11784,15 +11777,15 @@ const config = { hours: { label: 'Build hours', color: 'chart-1' } }
 import { ElfBarChart } from '@xouyi/elfui'
 
 const data = [
-  { shelf: 'A', motors: 12, sensors: 20, cables: 35 },
-  { shelf: 'B', motors: 8, sensors: 14, cables: 22 },
-  { shelf: 'C', motors: 15, sensors: 9, cables: 18 },
-  { shelf: 'D', motors: 6, sensors: 25, cables: 30 },
+  { shelf: 'A', tyres: 12, tubes: 20, chains: 35 },
+  { shelf: 'B', tyres: 8, tubes: 14, chains: 22 },
+  { shelf: 'C', tyres: 15, tubes: 9, chains: 18 },
+  { shelf: 'D', tyres: 6, tubes: 25, chains: 30 },
 ]
 const config = {
-  motors: { label: 'Motors' },
-  sensors: { label: 'Sensors' },
-  cables: { label: 'Cables' },
+  tyres: { label: 'Tyres' },
+  tubes: { label: 'Tubes' },
+  chains: { label: 'Chains' },
 }
 </script>
 
@@ -11802,11 +11795,11 @@ const config = {
     type="stacked"
     :data="data"
     index="shelf"
-    :categories="['motors', 'sensors', 'cables']"
+    :categories="['tyres', 'tubes', 'chains']"
     :config="config"
     index-label="Shelf"
     title="Parts in stock by shelf"
-    description="Cables make up the largest share on shelves A, B and D."
+    description="Chains make up the largest share on every shelf."
   />
 </template>
 ```
@@ -11818,14 +11811,14 @@ const config = {
 import { ElfLineChart } from '@xouyi/elfui'
 
 const data = [
-  { event: 'Week 1', points: 42, rank: 18 },
-  { event: 'Week 2', points: 55, rank: 14 },
-  { event: 'Week 3', points: 48, rank: 15 },
-  { event: 'Week 4', points: 67, rank: 9 },
-  { event: 'Regional', points: 74, rank: 6 },
+  { week: 'Week 1', points: 42, rank: 18 },
+  { week: 'Week 2', points: 55, rank: 14 },
+  { week: 'Week 3', points: 48, rank: 15 },
+  { week: 'Week 4', points: 67, rank: 9 },
+  { week: 'Week 5', points: 74, rank: 6 },
 ]
 const config = {
-  points: { label: 'Match points', color: 'chart-1' },
+  points: { label: 'Article views', color: 'chart-1' },
   rank: { label: 'Rank', color: 'chart-2' },
 }
 </script>
@@ -11834,11 +11827,11 @@ const config = {
   <ElfLineChart
     class="w-full max-w-2xl"
     :data="data"
-    index="event"
+    index="week"
     :categories="['points', 'rank']"
     :config="config"
-    title="Match points and rank by event"
-    description="Points rise from 42 to 74 while the rank improves from 18th to 6th."
+    title="Article views and search rank by week"
+    description="Views rise from 42 to 74 while the search rank improves from 18th to 6th."
   />
 </template>
 ```
@@ -11901,7 +11894,7 @@ const data = [
       :config="{ scans: { label: 'Scans' } }"
       :height="200"
       :show-legend="false"
-      title="Scouting scans per day"
+      title="Parcel scans per day"
       description="Scans peak on Thursday with 41."
     />
   </div>
@@ -11915,17 +11908,17 @@ const data = [
 import { ElfLineChart } from '@xouyi/elfui'
 
 const data = [
-  { event: 'Q1', auto: 18, teleop: 32, endgame: 12 },
-  { event: 'Q2', auto: 22, teleop: 35, endgame: 15 },
-  { event: 'Q3', auto: 20, teleop: 41, endgame: 18 },
-  { event: 'Q4', auto: 26, teleop: 44, endgame: 21 },
-  { event: 'Q5', auto: 30, teleop: 47, endgame: 24 },
-  { event: 'Final', auto: 33, teleop: 52, endgame: 27 },
+  { month: 'Jul', lighting: 18, heating: 32, appliances: 12 },
+  { month: 'Aug', lighting: 22, heating: 35, appliances: 15 },
+  { month: 'Sep', lighting: 20, heating: 41, appliances: 18 },
+  { month: 'Oct', lighting: 26, heating: 44, appliances: 21 },
+  { month: 'Nov', lighting: 30, heating: 47, appliances: 24 },
+  { month: 'Dec', lighting: 33, heating: 52, appliances: 27 },
 ]
 const config = {
-  auto: { label: 'Autonomous' },
-  teleop: { label: 'Teleop' },
-  endgame: { label: 'Endgame' },
+  lighting: { label: 'Lighting' },
+  heating: { label: 'Heating' },
+  appliances: { label: 'Appliances' },
 }
 </script>
 
@@ -11933,13 +11926,13 @@ const config = {
   <ElfLineChart
     class="w-full max-w-2xl"
     :data="data"
-    index="event"
-    :categories="['auto', 'teleop', 'endgame']"
+    index="month"
+    :categories="['lighting', 'heating', 'appliances']"
     :config="config"
     show-markers
     curve="linear"
-    title="Average points per match phase"
-    description="Teleop scores the most points at every event."
+    title="Home energy use by circuit, in kWh"
+    description="Heating uses the most energy in every month."
   />
 </template>
 ```
@@ -11983,11 +11976,11 @@ import { ref } from 'vue'
 
 const visible = ref(true)
 const data = [
-  { event: 'Week 1', wins: 3, losses: 2 },
-  { event: 'Week 2', wins: 4, losses: 1 },
-  { event: 'Week 3', wins: 2, losses: 3 },
+  { week: 'Week 1', resolved: 3, reopened: 2 },
+  { week: 'Week 2', resolved: 4, reopened: 1 },
+  { week: 'Week 3', resolved: 2, reopened: 3 },
 ]
-const config = { wins: { label: 'Wins' }, losses: { label: 'Losses' } }
+const config = { resolved: { label: 'Resolved' }, reopened: { label: 'Reopened' } }
 </script>
 
 <template>
@@ -11995,12 +11988,12 @@ const config = { wins: { label: 'Wins' }, losses: { label: 'Losses' } }
     v-model:table-visible="visible"
     class="w-full max-w-2xl"
     :data="data"
-    index="event"
-    :categories="['wins', 'losses']"
+    index="week"
+    :categories="['resolved', 'reopened']"
     :config="config"
     :height="220"
-    title="Wins and losses by event"
-    description="Week 2 was the best event with 4 wins."
+    title="Resolved and reopened tickets by week"
+    description="Week 2 had the most resolved tickets, with 4."
   />
 </template>
 ```
@@ -12104,11 +12097,11 @@ function toggle() {
 <script setup lang="ts">
 import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
 
-const slides = ['Chassis', 'Drivetrain', 'Intake', 'Arm', 'Climber']
+const slides = ['Frame', 'Wheels', 'Gears', 'Brakes', 'Saddle']
 </script>
 
 <template>
-  <ElfCarousel class="w-full max-w-xs" label="Robot subsystems">
+  <ElfCarousel class="w-full max-w-xs" label="Bike parts">
     <ElfCarouselContent>
       <ElfCarouselItem v-for="slide in slides" :key="slide">
         <div class="flex aspect-square items-center justify-center rounded-md border bg-card p-6 text-2xl font-semibold text-card-foreground">
@@ -12128,7 +12121,7 @@ const slides = ['Chassis', 'Drivetrain', 'Intake', 'Arm', 'Climber']
 <script setup lang="ts">
 import { ElfCarousel, ElfCarouselContent, ElfCarouselDots, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
 
-const slides = ['Pit', 'Field', 'Stands']
+const slides = ['Trail', 'Summit', 'Camp']
 </script>
 
 <template>
@@ -12136,7 +12129,7 @@ const slides = ['Pit', 'Field', 'Stands']
     <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
     <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
-    <ElfCarousel glass class="mx-auto max-w-xs" label="Event photos">
+    <ElfCarousel glass class="mx-auto max-w-xs" label="Trip photos">
       <ElfCarouselContent>
         <ElfCarouselItem v-for="slide in slides" :key="slide">
           <div class="flex aspect-video items-center justify-center rounded-md bg-card text-2xl font-semibold text-card-foreground">
@@ -12158,15 +12151,15 @@ const slides = ['Pit', 'Field', 'Stands']
 <script setup lang="ts">
 import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
 
-const matches = Array.from({ length: 8 }, (_, i) => `Match ${i + 1}`)
+const stages = Array.from({ length: 8 }, (_, i) => `Stage ${i + 1}`)
 </script>
 
 <template>
-  <ElfCarousel class="w-full max-w-md" label="Qualification matches" :opts="{ align: 'start' }">
+  <ElfCarousel class="w-full max-w-md" label="Tour stages" :opts="{ align: 'start' }">
     <ElfCarouselContent>
-      <ElfCarouselItem v-for="match in matches" :key="match" class="basis-1/2 sm:basis-1/3">
+      <ElfCarouselItem v-for="stage in stages" :key="stage" class="basis-1/2 sm:basis-1/3">
         <div class="flex aspect-square items-center justify-center rounded-md border bg-card p-2 text-center text-lg font-semibold text-card-foreground">
-          {{ match }}
+          {{ stage }}
         </div>
       </ElfCarouselItem>
     </ElfCarouselContent>
@@ -12182,11 +12175,11 @@ const matches = Array.from({ length: 8 }, (_, i) => `Match ${i + 1}`)
 <script setup lang="ts">
 import { ElfCarousel, ElfCarouselContent, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
 
-const notes = ['Pit crew briefing', 'Drive team practice', 'Inspection checklist', 'Scouting meeting']
+const notes = ['Trail briefing', 'Group warm-up', 'Gear checklist', 'Route planning']
 </script>
 
 <template>
-  <ElfCarousel orientation="vertical" class="w-full max-w-xs" label="Event schedule" :opts="{ align: 'start' }">
+  <ElfCarousel orientation="vertical" class="w-full max-w-xs" label="Weekend schedule" :opts="{ align: 'start' }">
     <ElfCarouselContent class="h-48">
       <ElfCarouselItem v-for="note in notes" :key="note" class="basis-1/2">
         <div class="flex h-full items-center justify-center rounded-md border bg-card p-4 text-center font-semibold text-card-foreground">
@@ -12206,11 +12199,11 @@ const notes = ['Pit crew briefing', 'Drive team practice', 'Inspection checklist
 <script setup lang="ts">
 import { ElfCarousel, ElfCarouselContent, ElfCarouselDots, ElfCarouselItem, ElfCarouselNext, ElfCarouselPrevious } from '@xouyi/elfui'
 
-const slides = ['Design', 'Build', 'Wire', 'Program']
+const slides = ['Plan', 'Prepare', 'Hike', 'Review']
 </script>
 
 <template>
-  <ElfCarousel class="w-full max-w-xs" label="Build season phases" :opts="{ loop: true }">
+  <ElfCarousel class="w-full max-w-xs" label="Trip phases" :opts="{ loop: true }">
     <ElfCarouselContent>
       <ElfCarouselItem v-for="slide in slides" :key="slide">
         <div class="flex aspect-video items-center justify-center rounded-md border bg-card text-2xl font-semibold text-card-foreground">
@@ -12335,7 +12328,7 @@ const photos = ref<File[]>([])
 <template>
   <div class="w-full max-w-md">
     <ElfFileUpload v-model="photos" accept="image/*" multiple>
-      Robot photos: PNG, JPG or WebP
+      Product photos: PNG, JPG or WebP
     </ElfFileUpload>
   </div>
 </template>
@@ -12483,7 +12476,7 @@ Examples:
 import { ElfAutocomplete } from '@xouyi/elfui'
 import { onBeforeUnmount, ref, watch } from 'vue'
 
-const teams = ['Novatron Robotics', 'Nova Gears', 'Northern Lights', 'Neon Wrench', 'Night Owls', 'Nuts and Bolts']
+const shops = ['Harbour Bikes', 'Hartley Cycles', 'Northern Wheels', 'Spoke and Chain', 'Pedal Works', 'Norwood Cycles']
 
 let debounceTimer: ReturnType<typeof setTimeout> | undefined
 let searchTimer: ReturnType<typeof setTimeout> | undefined
@@ -12491,7 +12484,7 @@ let searchTimer: ReturnType<typeof setTimeout> | undefined
 // A pretend search API that answers after 300 ms. Replace it with your own fetch.
 function search(query: string): Promise<string[]> {
   return new Promise((resolve) => {
-    searchTimer = setTimeout(() => resolve(teams.filter(name => name.toLowerCase().includes(query.toLowerCase()))), 300)
+    searchTimer = setTimeout(() => resolve(shops.filter(name => name.toLowerCase().includes(query.toLowerCase()))), 300)
   })
 }
 
@@ -12532,8 +12525,8 @@ onBeforeUnmount(() => {
       :suggestions="results"
       :loading="loading"
       ignore-filter
-      placeholder="Search teams"
-      aria-label="Search teams"
+      placeholder="Search shops"
+      aria-label="Search shops"
     />
   </div>
 </template>
@@ -12666,16 +12659,16 @@ import { ElfDatum } from '@xouyi/elfui'
 
 <template>
   <p class="flex flex-wrap items-center gap-2 text-sm">
-    <span class="text-muted-foreground">Battery voltage</span>
+    <span class="text-muted-foreground">Panel voltage</span>
     <ElfDatum
       :value="12.4"
       unit="V"
-      label="Battery voltage"
-      source="Pit battery sensor"
+      label="Panel voltage"
+      source="Roof inverter sensor"
       as-of="2026-03-14T14:05:00+03:00"
       method="Median of 5 readings"
       now="2026-03-14T14:20:00+03:00"
-      time-zone="Europe/Istanbul"
+      time-zone="Africa/Nairobi"
     />
   </p>
 </template>
@@ -12694,14 +12687,14 @@ import { ElfDatum } from '@xouyi/elfui'
     <ElfDatum
       value="7.5 : 1"
       label="Gear ratio"
-      source="Drivetrain datasheet"
+      source="Hub datasheet"
       as-of="2026-01-20T09:00:00+03:00"
       now="2026-03-14T14:20:00+03:00"
-      time-zone="Europe/Istanbul"
+      time-zone="Africa/Nairobi"
     >
       <template #detail>
         <p class="text-xs text-muted-foreground">
-          Confirmed against the gearbox that is installed in the robot.
+          Confirmed against the gearbox that is installed in the bike.
         </p>
       </template>
     </ElfDatum>
@@ -12726,12 +12719,12 @@ const oneHour = 60 * 60 * 1000
       <ElfDatum
         :value="12.4"
         unit="V"
-        label="Battery voltage, fresh"
-        source="Pit battery sensor"
+        label="Panel voltage, fresh"
+        source="Roof inverter sensor"
         as-of="2026-03-14T14:05:00+03:00"
         :stale-after="oneHour"
         now="2026-03-14T14:20:00+03:00"
-        time-zone="Europe/Istanbul"
+        time-zone="Africa/Nairobi"
       />
     </p>
     <p class="flex flex-wrap items-center gap-2">
@@ -12739,12 +12732,12 @@ const oneHour = 60 * 60 * 1000
       <ElfDatum
         :value="11.9"
         unit="V"
-        label="Battery voltage, old"
-        source="Pit battery sensor"
+        label="Panel voltage, old"
+        source="Roof inverter sensor"
         as-of="2026-03-14T08:30:00+03:00"
         :stale-after="oneHour"
         now="2026-03-14T14:20:00+03:00"
-        time-zone="Europe/Istanbul"
+        time-zone="Africa/Nairobi"
       />
     </p>
   </div>
@@ -12760,7 +12753,7 @@ import { ElfDatum } from '@xouyi/elfui'
 const parts = [
   { name: 'M5 bolts', value: 212, unit: 'pcs', source: 'Shelf B2 count', asOf: '2026-03-10T16:00:00+03:00' },
   { name: 'Wire 14 AWG', value: 38, unit: 'm', source: 'Spool label', asOf: '2026-03-02T11:30:00+03:00' },
-  { name: 'Battery 12 V', value: 6, unit: 'pcs', source: 'Charging rack scan', asOf: '2026-03-14T13:55:00+03:00' },
+  { name: 'Inner tubes 700c', value: 6, unit: 'pcs', source: 'Back room count', asOf: '2026-03-14T13:55:00+03:00' },
 ]
 const week = 7 * 24 * 60 * 60 * 1000
 </script>
@@ -12777,7 +12770,7 @@ const week = 7 * 24 * 60 * 60 * 1000
         :as-of="part.asOf"
         :stale-after="week"
         now="2026-03-14T14:20:00+03:00"
-        time-zone="Europe/Istanbul"
+        time-zone="Africa/Nairobi"
       />
     </li>
   </ul>
@@ -12794,15 +12787,15 @@ import { ElfConfigProvider, ElfDatum } from '@xouyi/elfui'
 <template>
   <ElfConfigProvider locale="tr">
     <p class="flex flex-wrap items-center gap-2 text-sm">
-      <span class="text-muted-foreground">Akü gerilimi</span>
+      <span class="text-muted-foreground">Panel gerilimi</span>
       <ElfDatum
         :value="12.4"
         unit="V"
-        label="Akü gerilimi"
-        source="Pit akü sensörü"
+        label="Panel gerilimi"
+        source="Çatı evirici sensörü"
         as-of="2026-03-14T14:05:00+03:00"
         now="2026-03-14T14:20:00+03:00"
-        time-zone="Europe/Istanbul"
+        time-zone="Africa/Nairobi"
       />
     </p>
   </ElfConfigProvider>
@@ -12844,14 +12837,14 @@ import { ElfMeter } from '@xouyi/elfui'
 <template>
   <div class="w-full max-w-sm">
     <ElfMeter
-      label="Battery voltage"
+      label="Reservoir level"
       :value="12.4"
       :min="10"
       :max="15"
       :low="11.8"
       :high="13.2"
       :optimum="12.6"
-      value-text="12.4 V of 15 V"
+      value-text="12.4 m of 15 m"
       show-value
     />
   </div>
@@ -12875,7 +12868,7 @@ import { ElfMeter } from '@xouyi/elfui'
 </template>
 ```
 
-#### Pit Check
+#### Room Check
 
 ```vue
 <script setup lang="ts">
@@ -12883,39 +12876,39 @@ import { ElfDatum, ElfMeter, ElfStatusGlyph } from '@xouyi/elfui'
 </script>
 
 <template>
-  <section aria-labelledby="pit-check-title" class="grid w-full max-w-md gap-3 rounded-lg border p-4">
+  <section aria-labelledby="room-check-title" class="grid w-full max-w-md gap-3 rounded-lg border p-4">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h3 id="pit-check-title" class="text-sm font-semibold">
-        Pit check, robot battery
+      <h3 id="room-check-title" class="text-sm font-semibold">
+        Server room check, UPS charge
       </h3>
       <ElfStatusGlyph status="warning" label="Charge soon" size="sm" />
     </div>
     <ElfMeter
-      label="Battery voltage"
+      label="UPS charge"
       :value="11.9"
       :min="10"
       :max="15"
       :low="12"
       :high="13.5"
       :optimum="12.8"
-      value-text="11.9 V of 15 V"
+      value-text="11.9 kWh of 15 kWh"
       show-value
     />
     <p class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
       Last reading
       <ElfDatum
         :value="11.9"
-        unit="V"
-        label="Battery voltage"
-        source="Pit battery sensor"
-        as-of="2026-03-14T14:05:00+03:00"
+        unit="kWh"
+        label="UPS charge"
+        source="Rack UPS sensor"
+        as-of="2026-03-14T14:05:00+00:00"
         :stale-after="900000"
-        now="2026-03-14T14:10:00+03:00"
-        time-zone="Europe/Istanbul"
+        now="2026-03-14T14:10:00+00:00"
+        time-zone="Europe/London"
       />
     </p>
     <p class="text-xs text-muted-foreground">
-      Sample readings for this demo, not a live robot.
+      Sample readings for this demo, not a live server room.
     </p>
   </section>
 </template>
@@ -12960,8 +12953,8 @@ import { ElfMeter } from '@xouyi/elfui'
 
 // Less is better here: the optimum sits below `low`, so a nearly full disk is critical.
 const disks = [
-  { label: 'Match videos', value: 38 },
-  { label: 'Scouting exports', value: 78 },
+  { label: 'Event videos', value: 38 },
+  { label: 'Press photos', value: 78 },
   { label: 'Backups', value: 96 },
 ]
 </script>
@@ -13019,7 +13012,7 @@ import { ElfStatusGlyph } from '@xouyi/elfui'
 
 const checks = [
   { name: 'Sign-in', status: 'ok', label: 'Responding' },
-  { name: 'Match sync', status: 'warning', label: 'Delayed' },
+  { name: 'Calendar sync', status: 'warning', label: 'Delayed' },
   { name: 'Exports', status: 'error', label: 'Failing' },
   { name: 'Notifications', status: 'pending', label: 'Checking' },
   { name: 'Backups', status: 'unknown', label: 'No report yet' },
@@ -13065,7 +13058,7 @@ import { ElfStatusGlyph } from '@xouyi/elfui'
 
 <template>
   <p class="flex flex-wrap items-center gap-2 text-sm">
-    <span>Scout tablet 3</span>
+    <span>Reception tablet 3</span>
     <ElfStatusGlyph status="error" label="Offline" hide-label />
     <span class="text-muted-foreground">(the glyph alone is read as "Offline" by screen readers)</span>
   </p>
@@ -13081,8 +13074,8 @@ import { ElfButton, ElfStatusGlyph } from '@xouyi/elfui'
 import { ref } from 'vue'
 
 const states: { status: StatusGlyphStatus, label: string }[] = [
-  { status: 'pending', label: 'Waiting for the field connection' },
-  { status: 'ok', label: 'Match data uploaded' },
+  { status: 'pending', label: 'Waiting for the network connection' },
+  { status: 'ok', label: 'Readings uploaded' },
   { status: 'error', label: 'Upload failed, will retry' },
 ]
 const index = ref(0)
@@ -13168,11 +13161,11 @@ Examples:
 <script setup lang="ts">
 import { ElfBulletChart } from '@xouyi/elfui'
 
-// Sample data: one row per team, the same scale so the bars compare.
-const teams = [
-  { name: 'Team 1', value: 84 },
-  { name: 'Team 2', value: 61 },
-  { name: 'Team 3', value: 47 },
+// Sample data: one row per depot, the same scale so the bars compare.
+const depots = [
+  { name: 'North depot', value: 84 },
+  { name: 'East depot', value: 61 },
+  { name: 'South depot', value: 47 },
 ]
 const ranges = [
   { to: 50, label: 'weak' },
@@ -13185,17 +13178,17 @@ const ranges = [
   <section aria-labelledby="bullet-comparison-title" class="grid w-full max-w-md gap-3">
     <div>
       <h3 id="bullet-comparison-title" class="text-sm font-medium">
-        Scoring accuracy by team
+        On-time delivery by depot
       </h3>
       <p class="text-sm text-muted-foreground">
-        Sample data. Share of shots scored over the qualification matches; the line is the 70% team goal.
+        Sample data. Share of parcels delivered on time last quarter; the line is the 70% target.
       </p>
     </div>
     <ElfBulletChart
-      v-for="team in teams"
-      :key="team.name"
-      :label="team.name"
-      :value="team.value"
+      v-for="depot in depots"
+      :key="depot.name"
+      :label="depot.name"
+      :value="depot.value"
       :target="70"
       :ranges="ranges"
       :max="100"
@@ -13259,7 +13252,7 @@ const ranges = [
 <script setup lang="ts">
 import { ElfBulletChart } from '@xouyi/elfui'
 
-// Sample data: pit-crew battery check.
+// Sample data: off-grid cabin storage banks.
 const ranges = [
   { to: 11, label: 'replace' },
   { to: 12, label: 'usable' },
@@ -13270,10 +13263,10 @@ const format = { style: 'unit', unit: 'volt', maximumFractionDigits: 1 } as cons
 
 <template>
   <div class="flex flex-wrap items-end gap-6">
-    <ElfBulletChart orientation="vertical" label="Battery 1" :value="12.6" :target="12" :ranges="ranges" :max="13.5" :format="format" />
-    <ElfBulletChart orientation="vertical" label="Battery 2" :value="11.4" :target="12" :ranges="ranges" :max="13.5" :format="format" />
+    <ElfBulletChart orientation="vertical" label="Bank 1" :value="12.6" :target="12" :ranges="ranges" :max="13.5" :format="format" />
+    <ElfBulletChart orientation="vertical" label="Bank 2" :value="11.4" :target="12" :ranges="ranges" :max="13.5" :format="format" />
     <p class="max-w-48 text-sm text-muted-foreground">
-      Sample data. Resting voltage before a match; the line marks the 12 V swap threshold.
+      Sample data. Resting voltage in the morning; the line marks the 12 V replacement threshold.
     </p>
   </div>
 </template>
@@ -13328,17 +13321,17 @@ Examples:
 <script setup lang="ts">
 import { ElfSparkline } from '@xouyi/elfui'
 
-// Sample data: match scores of one team, oldest first.
+// Sample data: weekly loaves sold at one bakery, oldest first.
 const scores = [12, 18, 15, 22, 27, 24, 30]
 const labels = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7']
 </script>
 
 <template>
   <p class="flex flex-wrap items-center gap-3 text-sm">
-    <span class="font-medium">Team score</span>
+    <span class="font-medium">Loaves sold</span>
     <ElfSparkline :data="scores" :labels="labels" :show="['last']" class="text-primary" />
     <span class="tabular-nums">30</span>
-    <span class="text-muted-foreground">Sample data, qualification matches 1 to 7.</span>
+    <span class="text-muted-foreground">Sample data, weeks 1 to 7.</span>
   </p>
 </template>
 ```
@@ -13371,7 +13364,7 @@ const weekly = [128, 131, 126, 119, 122, 117, 112]
 <script setup lang="ts">
 import { ElfSparkline } from '@xouyi/elfui'
 
-// Sample data: daily battery cycles, oldest first.
+// Sample data: daily laps swum, oldest first.
 const cycles = [14, 22, 9, 18, 31, 27, 16]
 const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 </script>
@@ -13381,7 +13374,7 @@ const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
     <ElfSparkline :data="cycles" :labels="labels" :show="['min', 'max', 'last']" :height="40" :width="160" />
     <ElfSparkline :data="cycles" :labels="labels" :show="['min', 'max', 'last']" variant="bar" :height="40" :width="160" />
     <p class="text-muted-foreground">
-      Sample data: cycles per day, Monday to Sunday. Marked: lowest, highest and last.
+      Sample data: laps per day, Monday to Sunday. Marked: lowest, highest and last.
     </p>
   </div>
 </template>
@@ -13407,7 +13400,7 @@ const results = [1, 1, -1, 1, 0, -1, 1, 1]
     <dt>Win and loss</dt>
     <dd><ElfSparkline :data="results" variant="win-loss" /></dd>
     <dd class="col-span-2 text-muted-foreground">
-      Sample data: stock counts over 7 weeks, and the last 8 match results.
+      Sample data: stock counts over 7 weeks, and the last 8 delivery checks.
     </dd>
   </dl>
 </template>
@@ -13507,18 +13500,18 @@ const position = ref(40)
 </script>
 
 <template>
-  <!-- Sample drawings: a field map before and after the scouting team marked the scoring paths. -->
+  <!-- Sample drawings: a park map before and after the club marked the walking routes. -->
   <div class="grid w-80 max-w-full gap-2">
     <ElfImageCompare
       v-model="position"
       orientation="vertical"
       :ratio="4 / 3"
       before-label="Empty map"
-      after-label="With paths"
-      label="Field map comparison"
+      after-label="With routes"
+      label="Park map comparison"
     >
       <template #before>
-        <svg viewBox="0 0 240 180" role="img" aria-label="Empty field map with two goals">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Empty park map with two gates">
           <rect width="240" height="180" class="fill-muted" />
           <rect x="10" y="70" width="20" height="40" class="fill-muted-foreground" />
           <rect x="210" y="70" width="20" height="40" class="fill-muted-foreground" />
@@ -13526,7 +13519,7 @@ const position = ref(40)
         </svg>
       </template>
       <template #after>
-        <svg viewBox="0 0 240 180" role="img" aria-label="Field map with the three most used scoring paths drawn">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Park map with the three most used walking routes drawn">
           <rect width="240" height="180" class="fill-muted" />
           <rect x="10" y="70" width="20" height="40" class="fill-muted-foreground" />
           <rect x="210" y="70" width="20" height="40" class="fill-muted-foreground" />
@@ -13817,8 +13810,8 @@ import { ElfFootnote, ElfNotes, ElfReferences } from '@xouyi/elfui'
 <template>
   <ElfNotes class="w-[26rem] max-w-full">
     <p class="leading-relaxed">
-      Bumpers are part of the robot and have to be attached the way the manual describes.<ElfFootnote id="manual">Read the manual of the current season: the bumper rules change between games.</ElfFootnote>
-      Check them during every pit inspection, not only before the first match.<ElfFootnote id="pit">Loose fasteners are the usual reason a bumper fails an inspection.</ElfFootnote>
+      Helmets are part of the kit and have to be fitted the way the manual describes.<ElfFootnote id="manual">Read the manual of the current model: the fitting rules change between releases.</ElfFootnote>
+      Check them during every service visit, not only before the first ride.<ElfFootnote id="service">Loose straps are the usual reason a helmet fails a safety check.</ElfFootnote>
     </p>
     <ElfReferences />
   </ElfNotes>
@@ -13835,8 +13828,8 @@ import { ElfFootnote, ElfNotes, ElfReferences } from '@xouyi/elfui'
 <template>
   <ElfNotes class="w-[26rem] max-w-full">
     <p class="leading-relaxed">
-      The battery is checked before the match.<ElfFootnote id="battery">Charge, label and inspect every battery before it goes on the robot.</ElfFootnote>
-      It is checked again after the match, because a battery that sagged under load is a finding too.<ElfFootnote id="battery" />
+      The tyre pressure is checked before the ride.<ElfFootnote id="pressure">Inflate, label and inspect every tyre before it goes on the bike.</ElfFootnote>
+      It is checked again after the ride, because a tyre that lost pressure under load is a finding too.<ElfFootnote id="pressure" />
     </p>
     <ElfReferences as="h3" title="Notes" />
   </ElfNotes>
@@ -13877,9 +13870,9 @@ import { ElfSidenote } from '@xouyi/elfui'
 <template>
   <div class="w-[26rem] max-w-full lg:w-[40rem] lg:pe-[16.5rem]">
     <p class="leading-relaxed">
-      A practice match is the cheapest place to find a problem.
-      <ElfSidenote>Write the finding down while it is fresh, with the match number, so the pit crew can act on it.</ElfSidenote>
-      Run the whole routine, including the battery swap, and time it.
+      A trial batch is the cheapest place to find a problem.
+      <ElfSidenote>Write the finding down while it is fresh, with the batch number, so the head baker can act on it.</ElfSidenote>
+      Run the whole routine, including the oven change, and time it.
     </p>
   </div>
 </template>
@@ -13895,10 +13888,10 @@ import { ElfNotes, ElfSidenote } from '@xouyi/elfui'
 <template>
   <ElfNotes class="w-[26rem] max-w-full lg:w-[40rem] lg:pe-[16.5rem]">
     <p class="leading-relaxed">
-      Scouting starts before the event, with the team list.
-      <ElfSidenote numbered>The list is published on the event page once the schedule is released.</ElfSidenote>
-      At the event, every match gets one scout per robot.
-      <ElfSidenote numbered>A scout who watches two robots misses details on both.</ElfSidenote>
+      Planning starts before the festival, with the film list.
+      <ElfSidenote numbered>The list is published on the festival page once the programme is released.</ElfSidenote>
+      At the festival, every screening gets one volunteer per door.
+      <ElfSidenote numbered>A volunteer who watches two doors misses details on both.</ElfSidenote>
       The notes are merged after the day ends.
     </p>
   </ElfNotes>
@@ -13966,8 +13959,8 @@ const after = 'Members can view the stock list, edit counts and export it.'
 <script setup lang="ts">
 import { ElfDiff } from '@xouyi/elfui'
 
-const before = 'role: scout\npermissions:\n  - scout.view\n  - scout.submit\n'
-const after = 'role: scout\npermissions:\n  - scout.view\n  - scout.submit\n  - scout.export\n'
+const before = 'role: editor\npermissions:\n  - articles.view\n  - articles.submit\n'
+const after = 'role: editor\npermissions:\n  - articles.view\n  - articles.submit\n  - articles.export\n'
 </script>
 
 <template>
@@ -14056,19 +14049,19 @@ Examples:
 import { ElfAnnotatedImage, ElfButton } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-// A mock-up of a scouting screen. The notes explain the controls the way a lesson would.
+// A mock-up of a climbing logbook screen. The notes explain the controls the way a lesson would.
 const annotations = [
-  { x: 50, y: 14, title: 'Match header', body: 'Shows which match and alliance station you are scouting.' },
-  { x: 50, y: 52, title: 'Score buttons', body: 'One tap records one scoring action; undo is always next to them.' },
-  { x: 50, y: 84, title: 'Submit', body: 'Saves the match on this device and syncs when there is a connection.' },
+  { x: 50, y: 14, title: 'Session header', body: 'Shows which session and wall you are logging.' },
+  { x: 50, y: 52, title: 'Grade buttons', body: 'One tap records one climb; undo is always next to them.' },
+  { x: 50, y: 84, title: 'Submit', body: 'Saves the session on this device and syncs when there is a connection.' },
 ]
 const active = ref<number | null>(1)
 </script>
 
 <template>
   <div class="grid w-[38rem] max-w-full gap-3">
-    <ElfAnnotatedImage v-model:active="active" :annotations="annotations" :ratio="2" label="Scouting screen parts">
-      <svg viewBox="0 0 200 100" role="img" aria-label="Mock-up of a scouting screen with a header bar, a row of score buttons and a submit button" class="size-full">
+    <ElfAnnotatedImage v-model:active="active" :annotations="annotations" :ratio="2" label="Logbook screen parts">
+      <svg viewBox="0 0 200 100" role="img" aria-label="Mock-up of a climbing logbook screen with a header bar, a row of grade buttons and a submit button" class="size-full">
         <rect x="0" y="0" width="200" height="100" class="fill-card" />
         <rect x="10" y="8" width="180" height="12" class="fill-secondary" />
         <rect x="30" y="40" width="40" height="24" class="fill-muted stroke-muted-foreground" />
@@ -14095,17 +14088,17 @@ import { ElfAnnotatedImage } from '@xouyi/elfui'
 
 // Positions are percentages of the diagram, so the markers stay on their parts when it scales.
 const annotations = [
-  { x: 31.25, y: 50, title: 'Drive motor', body: 'Powers one side of the drivetrain through the gearbox.' },
+  { x: 31.25, y: 50, title: 'Drive motor', body: 'Turns the rear axle through the gearbox.' },
   { x: 50, y: 50, title: 'Gearbox', body: 'Reduces motor speed and raises torque before the wheels.' },
-  { x: 67.5, y: 33.3, title: 'Battery', body: 'Sits low and central so the robot does not tip when it accelerates.' },
+  { x: 67.5, y: 33.3, title: 'Power pack', body: 'Sits low and central so the cart does not tip when it accelerates.' },
   { x: 18.75, y: 20, title: 'Front-left wheel', body: 'Rides on the same shaft as the gearbox output on its side.' },
 ]
 </script>
 
 <template>
   <div class="w-[38rem] max-w-full">
-    <ElfAnnotatedImage :annotations="annotations" label="Drivetrain parts">
-      <svg viewBox="0 0 160 90" role="img" aria-label="Top view of a robot drivetrain: a rectangular chassis with a wheel at each corner, a motor and gearbox in the middle and a battery on the right" class="size-full">
+    <ElfAnnotatedImage :annotations="annotations" label="Cart parts">
+      <svg viewBox="0 0 160 90" role="img" aria-label="Top view of an electric cargo cart: a rectangular frame with a wheel at each corner, a motor and gearbox in the middle and a power pack on the right" class="size-full">
         <rect x="30" y="20" width="100" height="50" class="fill-card stroke-muted-foreground" stroke-width="1.5" />
         <rect x="20" y="12" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
         <rect x="120" y="12" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
@@ -14169,11 +14162,11 @@ import { ElfPrintPage } from '@xouyi/elfui'
           Sample Member
         </p>
         <p class="mx-auto max-w-prose text-muted-foreground">
-          completed the course Safety in the pit. This certificate is a sample for the documentation.
+          completed the course Safe workshop practice. This certificate is a sample for the documentation.
         </p>
       </div>
       <template #footer>
-        Novatron Robotics
+        Riverside Pottery Studio
       </template>
     </ElfPrintPage>
   </div>
@@ -14187,30 +14180,30 @@ import { ElfPrintPage } from '@xouyi/elfui'
 import { ElfPrintPage } from '@xouyi/elfui'
 
 const rows = [
-  { item: 'Frame and bumpers', status: 'Passed' },
-  { item: 'Battery and main breaker', status: 'Passed' },
-  { item: 'Wiring and radio mount', status: 'Needs rework' },
+  { item: 'Frame and fork', status: 'Passed' },
+  { item: 'Brakes and cables', status: 'Passed' },
+  { item: 'Wheels and spokes', status: 'Needs rework' },
 ]
 </script>
 
 <template>
   <div class="w-[44rem] max-w-full">
-    <ElfPrintPage label="Pit inspection report" page-numbers :pages="1">
+    <ElfPrintPage label="Bike service report" page-numbers :pages="1">
       <template #header>
         <div class="flex items-baseline justify-between gap-4 border-b pb-2 text-sm">
-          <span class="font-semibold">Novatron Robotics</span>
-          <span class="text-muted-foreground">Pit inspection</span>
+          <span class="font-semibold">Riverside Cycles</span>
+          <span class="text-muted-foreground">Service check</span>
         </div>
       </template>
       <h1 class="text-2xl font-semibold">
-        Pit inspection report
+        Bike service report
       </h1>
       <p class="mt-2 text-sm text-muted-foreground">
         Sample document, written for this page.
       </p>
       <table class="mt-6 w-full text-sm">
         <caption class="sr-only">
-          Inspection results
+          Service results
         </caption>
         <thead>
           <tr class="border-b text-start">
@@ -14234,7 +14227,7 @@ const rows = [
         </tbody>
       </table>
       <template #footer>
-        Inspected before the first qualification match.
+        Inspected before the bike was returned.
       </template>
     </ElfPrintPage>
   </div>
@@ -14305,9 +14298,9 @@ import { ElfLink } from '@xouyi/elfui'
 
 <template>
   <p class="w-72 max-w-full text-sm leading-6">
-    Scouting opens an hour before the first match. Read the
-    <ElfLink href="#scouting-guide">scouting guide</ElfLink>
-    before you take a seat in the stands.
+    The library opens an hour before the first class. Read the
+    <ElfLink href="#visitor-guide">visitor guide</ElfLink>
+    before you take a seat in the reading room.
   </p>
 </template>
 ```
@@ -14322,8 +14315,8 @@ import { ElfLink } from '@xouyi/elfui'
 <template>
   <div class="flex w-72 max-w-full flex-col items-start gap-4 text-sm">
     <p class="leading-6">
-      Rules questions go to the
-      <ElfLink href="https://www.firstinspires.org/" external>FIRST website</ElfLink>.
+      Questions about the standard go to the
+      <ElfLink href="https://www.w3.org/" external>W3C website</ElfLink>.
     </p>
     <ElfLink variant="standalone" href="https://www.w3.org/WAI/ARIA/apg/patterns/link/" target="_blank">WAI-ARIA link pattern</ElfLink>
   </div>
@@ -14349,8 +14342,8 @@ const AppLink = defineComponent({
 <template>
   <p class="w-72 max-w-full text-sm leading-6">
     Open the
-    <ElfLink :as="AppLink" to="#pit-checklist">pit checklist</ElfLink>
-    before the robot leaves the pit.
+    <ElfLink :as="AppLink" to="#returns-checklist">returns checklist</ElfLink>
+    before the trolley leaves the desk.
   </p>
 </template>
 ```
@@ -14366,14 +14359,14 @@ import { ElfLink } from '@xouyi/elfui'
   <div class="flex w-72 max-w-full flex-col items-start gap-4 text-sm">
     <p class="leading-6">
       Inline: the
-      <ElfLink href="#match-schedule">match schedule</ElfLink>
-      moves when a field fault delays a match.
+      <ElfLink href="#class-schedule">class schedule</ElfLink>
+      moves when a room fault delays a class.
     </p>
     <p class="leading-6 text-muted-foreground">
-      Muted: last synced at 14:05 by the pit display.
+      Muted: last synced at 14:05 by the front desk display.
       <ElfLink variant="muted" href="#sync-log">Sync log</ElfLink>
     </p>
-    <ElfLink variant="standalone" href="#all-matches" arrow>View all matches</ElfLink>
+    <ElfLink variant="standalone" href="#all-classes" arrow>View all classes</ElfLink>
   </div>
 </template>
 ```

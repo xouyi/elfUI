@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ElfMarkdown } from '@xouyi/elfui'
 
-const source = `## Match notes
+const source = `## Workshop notes
 
-Keep the **intake** clear and check the \`bumpers\`.
+Keep the **bench** clear and check the \`torque wrench\`.
 
-- Alliance: blue
+- Station: blue
 - Queue: 12 minutes`
 </script>
 

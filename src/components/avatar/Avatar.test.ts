@@ -19,7 +19,7 @@ describe('Avatar', () => {
   it('shows the initials of a name: first and last word, uppercased', () => {
     expect(avatar().get('[data-slot="avatar-fallback"]').text()).toBe('AD')
     expect(avatar({}, { name: 'mehmet can kaya' }).get('[data-slot="avatar-fallback"]').text()).toBe('MK')
-    expect(avatar({}, { name: 'Novatron' }).get('[data-slot="avatar-fallback"]').text()).toBe('N')
+    expect(avatar({}, { name: 'Harbour' }).get('[data-slot="avatar-fallback"]').text()).toBe('H')
     expect(avatar({}, { name: '  ' }).get('[data-slot="avatar-fallback"]').text()).toBe('')
     expect(avatar({}, { name: 'Özge Çelik' }).get('[data-slot="avatar-fallback"]').text()).toBe('ÖÇ')
   })

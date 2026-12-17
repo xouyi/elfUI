@@ -2,15 +2,15 @@
 import { ElfBarChart } from '@xouyi/elfui'
 
 const data = [
-  { shelf: 'A', motors: 12, sensors: 20, cables: 35 },
-  { shelf: 'B', motors: 8, sensors: 14, cables: 22 },
-  { shelf: 'C', motors: 15, sensors: 9, cables: 18 },
-  { shelf: 'D', motors: 6, sensors: 25, cables: 30 },
+  { shelf: 'A', tyres: 12, tubes: 20, chains: 35 },
+  { shelf: 'B', tyres: 8, tubes: 14, chains: 22 },
+  { shelf: 'C', tyres: 15, tubes: 9, chains: 18 },
+  { shelf: 'D', tyres: 6, tubes: 25, chains: 30 },
 ]
 const config = {
-  motors: { label: 'Motors' },
-  sensors: { label: 'Sensors' },
-  cables: { label: 'Cables' },
+  tyres: { label: 'Tyres' },
+  tubes: { label: 'Tubes' },
+  chains: { label: 'Chains' },
 }
 </script>
 
@@ -20,10 +20,10 @@ const config = {
     type="stacked"
     :data="data"
     index="shelf"
-    :categories="['motors', 'sensors', 'cables']"
+    :categories="['tyres', 'tubes', 'chains']"
     :config="config"
     index-label="Shelf"
     title="Parts in stock by shelf"
-    description="Cables make up the largest share on shelves A, B and D."
+    description="Chains make up the largest share on every shelf."
   />
 </template>

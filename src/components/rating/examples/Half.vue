@@ -7,7 +7,7 @@ const rating = ref(3.5)
 
 <template>
   <div class="grid gap-2">
-    <ElfRating v-model="rating" allow-half aria-label="Scouting score" />
+    <ElfRating v-model="rating" allow-half aria-label="Film score" />
     <p class="text-sm text-muted-foreground">
       Score: {{ rating }}
     </p>

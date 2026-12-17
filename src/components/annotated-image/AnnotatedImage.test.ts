@@ -4,12 +4,12 @@ import { AnnotatedImage, clampPercent, nextAnnotationIndex } from '.'
 
 const annotations = [
   { x: 10, y: 20, title: 'Motor', body: 'Drives the wheels.' },
-  { x: 60, y: 140, title: 'Battery', body: 'Sits low.' },
+  { x: 60, y: 140, title: 'Brake', body: 'Sits low.' },
   { x: 90, y: -5, title: 'Wheel' },
 ]
 
 function mountImage(props: Record<string, unknown> = {}) {
-  return mount(AnnotatedImage, { props: { annotations, src: '/x.png', alt: 'Robot', ...props }, attachTo: document.body })
+  return mount(AnnotatedImage, { props: { annotations, src: '/x.png', alt: 'Bike', ...props }, attachTo: document.body })
 }
 
 describe('AnnotatedImage', () => {
@@ -32,7 +32,7 @@ describe('AnnotatedImage', () => {
     expect(notes[0]!.text()).toContain('Drives the wheels.')
     const marker = w.get('[data-slot="annotated-image-marker"]')
     expect(marker.attributes('aria-describedby')).toBe(notes[0]!.attributes('id'))
-    expect(w.get('img').attributes('alt')).toBe('Robot')
+    expect(w.get('img').attributes('alt')).toBe('Bike')
     w.unmount()
   })
 

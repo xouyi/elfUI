@@ -4,14 +4,14 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
 </script>
 
 <template>
-  <ElfTimeline class="w-full max-w-sm" aria-label="Inspection history">
+  <ElfTimeline class="w-full max-w-sm" aria-label="Delivery history">
     <ElfTimelineItem>
       <ElfTimelineMarker variant="success">
         <Check />
       </ElfTimelineMarker>
       <ElfTimelineConnector />
       <ElfTimelineContent>
-        <ElfTimelineTitle>Weight check passed</ElfTimelineTitle>
+        <ElfTimelineTitle>Parcel scanned</ElfTimelineTitle>
         <ElfTimelineTime datetime="2026-03-20T09:30:00Z" />
       </ElfTimelineContent>
     </ElfTimelineItem>
@@ -21,7 +21,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
       </ElfTimelineMarker>
       <ElfTimelineConnector />
       <ElfTimelineContent>
-        <ElfTimelineTitle>Bumper fix required</ElfTimelineTitle>
+        <ElfTimelineTitle>Address fix required</ElfTimelineTitle>
         <ElfTimelineTime datetime="2026-03-20T10:15:00Z" />
       </ElfTimelineContent>
     </ElfTimelineItem>
@@ -31,7 +31,7 @@ import { AlertTriangle, Check, X } from '@lucide/vue'
       </ElfTimelineMarker>
       <ElfTimelineConnector />
       <ElfTimelineContent>
-        <ElfTimelineTitle>Battery rejected</ElfTimelineTitle>
+        <ElfTimelineTitle>Delivery rejected</ElfTimelineTitle>
         <ElfTimelineTime datetime="2026-03-20T11:00:00Z" />
       </ElfTimelineContent>
     </ElfTimelineItem>

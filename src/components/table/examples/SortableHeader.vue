@@ -4,11 +4,11 @@ import { ArrowDown, ArrowUp, ChevronsUpDown } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import { ElfButton, ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, ElfTableRow } from '@xouyi/elfui'
 
-type Key = 'name' | 'points'
+type Key = 'name' | 'sold'
 const rows = [
-  { name: 'Swerve drive', points: 40 },
-  { name: 'Climber', points: 25 },
-  { name: 'Intake', points: 18 },
+  { name: 'Sourdough loaf', sold: 40 },
+  { name: 'Croissant', sold: 25 },
+  { name: 'Focaccia', sold: 18 },
 ]
 const key = ref<Key>('name')
 const asc = ref(true)
@@ -33,22 +33,22 @@ function toggle(k: Key) {
 </script>
 
 <template>
-  <ElfTable caption="Subsystems by points">
+  <ElfTable caption="Bakery items by sales">
     <ElfTableHeader>
       <ElfTableRow>
         <ElfTableHead :sort="sortOf('name')">
           <ElfButton variant="ghost" size="sm" class="-ml-3" @click="toggle('name')">
-            Subsystem
+            Item
             <ArrowUp v-if="sortOf('name') === 'ascending'" aria-hidden="true" />
             <ArrowDown v-else-if="sortOf('name') === 'descending'" aria-hidden="true" />
             <ChevronsUpDown v-else aria-hidden="true" />
           </ElfButton>
         </ElfTableHead>
-        <ElfTableHead :sort="sortOf('points')" class="text-right">
-          <ElfButton variant="ghost" size="sm" class="-mr-3" @click="toggle('points')">
-            Points
-            <ArrowUp v-if="sortOf('points') === 'ascending'" aria-hidden="true" />
-            <ArrowDown v-else-if="sortOf('points') === 'descending'" aria-hidden="true" />
+        <ElfTableHead :sort="sortOf('sold')" class="text-right">
+          <ElfButton variant="ghost" size="sm" class="-mr-3" @click="toggle('sold')">
+            Sold
+            <ArrowUp v-if="sortOf('sold') === 'ascending'" aria-hidden="true" />
+            <ArrowDown v-else-if="sortOf('sold') === 'descending'" aria-hidden="true" />
             <ChevronsUpDown v-else aria-hidden="true" />
           </ElfButton>
         </ElfTableHead>
@@ -58,7 +58,7 @@ function toggle(k: Key) {
       <ElfTableRow v-for="r in sorted" :key="r.name">
         <ElfTableCell>{{ r.name }}</ElfTableCell>
         <ElfTableCell class="text-right tabular-nums">
-          {{ r.points }}
+          {{ r.sold }}
         </ElfTableCell>
       </ElfTableRow>
     </ElfTableBody>

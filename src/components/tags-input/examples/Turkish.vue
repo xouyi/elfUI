@@ -4,6 +4,6 @@ import { ElfConfigProvider, ElfTagsInput } from '@xouyi/elfui'
 
 <template>
   <ElfConfigProvider locale="tr">
-    <ElfTagsInput :default-value="['Robotik', 'Yazılım']" clearable aria-label="Etiketler" class="max-w-sm" />
+    <ElfTagsInput :default-value="['Bisiklet', 'Yürüyüş']" clearable aria-label="Etiketler" class="max-w-sm" />
   </ElfConfigProvider>
 </template>

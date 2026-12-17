@@ -6,13 +6,13 @@ import { Meter, resolveMeter } from '.'
 
 describe('Meter', () => {
   it('renders role=meter with the APG attributes and a name', () => {
-    const w = mount(Meter, { props: { label: 'Battery voltage', value: 12.4, min: 10, max: 15 } })
+    const w = mount(Meter, { props: { label: 'Reservoir level', value: 12.4, min: 10, max: 15 } })
     const meter = w.get('[role="meter"]')
     expect(meter.attributes('aria-valuenow')).toBe('12.4')
     expect(meter.attributes('aria-valuemin')).toBe('10')
     expect(meter.attributes('aria-valuemax')).toBe('15')
     expect(meter.attributes('aria-valuetext')).toBe('12.4 of 15')
-    expect(meter.attributes('aria-label')).toBe('Battery voltage')
+    expect(meter.attributes('aria-label')).toBe('Reservoir level')
     expect(w.get('[data-slot="meter-indicator"]').attributes('style')).toContain('width: 48%')
   })
 
@@ -52,7 +52,7 @@ describe('Meter', () => {
   })
 
   it('appends the zone to a custom valueText and shows it with showValue', () => {
-    const w = mount(Meter, { props: { label: 'Battery voltage', value: 11, min: 10, max: 15, low: 12, high: 14, optimum: 14.5, valueText: '11 V of 15 V', showValue: true } })
+    const w = mount(Meter, { props: { label: 'Reservoir level', value: 11, min: 10, max: 15, low: 12, high: 14, optimum: 14.5, valueText: '11 V of 15 V', showValue: true } })
     expect(w.get('[data-slot="meter-value"]').text()).toBe('11 V of 15 V, Critical')
     const track = w.get('[role="meter"]')
     expect(track.attributes('aria-valuetext')).toBe('11 V of 15 V, Critical')

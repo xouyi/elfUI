@@ -4,7 +4,7 @@ import { ElfField, ElfFieldControl, ElfTextarea } from '@xouyi/elfui'
 
 <template>
   <div class="grid w-72 max-w-full gap-6">
-    <ElfField label="Match notes" description="What the drive team should know before the next match.">
+    <ElfField label="Session notes" description="What the next instructor should know before the next class.">
       <ElfFieldControl>
         <ElfTextarea variant="underline" auto-resize />
       </ElfFieldControl>

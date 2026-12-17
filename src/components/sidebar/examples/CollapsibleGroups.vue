@@ -2,7 +2,7 @@
 import { ChevronRight, FolderKanban, LayoutDashboard } from '@lucide/vue'
 import { ElfCollapsible, ElfCollapsibleContent, ElfCollapsibleTrigger, ElfSidebar, ElfSidebarContent, ElfSidebarGroup, ElfSidebarGroupContent, ElfSidebarGroupLabel, ElfSidebarInset, ElfSidebarMenu, ElfSidebarMenuButton, ElfSidebarMenuItem, ElfSidebarMenuSub, ElfSidebarMenuSubButton, ElfSidebarMenuSubItem, ElfSidebarProvider, ElfSidebarTrigger } from '@xouyi/elfui'
 
-const projects = ['Swerve drive', 'Vision', 'Outreach']
+const projects = ['Trail maps', 'Gear list', 'Trip reports']
 </script>
 
 <template>
@@ -46,7 +46,7 @@ const projects = ['Swerve drive', 'Vision', 'Outreach']
                       <ElfCollapsibleContent>
                         <ElfSidebarMenuSub>
                           <ElfSidebarMenuSubItem v-for="project in projects" :key="project">
-                            <ElfSidebarMenuSubButton :is-active="project === 'Vision'" as="a" href="#" @click.prevent>
+                            <ElfSidebarMenuSubButton :is-active="project === 'Gear list'" as="a" href="#" @click.prevent>
                               <span>{{ project }}</span>
                             </ElfSidebarMenuSubButton>
                           </ElfSidebarMenuSubItem>

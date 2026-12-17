@@ -3,8 +3,8 @@ import { ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, Elf
 
 const densities = ['compact', 'default', 'comfortable'] as const
 const rows = [
-  { part: 'Swerve module', stock: 8 },
-  { part: 'Battery 12 V', stock: 14 },
+  { part: 'Brake pads', stock: 8 },
+  { part: 'Inner tube', stock: 14 },
 ]
 </script>
 

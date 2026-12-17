@@ -17,7 +17,7 @@ const nav = [
   <ElfSidebarProvider class="h-[26rem] min-h-0 w-full overflow-hidden rounded-lg border">
     <ElfSidebar collapsible="icon" label="Main navigation">
       <ElfSidebarHeader>
-        <span class="px-2 py-1 font-semibold">Novatron</span>
+        <span class="px-2 py-1 font-semibold">Harbour</span>
       </ElfSidebarHeader>
       <ElfSidebarContent>
         <ElfSidebarGroup>
@@ -46,7 +46,7 @@ const nav = [
           <Bell />
         </ElfButton>
         <ElfAvatar>
-          <ElfAvatarFallback>NR</ElfAvatarFallback>
+          <ElfAvatarFallback>HB</ElfAvatarFallback>
         </ElfAvatar>
       </header>
       <div class="mx-auto flex w-full max-w-5xl flex-col gap-4 p-4 sm:p-6">

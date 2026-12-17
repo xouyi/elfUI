@@ -3,7 +3,7 @@ const uid = useId()
 const level = ref([60])
 const notify = ref(true)
 const auto = ref(false)
-const choice = ref('field2')
+const choice = ref('counter2')
 </script>
 
 <template>
@@ -14,19 +14,19 @@ const choice = ref('field2')
           <ElfLabel :for="`${uid}-a`">
             Default input
           </ElfLabel>
-          <ElfInput :id="`${uid}-a`" placeholder="Team number" />
+          <ElfInput :id="`${uid}-a`" placeholder="Order number" />
         </div>
         <div class="grid gap-2">
           <ElfLabel :for="`${uid}-b`">
             Underline input
           </ElfLabel>
-          <ElfInput :id="`${uid}-b`" variant="underline" model-value="Novatron" />
+          <ElfInput :id="`${uid}-b`" variant="underline" model-value="Sourdough" />
         </div>
         <div class="grid gap-2">
           <ElfLabel :for="`${uid}-c`">
             Soft input
           </ElfLabel>
-          <ElfInput :id="`${uid}-c`" variant="soft" placeholder="Search the pit list" />
+          <ElfInput :id="`${uid}-c`" variant="soft" placeholder="Search the recipe list" />
         </div>
         <div class="grid gap-2">
           <ElfLabel :for="`${uid}-d`">
@@ -34,26 +34,26 @@ const choice = ref('field2')
           </ElfLabel>
           <ElfInput :id="`${uid}-d`" model-value="12x" aria-invalid="true" :aria-describedby="`${uid}-d-err`" />
           <p :id="`${uid}-d-err`" class="text-sm text-destructive-text">
-            Use digits only, for example 10202.
+            Use digits only, for example 1042.
           </p>
         </div>
         <div class="grid gap-2">
           <ElfLabel :for="`${uid}-e`">
-            Playing field
+            Pickup counter
           </ElfLabel>
           <ElfSelect v-model="choice">
             <ElfSelectTrigger :id="`${uid}-e`">
-              <span>{{ choice === 'field2' ? 'Field 2' : choice === 'field1' ? 'Field 1' : 'Practice field' }}</span>
+              <span>{{ choice === 'counter2' ? 'Counter 2' : choice === 'counter1' ? 'Counter 1' : 'Kitchen window' }}</span>
             </ElfSelectTrigger>
             <ElfSelectContent>
-              <ElfSelectItem value="field1">
-                Field 1
+              <ElfSelectItem value="counter1">
+                Counter 1
               </ElfSelectItem>
-              <ElfSelectItem value="field2">
-                Field 2
+              <ElfSelectItem value="counter2">
+                Counter 2
               </ElfSelectItem>
               <ElfSelectItem value="practice">
-                Practice field
+                Kitchen window
               </ElfSelectItem>
             </ElfSelectContent>
           </ElfSelect>
@@ -64,41 +64,41 @@ const choice = ref('field2')
         <div class="flex items-center gap-3">
           <ElfSwitch :id="`${uid}-n`" v-model="notify" />
           <ElfLabel :for="`${uid}-n`">
-            Notify me before my match
+            Notify me when my order is ready
           </ElfLabel>
         </div>
         <div class="flex items-center gap-3">
           <ElfSwitch :id="`${uid}-m`" v-model="auto" />
           <ElfLabel :for="`${uid}-m`">
-            Share telemetry with the pit
+            Share oven readings with the kitchen
           </ElfLabel>
         </div>
         <div class="grid gap-3">
           <ElfLabel :for="`${uid}-s`">
-            Intake speed: <span class="tabular-nums">{{ level[0] }}%</span>
+            Mixer speed: <span class="tabular-nums">{{ level[0] }}%</span>
           </ElfLabel>
-          <ElfSlider :id="`${uid}-s`" v-model="level" :min="0" :max="100" :step="5" aria-label="Intake speed in percent" />
+          <ElfSlider :id="`${uid}-s`" v-model="level" :min="0" :max="100" :step="5" aria-label="Mixer speed in percent" />
         </div>
         <ElfTabs default-value="queue">
           <ElfTabsList aria-label="Preview tabs">
             <ElfTabsTrigger value="queue">
               Queue
             </ElfTabsTrigger>
-            <ElfTabsTrigger value="pits">
-              Pits
+            <ElfTabsTrigger value="ovens">
+              Ovens
             </ElfTabsTrigger>
             <ElfTabsTrigger value="notes">
               Notes
             </ElfTabsTrigger>
           </ElfTabsList>
           <ElfTabsContent value="queue" class="text-sm text-muted-foreground">
-            Three matches before yours. The queue moves about every six minutes.
+            Three orders before yours. The queue moves about every six minutes.
           </ElfTabsContent>
-          <ElfTabsContent value="pits" class="text-sm text-muted-foreground">
-            Pit 14, next to the inspection tent.
+          <ElfTabsContent value="ovens" class="text-sm text-muted-foreground">
+            Oven 4, next to the proofing room.
           </ElfTabsContent>
           <ElfTabsContent value="notes" class="text-sm text-muted-foreground">
-            Nothing yet. Add a note from the pit crew.
+            Nothing yet. Add a note from the kitchen crew.
           </ElfTabsContent>
         </ElfTabs>
         <div class="flex flex-wrap gap-2">
@@ -121,7 +121,7 @@ const choice = ref('field2')
     <div class="grid gap-3 @lg:grid-cols-2">
       <ElfAlert variant="success" role="none">
         <ElfAlertTitle>Inspection passed</ElfAlertTitle>
-        <ElfAlertDescription>You are cleared to queue.</ElfAlertDescription>
+        <ElfAlertDescription>You are cleared to open.</ElfAlertDescription>
       </ElfAlert>
       <ElfAlert variant="destructive" role="none">
         <ElfAlertTitle>Could not save</ElfAlertTitle>
@@ -132,8 +132,8 @@ const choice = ref('field2')
         <ElfAlertDescription>Offline entries upload automatically.</ElfAlertDescription>
       </ElfAlert>
       <ElfAlert variant="warning" role="none">
-        <ElfAlertTitle>Battery is low</ElfAlertTitle>
-        <ElfAlertDescription>Swap it before the next match.</ElfAlertDescription>
+        <ElfAlertTitle>Flour is low</ElfAlertTitle>
+        <ElfAlertDescription>Reorder it before the next bake.</ElfAlertDescription>
       </ElfAlert>
     </div>
   </div>

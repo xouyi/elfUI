@@ -10,13 +10,13 @@ import { ElfAlertDialog, ElfAlertDialogAction, ElfAlertDialogCancel, ElfAlertDia
     <ElfAlertDialog>
       <ElfAlertDialogTrigger as-child>
         <ElfButton glass>
-          Reset robot
+          Reset layout
         </ElfButton>
       </ElfAlertDialogTrigger>
       <ElfAlertDialogContent glass>
         <ElfAlertDialogHeader>
-          <ElfAlertDialogTitle>Reset the robot?</ElfAlertDialogTitle>
-          <ElfAlertDialogDescription>Calibration data is cleared.</ElfAlertDialogDescription>
+          <ElfAlertDialogTitle>Reset the layout?</ElfAlertDialogTitle>
+          <ElfAlertDialogDescription>Custom column widths are cleared.</ElfAlertDialogDescription>
         </ElfAlertDialogHeader>
         <ElfAlertDialogFooter>
           <ElfAlertDialogCancel>Cancel</ElfAlertDialogCancel>

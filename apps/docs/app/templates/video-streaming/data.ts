@@ -1,4 +1,4 @@
-export type Category = 'All' | 'Robotics' | 'Design' | 'Music' | 'Science' | 'Cooking' | 'Travel'
+export type Category = 'All' | 'Woodwork' | 'Design' | 'Music' | 'Science' | 'Cooking' | 'Travel'
 
 export interface Video {
   id: string
@@ -33,7 +33,7 @@ export interface NavItem {
   label: string
 }
 
-export const categories: Category[] = ['All', 'Robotics', 'Design', 'Music', 'Science', 'Cooking', 'Travel']
+export const categories: Category[] = ['All', 'Woodwork', 'Design', 'Music', 'Science', 'Cooking', 'Travel']
 
 export const navItems: NavItem[] = [
   { key: 'home', label: 'Home' },
@@ -71,13 +71,13 @@ function make(id: string, title: string, channel: string, subscribers: string, v
 }
 
 export const videos: Video[] = [
-  make('v1', 'Building a swerve drive from scratch in 48 hours', 'Gearhead Lab', '412K', 1284000, '3 days ago', 18, 42, 'Robotics', 0, 48200),
+  make('v1', 'Building a workbench from scratch in 48 hours', 'Bench & Bevel', '412K', 1284000, '3 days ago', 18, 42, 'Woodwork', 0, 48200),
   make('v2', 'Why every interface needs a calm colour palette', 'Pixel Pantry', '188K', 356000, '1 week ago', 12, 5, 'Design', 1, 15300),
   make('v3', 'Lo-fi beats for long debugging sessions', 'Night Shift Radio', '1.2M', 4920000, '2 weeks ago', 62, 0, 'Music', 2, 201000),
   make('v4', 'How a gyroscope really works, explained with marbles', 'Curious Minds', '730K', 2310000, '5 days ago', 9, 27, 'Science', 3, 97000),
   make('v5', 'Sourdough in a small kitchen: a no-fuss guide', 'Flour & Fire', '95K', 142000, '2 days ago', 14, 8, 'Cooking', 4, 8100),
   make('v6', 'Seven days on the Turquoise Coast by train and ferry', 'Slow Roads', '264K', 897000, '4 weeks ago', 24, 51, 'Travel', 5, 31400),
-  make('v7', 'Designing a bumper that survives a hundred matches', 'Gearhead Lab', '412K', 603000, '1 month ago', 16, 33, 'Robotics', 2, 22900),
+  make('v7', 'Designing a drawer that survives a hundred winters', 'Bench & Bevel', '412K', 603000, '1 month ago', 16, 33, 'Woodwork', 2, 22900),
   make('v8', 'Type pairing without the guesswork', 'Pixel Pantry', '188K', 214000, '3 weeks ago', 8, 46, 'Design', 3, 9800),
   make('v9', 'Piano improvisation over a single chord', 'Evening Keys', '58K', 77000, 'yesterday', 6, 12, 'Music', 0, 5200),
   make('v10', 'The surprising physics of a good espresso', 'Curious Minds', '730K', 1520000, '6 days ago', 11, 58, 'Science', 1, 61000),

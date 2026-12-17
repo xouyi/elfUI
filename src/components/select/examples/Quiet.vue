@@ -2,25 +2,25 @@
 import { ElfField, ElfFieldControl, ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const alliance = ref('red')
-const sort = ref('match')
+const branch = ref('central')
+const sort = ref('title')
 </script>
 
 <template>
   <div class="grid w-72 max-w-full gap-6">
-    <ElfField label="Alliance">
-      <ElfSelect v-model="alliance">
+    <ElfField label="Branch">
+      <ElfSelect v-model="branch">
         <ElfFieldControl>
           <ElfSelectTrigger variant="underline">
             <ElfSelectValue />
           </ElfSelectTrigger>
         </ElfFieldControl>
         <ElfSelectContent>
-          <ElfSelectItem value="red">
-            Red
+          <ElfSelectItem value="central">
+            Central
           </ElfSelectItem>
-          <ElfSelectItem value="blue">
-            Blue
+          <ElfSelectItem value="riverside">
+            Riverside
           </ElfSelectItem>
         </ElfSelectContent>
       </ElfSelect>
@@ -30,11 +30,11 @@ const sort = ref('match')
         <ElfSelectValue />
       </ElfSelectTrigger>
       <ElfSelectContent>
-        <ElfSelectItem value="match">
-          Match number
+        <ElfSelectItem value="title">
+          Title
         </ElfSelectItem>
-        <ElfSelectItem value="score">
-          Score
+        <ElfSelectItem value="year">
+          Year published
         </ElfSelectItem>
       </ElfSelectContent>
     </ElfSelect>

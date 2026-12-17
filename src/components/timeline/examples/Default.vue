@@ -2,14 +2,14 @@
 import { ElfTimeline, ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle } from '@xouyi/elfui'
 
 const events = [
-  { id: 'kickoff', title: 'Kickoff', datetime: '2026-01-10', text: 'The game is revealed and the team reads the manual.' },
-  { id: 'build', title: 'Build season', datetime: '2026-02-01', text: 'Drivetrain and mechanisms take shape.' },
-  { id: 'regional', title: 'Istanbul Regional', datetime: '2026-03-20', text: 'Twelve qualification matches and the playoffs.' },
+  { id: 'call', title: 'Call for entries', datetime: '2026-01-10', text: 'Submissions open and the jury reads the guidelines.' },
+  { id: 'selection', title: 'Selection', datetime: '2026-02-01', text: 'The programme takes shape.' },
+  { id: 'opening', title: 'Opening night', datetime: '2026-03-20', text: 'Twelve screenings and the awards ceremony.' },
 ]
 </script>
 
 <template>
-  <ElfTimeline class="w-full max-w-sm" aria-label="Season events">
+  <ElfTimeline class="w-full max-w-sm" aria-label="Festival schedule">
     <ElfTimelineItem v-for="event in events" :key="event.id">
       <ElfTimelineMarker />
       <ElfTimelineConnector />

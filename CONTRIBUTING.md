@@ -25,7 +25,7 @@ runs on Bun's runtime (`bunx --bun nuxt`), so it needs no native SQLite module.
 | `src/themes/`, `src/styles.css` | Theme token files and the Tailwind v4 mapping. |
 | `apps/docs/` | The documentation site (Nuxt 4 + Nuxt Content, built with ElfUI). Markdown pages in `content/docs/`. |
 | `apps/playground/` | Nuxt 4 integration app linked to the live sources. |
-| `examples/nuxt-demo/` | A consumer app (installed from a GitHub tag until the first npm release). |
+| `examples/nuxt-demo/` | A consumer app (installs the published npm package). |
 | `cli/` | The `elfui` CLI (`bun run build:cli` bundles it to `dist/cli.mjs`; `bun run test:cli`). |
 | `registry.json`, `registry/r/` | Generated shadcn-vue registry (committed). |
 | `llms.txt`, `llms-full.txt` | Generated AI documentation (committed). |
@@ -108,7 +108,8 @@ keyboard accessible, no `class*='size-'` selectors with escaped quotes (use `[cl
 
 1. `typecheck`: `vue-tsc` over sources, examples, scripts and tests.
 2. `lint`: ESLint with `@antfu/eslint-config` (Vue + TypeScript). `bun run lint:fix` autofixes.
-3. `test`: Vitest with two projects. `unit` (happy-dom, `src/**/*.test.ts`) and `browser` (real Chromium through
+3. `test`: Vitest with four projects. `unit` (happy-dom, `src/**/*.test.ts`), `cli` (`cli/**/*.test.ts`), `docs` (docs and site
+   consistency, `tests/docs/**/*.test.ts`) and `browser` (real Chromium through
    Playwright, `tests/browser/**/*.test.ts`): every example mounted in every theme with `axe-core`, and keyboard,
    focus and `v-model` interaction tests.
 4. `contrast`: WCAG contrast of every theme token pair.
@@ -165,10 +166,10 @@ examples in the same pull request. To debug the harness locally, `bun run docs:b
 - **pre-push** (installed by `bun install` through `simple-git-hooks`): `bun run prepush` = typecheck + lint + unit tests.
   Fast on purpose; bypass only in emergencies with `git push --no-verify`.
 - **CI** (`.github/workflows/ci.yml`, on push and pull request to `main`, Bun + Node 22). The slow suites run as parallel shards so a pull
-  request finishes in about 4 minutes: **Static checks and docs** (`bun run check:fast`), **Browser tests** in 3 shards
-  (`vitest --project browser --shard=i/3`) and **Visual regression** in 3 shards (`playwright test --shard=i/3`). The small **Check** and
+  request finishes in about 4 minutes: **Static checks and docs** (`bun run check:fast`), **Browser tests** in 6 shards
+  (`vitest --project browser --shard=i/6`) and **Visual regression** in 3 shards (`playwright test --shard=i/3`). The small **Check** and
   **Visual regression** summary jobs pass only when every shard passed; they are the names branch protection requires, together with
-  **Build example**. The built docs site is uploaded as an artifact. The docs site (`apps/docs`), the registry and
+  **Build example**. The docs site (`apps/docs`), the registry and
   the llms files are deployed to GitHub Pages at `https://xouyi.github.io/elfUI/` only after CI succeeds on `main`. A separate workflow builds `examples/nuxt-demo`. The CLI is tested by unit tests and by an end-to-end test of the built binary against temporary projects and the local `registry/r` (no network); both run in `bun run check:fast`.
 - **Visual baselines** (`.github/workflows/visual-baselines.yml`, manual): renders every screenshot in the Playwright Docker image in 3 shards
   and commits the merged set to the branch. Run it with `bun run baselines` from a pull request branch: it pushes, starts the workflow,
@@ -187,36 +188,15 @@ A small fix goes from branch to npm in about 10 minutes:
    (typecheck, lint, unit tests, registry and llms up to date; about 1 minute. The docs build, browser and visual suites already passed on
    the pull request; `--full` runs `bun run check` instead),
    bumps `package.json`, regenerates the llms files, commits `Release vx.y.z` and creates the tag `vx.y.z`.
-5. Publish and push: `bunx npm@latest publish --access public --provenance=false` (while npm Trusted Publishing is not set up), then
-   `git push origin main vx.y.z`. Once Trusted Publishing works, skip the manual publish and use `bun run release patch --push`.
-   The **Release** workflow (`.github/workflows/release.yml`) verifies that the tag equals the `package.json` version, runs a quick
+5. Push: `git push origin main vx.y.z`, or run step 4 with `--push` to push in one go. Pushing the tag starts the **Release** workflow
+   (`.github/workflows/release.yml`), which verifies that the tag equals the `package.json` version, runs a quick
    typecheck and unit test pass, publishes `@xouyi/elfui` to npm with provenance unless that version is already there, and creates the
    GitHub Release from the changelog section (about 1 minute). Prereleases are published with the `next` dist-tag, so `bun add @xouyi/elfui`
    keeps resolving to the last stable version.
 6. After a release, switch `examples/nuxt-demo` to `"@xouyi/elfui": "^x.y.z"` (see its README).
 
-## Publishing to npm (one-time setup)
+## Publishing to npm
 
-CI publishes with npm Trusted Publishing (OIDC): there is no `NPM_TOKEN` secret. npm only lets you configure a trusted publisher for a package
-that already exists, so the very first version is published by hand.
-
-1. Create an npm account at npmjs.com, verify the e-mail and enable two-factor authentication (authenticator app or security key).
-2. First publish from a clean checkout of the release tag (this claims the name `@xouyi/elfui`). `bunx npm` is used because Bun has no `login`/OIDC flow
-   and `npm publish` is the only client that can attach provenance:
-
-   ```bash
-   git clone https://github.com/xouyi/elfUI.git && cd elfUI
-   git checkout v0.3.0 && bun install --frozen-lockfile
-   bun run check
-   bunx npm@latest login
-   bunx npm@latest publish --access public   # `prepack` builds dist/cli.mjs; enter the 2FA code when asked
-   ```
-
-   Provenance cannot be generated from a laptop, so this first version has none; later ones do.
-3. On npmjs.com open **@xouyi/elfui > Settings > Trusted publishing > GitHub Actions** and enter owner `xouyi`, repository `elfUI`, workflow filename `release.yml`
-   (leave the environment empty). Save.
-4. Optional hardening: under **Settings > Publishing access** choose "Require two-factor authentication and disallow tokens".
-5. From then on, releases are `bun run release x.y.z` plus `git push origin main --follow-tags`.
-
-Trusted Publishing needs npm 11.5.1 or newer and Node 22.14 or newer; the workflow uses `bunx npm@latest` on Node 22. `bun publish` is not used
-because it cannot perform the OIDC token exchange.
+The package is linked to this repository and the `release.yml` workflow on npmjs.com as a trusted publisher (npm Trusted Publishing, OIDC), so there is
+no `NPM_TOKEN` secret and no manual publish: pushing a `vX.Y.Z` tag publishes. Trusted Publishing needs npm 11.5.1 or newer and Node 22.14 or newer; the
+workflow uses `bunx npm@latest` on Node 22. `bun publish` is not used because it cannot perform the OIDC token exchange.

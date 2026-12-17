@@ -24,10 +24,10 @@ function save(ok: boolean) {
     <!-- Inserted after the page loaded, so the live region role announces it. -->
     <ElfAlert v-if="failed" variant="destructive">
       <ElfAlertTitle>Save failed</ElfAlertTitle>
-      <ElfAlertDescription>The roster could not be saved. Try again in a moment.</ElfAlertDescription>
+      <ElfAlertDescription>The schedule could not be saved. Try again in a moment.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert v-if="saved" variant="success">
-      <ElfAlertTitle>Roster saved</ElfAlertTitle>
+      <ElfAlertTitle>Schedule saved</ElfAlertTitle>
     </ElfAlert>
   </div>
 </template>

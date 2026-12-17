@@ -6,14 +6,14 @@ import { ElfAlertDialog, ElfAlertDialogAction, ElfAlertDialogCancel, ElfAlertDia
   <ElfAlertDialog>
     <ElfAlertDialogTrigger as-child>
       <ElfButton variant="destructive">
-        Delete match log
+        Delete draft story
       </ElfButton>
     </ElfAlertDialogTrigger>
     <ElfAlertDialogContent>
       <ElfAlertDialogHeader>
-        <ElfAlertDialogTitle>Delete this match log?</ElfAlertDialogTitle>
+        <ElfAlertDialogTitle>Delete this draft?</ElfAlertDialogTitle>
         <ElfAlertDialogDescription>
-          This permanently removes the log and its scouting notes. This action cannot be undone.
+          This permanently removes the draft and its editor notes. This action cannot be undone.
         </ElfAlertDialogDescription>
       </ElfAlertDialogHeader>
       <ElfAlertDialogFooter>

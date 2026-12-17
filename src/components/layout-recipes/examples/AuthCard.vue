@@ -8,7 +8,7 @@ import { ElfButton, ElfCard, ElfCardContent, ElfCardDescription, ElfCardFooter, 
     <ElfCard class="w-full max-w-sm">
       <ElfCardHeader class="text-center">
         <ElfCardTitle>Sign in</ElfCardTitle>
-        <ElfCardDescription>Use the username and password from your team lead.</ElfCardDescription>
+        <ElfCardDescription>Use the username and password from your administrator.</ElfCardDescription>
       </ElfCardHeader>
       <ElfCardContent>
         <form id="auth-card-form" class="grid gap-4" @submit.prevent>

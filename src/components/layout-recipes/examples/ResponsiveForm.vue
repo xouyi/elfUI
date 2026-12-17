@@ -2,7 +2,7 @@
 import { ElfButton, ElfField, ElfFieldControl, ElfInput, ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue, ElfTextarea } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const subsystem = ref('')
+const group = ref('')
 </script>
 
 <template>
@@ -10,30 +10,30 @@ const subsystem = ref('')
   <form class="grid w-full max-w-2xl gap-5 sm:grid-cols-2" @submit.prevent>
     <ElfField label="Part name">
       <ElfFieldControl>
-        <ElfInput placeholder="Swerve module" />
+        <ElfInput placeholder="Brake pad set" />
       </ElfFieldControl>
     </ElfField>
     <ElfField label="Part number">
       <ElfFieldControl>
-        <ElfInput placeholder="NV-1042" />
+        <ElfInput placeholder="BK-1042" />
       </ElfFieldControl>
     </ElfField>
-    <ElfField label="Subsystem">
-      <ElfSelect v-model="subsystem">
+    <ElfField label="Group">
+      <ElfSelect v-model="group">
         <ElfFieldControl>
           <ElfSelectTrigger>
-            <ElfSelectValue placeholder="Select a subsystem" />
+            <ElfSelectValue placeholder="Select a group" />
           </ElfSelectTrigger>
         </ElfFieldControl>
         <ElfSelectContent>
-          <ElfSelectItem value="drive">
-            Drive
+          <ElfSelectItem value="brakes">
+            Brakes
           </ElfSelectItem>
-          <ElfSelectItem value="intake">
-            Intake
+          <ElfSelectItem value="gears">
+            Gears
           </ElfSelectItem>
-          <ElfSelectItem value="shooter">
-            Shooter
+          <ElfSelectItem value="wheels">
+            Wheels
           </ElfSelectItem>
         </ElfSelectContent>
       </ElfSelect>
@@ -43,7 +43,7 @@ const subsystem = ref('')
         <ElfInput type="number" min="0" placeholder="4" />
       </ElfFieldControl>
     </ElfField>
-    <ElfField label="Notes" description="Visible to every team member." class="sm:col-span-2">
+    <ElfField label="Notes" description="Visible to every staff member." class="sm:col-span-2">
       <ElfFieldControl>
         <ElfTextarea />
       </ElfFieldControl>

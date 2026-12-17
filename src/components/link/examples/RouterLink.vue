@@ -14,7 +14,7 @@ const AppLink = defineComponent({
 <template>
   <p class="w-72 max-w-full text-sm leading-6">
     Open the
-    <ElfLink :as="AppLink" to="#pit-checklist">pit checklist</ElfLink>
-    before the robot leaves the pit.
+    <ElfLink :as="AppLink" to="#returns-checklist">returns checklist</ElfLink>
+    before the trolley leaves the desk.
   </p>
 </template>

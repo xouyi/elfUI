@@ -4,7 +4,7 @@ import { ElfDatum } from '@xouyi/elfui'
 const parts = [
   { name: 'M5 bolts', value: 212, unit: 'pcs', source: 'Shelf B2 count', asOf: '2026-03-10T16:00:00+03:00' },
   { name: 'Wire 14 AWG', value: 38, unit: 'm', source: 'Spool label', asOf: '2026-03-02T11:30:00+03:00' },
-  { name: 'Battery 12 V', value: 6, unit: 'pcs', source: 'Charging rack scan', asOf: '2026-03-14T13:55:00+03:00' },
+  { name: 'Inner tubes 700c', value: 6, unit: 'pcs', source: 'Back room count', asOf: '2026-03-14T13:55:00+03:00' },
 ]
 const week = 7 * 24 * 60 * 60 * 1000
 </script>
@@ -21,7 +21,7 @@ const week = 7 * 24 * 60 * 60 * 1000
         :as-of="part.asOf"
         :stale-after="week"
         now="2026-03-14T14:20:00+03:00"
-        time-zone="Europe/Istanbul"
+        time-zone="Africa/Nairobi"
       />
     </li>
   </ul>

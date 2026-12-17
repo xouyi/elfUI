@@ -9,11 +9,11 @@ const open = ref(false)
   <div class="flex flex-wrap items-center gap-3">
     <ElfHoverCard v-model:open="open">
       <ElfHoverCardTrigger as-child>
-        <a href="#team" class="text-sm text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">Team Novatron</a>
+        <a href="#shop" class="text-sm text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">Harbour Bikes</a>
       </ElfHoverCardTrigger>
       <ElfHoverCardContent class="w-64">
         <p class="text-sm">
-          FRC Team 10202, Istanbul.
+          Bike shop and repair workshop.
         </p>
       </ElfHoverCardContent>
     </ElfHoverCard>

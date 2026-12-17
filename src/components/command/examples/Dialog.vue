@@ -44,9 +44,9 @@ function run(name: string) {
             Roster
             <ElfCommandShortcut>G R</ElfCommandShortcut>
           </ElfCommandItem>
-          <ElfCommandItem value="Pit checklist" @select="run('Pit checklist')">
+          <ElfCommandItem value="Gear checklist" @select="run('Gear checklist')">
             <ClipboardList />
-            Pit checklist
+            Gear checklist
             <ElfCommandShortcut>G P</ElfCommandShortcut>
           </ElfCommandItem>
         </ElfCommandGroup>

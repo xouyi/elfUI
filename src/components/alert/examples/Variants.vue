@@ -6,19 +6,19 @@ import { ElfAlert, ElfAlertDescription, ElfAlertTitle } from '@xouyi/elfui'
   <div class="grid max-w-lg gap-4">
     <ElfAlert>
       <ElfAlertTitle>Heads up</ElfAlertTitle>
-      <ElfAlertDescription>Registration for the Istanbul Regional opens next week.</ElfAlertDescription>
+      <ElfAlertDescription>Registration for the spring reading challenge opens next week.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="success">
-      <ElfAlertTitle>Robot inspection passed</ElfAlertTitle>
-      <ElfAlertDescription>You are cleared to queue for your first match.</ElfAlertDescription>
+      <ElfAlertTitle>Return confirmed</ElfAlertTitle>
+      <ElfAlertDescription>Your books are checked in and your account is clear.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="warning">
-      <ElfAlertTitle>Battery 3 is below 12 V</ElfAlertTitle>
-      <ElfAlertDescription>Swap it for a charged battery before the next match.</ElfAlertDescription>
+      <ElfAlertTitle>Your loan ends in 2 days</ElfAlertTitle>
+      <ElfAlertDescription>Renew it online or return it to any branch before it falls due.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="info">
-      <ElfAlertTitle>Scouting data syncs at 18:00</ElfAlertTitle>
-      <ElfAlertDescription>Entries made offline are uploaded automatically.</ElfAlertDescription>
+      <ElfAlertTitle>The catalogue syncs at 18:00</ElfAlertTitle>
+      <ElfAlertDescription>Changes made offline are uploaded automatically.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert variant="destructive">
       <ElfAlertTitle>Could not save the schedule</ElfAlertTitle>

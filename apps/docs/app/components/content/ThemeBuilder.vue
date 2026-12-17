@@ -141,8 +141,8 @@ const statusVariants = ['default', 'success', 'warning', 'info', 'destructive'] 
 const badgeVariants = ['default', 'secondary', 'outline', 'success', 'warning', 'info', 'destructive'] as const
 const alertText: Record<string, [string, string]> = {
   default: ['Heads up', 'Registration opens next week.'],
-  success: ['Inspection passed', 'You are cleared to queue.'],
-  warning: ['Battery is low', 'Swap it before the next match.'],
+  success: ['Health check passed', 'You are cleared to open.'],
+  warning: ['Flour is low', 'Reorder it before the next bake.'],
   info: ['Data syncs at 18:00', 'Offline entries upload automatically.'],
   destructive: ['Could not save', 'Check your connection.'],
 }
@@ -258,10 +258,10 @@ const alertText: Record<string, [string, string]> = {
       <div :data-theme="safeName" :style="previewStyle" class="grid gap-6 border bg-background p-4 font-sans text-foreground sm:p-6">
         <div class="grid max-w-prose gap-2">
           <p class="font-display text-3xl leading-tight font-semibold text-balance">
-            Qualification day, field 2
+            Saturday orders, counter 2
           </p>
           <p class="text-sm text-muted-foreground">
-            Match 14 starts at 10:40. Bring the spare battery and check the bumpers before queueing. Telemetry: <code class="font-mono text-foreground">vbat=12.6 cycle=18ms</code>
+            Order 14 is collected at 10:40. Pull the sourdough early and check the oven timers before the rush. Readings: <code class="font-mono text-foreground">temp=210 proof=18min</code>
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -287,15 +287,15 @@ const alertText: Record<string, [string, string]> = {
         <div class="grid gap-6 lg:grid-cols-2">
           <ElfCard>
             <ElfCardHeader>
-              <ElfCardTitle>Robot status</ElfCardTitle>
-              <ElfCardDescription>Last match diagnostics.</ElfCardDescription>
+              <ElfCardTitle>Oven status</ElfCardTitle>
+              <ElfCardDescription>Last bake diagnostics.</ElfCardDescription>
             </ElfCardHeader>
             <ElfCardContent class="grid gap-3">
               <div class="grid gap-2">
                 <ElfLabel :for="`${uid}-p-email`">
                   Email
                 </ElfLabel>
-                <ElfInput :id="`${uid}-p-email`" placeholder="you@team.org" />
+                <ElfInput :id="`${uid}-p-email`" placeholder="you@bakery.example" />
               </div>
               <ElfTabs default-value="overview">
                 <ElfTabsList aria-label="Preview sections">
@@ -307,7 +307,7 @@ const alertText: Record<string, [string, string]> = {
                   </ElfTabsTrigger>
                 </ElfTabsList>
                 <ElfTabsContent value="overview" class="text-sm text-muted-foreground">
-                  Team overview and recent activity.
+                  Shop overview and recent activity.
                 </ElfTabsContent>
                 <ElfTabsContent value="members" class="text-sm text-muted-foreground">
                   Member list and roles.

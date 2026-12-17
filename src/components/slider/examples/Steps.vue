@@ -9,7 +9,7 @@ const power = ref([50])
 <template>
   <div class="grid w-80 max-w-full gap-2">
     <div class="flex items-center justify-between text-sm">
-      <span id="power-label" class="font-medium">Shooter power</span>
+      <span id="power-label" class="font-medium">Blender speed</span>
       <output class="text-muted-foreground tabular-nums">{{ power[0] }}%</output>
     </div>
     <ElfSlider v-model="power" :step="25" aria-labelledby="power-label" />

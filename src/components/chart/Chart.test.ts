@@ -48,7 +48,7 @@ describe('chart helpers', () => {
 })
 
 describe('ChartContainer', () => {
-  const props = { data, index: 'event', categories: ['points', 'rank'], config: { points: { label: 'Match points', color: 'chart-2' } }, title: 'Scores', description: 'Rising.' }
+  const props = { data, index: 'event', categories: ['points', 'rank'], config: { points: { label: 'Article views', color: 'chart-2' } }, title: 'Scores', description: 'Rising.' }
 
   it('names the graphic and sets one CSS variable per series', () => {
     const w = mount(ChartContainer, { props })
@@ -62,7 +62,7 @@ describe('ChartContainer', () => {
 
   it('renders the legend with the series labels', () => {
     const w = mount(ChartContainer, { props })
-    expect(w.findAll('[data-slot="chart-legend-item"]').map(i => i.text())).toEqual(['Match points', 'rank'])
+    expect(w.findAll('[data-slot="chart-legend-item"]').map(i => i.text())).toEqual(['Article views', 'rank'])
     expect(mount(ChartContainer, { props: { ...props, showLegend: false } }).find('[data-slot="chart-legend"]').exists()).toBe(false)
   })
 
@@ -72,7 +72,7 @@ describe('ChartContainer', () => {
     expect(table.attributes('data-visible')).toBe('false')
     expect(table.classes()).toContain('sr-only')
     expect(table.find('caption').text()).toBe('Chart data')
-    expect(table.findAll('thead th').map(h => h.text())).toEqual(['event', 'Match points', 'rank'])
+    expect(table.findAll('thead th').map(h => h.text())).toEqual(['event', 'Article views', 'rank'])
     expect(table.findAll('tbody tr')).toHaveLength(2)
     expect(table.findAll('tbody tr')[0]!.findAll('th, td').map(c => c.text())).toEqual(['Week 1', '1,250.5', '18'])
 

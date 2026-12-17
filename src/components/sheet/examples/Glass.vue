@@ -16,7 +16,7 @@ import { ElfButton, ElfSheet, ElfSheetContent, ElfSheetDescription, ElfSheetHead
       <ElfSheetContent glass>
         <ElfSheetHeader>
           <ElfSheetTitle>Filters</ElfSheetTitle>
-          <ElfSheetDescription>Narrow the match list.</ElfSheetDescription>
+          <ElfSheetDescription>Narrow the film list.</ElfSheetDescription>
         </ElfSheetHeader>
       </ElfSheetContent>
     </ElfSheet>

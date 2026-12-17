@@ -4,8 +4,8 @@ import { ElfLink } from '@xouyi/elfui'
 
 <template>
   <p class="w-72 max-w-full text-sm leading-6">
-    Scouting opens an hour before the first match. Read the
-    <ElfLink href="#scouting-guide">scouting guide</ElfLink>
-    before you take a seat in the stands.
+    The library opens an hour before the first class. Read the
+    <ElfLink href="#visitor-guide">visitor guide</ElfLink>
+    before you take a seat in the reading room.
   </p>
 </template>

@@ -10,19 +10,19 @@ interface Node {
 
 const items: Node[] = [
   {
-    id: 'mechanical',
-    label: 'Mechanical',
+    id: 'frames',
+    label: 'Frames',
     children: [
-      { id: 'drivetrain', label: 'Drivetrain' },
-      { id: 'intake', label: 'Intake' },
+      { id: 'steel', label: 'Steel' },
+      { id: 'carbon', label: 'Carbon' },
     ],
   },
   {
-    id: 'software',
-    label: 'Software',
+    id: 'wheels',
+    label: 'Wheels',
     children: [
-      { id: 'vision', label: 'Vision' },
-      { id: 'autonomous', label: 'Autonomous' },
+      { id: 'road', label: 'Road' },
+      { id: 'gravel', label: 'Gravel' },
     ],
   },
 ]
@@ -36,8 +36,8 @@ const selected = ref<Node[]>([])
       v-model="selected"
       multiple
       :items="items"
-      :default-expanded="['mechanical', 'software']"
-      aria-label="Subteams"
+      :default-expanded="['frames', 'wheels']"
+      aria-label="Bike parts"
     />
     <p class="text-sm text-muted-foreground">
       {{ selected.length }} selected

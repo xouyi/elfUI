@@ -12,7 +12,7 @@ import { Filter } from '@lucide/vue'
       Clear
     </ElfButton>
     <ElfButton variant="underline">
-      Show all matches
+      Show all orders
     </ElfButton>
   </div>
 </template>

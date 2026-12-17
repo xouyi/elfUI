@@ -3,8 +3,8 @@ import { ElfMeter } from '@xouyi/elfui'
 
 // Less is better here: the optimum sits below `low`, so a nearly full disk is critical.
 const disks = [
-  { label: 'Match videos', value: 38 },
-  { label: 'Scouting exports', value: 78 },
+  { label: 'Event videos', value: 38 },
+  { label: 'Press photos', value: 78 },
   { label: 'Backups', value: 96 },
 ]
 </script>

@@ -5,10 +5,10 @@ import { ElfNotes, ElfSidenote } from '@xouyi/elfui'
 <template>
   <ElfNotes class="w-[26rem] max-w-full lg:w-[40rem] lg:pe-[16.5rem]">
     <p class="leading-relaxed">
-      Scouting starts before the event, with the team list.
-      <ElfSidenote numbered>The list is published on the event page once the schedule is released.</ElfSidenote>
-      At the event, every match gets one scout per robot.
-      <ElfSidenote numbered>A scout who watches two robots misses details on both.</ElfSidenote>
+      Planning starts before the festival, with the film list.
+      <ElfSidenote numbered>The list is published on the festival page once the programme is released.</ElfSidenote>
+      At the festival, every screening gets one volunteer per door.
+      <ElfSidenote numbered>A volunteer who watches two doors misses details on both.</ElfSidenote>
       The notes are merged after the day ends.
     </p>
   </ElfNotes>

@@ -16,14 +16,14 @@ import { ElfButton, ElfCollapsible, ElfCollapsibleContent, ElfCollapsibleTrigger
       </ElfCollapsibleTrigger>
     </div>
     <div class="rounded-md border px-4 py-2 text-sm">
-      novatron/hq
+      harbour/api
     </div>
     <ElfCollapsibleContent class="space-y-2">
       <div class="rounded-md border px-4 py-2 text-sm">
-        novatron/kit
+        harbour/web
       </div>
       <div class="rounded-md border px-4 py-2 text-sm">
-        novatron/scout
+        harbour/docs
       </div>
     </ElfCollapsibleContent>
   </ElfCollapsible>

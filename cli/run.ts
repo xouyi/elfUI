@@ -25,8 +25,8 @@ ${c.bold('Commands')}
 
 ${c.bold('Options')}
   --theme <name>  init, design: theme to configure (default: elf; see elfui docs for the list)
-  --product <text>         design: what the product is ("a match-scouting tool")
-  --audience <text>        design: who uses it and where ("students in the stands, on phones")
+  --product <text>         design: what the product is ("a field inspection tool")
+  --audience <text>        design: who uses it and where ("building surveyors, on phones")
   --energy|--rhythm|--motion <1-3>  design: the three dials (default 1)
   --force                  design: replace an existing DESIGN.md
   --add-correction <rule> --reason <why>  design: append a dated line to the Corrections section of DESIGN.md
@@ -44,7 +44,7 @@ ${c.bold('Options')}
 
 ${c.bold('Examples')}
   bunx @xouyi/elfui@latest init --theme nova --yes
-  bunx @xouyi/elfui design --product "a match-scouting tool" --audience "students in the stands" --theme nova --yes
+  bunx @xouyi/elfui design --product "a field inspection tool" --audience "building surveyors" --theme nova --yes
   bunx @xouyi/elfui add button dialog
   bunx @xouyi/elfui add field --path components/ui --overwrite
   bunx @xouyi/elfui diff button

@@ -20,7 +20,7 @@ const loading = ref(true)
           Ayşe Demir
         </h4>
         <p class="text-sm text-muted-foreground">
-          Team captain, Istanbul
+          Club secretary, Leeds
         </p>
       </template>
     </div>

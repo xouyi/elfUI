@@ -14,11 +14,11 @@ export interface DatumProps {
   /** Unit shown after the value, for example `V`, `%` or `pcs`. */
   unit?: string
   /**
-   * Name of the measurement ("Battery voltage"). It makes the source button read "Source for Battery voltage". Without it
+   * Name of the measurement ("Panel voltage"). It makes the source button read "Source for Panel voltage". Without it
    * the button is named after the value.
    */
   label?: string
-  /** Where the value comes from: a sensor, a system, a person or a document ("Pit battery sensor"). */
+  /** Where the value comes from: a sensor, a system, a person or a document ("Greenhouse sensor"). */
   source?: string
   /** When the value was measured or last confirmed. The popover shows it in the locale's format and as a relative age. */
   asOf?: DatumMoment
@@ -34,7 +34,7 @@ export interface DatumProps {
    * state is not rendered on the server. Pass a fixed value for tests and screenshots.
    */
   now?: DatumMoment
-  /** IANA time zone used to format `asOf` ("Europe/Istanbul"). Defaults to the viewer's zone. */
+  /** IANA time zone used to format `asOf` ("Europe/Berlin"). Defaults to the viewer's zone. */
   timeZone?: string
   /** Extra classes, merged with the base classes through `cn()`. */
   class?: HTMLAttributes['class']

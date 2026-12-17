@@ -1,33 +1,33 @@
 <script setup lang="ts">
 import { ElfBadge, ElfTable, ElfTableBody, ElfTableCell, ElfTableFooter, ElfTableHead, ElfTableHeader, ElfTableRow } from '@xouyi/elfui'
 
-const matches = [
-  { id: 'Q12', opponent: 'Team 6328', score: 142, result: 'Won' },
-  { id: 'Q18', opponent: 'Team 254', score: 118, result: 'Lost' },
-  { id: 'Q24', opponent: 'Team 1678', score: 131, result: 'Won' },
+const orders = [
+  { id: 'B12', customer: 'Maple Street Cafe', score: 142, result: 'Shipped' },
+  { id: 'B18', customer: 'Harbour Deli', score: 118, result: 'Pending' },
+  { id: 'B24', customer: 'Oak Lane School', score: 131, result: 'Shipped' },
 ]
 </script>
 
 <template>
-  <ElfTable caption="Qualification matches" class="min-w-[28rem]">
+  <ElfTable caption="Wholesale orders" class="min-w-[28rem]">
     <ElfTableHeader>
       <ElfTableRow>
-        <ElfTableHead>Match</ElfTableHead>
-        <ElfTableHead>Opponent</ElfTableHead>
-        <ElfTableHead>Result</ElfTableHead>
+        <ElfTableHead>Order</ElfTableHead>
+        <ElfTableHead>Customer</ElfTableHead>
+        <ElfTableHead>Status</ElfTableHead>
         <ElfTableHead class="text-right">
-          Score
+          Loaves
         </ElfTableHead>
       </ElfTableRow>
     </ElfTableHeader>
     <ElfTableBody>
-      <ElfTableRow v-for="m in matches" :key="m.id">
+      <ElfTableRow v-for="m in orders" :key="m.id">
         <ElfTableCell class="font-medium">
           {{ m.id }}
         </ElfTableCell>
-        <ElfTableCell>{{ m.opponent }}</ElfTableCell>
+        <ElfTableCell>{{ m.customer }}</ElfTableCell>
         <ElfTableCell>
-          <ElfBadge :variant="m.result === 'Won' ? 'success' : 'secondary'">
+          <ElfBadge :variant="m.result === 'Shipped' ? 'success' : 'secondary'">
             {{ m.result }}
           </ElfBadge>
         </ElfTableCell>
@@ -39,7 +39,7 @@ const matches = [
     <ElfTableFooter>
       <ElfTableRow>
         <ElfTableCell :colspan="3">
-          Total points
+          Total loaves
         </ElfTableCell>
         <ElfTableCell class="text-right tabular-nums">
           391

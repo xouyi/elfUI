@@ -2,30 +2,30 @@
 import { ElfPrintPage } from '@xouyi/elfui'
 
 const rows = [
-  { item: 'Frame and bumpers', status: 'Passed' },
-  { item: 'Battery and main breaker', status: 'Passed' },
-  { item: 'Wiring and radio mount', status: 'Needs rework' },
+  { item: 'Frame and fork', status: 'Passed' },
+  { item: 'Brakes and cables', status: 'Passed' },
+  { item: 'Wheels and spokes', status: 'Needs rework' },
 ]
 </script>
 
 <template>
   <div class="w-[44rem] max-w-full">
-    <ElfPrintPage label="Pit inspection report" page-numbers :pages="1">
+    <ElfPrintPage label="Bike service report" page-numbers :pages="1">
       <template #header>
         <div class="flex items-baseline justify-between gap-4 border-b pb-2 text-sm">
-          <span class="font-semibold">Novatron Robotics</span>
-          <span class="text-muted-foreground">Pit inspection</span>
+          <span class="font-semibold">Riverside Cycles</span>
+          <span class="text-muted-foreground">Service check</span>
         </div>
       </template>
       <h1 class="text-2xl font-semibold">
-        Pit inspection report
+        Bike service report
       </h1>
       <p class="mt-2 text-sm text-muted-foreground">
         Sample document, written for this page.
       </p>
       <table class="mt-6 w-full text-sm">
         <caption class="sr-only">
-          Inspection results
+          Service results
         </caption>
         <thead>
           <tr class="border-b text-start">
@@ -49,7 +49,7 @@ const rows = [
         </tbody>
       </table>
       <template #footer>
-        Inspected before the first qualification match.
+        Inspected before the bike was returned.
       </template>
     </ElfPrintPage>
   </div>

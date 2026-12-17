@@ -9,8 +9,8 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <ElfCard glass class="w-full max-w-sm">
       <ElfCardHeader>
-        <ElfCardTitle>Robot status</ElfCardTitle>
-        <ElfCardDescription>Last match diagnostics.</ElfCardDescription>
+        <ElfCardTitle>Parcel status</ElfCardTitle>
+        <ElfCardDescription>Last delivery summary.</ElfCardDescription>
         <ElfCardAction>
           <ElfBadge variant="success" glass>
             Ready
@@ -19,7 +19,7 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
       </ElfCardHeader>
       <ElfCardContent>
         <p class="text-sm">
-          All swerve modules calibrated.
+          All checkpoints scanned.
         </p>
       </ElfCardContent>
       <ElfCardFooter class="gap-2">

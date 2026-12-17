@@ -16,7 +16,7 @@ import { ElfButton, ElfField, ElfFieldControl, ElfInput, ElfSheet, ElfSheetClose
       </ElfSheetHeader>
       <ElfField label="Name">
         <ElfFieldControl>
-          <ElfInput default-value="Swerve module" />
+          <ElfInput default-value="Studio mug" />
         </ElfFieldControl>
       </ElfField>
       <ElfField label="Quantity">

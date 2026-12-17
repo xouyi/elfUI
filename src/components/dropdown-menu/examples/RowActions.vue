@@ -16,11 +16,11 @@ const last = ref('none')
 <template>
   <div class="flex items-center gap-3">
     <p class="text-sm">
-      Battery 12V
+      Quarterly report
     </p>
     <ElfDropdownMenu>
       <ElfDropdownMenuTrigger as-child>
-        <ElfButton variant="ghost" size="icon" aria-label="Actions for Battery 12V">
+        <ElfButton variant="ghost" size="icon" aria-label="Actions for Quarterly report">
           <Ellipsis />
         </ElfButton>
       </ElfDropdownMenuTrigger>

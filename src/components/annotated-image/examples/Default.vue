@@ -3,17 +3,17 @@ import { ElfAnnotatedImage } from '@xouyi/elfui'
 
 // Positions are percentages of the diagram, so the markers stay on their parts when it scales.
 const annotations = [
-  { x: 31.25, y: 50, title: 'Drive motor', body: 'Powers one side of the drivetrain through the gearbox.' },
+  { x: 31.25, y: 50, title: 'Drive motor', body: 'Turns the rear axle through the gearbox.' },
   { x: 50, y: 50, title: 'Gearbox', body: 'Reduces motor speed and raises torque before the wheels.' },
-  { x: 67.5, y: 33.3, title: 'Battery', body: 'Sits low and central so the robot does not tip when it accelerates.' },
+  { x: 67.5, y: 33.3, title: 'Power pack', body: 'Sits low and central so the cart does not tip when it accelerates.' },
   { x: 18.75, y: 20, title: 'Front-left wheel', body: 'Rides on the same shaft as the gearbox output on its side.' },
 ]
 </script>
 
 <template>
   <div class="w-[38rem] max-w-full">
-    <ElfAnnotatedImage :annotations="annotations" label="Drivetrain parts">
-      <svg viewBox="0 0 160 90" role="img" aria-label="Top view of a robot drivetrain: a rectangular chassis with a wheel at each corner, a motor and gearbox in the middle and a battery on the right" class="size-full">
+    <ElfAnnotatedImage :annotations="annotations" label="Cart parts">
+      <svg viewBox="0 0 160 90" role="img" aria-label="Top view of an electric cargo cart: a rectangular frame with a wheel at each corner, a motor and gearbox in the middle and a power pack on the right" class="size-full">
         <rect x="30" y="20" width="100" height="50" class="fill-card stroke-muted-foreground" stroke-width="1.5" />
         <rect x="20" y="12" width="20" height="12" class="fill-secondary stroke-muted-foreground" />
         <rect x="120" y="12" width="20" height="12" class="fill-secondary stroke-muted-foreground" />

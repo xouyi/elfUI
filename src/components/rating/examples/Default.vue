@@ -7,7 +7,7 @@ const rating = ref(3)
 
 <template>
   <div class="grid gap-2">
-    <ElfRating v-model="rating" aria-label="Match experience" hoverable />
+    <ElfRating v-model="rating" aria-label="Festival experience" hoverable />
     <p class="text-sm text-muted-foreground">
       You rated this event {{ rating }} out of 5.
     </p>

@@ -41,12 +41,12 @@ describe('TagsInput', () => {
   it('uses the Turkish texts and lets props win', () => {
     wrapper = mount({
       components: { ConfigProvider, TagsInput },
-      template: '<ConfigProvider locale="tr"><TagsInput :default-value="[\'Robot\']" clearable aria-label="Etiketler" /><TagsInput placeholder="Own" aria-label="x" /></ConfigProvider>',
+      template: '<ConfigProvider locale="tr"><TagsInput :default-value="[\'Bisiklet\']" clearable aria-label="Etiketler" /><TagsInput placeholder="Own" aria-label="x" /></ConfigProvider>',
     }, { attachTo: document.body })
     const inputs = document.querySelectorAll<HTMLInputElement>('[data-slot="tags-input-input"]')
     expect(inputs[0]!.placeholder).toBe('Etiket ekle')
     expect(inputs[1]!.placeholder).toBe('Own')
-    expect(document.querySelector('[data-slot="tags-input-item-delete"]')!.getAttribute('aria-label')).toBe('Robot öğesini kaldır')
+    expect(document.querySelector('[data-slot="tags-input-item-delete"]')!.getAttribute('aria-label')).toBe('Bisiklet öğesini kaldır')
     expect(document.querySelector('[data-slot="tags-input-clear"]')!.getAttribute('aria-label')).toBe('Temizle')
   })
 

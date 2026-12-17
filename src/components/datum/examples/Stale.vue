@@ -12,12 +12,12 @@ const oneHour = 60 * 60 * 1000
       <ElfDatum
         :value="12.4"
         unit="V"
-        label="Battery voltage, fresh"
-        source="Pit battery sensor"
+        label="Panel voltage, fresh"
+        source="Roof inverter sensor"
         as-of="2026-03-14T14:05:00+03:00"
         :stale-after="oneHour"
         now="2026-03-14T14:20:00+03:00"
-        time-zone="Europe/Istanbul"
+        time-zone="Africa/Nairobi"
       />
     </p>
     <p class="flex flex-wrap items-center gap-2">
@@ -25,12 +25,12 @@ const oneHour = 60 * 60 * 1000
       <ElfDatum
         :value="11.9"
         unit="V"
-        label="Battery voltage, old"
-        source="Pit battery sensor"
+        label="Panel voltage, old"
+        source="Roof inverter sensor"
         as-of="2026-03-14T08:30:00+03:00"
         :stale-after="oneHour"
         now="2026-03-14T14:20:00+03:00"
-        time-zone="Europe/Istanbul"
+        time-zone="Africa/Nairobi"
       />
     </p>
   </div>

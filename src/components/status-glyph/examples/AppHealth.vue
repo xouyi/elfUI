@@ -3,7 +3,7 @@ import { ElfStatusGlyph } from '@xouyi/elfui'
 
 const checks = [
   { name: 'Sign-in', status: 'ok', label: 'Responding' },
-  { name: 'Match sync', status: 'warning', label: 'Delayed' },
+  { name: 'Calendar sync', status: 'warning', label: 'Delayed' },
   { name: 'Exports', status: 'error', label: 'Failing' },
   { name: 'Notifications', status: 'pending', label: 'Checking' },
   { name: 'Backups', status: 'unknown', label: 'No report yet' },

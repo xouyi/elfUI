@@ -5,8 +5,8 @@ import { ElfFootnote, ElfNotes, ElfReferences } from '@xouyi/elfui'
 <template>
   <ElfNotes class="w-[26rem] max-w-full">
     <p class="leading-relaxed">
-      The battery is checked before the match.<ElfFootnote id="battery">Charge, label and inspect every battery before it goes on the robot.</ElfFootnote>
-      It is checked again after the match, because a battery that sagged under load is a finding too.<ElfFootnote id="battery" />
+      The tyre pressure is checked before the ride.<ElfFootnote id="pressure">Inflate, label and inspect every tyre before it goes on the bike.</ElfFootnote>
+      It is checked again after the ride, because a tyre that lost pressure under load is a finding too.<ElfFootnote id="pressure" />
     </p>
     <ElfReferences as="h3" title="Notes" />
   </ElfNotes>

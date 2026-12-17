@@ -31,7 +31,7 @@ export interface LinkProps extends PrimitiveProps {
   /**
    * `inline` (default) is a link inside running text: primary colour, always underlined. `muted` is for secondary links in
    * captions, footers and metadata: muted colour, still underlined, foreground on hover. `standalone` is a link on its own
-   * line ("View all matches"): medium weight, underlined, with room for a trailing icon.
+   * line ("View all orders"): medium weight, underlined, with room for a trailing icon.
    */
   variant?: LinkVariants['variant']
   /**

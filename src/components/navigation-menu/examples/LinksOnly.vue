@@ -22,7 +22,7 @@ import {
       </ElfNavigationMenuItem>
       <ElfNavigationMenuItem>
         <ElfNavigationMenuLink href="#" variant="trigger">
-          Stock
+          Shop
         </ElfNavigationMenuLink>
       </ElfNavigationMenuItem>
     </ElfNavigationMenuList>

@@ -14,11 +14,11 @@ afterEach(() => {
 const base = {
   value: 12.4,
   unit: 'V',
-  label: 'Battery voltage',
-  source: 'Pit battery sensor',
+  label: 'Panel voltage',
+  source: 'Roof inverter sensor',
   asOf: '2026-03-14T14:05:00+03:00',
   now: '2026-03-14T14:20:00+03:00',
-  timeZone: 'Europe/Istanbul',
+  timeZone: 'Africa/Nairobi',
 }
 
 function show(props: Record<string, unknown> = {}, locale?: string, slots?: Record<string, () => unknown>) {
@@ -44,7 +44,7 @@ describe('Datum', () => {
     expect(w.get('[data-slot="datum-unit"]').text()).toBe('V')
     const trigger = w.get('[data-slot="datum-trigger"]')
     expect(trigger.element.tagName).toBe('BUTTON')
-    expect(trigger.text()).toBe('Source for Battery voltage')
+    expect(trigger.text()).toBe('Source for Panel voltage')
     expect(trigger.attributes('aria-haspopup')).toBe('dialog')
   })
 
@@ -63,8 +63,8 @@ describe('Datum', () => {
     const w = show({ method: 'Median of 5 readings' })
     const content = await open(w)
     expect(content.getAttribute('role')).toBe('dialog')
-    expect(content.getAttribute('aria-label')).toBe('Source for Battery voltage')
-    expect(content.querySelector('[data-slot="datum-source"]')!.textContent).toBe('Pit battery sensor')
+    expect(content.getAttribute('aria-label')).toBe('Source for Panel voltage')
+    expect(content.querySelector('[data-slot="datum-source"]')!.textContent).toBe('Roof inverter sensor')
     const time = content.querySelector('time')!
     expect(time.getAttribute('datetime')).toBe('2026-03-14T11:05:00.000Z')
     expect(time.textContent).toContain('2:05')
@@ -95,7 +95,7 @@ describe('Datum', () => {
 
   it('follows the locale for texts and dates', async () => {
     const w = show({ method: 'x' }, 'tr')
-    expect(w.get('[data-slot="datum-trigger"]').text()).toBe('Battery voltage kaynağı')
+    expect(w.get('[data-slot="datum-trigger"]').text()).toBe('Panel voltage kaynağı')
     const content = await open(w)
     expect(content.textContent).toContain('Kaynak')
     expect(content.textContent).toContain('Ölçüm zamanı')

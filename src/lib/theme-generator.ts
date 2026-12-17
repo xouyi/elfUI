@@ -183,7 +183,7 @@ const directions: DirectionRules[] = [
   {
     id: 'field',
     label: 'Field',
-    summary: 'Built for the pit and the shop floor: condensed type, square corners and one loud signal colour on near-black.',
+    summary: 'Built for the workshop, the warehouse and the outdoors: condensed type, square corners and one loud signal colour on near-black.',
     dark: 0.7,
     pairs: [[F.barlowCondensed, F.barlow], [F.bigShoulders, F.archivo], [F.archivoNarrow, F.publicSans], [F.sairaCondensed, F.plexSans]],
     radius: ['0px'],

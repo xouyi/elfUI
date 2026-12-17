@@ -9,8 +9,8 @@ import { Rocket } from '@lucide/vue'
       <template #icon>
         <Rocket />
       </template>
-      <ElfAlertTitle>New season kickoff</ElfAlertTitle>
-      <ElfAlertDescription>The game manual is out. Read it before Thursday's meeting.</ElfAlertDescription>
+      <ElfAlertTitle>New autumn menu</ElfAlertTitle>
+      <ElfAlertDescription>The recipe cards are out. Read them before Thursday's meeting.</ElfAlertDescription>
     </ElfAlert>
     <ElfAlert :show-icon="false" role="none">
       <ElfAlertTitle>Title only, no icon</ElfAlertTitle>

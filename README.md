@@ -133,43 +133,13 @@ bun run docs:dev         # docs site with live previews on :3000
 bun run check            # typecheck, lint, tests, contrast, registry, llms, docs build, playground build
 ```
 
-Adding a component:
-
-1. Create `src/components/<name>/` with the SFCs, an `index.ts` (variants, prop types), `examples/*.vue` (the live previews, docs code and test fixtures) and `<Name>.test.ts`.
-2. Import siblings and utilities with relative paths (`../../lib/utils`); the registry sync rewrites them.
-3. Export it with the `Elf` prefix from `src/index.ts`.
-4. Add it to `scripts/sync-registry.ts` and `scripts/llms-meta.ts`, write its docs page in `apps/docs/content/docs/2.components/`, then run `bun run check`.
-
-The full steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Adding a component, the repository layout, the quality gate and releasing are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Node 22+ is recommended for the test tooling.
 
-## Release flow
+## Releasing
 
-```bash
-# 1. add a "## x.y.z" section to CHANGELOG.md and commit it
-# 2. run the guarded release (quality gate → version bump → llms regeneration → commit → annotated tag)
-bun run release x.y.z
-# 3. push the tag: .github/workflows/release.yml publishes to npm (Trusted Publishing) and creates the GitHub Release
-git push origin main --follow-tags
-```
-
-Consumers install with `bun add @xouyi/elfui` (see CONTRIBUTING.md, "Publishing to npm", for the one-time setup).
-
-## Structure
-
-```
-src/components/<name>/   SFCs, index.ts, examples/*.vue, tests
-src/themes/              one CSS file per theme
-src/styles.css           Tailwind v4 token mappings and base layer
-src/nuxt/module.ts       Nuxt module
-apps/docs                Nuxt Content documentation site (Markdown pages in content/, built with ElfUI)
-scripts/generate-llms.ts llms.txt generator (curated prose in scripts/llms-meta.ts)
-examples/nuxt-demo       Nuxt 4 consumer app
-cli/                     the elfui CLI (built to dist/cli.mjs)
-registry.json, registry/r  shadcn-vue registry
-apps/playground          Nuxt 4 integration app
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md#releasing): `bun run release <version>` bumps, tags and (with `--push`) pushes; the tag publishes to npm.
 
 ## License
 

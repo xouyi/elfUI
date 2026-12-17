@@ -2,13 +2,13 @@
 import { ElfLabel, ElfTextarea } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const notes = ref('Swerve module 3 drifts under load.\nCheck the encoder offset before the next match.')
+const notes = ref('Wheel 3 wobbles under load.\nCheck the spoke tension before the next ride.')
 </script>
 
 <template>
   <div class="grid w-80 gap-2">
     <ElfLabel for="textarea-notes">
-      Pit notes
+      Workshop notes
     </ElfLabel>
     <ElfTextarea id="textarea-notes" v-model="notes" auto-resize :rows="2" class="max-h-48" />
     <p class="text-sm text-muted-foreground">

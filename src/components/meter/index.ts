@@ -43,12 +43,12 @@ export interface MeterProps {
   high?: number
   /**
    * The value that is best, as in the native `<meter>`: it decides which region is good. Put it in the middle region for a
-   * target range (battery voltage), below `low` when less is better (error count) or above `high` when more is better
+   * target range (reservoir level), below `low` when less is better (error count) or above `high` when more is better
    * (charge). Without `low`, `high` and `optimum` the meter makes no judgement and the fill uses the primary colour.
    */
   optimum?: number
   /**
-   * Accessible name of the meter ("Battery voltage"). Visible when `showValue` is set. Use `aria-labelledby` instead when a
+   * Accessible name of the meter ("Reservoir level"). Visible when `showValue` is set. Use `aria-labelledby` instead when a
    * visible label already exists.
    */
   label?: string

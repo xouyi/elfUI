@@ -5,33 +5,33 @@ const uid = useId()
 const nav = [
   { label: 'Overview', icon: LayoutDashboard, active: true },
   { label: 'Schedule', icon: Calendar },
-  { label: 'Pit crew', icon: Users },
-  { label: 'Robot', icon: Wrench },
+  { label: 'Bakers', icon: Users },
+  { label: 'Ovens', icon: Wrench },
 ]
 const stats = [
-  { label: 'Matches played', value: '14', hint: 'of 62 this event' },
-  { label: 'Average score', value: '71.3', hint: '+4.8 since Friday' },
-  { label: 'Next match in', value: '07:42', hint: 'Q15, field 2' },
+  { label: 'Orders today', value: '14', hint: 'of 62 this week' },
+  { label: 'Average order', value: '71.3', hint: '+4.8 since Friday' },
+  { label: 'Next pickup in', value: '07:42', hint: 'B15, counter 2' },
 ]
 const rows = [
-  { match: 'Q12', alliance: 'Red', score: '84', status: 'Won', variant: 'success' },
-  { match: 'Q13', alliance: 'Blue', score: '61', status: 'Lost', variant: 'destructive' },
-  { match: 'Q14', alliance: 'Red', score: '77', status: 'Won', variant: 'success' },
-  { match: 'Q15', alliance: 'Blue', score: '-', status: 'Queued', variant: 'info' },
+  { order: 'B12', channel: 'Online', total: '84', status: 'Collected', variant: 'success' },
+  { order: 'B13', channel: 'Counter', total: '61', status: 'Cancelled', variant: 'destructive' },
+  { order: 'B14', channel: 'Online', total: '77', status: 'Collected', variant: 'success' },
+  { order: 'B15', channel: 'Counter', total: '-', status: 'Baking', variant: 'info' },
 ] as const
 </script>
 
 <template>
   <div class="@container grid min-w-0 bg-background text-foreground">
     <header class="flex items-center gap-3 border-b bg-card px-4 py-3">
-      <span class="grid size-7 shrink-0 place-items-center rounded-md bg-primary font-display text-sm font-semibold text-primary-foreground" aria-hidden="true">F</span>
-      <span class="font-display text-lg leading-none font-semibold">Fieldbook</span>
+      <span class="grid size-7 shrink-0 place-items-center rounded-md bg-primary font-display text-sm font-semibold text-primary-foreground" aria-hidden="true">C</span>
+      <span class="font-display text-lg leading-none font-semibold">Crumb Lane</span>
       <div class="relative ml-auto hidden w-56 @md:block">
         <Search class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-        <ElfInput size="sm" class="pl-8" placeholder="Search matches" aria-label="Search matches" />
+        <ElfInput size="sm" class="pl-8" placeholder="Search orders" aria-label="Search orders" />
       </div>
       <ElfBadge variant="secondary" class="ml-auto @md:ml-0">
-        Qualifications
+        Saturday
       </ElfBadge>
     </header>
     <div class="grid @md:grid-cols-[11rem_minmax(0,1fr)]">
@@ -44,10 +44,10 @@ const rows = [
       <div class="grid min-w-0 content-start gap-6 p-4 @md:p-6">
         <div class="grid gap-1">
           <h3 class="font-display text-2xl leading-tight font-semibold text-balance @md:text-3xl">
-            Qualification day, field 2
+            Saturday orders, counter 2
           </h3>
           <p class="max-w-prose text-sm text-muted-foreground">
-            Match 15 starts at 10:40. Bring the spare battery and check the bumpers before queueing.
+            Order 15 is collected at 10:40. Pull the sourdough early and check the oven timers before the rush.
           </p>
         </div>
 
@@ -69,25 +69,25 @@ const rows = [
 
         <div class="grid gap-6 @xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div class="min-w-0 border">
-            <ElfTable caption="Recent matches" caption-hidden>
+            <ElfTable caption="Recent orders" caption-hidden>
               <ElfTableHeader>
                 <ElfTableRow>
-                  <ElfTableHead>Match</ElfTableHead>
-                  <ElfTableHead>Alliance</ElfTableHead>
+                  <ElfTableHead>Order</ElfTableHead>
+                  <ElfTableHead>Channel</ElfTableHead>
                   <ElfTableHead class="text-right">
-                    Score
+                    Total
                   </ElfTableHead>
-                  <ElfTableHead>Result</ElfTableHead>
+                  <ElfTableHead>Status</ElfTableHead>
                 </ElfTableRow>
               </ElfTableHeader>
               <ElfTableBody>
-                <ElfTableRow v-for="r in rows" :key="r.match">
+                <ElfTableRow v-for="r in rows" :key="r.order">
                   <ElfTableCell class="font-mono">
-                    {{ r.match }}
+                    {{ r.order }}
                   </ElfTableCell>
-                  <ElfTableCell>{{ r.alliance }}</ElfTableCell>
+                  <ElfTableCell>{{ r.channel }}</ElfTableCell>
                   <ElfTableCell class="text-right tabular-nums">
-                    {{ r.score }}
+                    {{ r.total }}
                   </ElfTableCell>
                   <ElfTableCell>
                     <ElfBadge :variant="r.variant">
@@ -101,16 +101,16 @@ const rows = [
 
           <form class="grid min-w-0 content-start gap-3" @submit.prevent>
             <div class="grid gap-2">
-              <ElfLabel :for="`${uid}-robot`">
-                Robot name
+              <ElfLabel :for="`${uid}-baker`">
+                Baker on shift
               </ElfLabel>
-              <ElfInput :id="`${uid}-robot`" model-value="Thunderbolt" />
+              <ElfInput :id="`${uid}-baker`" model-value="Amara" />
             </div>
             <div class="grid gap-2">
               <ElfLabel :for="`${uid}-note`">
-                Pit note
+                Kitchen note
               </ElfLabel>
-              <ElfInput :id="`${uid}-note`" placeholder="Swapped the intake belt" />
+              <ElfInput :id="`${uid}-note`" placeholder="Oven 2 runs hot" />
             </div>
             <div class="flex flex-wrap gap-2">
               <ElfButton type="submit">
@@ -127,8 +127,8 @@ const rows = [
         </div>
 
         <ElfAlert variant="warning" role="none">
-          <ElfAlertTitle>Battery 3 is at 11.2 V</ElfAlertTitle>
-          <ElfAlertDescription>Swap it before Q15. The charger bay is free.</ElfAlertDescription>
+          <ElfAlertTitle>Oven 3 is at 210 C</ElfAlertTitle>
+          <ElfAlertDescription>Lower it before B15. Oven 1 is free.</ElfAlertDescription>
         </ElfAlert>
 
         <div class="relative isolate overflow-hidden p-5 @md:p-6">
@@ -142,10 +142,10 @@ const rows = [
             </ElfCardHeader>
             <ElfCardContent class="flex flex-wrap gap-2">
               <ElfBadge variant="info" glass>
-                Q15 queued
+                B15 baking
               </ElfBadge>
               <ElfBadge variant="success" glass>
-                Inspection passed
+                Health check passed
               </ElfBadge>
             </ElfCardContent>
           </ElfCard>

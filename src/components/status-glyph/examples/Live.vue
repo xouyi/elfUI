@@ -4,8 +4,8 @@ import { ElfButton, ElfStatusGlyph } from '@xouyi/elfui'
 import { ref } from 'vue'
 
 const states: { status: StatusGlyphStatus, label: string }[] = [
-  { status: 'pending', label: 'Waiting for the field connection' },
-  { status: 'ok', label: 'Match data uploaded' },
+  { status: 'pending', label: 'Waiting for the network connection' },
+  { status: 'ok', label: 'Readings uploaded' },
   { status: 'error', label: 'Upload failed, will retry' },
 ]
 const index = ref(0)

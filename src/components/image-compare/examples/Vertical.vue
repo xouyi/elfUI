@@ -6,18 +6,18 @@ const position = ref(40)
 </script>
 
 <template>
-  <!-- Sample drawings: a field map before and after the scouting team marked the scoring paths. -->
+  <!-- Sample drawings: a park map before and after the club marked the walking routes. -->
   <div class="grid w-80 max-w-full gap-2">
     <ElfImageCompare
       v-model="position"
       orientation="vertical"
       :ratio="4 / 3"
       before-label="Empty map"
-      after-label="With paths"
-      label="Field map comparison"
+      after-label="With routes"
+      label="Park map comparison"
     >
       <template #before>
-        <svg viewBox="0 0 240 180" role="img" aria-label="Empty field map with two goals">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Empty park map with two gates">
           <rect width="240" height="180" class="fill-muted" />
           <rect x="10" y="70" width="20" height="40" class="fill-muted-foreground" />
           <rect x="210" y="70" width="20" height="40" class="fill-muted-foreground" />
@@ -25,7 +25,7 @@ const position = ref(40)
         </svg>
       </template>
       <template #after>
-        <svg viewBox="0 0 240 180" role="img" aria-label="Field map with the three most used scoring paths drawn">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Park map with the three most used walking routes drawn">
           <rect width="240" height="180" class="fill-muted" />
           <rect x="10" y="70" width="20" height="40" class="fill-muted-foreground" />
           <rect x="210" y="70" width="20" height="40" class="fill-muted-foreground" />
