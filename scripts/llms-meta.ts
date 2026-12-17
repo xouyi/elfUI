@@ -1364,6 +1364,38 @@ export const components: ComponentMeta[] = [
     slots: ['default: link text that says where it goes'],
     a11y: ['Links go somewhere, buttons do something. Never put click handlers on plain text or divs; a title that opens a page is an ElfLink.', 'Keep the underline: colour alone does not show a link.', 'Write link text that makes sense out of context, not "click here".'],
   },
+  {
+    dir: 'event-timeline',
+    name: 'Event Timeline',
+    summary: 'A time scrubber with event markers: the Slider on a thin track with a mm:ss (h:mm:ss) value text, and the events as buttons in time order underneath. Bind the position with v-model:time. Pass an audio or video element as media and both stay in sync (timeupdate in, currentTime out); without media it is a plain scrubber. zoom widens the track inside a horizontal scroller. Event kinds get different shapes and are listed in a legend, so colour is never the only cue.',
+    parts: ['ElfEventTimeline'],
+    variants: 'eventTimelineMarkerVariants',
+    props: [
+      { name: 'duration', type: 'number', description: 'Length of the track in seconds.' },
+      { name: 'v-model:time', type: 'number', default: '0', description: 'Current position in seconds.' },
+      { name: 'events', type: '{ time: number, label: string, kind?: string }[]', default: '[]', description: 'Markers on the track.' },
+      { name: 'media', type: 'HTMLMediaElement | null', description: 'Element to keep in sync. Listeners are removed on unmount or when it changes.' },
+      { name: 'zoom', type: 'number', default: '1', description: 'Track width as a multiple of the container.' },
+      { name: 'label', type: 'string', description: 'Accessible name of the scrubber (locale default "Playback position").' },
+    ],
+    slots: [],
+    a11y: ['The scrubber is a slider with a time aria-valuetext ("01:05 of 05:00"); arrow keys move it by one second, Shift+arrow by ten.', 'Markers are buttons in time order named "label, kind, mm:ss"; "[" and "]" jump to the previous and next event.'],
+  },
+  {
+    dir: 'logbook',
+    name: 'Logbook',
+    summary: 'A stream of timestamped entries (author, time, tags, text) with a composer at the end. The list is an ARIA feed: each entry is an article with aria-posinset and aria-setsize, and Page Down and Page Up move between entries. Entries keep the order you pass; groupBy adds headings for each run of the same day ("day") or the label a function returns. Bind the composer text with v-model:draft and handle the submit event (Ctrl or Cmd+Enter also submits); readonly removes the composer. Shows an empty state when there are no entries.',
+    parts: ['ElfLogbook'],
+    props: [
+      { name: 'entries', type: '{ id: string | number, time: Date | string | number, text: string, author?: string, tags?: string[] }[]', description: 'The entries, in reading order.' },
+      { name: 'groupBy', type: '\'day\' | ((entry) => string)', description: 'Group headings: calendar day, or the label returned by the function.' },
+      { name: 'v-model:draft', type: 'string', default: '\'\'', description: 'Text of the composer.' },
+      { name: 'readonly', type: 'boolean', default: 'false', description: 'Hide the composer.' },
+      { name: 'label', type: 'string', description: 'Accessible name of the feed (locale default "Logbook").' },
+    ],
+    slots: ['entry: replaces the content of one entry ({ entry, index })'],
+    a11y: ['Times are rendered with <time datetime>. Group headings are h3, placed inside the first entry of each group because a feed may only contain articles.'],
+  },
 ]
 
 export const rules = [

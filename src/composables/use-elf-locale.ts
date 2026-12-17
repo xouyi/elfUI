@@ -119,6 +119,15 @@ export interface ElfMessages {
   imageCompareBefore: string
   imageCompareAfter: string
   imageCompareValue: string
+  eventTimeline: string
+  eventTimelineValue: string
+  eventTimelineEvents: string
+  logbook: string
+  logbookEmpty: string
+  logbookEmptyDescription: string
+  logbookEmptyReadonly: string
+  logbookCompose: string
+  logbookSubmit: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -246,6 +255,15 @@ export const elfLocaleEn: ElfLocale = {
     imageCompareBefore: 'Before',
     imageCompareAfter: 'After',
     imageCompareValue: '{before}% {beforeLabel}, {after}% {afterLabel}',
+    eventTimeline: 'Playback position',
+    eventTimelineValue: '{time} of {duration}',
+    eventTimelineEvents: 'Events',
+    logbook: 'Logbook',
+    logbookEmpty: 'No entries yet',
+    logbookEmptyDescription: 'Write the first entry below.',
+    logbookEmptyReadonly: 'Entries will appear here.',
+    logbookCompose: 'New entry',
+    logbookSubmit: 'Add entry',
   },
 }
 
@@ -365,6 +383,15 @@ export const elfLocaleTr: ElfLocale = {
     imageCompareBefore: 'Önce',
     imageCompareAfter: 'Sonra',
     imageCompareValue: '%{before} {beforeLabel}, %{after} {afterLabel}',
+    eventTimeline: 'Oynatma konumu',
+    eventTimelineValue: '{duration} içinde {time}',
+    eventTimelineEvents: 'Olaylar',
+    logbook: 'Kayıt defteri',
+    logbookEmpty: 'Henüz kayıt yok',
+    logbookEmptyDescription: 'İlk kaydı aşağıya yazın.',
+    logbookEmptyReadonly: 'Kayıtlar burada görünecek.',
+    logbookCompose: 'Yeni kayıt',
+    logbookSubmit: 'Kayıt ekle',
   },
 }
 

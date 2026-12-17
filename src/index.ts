@@ -505,6 +505,12 @@ export type { SparklineMark, SparklineProps, SparklineVariant } from './componen
 export { ImageCompare as ElfImageCompare } from './components/image-compare'
 export type { ImageCompareOrientation, ImageCompareProps } from './components/image-compare'
 
+export { EventTimeline as ElfEventTimeline, eventTimelineMarkerVariants } from './components/event-timeline'
+export type { EventTimelineEvent, EventTimelineMarkerVariants, EventTimelineProps } from './components/event-timeline'
+
+export { Logbook as ElfLogbook, logbookEntryVariants } from './components/logbook'
+export type { LogbookEntry, LogbookGroupBy, LogbookProps } from './components/logbook'
+
 export { Notes as ElfNotes, Footnote as ElfFootnote, References as ElfReferences } from './components/footnote'
 export type { FootnoteEntry, FootnoteProps, NotesContext, NotesProps, ReferencesProps } from './components/footnote'
 

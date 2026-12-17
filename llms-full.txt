@@ -110,7 +110,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, image-compare, footnote, sidenote, diff, annotated-image, print-page, link, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, image-compare, footnote, sidenote, diff, annotated-image, print-page, link, event-timeline, logbook, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -14142,8 +14142,352 @@ import { ElfLink } from '@xouyi/elfui'
 </template>
 ```
 
+### Event Timeline
+
+A time scrubber with event markers: the Slider on a thin track with a mm:ss (h:mm:ss) value text, and the events as buttons in time order underneath. Bind the position with v-model:time. Pass an audio or video element as media and both stay in sync (timeupdate in, currentTime out); without media it is a plain scrubber. zoom widens the track inside a horizontal scroller. Event kinds get different shapes and are listed in a legend, so colour is never the only cue.
+
+Components: `ElfEventTimeline`
+
+- shape options: `circle`, `diamond`, `square`, `triangle` (default `circle`)
+- tone options: `primary`, `success`, `warning`, `destructive` (default `primary`)
+
+Props:
+
+- `duration` (number): Length of the track in seconds.
+- `v-model:time` (number, default 0): Current position in seconds.
+- `events` ({ time: number, label: string, kind?: string }[], default []): Markers on the track.
+- `media` (HTMLMediaElement | null): Element to keep in sync. Listeners are removed on unmount or when it changes.
+- `zoom` (number, default 1): Track width as a multiple of the container.
+- `label` (string): Accessible name of the scrubber (locale default "Playback position").
+
+Slots:
+
+
+Accessibility:
+
+- The scrubber is a slider with a time aria-valuetext ("01:05 of 05:00"); arrow keys move it by one second, Shift+arrow by ten.
+- Markers are buttons in time order named "label, kind, mm:ss"; "[" and "]" jump to the previous and next event.
+
+Examples:
+
+#### Controlled
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfEventTimeline } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const time = ref(0)
+const events = [
+  { time: 45, label: 'Sample loaded', kind: 'Step' },
+  { time: 210, label: 'Reading taken', kind: 'Measurement' },
+  { time: 480, label: 'Second reading taken', kind: 'Measurement' },
+]
+</script>
+
+<template>
+  <div class="flex w-full max-w-xl flex-col gap-3">
+    <ElfEventTimeline v-model:time="time" :duration="600" :events="events" label="Experiment position" />
+    <div class="flex flex-wrap items-center gap-2 text-sm">
+      <ElfButton variant="outline" size="sm" @click="time = 0">
+        Back to start
+      </ElfButton>
+      <span class="tabular-nums">time = {{ Math.round(time) }} s</span>
+    </div>
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfEventTimeline } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+// Chapter markers of a lecture recording. There is no media element: the timeline is a plain scrubber.
+const time = ref(0)
+const chapters = [
+  { time: 0, label: 'Course overview', kind: 'Chapter' },
+  { time: 412, label: 'Limits and continuity', kind: 'Chapter' },
+  { time: 1395, label: 'Worked example', kind: 'Chapter' },
+  { time: 2310, label: 'Questions from the room', kind: 'Chapter' },
+]
+</script>
+
+<template>
+  <div class="w-full max-w-xl">
+    <ElfEventTimeline v-model:time="time" :duration="2880" :events="chapters" label="Lecture position" />
+  </div>
+</template>
+```
+
+#### Kinds
+
+```vue
+<script setup lang="ts">
+import { ElfEventTimeline } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+// An incident timeline: each kind of event gets its own shape, and the kinds are listed under the track.
+const time = ref(540)
+const events = [
+  { time: 60, label: 'Latency alert fired', kind: 'Alert' },
+  { time: 190, label: 'On-call acknowledged', kind: 'Action' },
+  { time: 420, label: 'Traffic moved to the standby region', kind: 'Action' },
+  { time: 575, label: 'Second alert on checkout', kind: 'Alert' },
+  { time: 900, label: 'Error rate back to normal', kind: 'Resolved' },
+  { time: 1020, label: 'Incident closed', kind: 'Resolved' },
+]
+</script>
+
+<template>
+  <div class="w-full max-w-xl">
+    <ElfEventTimeline v-model:time="time" :duration="1200" :events="events" label="Incident position" />
+  </div>
+</template>
+```
+
+#### With Audio
+
+```vue
+<script setup lang="ts">
+import { ElfEventTimeline } from '@xouyi/elfui'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+
+// A podcast episode. The audio is two minutes of silence generated here, so the example needs no file; use your own source.
+const DURATION = 120
+const audio = ref<HTMLAudioElement | null>(null)
+const src = ref<string>()
+const time = ref(0)
+const events = [
+  { time: 15, label: 'Cold open', kind: 'Segment' },
+  { time: 50, label: 'Guest introduced', kind: 'Segment' },
+  { time: 95, label: 'Sponsor message', kind: 'Ad' },
+]
+
+onMounted(() => {
+  const rate = 1000
+  const bytes = new Uint8Array(44 + DURATION * rate).fill(128)
+  const view = new DataView(bytes.buffer)
+  const text = (at: number, s: string) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)))
+  text(0, 'RIFF')
+  view.setUint32(4, bytes.length - 8, true)
+  text(8, 'WAVEfmt ')
+  view.setUint32(16, 16, true)
+  view.setUint16(20, 1, true)
+  view.setUint16(22, 1, true)
+  view.setUint32(24, rate, true)
+  view.setUint32(28, rate, true)
+  view.setUint16(32, 1, true)
+  view.setUint16(34, 8, true)
+  text(36, 'data')
+  view.setUint32(40, DURATION * rate, true)
+  src.value = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }))
+})
+onBeforeUnmount(() => src.value && URL.revokeObjectURL(src.value))
+</script>
+
+<template>
+  <div class="flex w-full max-w-xl flex-col gap-3">
+    <audio ref="audio" :src="src" controls class="w-full" aria-label="Episode audio (silent sample)" />
+    <ElfEventTimeline v-model:time="time" :duration="DURATION" :events="events" :media="audio" label="Episode position" />
+  </div>
+</template>
+```
+
+#### Zoomed
+
+```vue
+<script setup lang="ts">
+import { ElfEventTimeline } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+// A long recording zoomed to three times the width; the track scrolls sideways inside its own container.
+const time = ref(1200)
+const zoom = ref(3)
+const events = [
+  { time: 300, label: 'Intro', kind: 'Segment' },
+  { time: 1020, label: 'Listener question', kind: 'Question' },
+  { time: 1500, label: 'Interview begins', kind: 'Segment' },
+  { time: 1710, label: 'Follow-up question', kind: 'Question' },
+  { time: 2400, label: 'Closing thoughts', kind: 'Segment' },
+]
+</script>
+
+<template>
+  <div class="flex w-full max-w-xl flex-col gap-3">
+    <label class="flex items-center gap-2 text-sm">
+      Zoom
+      <input v-model.number="zoom" type="range" min="1" max="6" step="1" class="w-32">
+      <span class="tabular-nums">{{ zoom }}x</span>
+    </label>
+    <ElfEventTimeline v-model:time="time" :duration="3000" :events="events" :zoom="zoom" label="Episode position" />
+  </div>
+</template>
+```
+
+### Logbook
+
+A stream of timestamped entries (author, time, tags, text) with a composer at the end. The list is an ARIA feed: each entry is an article with aria-posinset and aria-setsize, and Page Down and Page Up move between entries. Entries keep the order you pass; groupBy adds headings for each run of the same day ("day") or the label a function returns. Bind the composer text with v-model:draft and handle the submit event (Ctrl or Cmd+Enter also submits); readonly removes the composer. Shows an empty state when there are no entries.
+
+Components: `ElfLogbook`
+
+Props:
+
+- `entries` ({ id: string | number, time: Date | string | number, text: string, author?: string, tags?: string[] }[]): The entries, in reading order.
+- `groupBy` ('day' | ((entry) => string)): Group headings: calendar day, or the label returned by the function.
+- `v-model:draft` (string, default ''): Text of the composer.
+- `readonly` (boolean, default false): Hide the composer.
+- `label` (string): Accessible name of the feed (locale default "Logbook").
+
+Slots:
+
+- entry: replaces the content of one entry ({ entry, index })
+
+Accessibility:
+
+- Times are rendered with <time datetime>. Group headings are h3, placed inside the first entry of each group because a feed may only contain articles.
+
+Examples:
+
+#### Custom Entry
+
+```vue
+<script setup lang="ts">
+import { ElfLogbook } from '@xouyi/elfui'
+
+// The entry slot replaces the content of each article: here a recording note shows a timestamp in the episode.
+const entries = [
+  { id: 1, time: '2026-02-20T11:00:00', author: 'Editor', text: 'Remove the long pause before the first question.', tags: ['00:12:40'] },
+  { id: 2, time: '2026-02-20T11:20:00', author: 'Editor', text: 'Level the guest audio; it is quieter than the host.', tags: ['00:31:05'] },
+]
+</script>
+
+<template>
+  <div class="w-full max-w-xl">
+    <ElfLogbook :entries="entries" readonly label="Episode edit notes">
+      <template #entry="{ entry }">
+        <p class="break-words">
+          <span class="font-medium">{{ entry.author }}</span>
+          at <span class="tabular-nums">{{ entry.tags?.[0] }}</span>: {{ entry.text }}
+        </p>
+      </template>
+    </ElfLogbook>
+  </div>
+</template>
+```
+
+#### Custom Groups
+
+```vue
+<script setup lang="ts">
+import { ElfLogbook } from '@xouyi/elfui'
+
+// groupBy can be any function that returns a label: here the first tag decides the section.
+const entries = [
+  { id: 1, time: '2026-06-01T07:50:00', text: 'Error rate rose above 2% on the checkout service.', tags: ['checkout', 'alert'] },
+  { id: 2, time: '2026-06-01T08:05:00', text: 'Rolled back the 14:2 release.', tags: ['checkout', 'rollback'] },
+  { id: 3, time: '2026-06-01T09:30:00', text: 'Search index rebuild finished two hours late.', tags: ['search'] },
+]
+</script>
+
+<template>
+  <div class="w-full max-w-xl">
+    <ElfLogbook :entries="entries" :group-by="entry => `Service: ${entry.tags?.[0] ?? 'other'}`" readonly label="Incident log" />
+  </div>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import type { LogbookEntry } from '@xouyi/elfui'
+import { ElfLogbook } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+// A workshop maintenance log. The composer adds an entry to the end of the list.
+const entries = ref<LogbookEntry[]>([
+  { id: 1, time: '2026-03-02T08:15:00', author: 'Morning shift', text: 'Replaced the blade on the band saw. Tension checked and the guide bearings are within spec.', tags: ['saw', 'blade'] },
+  { id: 2, time: '2026-03-02T13:40:00', author: 'Workshop lead', text: 'Dust extractor filter is clogged. Cleaned it and ordered a spare.', tags: ['extractor'] },
+])
+const draft = ref('')
+
+function add(text: string) {
+  entries.value.push({ id: Date.now(), time: new Date().toISOString(), author: 'You', text })
+  draft.value = ''
+}
+</script>
+
+<template>
+  <div class="w-full max-w-xl">
+    <ElfLogbook v-model:draft="draft" :entries="entries" label="Workshop maintenance log" @submit="add" />
+  </div>
+</template>
+```
+
+#### Empty
+
+```vue
+<script setup lang="ts">
+import { ElfLogbook } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+// No entries yet: the empty state says what to do, and the composer stays available.
+const draft = ref('')
+</script>
+
+<template>
+  <div class="w-full max-w-xl">
+    <ElfLogbook v-model:draft="draft" :entries="[]" label="Field notes" />
+  </div>
+</template>
+```
+
+#### Grouped By Day
+
+```vue
+<script setup lang="ts">
+import { ElfLogbook } from '@xouyi/elfui'
+
+// A lab notebook, grouped by calendar day. The headings follow the order of the entries.
+const entries = [
+  { id: 1, time: '2026-04-06T09:10:00', author: 'Bench A', text: 'Prepared the 0.5 M buffer. pH 7.4 after adjustment.', tags: ['buffer'] },
+  { id: 2, time: '2026-04-06T15:30:00', author: 'Bench A', text: 'Cells passaged 1:4. No contamination under the microscope.', tags: ['cells'] },
+  { id: 3, time: '2026-04-07T10:05:00', author: 'Bench B', text: 'Gel run for 45 minutes at 100 V. Bands are sharp; image saved to the shared folder.', tags: ['gel', 'imaging'] },
+]
+</script>
+
+<template>
+  <div class="w-full max-w-xl">
+    <ElfLogbook :entries="entries" group-by="day" readonly label="Lab notebook" />
+  </div>
+</template>
+```
+
+#### Readonly
+
+```vue
+<script setup lang="ts">
+import { ElfLogbook } from '@xouyi/elfui'
+
+// With readonly there is no composer: a closed incident is a record, not a conversation.
+const entries = [
+  { id: 1, time: '2026-05-12T21:02:00', author: 'On-call', text: 'Disk usage on the media server passed 90%. Paging started.', tags: ['storage'] },
+  { id: 2, time: '2026-05-12T21:40:00', author: 'On-call', text: 'Old transcodes deleted; usage back to 62%. Cleanup job scheduled weekly.', tags: ['storage', 'resolved'] },
+]
+</script>
+
+<template>
+  <div class="w-full max-w-xl">
+    <ElfLogbook :entries="entries" readonly label="Closed incident" />
+  </div>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`, `ElfImageCompare`, `ElfNotes`, `ElfFootnote`, `ElfReferences`, `ElfSidenote`, `ElfSidenoteRef`, `ElfDiff`, `ElfAnnotatedImage`, `ElfPrintPage`, `ElfLink`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`, `ElfImageCompare`, `ElfEventTimeline`, `ElfLogbook`, `ElfNotes`, `ElfFootnote`, `ElfReferences`, `ElfSidenote`, `ElfSidenoteRef`, `ElfDiff`, `ElfAnnotatedImage`, `ElfPrintPage`, `ElfLink`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`
