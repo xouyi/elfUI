@@ -1443,6 +1443,39 @@ export const components: ComponentMeta[] = [
     slots: ['entry: replaces the content of one entry ({ entry, index })'],
     a11y: ['Times are rendered with <time datetime>. Group headings are h3, placed inside the first entry of each group because a feed may only contain articles.'],
   },
+  {
+    dir: 'unit-input',
+    name: 'Unit Input',
+    summary: 'A number field with a unit menu. v-model holds the value in a base unit and never changes when only the unit changes; the shown number is converted (value * factor + offset), rounded to precision and formatted with Intl.NumberFormat for the active locale. Units are { value, label, factor, offset? }.',
+    parts: ['ElfUnitInput'],
+    variants: 'unitInputVariants',
+    props: [
+      { name: 'v-model', type: 'number', description: 'Value in the base unit.' },
+      { name: 'v-model:unit / defaultUnit', type: 'string', description: 'Unit key shown; defaults to the first unit.' },
+      { name: 'units', type: 'UnitInputUnit[]', description: 'Unit definitions: value, label, factor (greater than 0) and optional offset (degrees Fahrenheit: factor 1.8, offset 32 from a Celsius base).' },
+      { name: 'label', type: 'string', description: 'Accessible name; the current unit is appended to it.' },
+      { name: 'precision', type: 'number', default: '2', description: 'Most fraction digits shown and kept when typing.' },
+      { name: 'min / max / step', type: 'number', description: 'min and max are in the base unit; step is in the shown unit.' },
+      { name: 'size', type: '\'sm\' | \'default\' | \'lg\'', default: 'default', description: 'Field height; 44px on coarse pointers.' },
+    ],
+    slots: [],
+    a11y: ['Give the field a label: it becomes the accessible name together with the unit, and the unit is also in aria-valuetext.', 'Changing the unit never moves focus.'],
+  },
+  {
+    dir: 'rank-list',
+    name: 'Rank List',
+    summary: 'An ordered list the user ranks. Pointer drag from the grip handle (touch and mouse, no drag-and-drop dependency), Alt+ArrowUp/ArrowDown moves the focused item, Alt+Home/End moves it to the top or bottom, and four buttons below the list do the same for the selected item. Every move is announced through a polite live region ("Paper moved to position 2 of 4"). v-model is the array in rank order; object items need item-key.',
+    parts: ['ElfRankList'],
+    variants: 'rankListItemVariants',
+    props: [
+      { name: 'v-model', type: 'T[]', description: 'Items in rank order.' },
+      { name: 'itemKey', type: 'string | (item) => string | number', description: 'Identifies an item; needed for object items.' },
+      { name: 'label', type: 'string', description: 'Accessible name of the listbox.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Turns off dragging, keyboard moves and buttons.' },
+    ],
+    slots: ['item: content of one row ({ item, index, position, selected, dragging })', 'empty: shown when there are no items'],
+    a11y: ['The list is a listbox with roving focus: ArrowUp/ArrowDown/Home/End move focus, Alt plus the same keys moves the item.', 'The drag handle is decorative; keyboard and buttons cover every drag action.'],
+  },
 ]
 
 export const rules = [

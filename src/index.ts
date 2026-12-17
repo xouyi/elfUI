@@ -545,3 +545,8 @@ export type { LinkProps, LinkVariants } from './components/link'
 
 export { Bracket as ElfBracket, bracketMatchVariants, bracketParticipantVariants, resolveMatch as resolveBracketMatch } from './components/bracket'
 export type { BracketId, BracketMatch, BracketMatchResolved, BracketMatchState, BracketMatchVariants, BracketParticipant, BracketParticipantVariants, BracketProps, BracketRound } from './components/bracket'
+export { UnitInput as ElfUnitInput, unitInputVariants } from './components/unit-input'
+export type { UnitInputProps, UnitInputUnit, UnitInputVariants } from './components/unit-input'
+
+export { RankList as ElfRankList, rankListItemVariants } from './components/rank-list'
+export type { RankListItemVariants, RankListProps } from './components/rank-list'
