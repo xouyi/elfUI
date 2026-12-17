@@ -3171,6 +3171,57 @@
       ]
     },
     {
+      "name": "event-timeline",
+      "type": "registry:ui",
+      "title": "Event Timeline",
+      "description": "A time scrubber (Slider) with event markers as buttons, optionally kept in sync with an audio or video element; zoomable, with jump keys between events.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/slider.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/event-timeline/EventTimeline.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/event-timeline/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "logbook",
+      "type": "registry:ui",
+      "title": "Logbook",
+      "description": "A feed of timestamped entries with author, tags, optional day or custom grouping and a composer (Ctrl/Cmd+Enter submits); follows the ARIA feed pattern.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/badge.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/empty.json",
+        "https://xouyi.github.io/elfUI/r/textarea.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/logbook/Logbook.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/logbook/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",
