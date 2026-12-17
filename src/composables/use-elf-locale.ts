@@ -119,6 +119,21 @@ export interface ElfMessages {
   imageCompareBefore: string
   imageCompareAfter: string
   imageCompareValue: string
+  bracket: string
+  bracketWinners: string
+  bracketLosers: string
+  bracketGrandFinal: string
+  bracketRoundFinal: string
+  bracketRoundSemi: string
+  bracketRoundQuarter: string
+  bracketRound: string
+  bracketMatch: string
+  bracketVersus: string
+  bracketScore: string
+  bracketWinner: string
+  bracketBye: string
+  bracketTbd: string
+  bracketNotPlayed: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -246,6 +261,21 @@ export const elfLocaleEn: ElfLocale = {
     imageCompareBefore: 'Before',
     imageCompareAfter: 'After',
     imageCompareValue: '{before}% {beforeLabel}, {after}% {afterLabel}',
+    bracket: 'Tournament bracket',
+    bracketWinners: 'Winners bracket',
+    bracketLosers: 'Losers bracket',
+    bracketGrandFinal: 'Grand final',
+    bracketRoundFinal: 'Final',
+    bracketRoundSemi: 'Semi-finals',
+    bracketRoundQuarter: 'Quarter-finals',
+    bracketRound: 'Round {number}',
+    bracketMatch: 'Match {number}',
+    bracketVersus: '{a} versus {b}',
+    bracketScore: '{a} to {b}',
+    bracketWinner: 'Winner',
+    bracketBye: 'Bye',
+    bracketTbd: 'To be determined',
+    bracketNotPlayed: 'Not played',
   },
 }
 
@@ -365,6 +395,21 @@ export const elfLocaleTr: ElfLocale = {
     imageCompareBefore: 'Önce',
     imageCompareAfter: 'Sonra',
     imageCompareValue: '%{before} {beforeLabel}, %{after} {afterLabel}',
+    bracket: 'Turnuva şeması',
+    bracketWinners: 'Kazananlar tablosu',
+    bracketLosers: 'Kaybedenler tablosu',
+    bracketGrandFinal: 'Büyük final',
+    bracketRoundFinal: 'Final',
+    bracketRoundSemi: 'Yarı final',
+    bracketRoundQuarter: 'Çeyrek final',
+    bracketRound: '{number}. tur',
+    bracketMatch: '{number}. maç',
+    bracketVersus: '{a} - {b}',
+    bracketScore: '{a} - {b}',
+    bracketWinner: 'Kazanan',
+    bracketBye: 'Bay',
+    bracketTbd: 'Belirlenecek',
+    bracketNotPlayed: 'Oynanmadı',
   },
 }
 
