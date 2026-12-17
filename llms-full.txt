@@ -110,7 +110,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, image-compare, footnote, sidenote, diff, annotated-image, print-page, link, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, image-compare, footnote, sidenote, diff, annotated-image, print-page, link, bracket, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -14142,8 +14142,255 @@ import { ElfLink } from '@xouyi/elfui'
 </template>
 ```
 
+### Bracket
+
+Single and double elimination tournament brackets. Pass rounds of matches (two participants, optional scores, optional winner id, bye flag); a participant that is null is not known yet. The winner is the explicit winner id or the higher score; a match without a result reads "Not played", never 0 to 0. Rounds are labelled lists of matches, matches are focusable groups (arrow keys move between them, roving tabindex) and the connectors are decorative SVG. v-model:highlight (a participant id) marks that participant's path. For type double also pass losers (rounds) and final (one round). The bracket scrolls sideways inside a ScrollArea.
+
+Components: `ElfBracket`
+
+Props:
+
+- `rounds` (BracketRound[]): Rounds in playing order: { title?, matches: { participants: [a, b], scores?, winner?, bye? }[] }; a participant is { id, name, seed? } or null.
+- `type` ('single' | 'double', default single): double also shows losers and final.
+- `losers / final` (BracketRound[] / BracketRound): Losers bracket rounds and the grand final round (double only).
+- `v-model:highlight` (string | number | null, default null): Id of the participant whose path is highlighted; clicking a participant toggles it.
+- `label` (string): Name of the bracket and its scroll region; defaults to the locale message.
+
+Slots:
+
+- match: replaces the content of a match; receives match, resolved ({ winner, state, scores }), highlighted and toggle(id)
+
+Accessibility:
+
+- Each round is a labelled list of matches; each match is a group named like "Semi-finals, Match 1. Ines versus Mira. 1 to 0. Winner: Ines".
+- The winner is bold and has visually hidden text; connectors are aria-hidden.
+- One match is in the tab order (roving tabindex); arrow keys move between matches, and the participants of the active match are buttons that toggle the highlight.
+
+Examples:
+
+#### Byes
+
+```vue
+<script setup lang="ts">
+import type { BracketRound } from '@xouyi/elfui'
+import { ElfBracket } from '@xouyi/elfui'
+
+const team = (id: string, name: string, seed: number) => ({ id, name, seed })
+const [north, east, harbour, hill, lake, mill] = [
+  team('north', 'North Primary', 1),
+  team('east', 'East Academy', 2),
+  team('harbour', 'Harbour School', 3),
+  team('hill', 'Hill High', 4),
+  team('lake', 'Lakeside', 5),
+  team('mill', 'Mill Road', 6),
+]
+
+// Six teams in an eight-slot draw: the two top seeds get a bye in round 1.
+const rounds: BracketRound[] = [
+  { title: 'Round of 8', matches: [
+    { participants: [north, null], bye: true },
+    { participants: [hill, mill], scores: [2, 1] },
+    { participants: [harbour, lake], scores: [0, 0], winner: 'lake' },
+    { participants: [east, null], bye: true },
+  ] },
+  { matches: [
+    { participants: [north, hill], scores: [3, 0] },
+    { participants: [lake, east] },
+  ] },
+  { matches: [{ participants: [north, null] }] },
+]
+</script>
+
+<template>
+  <ElfBracket :rounds="rounds" label="School football cup" />
+</template>
+```
+
+#### Custom Match
+
+```vue
+<script setup lang="ts">
+import type { BracketRound } from '@xouyi/elfui'
+import { ElfBadge, ElfBracket } from '@xouyi/elfui'
+
+const pair = (id: string, name: string) => ({ id, name })
+const [oak, pine, birch, maple] = [pair('oak', 'Oak Lane'), pair('pine', 'Pine Court'), pair('birch', 'Birch Row'), pair('maple', 'Maple Yard')]
+
+const rounds: BracketRound[] = [
+  { matches: [
+    { participants: [oak, pine], scores: [6, 3] },
+    { participants: [birch, maple] },
+  ] },
+  { matches: [{ participants: [oak, null] }] },
+]
+</script>
+
+<template>
+  <ElfBracket :rounds="rounds" label="Street tennis doubles">
+    <template #match="{ match, resolved, toggle }">
+      <div class="grid gap-1 p-2.5">
+        <button
+          v-for="(p, i) in match.participants"
+          :key="i"
+          type="button"
+          class="text-start"
+          :class="resolved.winner === i ? 'font-semibold' : 'text-muted-foreground'"
+          :disabled="!p"
+          @click="p && toggle(p.id)"
+        >
+          {{ p ? p.name : 'Waiting' }}
+          <span v-if="resolved.scores[i] !== null" class="tabular-nums">{{ resolved.scores[i] }}</span>
+          <span v-if="resolved.winner === i" class="sr-only">Winner</span>
+        </button>
+        <ElfBadge v-if="resolved.state === 'unplayed' || resolved.state === 'pending'" variant="outline" class="w-fit">
+          Not played
+        </ElfBadge>
+      </div>
+    </template>
+  </ElfBracket>
+</template>
+```
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import type { BracketRound } from '@xouyi/elfui'
+import { ElfBracket } from '@xouyi/elfui'
+
+const player = (id: string, name: string, seed: number) => ({ id, name, seed })
+const ines = player('ines', 'Ines Varga', 1)
+const lena = player('lena', 'Lena Roth', 2)
+const ola = player('ola', 'Ola Nilsen', 3)
+const theo = player('theo', 'Theo Marsh', 4)
+const mira = player('mira', 'Mira Costa', 5)
+const jonas = player('jonas', 'Jonas Beck', 6)
+const paul = player('paul', 'Paul Weiss', 7)
+const sven = player('sven', 'Sven Holm', 8)
+
+// Round 1 is finished, the semi-finals are set, the final waits for them.
+const rounds: BracketRound[] = [
+  { matches: [
+    { participants: [ines, sven], scores: [1, 0] },
+    { participants: [theo, mira], scores: [0.5, 0.5], winner: 'mira' },
+    { participants: [lena, paul], scores: [1, 0] },
+    { participants: [ola, jonas], scores: [0, 1] },
+  ] },
+  { matches: [
+    { participants: [ines, mira] },
+    { participants: [lena, jonas] },
+  ] },
+  { matches: [{ participants: [null, null] }] },
+]
+</script>
+
+<template>
+  <ElfBracket :rounds="rounds" label="Chess club knockout" />
+</template>
+```
+
+#### Double Elimination
+
+```vue
+<script setup lang="ts">
+import type { BracketRound } from '@xouyi/elfui'
+import { ElfBracket } from '@xouyi/elfui'
+
+const squad = (id: string, name: string, seed: number) => ({ id, name, seed })
+const [ember, tide, vault, pixel] = [
+  squad('ember', 'Ember Five', 1),
+  squad('tide', 'Tidebreakers', 2),
+  squad('vault', 'Vault Seven', 3),
+  squad('pixel', 'Pixel Pirates', 4),
+]
+
+const winners: BracketRound[] = [
+  { matches: [
+    { participants: [ember, pixel], scores: [2, 0] },
+    { participants: [tide, vault], scores: [1, 2] },
+  ] },
+  { title: 'Winners final', matches: [{ participants: [ember, vault], scores: [2, 1] }] },
+]
+const losers: BracketRound[] = [
+  { matches: [{ participants: [pixel, tide], scores: [0, 2] }] },
+  { title: 'Losers final', matches: [{ participants: [tide, vault] }] },
+]
+const grandFinal: BracketRound = { matches: [{ participants: [ember, null] }] }
+</script>
+
+<template>
+  <ElfBracket type="double" :rounds="winners" :losers="losers" :final="grandFinal" label="Autumn league playoffs" />
+</template>
+```
+
+#### Highlight
+
+```vue
+<script setup lang="ts">
+import type { BracketRound } from '@xouyi/elfui'
+import { ElfBracket } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const baker = (id: string, name: string) => ({ id, name })
+const [rosa, kenji, amara, luca] = [baker('rosa', 'Rosa'), baker('kenji', 'Kenji'), baker('amara', 'Amara'), baker('luca', 'Luca')]
+
+// Judges' points out of 30.
+const rounds: BracketRound[] = [
+  { matches: [
+    { participants: [rosa, kenji], scores: [24, 27] },
+    { participants: [amara, luca], scores: [28, 22] },
+  ] },
+  { matches: [{ participants: [kenji, amara], scores: [25, 25], winner: 'amara' }] },
+]
+
+const highlight = ref<string | number | null>('kenji')
+</script>
+
+<template>
+  <div class="grid gap-3">
+    <p class="text-sm text-muted-foreground">
+      Click a baker to follow their path, click again to clear it.
+    </p>
+    <ElfBracket v-model:highlight="highlight" :rounds="rounds" label="Village bake-off" />
+  </div>
+</template>
+```
+
+#### Narrow
+
+```vue
+<script setup lang="ts">
+import type { BracketRound } from '@xouyi/elfui'
+import { ElfBracket } from '@xouyi/elfui'
+
+const club = (id: string, name: string, seed: number) => ({ id, name, seed })
+const c = ['Rowers', 'Climbers', 'Runners', 'Divers', 'Archers', 'Fencers', 'Skaters', 'Cyclists'].map((name, i) => club(name.toLowerCase(), `${name} Club`, i + 1))
+
+const rounds: BracketRound[] = [
+  { matches: [
+    { participants: [c[0]!, c[7]!], scores: [4, 2] },
+    { participants: [c[3]!, c[4]!], scores: [1, 3] },
+    { participants: [c[1]!, c[6]!], scores: [2, 2], winner: 'skaters' },
+    { participants: [c[2]!, c[5]!], scores: [0, 1] },
+  ] },
+  { matches: [
+    { participants: [c[0]!, c[4]!] },
+    { participants: [c[6]!, c[5]!] },
+  ] },
+  { matches: [{ participants: [null, null] }] },
+]
+</script>
+
+<template>
+  <!-- A narrow container: the bracket keeps its size and scrolls sideways inside its own region. -->
+  <div class="w-full max-w-xs">
+    <ElfBracket :rounds="rounds" label="Inter-club sports day" />
+  </div>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`, `ElfImageCompare`, `ElfNotes`, `ElfFootnote`, `ElfReferences`, `ElfSidenote`, `ElfSidenoteRef`, `ElfDiff`, `ElfAnnotatedImage`, `ElfPrintPage`, `ElfLink`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`, `ElfImageCompare`, `ElfNotes`, `ElfFootnote`, `ElfReferences`, `ElfSidenote`, `ElfSidenoteRef`, `ElfDiff`, `ElfAnnotatedImage`, `ElfPrintPage`, `ElfLink`, `ElfBracket`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`
