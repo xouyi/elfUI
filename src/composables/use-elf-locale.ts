@@ -122,6 +122,21 @@ export interface ElfMessages {
   tallyUndo: string
   holdButtonConfirm: string
   holdButtonHint: string
+  bracket: string
+  bracketWinners: string
+  bracketLosers: string
+  bracketGrandFinal: string
+  bracketRoundFinal: string
+  bracketRoundSemi: string
+  bracketRoundQuarter: string
+  bracketRound: string
+  bracketMatch: string
+  bracketVersus: string
+  bracketScore: string
+  bracketWinner: string
+  bracketBye: string
+  bracketTbd: string
+  bracketNotPlayed: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -252,6 +267,21 @@ export const elfLocaleEn: ElfLocale = {
     tallyUndo: 'Undo',
     holdButtonConfirm: 'Press again to confirm',
     holdButtonHint: 'Press and hold to confirm, or press twice.',
+    bracket: 'Tournament bracket',
+    bracketWinners: 'Winners bracket',
+    bracketLosers: 'Losers bracket',
+    bracketGrandFinal: 'Grand final',
+    bracketRoundFinal: 'Final',
+    bracketRoundSemi: 'Semi-finals',
+    bracketRoundQuarter: 'Quarter-finals',
+    bracketRound: 'Round {number}',
+    bracketMatch: 'Match {number}',
+    bracketVersus: '{a} versus {b}',
+    bracketScore: '{a} to {b}',
+    bracketWinner: 'Winner',
+    bracketBye: 'Bye',
+    bracketTbd: 'To be determined',
+    bracketNotPlayed: 'Not played',
   },
 }
 
@@ -374,6 +404,21 @@ export const elfLocaleTr: ElfLocale = {
     tallyUndo: 'Geri al',
     holdButtonConfirm: 'Onaylamak için tekrar basın',
     holdButtonHint: 'Onaylamak için basılı tutun veya iki kez basın.',
+    bracket: 'Turnuva şeması',
+    bracketWinners: 'Kazananlar tablosu',
+    bracketLosers: 'Kaybedenler tablosu',
+    bracketGrandFinal: 'Büyük final',
+    bracketRoundFinal: 'Final',
+    bracketRoundSemi: 'Yarı final',
+    bracketRoundQuarter: 'Çeyrek final',
+    bracketRound: '{number}. tur',
+    bracketMatch: '{number}. maç',
+    bracketVersus: '{a} - {b}',
+    bracketScore: '{a} - {b}',
+    bracketWinner: 'Kazanan',
+    bracketBye: 'Bay',
+    bracketTbd: 'Belirlenecek',
+    bracketNotPlayed: 'Oynanmadı',
   },
 }
 

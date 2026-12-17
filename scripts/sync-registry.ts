@@ -117,6 +117,7 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   'annotated-image': { title: 'Annotated Image', description: 'An image or inline diagram with numbered hotspot buttons positioned in percentages, arrow-key movement, a popover for the active note and a note list that carries the notes on small screens.', dependencies: [], registryDependencies: [dep('aspect-ratio'), dep('popover'), dep('visually-hidden'), dep('use-elf-locale')] },
   'print-page': { title: 'Print Page', description: 'An A4 or Letter page frame that looks like paper on screen and prints on the same paper size, with header and footer slots that repeat on every printed page and page numbers.', dependencies: [], registryDependencies: [dep('use-elf-locale')] },
   link: { title: 'Link', description: 'Always-underlined text link with inline, muted and standalone variants, router support through as, and new-tab links that add rel, an icon and visually hidden text.', dependencies: ['reka-ui', 'class-variance-authority', '@lucide/vue'], registryDependencies: [dep('use-elf-locale')] },
+  bracket: { title: 'Bracket', description: 'Single and double elimination tournament brackets as nested labelled lists with seeds, scores, winners, byes, unplayed matches, a highlighted participant path, arrow-key movement between matches and horizontal scrolling on small screens.', dependencies: ['class-variance-authority'], registryDependencies: [dep('use-elf-locale'), dep('scroll-area')] },
 }
 
 const items: unknown[] = [

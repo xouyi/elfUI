@@ -537,3 +537,6 @@ export type { NumberFieldVariant } from './components/number-field'
 
 export { Link as ElfLink, linkVariants } from './components/link'
 export type { LinkProps, LinkVariants } from './components/link'
+
+export { Bracket as ElfBracket, bracketMatchVariants, bracketParticipantVariants, resolveMatch as resolveBracketMatch } from './components/bracket'
+export type { BracketId, BracketMatch, BracketMatchResolved, BracketMatchState, BracketMatchVariants, BracketParticipant, BracketParticipantVariants, BracketProps, BracketRound } from './components/bracket'

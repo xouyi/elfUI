@@ -1396,6 +1396,21 @@ export const components: ComponentMeta[] = [
     slots: ['default: link text that says where it goes'],
     a11y: ['Links go somewhere, buttons do something. Never put click handlers on plain text or divs; a title that opens a page is an ElfLink.', 'Keep the underline: colour alone does not show a link.', 'Write link text that makes sense out of context, not "click here".'],
   },
+  {
+    dir: 'bracket',
+    name: 'Bracket',
+    summary: 'Single and double elimination tournament brackets. Pass rounds of matches (two participants, optional scores, optional winner id, bye flag); a participant that is null is not known yet. The winner is the explicit winner id or the higher score; a match without a result reads "Not played", never 0 to 0. Rounds are labelled lists of matches, matches are focusable groups (arrow keys move between them, roving tabindex) and the connectors are decorative SVG. v-model:highlight (a participant id) marks that participant\'s path. For type double also pass losers (rounds) and final (one round). The bracket scrolls sideways inside a ScrollArea.',
+    parts: ['ElfBracket'],
+    props: [
+      { name: 'rounds', type: 'BracketRound[]', description: 'Rounds in playing order: { title?, matches: { participants: [a, b], scores?, winner?, bye? }[] }; a participant is { id, name, seed? } or null.' },
+      { name: 'type', type: '\'single\' | \'double\'', default: 'single', description: 'double also shows losers and final.' },
+      { name: 'losers / final', type: 'BracketRound[] / BracketRound', description: 'Losers bracket rounds and the grand final round (double only).' },
+      { name: 'v-model:highlight', type: 'string | number | null', default: 'null', description: 'Id of the participant whose path is highlighted; clicking a participant toggles it.' },
+      { name: 'label', type: 'string', description: 'Name of the bracket and its scroll region; defaults to the locale message.' },
+    ],
+    slots: ['match: replaces the content of a match; receives match, resolved ({ winner, state, scores }), highlighted and toggle(id)'],
+    a11y: ['Each round is a labelled list of matches; each match is a group named like "Semi-finals, Match 1. Ines versus Mira. 1 to 0. Winner: Ines".', 'The winner is bold and has visually hidden text; connectors are aria-hidden.', 'One match is in the tab order (roving tabindex); arrow keys move between matches, and the participants of the active match are buttons that toggle the highlight.'],
+  },
 ]
 
 export const rules = [
