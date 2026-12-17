@@ -2905,6 +2905,59 @@
       ]
     },
     {
+      "name": "tally",
+      "type": "registry:ui",
+      "title": "Tally",
+      "description": "A counter with large tap targets, press-and-hold repeat, optional haptic feedback and an undo history, built on the Reka UI Number Field.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/number-field.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/tally/Tally.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/tally/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold Button",
+      "description": "Press and hold to confirm a risky action without a dialog: a ring fills while held, with keyboard hold and a press-twice fallback for people who cannot hold.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/visually-hidden.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/hold-button/HoldButton.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/hold-button/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
@@ -3089,6 +3142,131 @@
         },
         {
           "path": "registry/_generated/ui/link/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bracket",
+      "type": "registry:ui",
+      "title": "Bracket",
+      "description": "Single and double elimination tournament brackets as nested labelled lists with seeds, scores, winners, byes, unplayed matches, a highlighted participant path, arrow-key movement between matches and horizontal scrolling on small screens.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json",
+        "https://xouyi.github.io/elfUI/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/bracket/Bracket.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/bracket/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-timeline",
+      "type": "registry:ui",
+      "title": "Event Timeline",
+      "description": "A time scrubber (Slider) with event markers as buttons, optionally kept in sync with an audio or video element; zoomable, with jump keys between events.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/slider.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/event-timeline/EventTimeline.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/event-timeline/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "logbook",
+      "type": "registry:ui",
+      "title": "Logbook",
+      "description": "A feed of timestamped entries with author, tags, optional day or custom grouping and a composer (Ctrl/Cmd+Enter submits); follows the ARIA feed pattern.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/badge.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/empty.json",
+        "https://xouyi.github.io/elfUI/r/textarea.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/logbook/Logbook.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/logbook/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "unit-input",
+      "type": "registry:ui",
+      "title": "Unit Input",
+      "description": "A number in a base unit shown in a chosen unit, converted for display only, formatted for the locale, with the unit in the accessible name.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/number-field.json",
+        "https://xouyi.github.io/elfUI/r/select.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/unit-input/UnitInput.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/unit-input/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rank-list",
+      "type": "registry:ui",
+      "title": "Rank List",
+      "description": "An ordered list ranked by pointer drag, Alt+Arrow keys or move buttons, with every move announced in a live region. No drag-and-drop dependency.",
+      "dependencies": [
+        "class-variance-authority",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/button.json",
+        "https://xouyi.github.io/elfUI/r/use-elf-locale.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/rank-list/RankList.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/rank-list/index.ts",
           "type": "registry:ui"
         }
       ]

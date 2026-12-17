@@ -505,6 +505,18 @@ export type { SparklineMark, SparklineProps, SparklineVariant } from './componen
 export { ImageCompare as ElfImageCompare } from './components/image-compare'
 export type { ImageCompareOrientation, ImageCompareProps } from './components/image-compare'
 
+export { Tally as ElfTally } from './components/tally'
+export type { TallyProps, TallyVariants } from './components/tally'
+export { tallyVariants } from './components/tally'
+
+export { HoldButton as ElfHoldButton } from './components/hold-button'
+export type { HoldButtonProps } from './components/hold-button'
+export { EventTimeline as ElfEventTimeline, eventTimelineMarkerVariants } from './components/event-timeline'
+export type { EventTimelineEvent, EventTimelineMarkerVariants, EventTimelineProps } from './components/event-timeline'
+
+export { Logbook as ElfLogbook, logbookEntryVariants } from './components/logbook'
+export type { LogbookEntry, LogbookGroupBy, LogbookProps } from './components/logbook'
+
 export { Notes as ElfNotes, Footnote as ElfFootnote, References as ElfReferences } from './components/footnote'
 export type { FootnoteEntry, FootnoteProps, NotesContext, NotesProps, ReferencesProps } from './components/footnote'
 
@@ -530,3 +542,11 @@ export type { NumberFieldVariant } from './components/number-field'
 
 export { Link as ElfLink, linkVariants } from './components/link'
 export type { LinkProps, LinkVariants } from './components/link'
+
+export { Bracket as ElfBracket, bracketMatchVariants, bracketParticipantVariants, resolveMatch as resolveBracketMatch } from './components/bracket'
+export type { BracketId, BracketMatch, BracketMatchResolved, BracketMatchState, BracketMatchVariants, BracketParticipant, BracketParticipantVariants, BracketProps, BracketRound } from './components/bracket'
+export { UnitInput as ElfUnitInput, unitInputVariants } from './components/unit-input'
+export type { UnitInputProps, UnitInputUnit, UnitInputVariants } from './components/unit-input'
+
+export { RankList as ElfRankList, rankListItemVariants } from './components/rank-list'
+export type { RankListItemVariants, RankListProps } from './components/rank-list'

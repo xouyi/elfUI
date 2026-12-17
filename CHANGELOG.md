@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.5.0
+
+Field tools: seven components for work done standing up, on a phone or with one hand. No breaking changes.
+
+### Added
+
+- `ElfTally`: a counter with large buttons (44, 56 or 64px), press-and-hold repeat, spinbutton keys, a polite announcement of each change, optional haptic feedback and an undo history.
+- `ElfHoldButton`: press and hold to confirm a risky action without a dialog; a ring fills while held. Space and Enter hold it too, and a second quick press confirms for people who cannot hold.
+- `ElfUnitInput`: a number field with a unit menu. `v-model` stays in a base unit; switching unit converts the shown number only, formatted for the active locale, and never moves focus.
+- `ElfRankList`: an ordered list the user ranks by dragging the handle, with Alt+Arrow, Alt+Home/End and move buttons as equivalents, and every move announced. No drag-and-drop dependency.
+- `ElfBracket`: single and double elimination brackets as labelled lists with decorative connectors, arrow-key movement between matches, byes, honest "Not played" matches, a `match` slot and `v-model:highlight` for one participant's path.
+- `ElfEventTimeline`: a time scrubber with event markers as buttons, `[` and `]` to jump between them, `zoom`, and two-way sync with a `<video>` or `<audio>` element.
+- `ElfLogbook`: a feed of timestamped entries (author, time, tags) following the APG Feed pattern, grouping by day or a function, an `entry` slot, a real empty state and a composer that submits on Ctrl/Cmd+Enter.
+- English and Turkish messages for all seven.
+
+### Docs
+
+- A page with examples for each new component.
+- Roadmap: v1.5 is shipped.
+
 ## 1.4.1
 
 Mode-aware polish: rules and defaults taken from a review of Impeccable's design skill. No breaking changes; a generator seed now gives a different theme than in 1.4.0.

@@ -119,6 +119,41 @@ export interface ElfMessages {
   imageCompareBefore: string
   imageCompareAfter: string
   imageCompareValue: string
+  tallyUndo: string
+  holdButtonConfirm: string
+  holdButtonHint: string
+  bracket: string
+  bracketWinners: string
+  bracketLosers: string
+  bracketGrandFinal: string
+  bracketRoundFinal: string
+  bracketRoundSemi: string
+  bracketRoundQuarter: string
+  bracketRound: string
+  bracketMatch: string
+  bracketVersus: string
+  bracketScore: string
+  bracketWinner: string
+  bracketBye: string
+  bracketTbd: string
+  bracketNotPlayed: string
+  eventTimeline: string
+  eventTimelineValue: string
+  eventTimelineEvents: string
+  logbook: string
+  logbookEmpty: string
+  logbookEmptyDescription: string
+  logbookEmptyReadonly: string
+  logbookCompose: string
+  logbookSubmit: string
+  unitInputUnit: string
+  rankListHint: string
+  rankListMoved: string
+  rankListMoveTop: string
+  rankListMoveUp: string
+  rankListMoveDown: string
+  rankListMoveBottom: string
+  rankListEmpty: string
 }
 
 export type ElfMessageKey = keyof ElfMessages
@@ -246,6 +281,41 @@ export const elfLocaleEn: ElfLocale = {
     imageCompareBefore: 'Before',
     imageCompareAfter: 'After',
     imageCompareValue: '{before}% {beforeLabel}, {after}% {afterLabel}',
+    tallyUndo: 'Undo',
+    holdButtonConfirm: 'Press again to confirm',
+    holdButtonHint: 'Press and hold to confirm, or press twice.',
+    bracket: 'Tournament bracket',
+    bracketWinners: 'Winners bracket',
+    bracketLosers: 'Losers bracket',
+    bracketGrandFinal: 'Grand final',
+    bracketRoundFinal: 'Final',
+    bracketRoundSemi: 'Semi-finals',
+    bracketRoundQuarter: 'Quarter-finals',
+    bracketRound: 'Round {number}',
+    bracketMatch: 'Match {number}',
+    bracketVersus: '{a} versus {b}',
+    bracketScore: '{a} to {b}',
+    bracketWinner: 'Winner',
+    bracketBye: 'Bye',
+    bracketTbd: 'To be determined',
+    bracketNotPlayed: 'Not played',
+    eventTimeline: 'Playback position',
+    eventTimelineValue: '{time} of {duration}',
+    eventTimelineEvents: 'Events',
+    logbook: 'Logbook',
+    logbookEmpty: 'No entries yet',
+    logbookEmptyDescription: 'Write the first entry below.',
+    logbookEmptyReadonly: 'Entries will appear here.',
+    logbookCompose: 'New entry',
+    logbookSubmit: 'Add entry',
+    unitInputUnit: 'Unit',
+    rankListHint: 'Press Alt and the up or down arrow to move the focused item. Alt and Home or End moves it to the top or bottom.',
+    rankListMoved: '{item} moved to position {position} of {total}',
+    rankListMoveTop: 'Move to top',
+    rankListMoveUp: 'Move up',
+    rankListMoveDown: 'Move down',
+    rankListMoveBottom: 'Move to bottom',
+    rankListEmpty: 'Nothing to rank yet.',
   },
 }
 
@@ -365,6 +435,41 @@ export const elfLocaleTr: ElfLocale = {
     imageCompareBefore: 'Önce',
     imageCompareAfter: 'Sonra',
     imageCompareValue: '%{before} {beforeLabel}, %{after} {afterLabel}',
+    tallyUndo: 'Geri al',
+    holdButtonConfirm: 'Onaylamak için tekrar basın',
+    holdButtonHint: 'Onaylamak için basılı tutun veya iki kez basın.',
+    bracket: 'Turnuva şeması',
+    bracketWinners: 'Kazananlar tablosu',
+    bracketLosers: 'Kaybedenler tablosu',
+    bracketGrandFinal: 'Büyük final',
+    bracketRoundFinal: 'Final',
+    bracketRoundSemi: 'Yarı final',
+    bracketRoundQuarter: 'Çeyrek final',
+    bracketRound: '{number}. tur',
+    bracketMatch: '{number}. maç',
+    bracketVersus: '{a} - {b}',
+    bracketScore: '{a} - {b}',
+    bracketWinner: 'Kazanan',
+    bracketBye: 'Bay',
+    bracketTbd: 'Belirlenecek',
+    bracketNotPlayed: 'Oynanmadı',
+    eventTimeline: 'Oynatma konumu',
+    eventTimelineValue: '{duration} içinde {time}',
+    eventTimelineEvents: 'Olaylar',
+    logbook: 'Kayıt defteri',
+    logbookEmpty: 'Henüz kayıt yok',
+    logbookEmptyDescription: 'İlk kaydı aşağıya yazın.',
+    logbookEmptyReadonly: 'Kayıtlar burada görünecek.',
+    logbookCompose: 'Yeni kayıt',
+    logbookSubmit: 'Kayıt ekle',
+    unitInputUnit: 'Birim',
+    rankListHint: 'Odaklanan öğeyi taşımak için Alt ile yukarı veya aşağı oku kullanın. Alt ile Home veya End öğeyi başa ya da sona taşır.',
+    rankListMoved: '{item}, {total} öğe içinde {position}. sıraya taşındı',
+    rankListMoveTop: 'En üste taşı',
+    rankListMoveUp: 'Yukarı taşı',
+    rankListMoveDown: 'Aşağı taşı',
+    rankListMoveBottom: 'En alta taşı',
+    rankListEmpty: 'Henüz sıralanacak bir şey yok.',
   },
 }
 

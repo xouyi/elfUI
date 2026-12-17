@@ -51,7 +51,7 @@ Reka UI 2.11 (the version in this repo) already ships primitives for almost ever
 | v0.9 | Layout and utilities | 4 | 3 / 1 / 0 |
 | v0.10 | App-level composites | 4 | 0 / 2 / 2 |
 | v1.0 | Stabilisation (shipped in 1.0.0: library only) | 0 | API freeze, accessibility docs, upgrade and migration guides; app migration follows in 1.x |
-| v1.1 to v1.6 | Distinctive and honest (see [1.x](#1x-distinctive-and-honest)) | 19 (12 shipped) | Anti-slop guide and tooling, editorial and field components |
+| v1.1 to v1.6 | Distinctive and honest (see [1.x](#1x-distinctive-and-honest)) | 19 (19 shipped) | Anti-slop guide and tooling, editorial and field components |
 | **Total** | | **66** | |
 
 Why this order: v0.3 delivers the form primitives every screen uses and the feedback states (loading, error, progress). v0.4 replaces the three hand-rolled overlay patterns (confirm dialog, sheet, toast host). v0.5 delivers the admin table stack that is duplicated verbatim in courses and stock. v0.6 delivers the inputs that are most costly to hand-roll. v0.7 to v0.9 are content-heavy or optional.
@@ -866,7 +866,7 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 | v1.2 | Editorial and quiet controls (shipped in 1.2.0) | Sidenote, Footnote and References, Diff, Annotated Image, Print Page, Link | Quiet input and button variants (underline, soft, subtle, morph); clickability rules in the anti-slop guide; row-link pattern |
 | v1.3 | Motion, type and resilience (shipped in 1.3.0) | none new | Motion tokens and rules, theme font tokens and a Typography page, tabular figures, a stress-test suite, `elfui design --add-correction` |
 | v1.4 | Theme generator and Studio (shipped in 1.4.0) | none new | `generateElfTheme` with eight design directions and anti-slop rules; palette import (Coolors, Color Hunt, Lospec, Sanzo Wada); the Theme Studio page with an in-page editor |
-| v1.5 | Field tools | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Glove-friendly touch targets recipe; scout and stock screens |
+| v1.5 | Field tools (shipped in 1.5.0) | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Large touch targets on coarse pointers |
 | v1.6 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata; second neutral surface token (`sidebar`/panel) |
 
 ### v1.1: Honest by default
@@ -1031,6 +1031,8 @@ A theme that is random but not generic. Rule sets stand in for a designer's tast
 
 ### v1.5: Field tools
 
+**Status:** shipped (v1.5.0).
+
 For work done standing up, on a phone, in bright light or with gloves: competitions, workshops, warehouses. Large targets,
 no hover dependence, undo instead of confirm where it is safe.
 
@@ -1041,7 +1043,7 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Built on:** NumberField semantics (`role="spinbutton"`), Pointer Events, `navigator.vibrate` where available.
 - **Key props:** `v-model`, `min`, `max`, `step`, `label`, `haptics`, `history` (undo depth), `size` (up to 64px targets).
 - **Accessibility:** Arrow keys, Page Up/Down, Home/End; changes announced politely; undo is a real button.
-- **Complexity:** M. **Novatron:** scout match counters, stock counting.
+- **Complexity:** M.
 
 #### ElfHoldButton
 
@@ -1051,7 +1053,7 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Key props:** `duration`, `label`, `holdingLabel`, `variant`, emits `confirm`.
 - **Accessibility:** Holding is not required for everyone: a second activation within a short time or an `aria-describedby`
   hint plus a fallback confirm keeps it operable for users who cannot hold (WCAG 2.5.1 / 2.5.7).
-- **Complexity:** M. **Novatron:** stock "remove item", scout "reset match".
+- **Complexity:** M.
 
 #### ElfBracket
 
@@ -1060,7 +1062,7 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Key props:** `rounds` (matches with participants and scores), `type` (`single`, `double`), `v-model:highlight`, match slot.
 - **Accessibility:** Each round is a labelled list; matches announce participants, scores and winner; arrow keys move between
   matches.
-- **Complexity:** L. **Novatron:** playoff brackets in scout; also esports and school tournaments.
+- **Complexity:** L.
 
 #### ElfRankList
 
@@ -1070,7 +1072,7 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Key props:** `v-model` (items), `itemKey`, `label`, item slot, `disabled`.
 - **Accessibility:** Reorder announced through a live region ("Team 254 moved to position 3 of 24"); every drag action has a
   keyboard and a button path.
-- **Complexity:** M. **Novatron:** scout alliance selection.
+- **Complexity:** M.
 
 #### ElfEventTimeline
 
@@ -1080,7 +1082,7 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Key props:** `duration`, `v-model:time`, `events` (`{ time, label, kind }[]`), `media` (element ref), `zoom`.
 - **Accessibility:** The scrubber is a slider with a time `valueText`; markers are buttons in time order; keys jump to the
   next or previous event.
-- **Complexity:** L. **Novatron:** scout match video review.
+- **Complexity:** L.
 
 #### ElfUnitInput
 
@@ -1089,16 +1091,16 @@ no hover dependence, undo instead of confirm where it is safe.
 - **Built on:** NumberField plus Select for the unit.
 - **Key props:** `v-model` (value in a base unit), `units` (definitions with factors), `v-model:unit`, `precision`.
 - **Accessibility:** The unit is part of the accessible name and `valueText`; conversion does not move focus.
-- **Complexity:** M. **Novatron:** stock parts, robot build specs.
+- **Complexity:** M.
 
 #### ElfLogbook
 
 - **Purpose:** A stream of timestamped entries with author, tags and a composer at the end. Pit logs, lab notebooks,
   incident notes.
 - **Built on:** a feed (`role="feed"`) with articles, Timeline styling, Textarea composer.
-- **Key props:** `entries`, `groupBy` (`day`, `match`), `v-model:draft`, emits `submit`, entry slot.
+- **Key props:** `entries`, `groupBy` (`day` or a function), `v-model:draft`, emits `submit`, entry slot.
 - **Accessibility:** APG Feed pattern (Page Up/Down between entries); times use `<time datetime>`.
-- **Complexity:** M. **Novatron:** pit notes in scout, stock change notes.
+- **Complexity:** M.
 
 ### v1.6: Shape language and tooling
 
