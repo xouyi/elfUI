@@ -10,15 +10,15 @@ import { ElfButton, ElfHoverCard, ElfHoverCardContent, ElfHoverCardTrigger } fro
     <ElfHoverCard default-open>
       <ElfHoverCardTrigger as-child>
         <ElfButton variant="outline" glass>
-          @novatron
+          @harbourbikes
         </ElfButton>
       </ElfHoverCardTrigger>
       <ElfHoverCardContent glass side="bottom">
         <p class="text-sm font-medium">
-          Novatron Robotics
+          Harbour Bikes
         </p>
         <p class="text-sm text-muted-foreground">
-          FRC Team 10202, Istanbul.
+          Bike shop and repair workshop.
         </p>
       </ElfHoverCardContent>
     </ElfHoverCard>

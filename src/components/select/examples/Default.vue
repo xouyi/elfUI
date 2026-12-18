@@ -2,30 +2,30 @@
 import { ElfLabel, ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const subteam = ref('')
+const studio = ref('')
 </script>
 
 <template>
   <div class="grid w-64 gap-2">
-    <ElfLabel for="select-subteam">
-      Subteam
+    <ElfLabel for="select-studio">
+      Studio
     </ElfLabel>
-    <ElfSelect v-model="subteam">
-      <ElfSelectTrigger id="select-subteam">
-        <ElfSelectValue placeholder="Choose a subteam" />
+    <ElfSelect v-model="studio">
+      <ElfSelectTrigger id="select-studio">
+        <ElfSelectValue placeholder="Choose a studio" />
       </ElfSelectTrigger>
       <ElfSelectContent>
-        <ElfSelectItem value="mechanical">
-          Mechanical
+        <ElfSelectItem value="pottery">
+          Pottery
         </ElfSelectItem>
-        <ElfSelectItem value="electrical">
-          Electrical
+        <ElfSelectItem value="printmaking">
+          Printmaking
         </ElfSelectItem>
-        <ElfSelectItem value="software">
-          Software
+        <ElfSelectItem value="weaving">
+          Weaving
         </ElfSelectItem>
-        <ElfSelectItem value="business">
-          Business and outreach
+        <ElfSelectItem value="shop">
+          Shop and events
         </ElfSelectItem>
       </ElfSelectContent>
     </ElfSelect>

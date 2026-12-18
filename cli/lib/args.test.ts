@@ -16,8 +16,8 @@ describe('parseArgs', () => {
   })
 
   it('reads the design value flags and --force as a boolean', () => {
-    const a = parseArgs(['design', '--product', 'a scouting tool', '--energy=2', '--force'])
-    expect(a.flags).toEqual({ product: 'a scouting tool', energy: '2', force: true })
+    const a = parseArgs(['design', '--product', 'a booking tool', '--energy=2', '--force'])
+    expect(a.flags).toEqual({ product: 'a booking tool', energy: '2', force: true })
   })
 
   it('maps --version and -h', () => {

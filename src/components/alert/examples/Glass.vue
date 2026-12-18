@@ -13,12 +13,12 @@ import { ElfAlert, ElfAlertDescription, ElfAlertTitle } from '@xouyi/elfui'
         <ElfAlertDescription>Registration opens next week.</ElfAlertDescription>
       </ElfAlert>
       <ElfAlert variant="success" glass>
-        <ElfAlertTitle>Inspection passed</ElfAlertTitle>
-        <ElfAlertDescription>You can queue for your first match.</ElfAlertDescription>
+        <ElfAlertTitle>Return confirmed</ElfAlertTitle>
+        <ElfAlertDescription>Your books are checked in.</ElfAlertDescription>
       </ElfAlert>
       <ElfAlert variant="warning" glass>
-        <ElfAlertTitle>Battery 3 is low</ElfAlertTitle>
-        <ElfAlertDescription>Swap it before the next match.</ElfAlertDescription>
+        <ElfAlertTitle>Your loan ends soon</ElfAlertTitle>
+        <ElfAlertDescription>Renew it before it falls due.</ElfAlertDescription>
       </ElfAlert>
       <ElfAlert variant="destructive" glass>
         <ElfAlertTitle>Could not save</ElfAlertTitle>

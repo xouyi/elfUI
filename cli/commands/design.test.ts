@@ -17,7 +17,7 @@ afterEach(() => {
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true })
 })
 const quiet = () => vi.spyOn(console, 'log').mockImplementation(() => {})
-const flags = ['--product', 'a match-scouting tool', '--audience', 'students in the stands, on phones', '--yes']
+const flags = ['--product', 'a field inspection tool', '--audience', 'building surveyors, on phones', '--yes']
 
 describe('elfui design', () => {
   it('writes DESIGN.md from flags following the guide template', async () => {
@@ -26,7 +26,7 @@ describe('elfui design', () => {
     expect(await run(['design', ...flags, '--theme', 'nova', '--energy', '1', '--rhythm', '2', '--motion', '1', '--cwd', cwd])).toBe(0)
     const text = readFileSync(join(cwd, 'DESIGN.md'), 'utf8')
     expect(text).toContain('# Design direction')
-    expect(text).toContain('Reading this as: a match-scouting tool for students in the stands, on phones, in a hard-edged engineering style.')
+    expect(text).toContain('Reading this as: a field inspection tool for building surveyors, on phones, in a hard-edged engineering style.')
     expect(text).toContain('Dials: ENERGY 1 / RHYTHM 2 / MOTION 1')
     for (const label of ['- Theme: nova (', '- Accent moment: ', '- Glass: ', '- Typeface: ', '- Identity motif: ', '- Numbers: ']) expect(text).toContain(label)
     expect(text).toContain('0px corners')

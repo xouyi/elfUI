@@ -2,16 +2,16 @@
 import { ElfVisuallyHidden } from '@xouyi/elfui'
 
 const rows = [
-  { name: 'Ayşe Demir', role: 'Captain', status: 'Active' },
+  { name: 'Ayşe Demir', role: 'Chair', status: 'Active' },
   { name: 'Mert Kaya', role: 'Programming lead', status: 'Active' },
-  { name: 'Elif Yıldız', role: 'Mentor', status: 'On leave' },
+  { name: 'Elif Yıldız', role: 'Treasurer', status: 'On leave' },
 ]
 </script>
 
 <template>
   <table class="w-full max-w-md border-collapse text-left text-sm">
     <ElfVisuallyHidden as="caption">
-      Team roster with role and status
+      Club members with role and status
     </ElfVisuallyHidden>
     <thead>
       <tr class="border-b border-border text-muted-foreground">

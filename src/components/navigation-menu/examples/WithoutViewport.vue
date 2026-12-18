@@ -13,22 +13,22 @@ import {
   <ElfNavigationMenu :viewport="false">
     <ElfNavigationMenuList>
       <ElfNavigationMenuItem>
-        <ElfNavigationMenuTrigger>Teams</ElfNavigationMenuTrigger>
+        <ElfNavigationMenuTrigger>Studios</ElfNavigationMenuTrigger>
         <ElfNavigationMenuContent>
           <ul class="grid w-56 gap-1">
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Mechanics</span>
+                <span class="font-medium">Pottery</span>
               </ElfNavigationMenuLink>
             </li>
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Software</span>
+                <span class="font-medium">Weaving</span>
               </ElfNavigationMenuLink>
             </li>
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Outreach</span>
+                <span class="font-medium">Events</span>
               </ElfNavigationMenuLink>
             </li>
           </ul>

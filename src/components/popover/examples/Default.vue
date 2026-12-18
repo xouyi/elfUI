@@ -18,7 +18,7 @@ import { ElfButton, ElfInput, ElfLabel, ElfPopover, ElfPopoverContent, ElfPopove
           <ElfLabel for="popover-name">
             Name
           </ElfLabel>
-          <ElfInput id="popover-name" default-value="Battery 12V" />
+          <ElfInput id="popover-name" default-value="Inner tube 700c" />
         </div>
       </div>
     </ElfPopoverContent>

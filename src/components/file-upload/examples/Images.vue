@@ -8,7 +8,7 @@ const photos = ref<File[]>([])
 <template>
   <div class="w-full max-w-md">
     <ElfFileUpload v-model="photos" accept="image/*" multiple>
-      Robot photos: PNG, JPG or WebP
+      Product photos: PNG, JPG or WebP
     </ElfFileUpload>
   </div>
 </template>

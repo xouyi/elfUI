@@ -2,7 +2,7 @@
 import { ElfAutocomplete } from '@xouyi/elfui'
 import { onBeforeUnmount, ref, watch } from 'vue'
 
-const teams = ['Novatron Robotics', 'Nova Gears', 'Northern Lights', 'Neon Wrench', 'Night Owls', 'Nuts and Bolts']
+const shops = ['Harbour Bikes', 'Hartley Cycles', 'Northern Wheels', 'Spoke and Chain', 'Pedal Works', 'Norwood Cycles']
 
 let debounceTimer: ReturnType<typeof setTimeout> | undefined
 let searchTimer: ReturnType<typeof setTimeout> | undefined
@@ -10,7 +10,7 @@ let searchTimer: ReturnType<typeof setTimeout> | undefined
 // A pretend search API that answers after 300 ms. Replace it with your own fetch.
 function search(query: string): Promise<string[]> {
   return new Promise((resolve) => {
-    searchTimer = setTimeout(() => resolve(teams.filter(name => name.toLowerCase().includes(query.toLowerCase()))), 300)
+    searchTimer = setTimeout(() => resolve(shops.filter(name => name.toLowerCase().includes(query.toLowerCase()))), 300)
   })
 }
 
@@ -51,8 +51,8 @@ onBeforeUnmount(() => {
       :suggestions="results"
       :loading="loading"
       ignore-filter
-      placeholder="Search teams"
-      aria-label="Search teams"
+      placeholder="Search shops"
+      aria-label="Search shops"
     />
   </div>
 </template>

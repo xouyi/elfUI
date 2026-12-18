@@ -13,9 +13,9 @@ import { Calendar, ClipboardList, Settings, User, Wrench } from '@lucide/vue'
           <Calendar />
           Schedule
         </ElfCommandItem>
-        <ElfCommandItem value="Pit checklist" :keywords="['robot', 'inspection']">
+        <ElfCommandItem value="Gear checklist" :keywords="['equipment', 'inspection']">
           <ClipboardList />
-          Pit checklist
+          Gear checklist
         </ElfCommandItem>
         <ElfCommandItem value="Tools">
           <Wrench />

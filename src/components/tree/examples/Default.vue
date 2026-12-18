@@ -14,23 +14,23 @@ const files: FileNode[] = [
     label: 'src',
     children: [
       {
-        id: 'src/subsystems',
-        label: 'subsystems',
+        id: 'src/services',
+        label: 'services',
         children: [
-          { id: 'src/subsystems/Drive.java', label: 'Drive.java' },
-          { id: 'src/subsystems/Arm.java', label: 'Arm.java' },
+          { id: 'src/services/Orders.ts', label: 'Orders.ts' },
+          { id: 'src/services/Billing.ts', label: 'Billing.ts' },
         ],
       },
-      { id: 'src/Robot.java', label: 'Robot.java' },
-      { id: 'src/Constants.java', label: 'Constants.java' },
+      { id: 'src/App.ts', label: 'App.ts' },
+      { id: 'src/Config.ts', label: 'Config.ts' },
     ],
   },
   {
-    id: 'vendordeps',
-    label: 'vendordeps',
-    children: [{ id: 'vendordeps/Phoenix6.json', label: 'Phoenix6.json' }],
+    id: 'vendor',
+    label: 'vendor',
+    children: [{ id: 'vendor/Locale.json', label: 'Locale.json' }],
   },
-  { id: 'build.gradle', label: 'build.gradle' },
+  { id: 'package.json', label: 'package.json' },
 ]
 
 const expanded = ref(['src'])
@@ -40,7 +40,7 @@ const expanded = ref(['src'])
   <ElfTree
     v-model:expanded="expanded"
     :items="files"
-    aria-label="Robot project files"
+    aria-label="Project files"
     class="w-full max-w-xs"
   />
 </template>

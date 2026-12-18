@@ -2,9 +2,9 @@
 import { Plus } from '@lucide/vue'
 
 const members = ref([
-  { name: 'Elif Demir', role: 'Programming', status: 'Active' },
-  { name: 'Mert Kaya', role: 'Mechanical', status: 'Active' },
-  { name: 'Zeynep Aydin', role: 'Outreach', status: 'On leave' },
+  { name: 'Elif Demir', role: 'Ride leader', status: 'Active' },
+  { name: 'Mert Kaya', role: 'Treasurer', status: 'Active' },
+  { name: 'Zeynep Aydin', role: 'Social', status: 'On leave' },
 ])
 
 const open = ref(false)

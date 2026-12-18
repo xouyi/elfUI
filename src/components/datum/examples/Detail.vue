@@ -8,14 +8,14 @@ import { ElfDatum } from '@xouyi/elfui'
     <ElfDatum
       value="7.5 : 1"
       label="Gear ratio"
-      source="Drivetrain datasheet"
+      source="Hub datasheet"
       as-of="2026-01-20T09:00:00+03:00"
       now="2026-03-14T14:20:00+03:00"
-      time-zone="Europe/Istanbul"
+      time-zone="Africa/Nairobi"
     >
       <template #detail>
         <p class="text-xs text-muted-foreground">
-          Confirmed against the gearbox that is installed in the robot.
+          Confirmed against the gearbox that is installed in the bike.
         </p>
       </template>
     </ElfDatum>

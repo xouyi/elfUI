@@ -9,7 +9,7 @@ import { ElfButton, ElfEmpty, ElfEmptyContent, ElfEmptyDescription, ElfEmptyHead
       <ElfEmptyMedia>
         <SearchX />
       </ElfEmptyMedia>
-      <ElfEmptyTitle>No results for "swerve"</ElfEmptyTitle>
+      <ElfEmptyTitle>No results for "tent pegs"</ElfEmptyTitle>
       <ElfEmptyDescription>Try a different keyword or clear the filters.</ElfEmptyDescription>
     </ElfEmptyHeader>
     <ElfEmptyContent>

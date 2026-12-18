@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<LinkProps>(), {
 })
 
 defineSlots<{
-  /** The link text. Write text that says where the link goes ("Match Q12 report"), not "click here". */
+  /** The link text. Write text that says where the link goes ("Order Q12 report"), not "click here". */
   default?: () => unknown
 }>()
 

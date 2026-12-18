@@ -3,38 +3,38 @@ import type { DataTablePagination, DataTableSorting } from '@xouyi/elfui'
 import { createDataTableColumnHelper, ElfDataTable } from '@xouyi/elfui'
 import { ref, watch } from 'vue'
 
-interface Sponsor {
+interface Supplier {
   id: number
   name: string
   amount: number
 }
 
 // A stand-in for an HTTP call: the "server" filters, sorts and slices 47 rows.
-const database: Sponsor[] = Array.from({ length: 47 }, (_, i) => ({
+const database: Supplier[] = Array.from({ length: 47 }, (_, i) => ({
   id: i + 1,
-  name: `Sponsor ${String.fromCharCode(65 + (i * 7) % 26)}${i + 1}`,
+  name: `Supplier ${String.fromCharCode(65 + (i * 7) % 26)}${i + 1}`,
   amount: ((i * 37) % 50) * 100 + 500,
 }))
 
-async function fetchSponsors(query: { search: string, sorting: DataTableSorting, pageIndex: number, pageSize: number }) {
+async function fetchSuppliers(query: { search: string, sorting: DataTableSorting, pageIndex: number, pageSize: number }) {
   await new Promise(resolve => setTimeout(resolve, 250))
   let rows = database.filter(r => r.name.toLowerCase().includes(query.search.toLowerCase()))
   const sort = query.sorting[0]
   if (sort) {
-    const key = sort.id as keyof Sponsor
+    const key = sort.id as keyof Supplier
     rows = [...rows].sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0) * (sort.desc ? -1 : 1))
   }
   const start = query.pageIndex * query.pageSize
   return { rows: rows.slice(start, start + query.pageSize), total: rows.length }
 }
 
-const col = createDataTableColumnHelper<Sponsor>()
+const col = createDataTableColumnHelper<Supplier>()
 const columns = [
-  col.accessor('name', { header: 'Sponsor' }),
-  col.accessor('amount', { header: 'Amount (TRY)' }),
+  col.accessor('name', { header: 'Supplier' }),
+  col.accessor('amount', { header: 'Amount (EUR)' }),
 ]
 
-const rows = ref<Sponsor[]>([])
+const rows = ref<Supplier[]>([])
 const total = ref(0)
 const loading = ref(false)
 const sorting = ref<DataTableSorting>([])
@@ -46,7 +46,7 @@ let request = 0
 watch([sorting, search, pagination], async () => {
   const id = ++request
   loading.value = true
-  const result = await fetchSponsors({ search: search.value, sorting: sorting.value, ...pagination.value })
+  const result = await fetchSuppliers({ search: search.value, sorting: sorting.value, ...pagination.value })
   if (id !== request) return
   rows.value = result.rows
   total.value = result.total
@@ -59,7 +59,7 @@ watch([sorting, search, pagination], async () => {
     v-model:sorting="sorting"
     v-model:global-filter="search"
     v-model:pagination="pagination"
-    caption="Sponsors"
+    caption="Suppliers"
     :columns="columns"
     :data="rows"
     row-key="id"

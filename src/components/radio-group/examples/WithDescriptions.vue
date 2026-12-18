@@ -4,9 +4,9 @@ import { ref } from 'vue'
 
 const plan = ref('standard')
 const plans = [
-  { value: 'standard', label: 'Standard', text: 'Practice sessions on weekdays after school.' },
-  { value: 'extended', label: 'Extended', text: 'Weekdays plus Saturday build days.' },
-  { value: 'competition', label: 'Competition', text: 'Everything above, plus travel to events.' },
+  { value: 'standard', label: 'Standard', text: 'Classes on weekday evenings.' },
+  { value: 'extended', label: 'Extended', text: 'Weekday evenings plus Saturday workshops.' },
+  { value: 'full', label: 'Full', text: 'Everything above, plus weekend trips.' },
 ]
 </script>
 

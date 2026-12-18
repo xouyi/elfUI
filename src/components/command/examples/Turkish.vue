@@ -14,13 +14,13 @@ import { Calendar, ClipboardList, Users } from '@lucide/vue'
             <Calendar />
             Takvim
           </ElfCommandItem>
-          <ElfCommandItem value="Takım listesi">
+          <ElfCommandItem value="Üye listesi">
             <Users />
-            Takım listesi
+            Üye listesi
           </ElfCommandItem>
-          <ElfCommandItem value="Pit kontrol listesi">
+          <ElfCommandItem value="Ekipman kontrol listesi">
             <ClipboardList />
-            Pit kontrol listesi
+            Ekipman kontrol listesi
           </ElfCommandItem>
         </ElfCommandGroup>
       </ElfCommandList>

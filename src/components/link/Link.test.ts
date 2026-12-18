@@ -6,9 +6,9 @@ import { Link } from '.'
 
 describe('Link', () => {
   it('renders an always-underlined anchor with the inline variant', () => {
-    const w = mount(Link, { attrs: { href: '/matches/q12' }, slots: { default: 'Match Q12' } })
+    const w = mount(Link, { attrs: { href: '/orders/q12' }, slots: { default: 'Order Q12' } })
     expect(w.element.tagName).toBe('A')
-    expect(w.attributes('href')).toBe('/matches/q12')
+    expect(w.attributes('href')).toBe('/orders/q12')
     expect(w.attributes('data-slot')).toBe('link')
     expect(w.attributes('data-variant')).toBe('inline')
     expect(w.classes()).toEqual(expect.arrayContaining(['underline', 'text-primary', 'hover:decoration-2', 'focus-visible:outline-ring']))

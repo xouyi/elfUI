@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { ElfCodeBlock } from '@xouyi/elfui'
 
-const code = `const drive = new SwerveDrive({
-  modules: 4,
-  maxSpeed: 4.5,
-  gyro: 'navx',
+const code = `const climate = new Greenhouse({
+  zones: 4,
+  maxTemp: 28,
+  sensor: 'dht22',
 })
 
-drive.setHeading(0)
-drive.enable()`
+climate.setTarget(21)
+climate.enable()`
 </script>
 
 <template>
-  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" filename="robot.ts" line-numbers :highlight-lines="[2, '4-6']" />
+  <ElfCodeBlock class="w-full max-w-xl" :code="code" lang="ts" filename="greenhouse.ts" line-numbers :highlight-lines="[2, '4-6']" />
 </template>

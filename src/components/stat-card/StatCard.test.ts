@@ -78,7 +78,7 @@ describe('StatCard', () => {
   })
 
   it('marks the value as sample data visibly and for assistive technology', () => {
-    const w = mount(StatCard, { props: { label: 'Matches scouted', value: 24, placeholder: true } })
+    const w = mount(StatCard, { props: { label: 'Books returned', value: 24, placeholder: true } })
     expect(w.attributes('data-placeholder')).toBe('')
     expect(w.classes()).toContain('border-dashed')
     const marker = w.get('[data-slot="stat-card-placeholder"]')
@@ -86,7 +86,7 @@ describe('StatCard', () => {
     expect(marker.attributes('aria-hidden')).toBe('true')
     const description = w.get(`[id="${w.attributes('aria-describedby')}"]`)
     expect(description.text()).toBe('This value is sample data, not a measurement.')
-    expect(w.get('[data-slot="stat-card-label"]').text()).toBe('Matches scouted')
+    expect(w.get('[data-slot="stat-card-label"]').text()).toBe('Books returned')
   })
 
   it('lets placeholderLabel replace the marker and changes nothing without placeholder', () => {

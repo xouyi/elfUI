@@ -2,7 +2,7 @@
 import { ElfButton, ElfField, ElfFieldControl, ElfTagsInput } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const tags = ref(['frc', 'robotics'])
+const tags = ref(['hiking', 'photography'])
 const submitted = ref('')
 
 function onSubmit(event: Event) {

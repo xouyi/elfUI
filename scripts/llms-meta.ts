@@ -1513,10 +1513,3 @@ export const antiSlopRules = [
   'Typography: pick a deliberate pairing, not default Inter/system on every heading. Load the theme\'s recommended web font yourself (the library never downloads one), apply font-sans to body and font-display to headings, use tabular-nums for aligned or changing figures, cap body measure near 65ch, use the real "…" character and sentence case, and emphasise UI text with weight, not italics. Light text on a dark ground needs slightly more line height and, for a thin face, one step more weight.',
   'Break it before you ship it: test every screen with worst-case data (60-character names without spaces, one-letter names, 1,234,567,890, empty and one-row lists, missing images) at 360px, and leave a human review between generation and release instead of running until green and shipping. Read the Corrections section of DESIGN.md first and record each design correction with elfui design --add-correction "<rule>" --reason "<why>". Answer each checklist item with evidence (a file, a selector or a measured value), and run the squint test: blurred, the primary element, the secondary element and the main groups are still recognisable in order.',
 ]
-
-export const novaRules = [
-  'Use data-theme="nova" (or the `elfui: { theme: "nova" }` option in nuxt.config; the config key stays `elfui`) for anything representing Novatron Robotics (FRC Team 10202).',
-  'Palette: obsidian black background (#050505 / #09090b) and Novatron gold (#ffcc00) primary. 100% dark mode.',
-  'Geometry is sharp: 0px border radius everywhere. Never add rounded-* overrides or rounded arbitrary values.',
-  'Downstream user-facing copy for Novatron apps is Turkish; code, identifiers and comments are English.',
-]

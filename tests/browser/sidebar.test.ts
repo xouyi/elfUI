@@ -152,7 +152,7 @@ describe.each(themes)('Sidebar in the %s theme', (theme) => {
       await userEvent.keyboard('{Enter}')
       await settle(300)
       expect(button.getAttribute('aria-expanded')).toBe('true')
-      expect(document.querySelector('[data-slot="sidebar-menu-sub"]')!.textContent).toContain('Vision')
+      expect(document.querySelector('[data-slot="sidebar-menu-sub"]')!.textContent).toContain('Gear list')
       expect(await axeViolations(document)).toEqual([])
     })
   })

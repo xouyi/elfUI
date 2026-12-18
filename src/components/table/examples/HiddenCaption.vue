@@ -5,28 +5,28 @@ import { ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, Elf
 <template>
   <div class="grid gap-2">
     <h3 class="text-sm font-medium">
-      Battery log
+      Fridge log
     </h3>
-    <ElfTable caption="Battery log" caption-hidden>
+    <ElfTable caption="Fridge log" caption-hidden>
       <ElfTableHeader>
         <ElfTableRow>
-          <ElfTableHead>Battery</ElfTableHead>
+          <ElfTableHead>Fridge</ElfTableHead>
           <ElfTableHead class="text-right">
-            Voltage
+            Temperature
           </ElfTableHead>
         </ElfTableRow>
       </ElfTableHeader>
       <ElfTableBody>
         <ElfTableRow selected>
-          <ElfTableCell>B-01</ElfTableCell>
+          <ElfTableCell>F-01</ElfTableCell>
           <ElfTableCell class="text-right tabular-nums">
-            12.4 V
+            3.4 °C
           </ElfTableCell>
         </ElfTableRow>
         <ElfTableRow>
-          <ElfTableCell>B-02</ElfTableCell>
+          <ElfTableCell>F-02</ElfTableCell>
           <ElfTableCell class="text-right tabular-nums">
-            12.1 V
+            4.1 °C
           </ElfTableCell>
         </ElfTableRow>
       </ElfTableBody>

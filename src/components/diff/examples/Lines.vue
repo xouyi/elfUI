@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ElfDiff } from '@xouyi/elfui'
 
-const before = 'role: scout\npermissions:\n  - scout.view\n  - scout.submit\n'
-const after = 'role: scout\npermissions:\n  - scout.view\n  - scout.submit\n  - scout.export\n'
+const before = 'role: editor\npermissions:\n  - articles.view\n  - articles.submit\n'
+const after = 'role: editor\npermissions:\n  - articles.view\n  - articles.submit\n  - articles.export\n'
 </script>
 
 <template>

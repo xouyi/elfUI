@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const theme = useDemoTheme()
-const team = reactive({ name: 'Novatron Robotics', number: '10202' })
+const club = reactive({ name: 'Riverside Cycling Club', founded: '2014' })
 const saved = ref(false)
 </script>
 
@@ -21,17 +21,17 @@ const saved = ref(false)
       <ElfTabsContent value="profile">
         <ElfCard>
           <ElfCardHeader>
-            <ElfCardTitle>Team profile</ElfCardTitle>
+            <ElfCardTitle>Club profile</ElfCardTitle>
             <ElfCardDescription>Shown on every exported report.</ElfCardDescription>
           </ElfCardHeader>
           <ElfCardContent class="grid gap-4 sm:grid-cols-2">
             <div class="grid gap-1.5">
-              <label for="team-name" class="text-sm font-medium">Team name</label>
-              <ElfInput id="team-name" v-model="team.name" />
+              <label for="club-name" class="text-sm font-medium">Club name</label>
+              <ElfInput id="club-name" v-model="club.name" />
             </div>
             <div class="grid gap-1.5">
-              <label for="team-number" class="text-sm font-medium">Team number</label>
-              <ElfInput id="team-number" v-model="team.number" inputmode="numeric" />
+              <label for="club-founded" class="text-sm font-medium">Year founded</label>
+              <ElfInput id="club-founded" v-model="club.founded" inputmode="numeric" />
             </div>
           </ElfCardContent>
           <ElfCardFooter class="gap-3">
@@ -58,15 +58,15 @@ const saved = ref(false)
       <ElfTabsContent value="danger">
         <ElfCard>
           <ElfCardHeader>
-            <ElfCardTitle>Delete season data</ElfCardTitle>
-            <ElfCardDescription>This permanently removes every match log.</ElfCardDescription>
+            <ElfCardTitle>Delete ride history</ElfCardTitle>
+            <ElfCardDescription>This permanently removes every logged ride.</ElfCardDescription>
           </ElfCardHeader>
           <ElfCardFooter>
             <ElfDialog>
               <ElfDialogTrigger as-child><ElfButton variant="destructive">Delete data</ElfButton></ElfDialogTrigger>
               <ElfDialogContent>
                 <ElfDialogHeader>
-                  <ElfDialogTitle>Delete all season data?</ElfDialogTitle>
+                  <ElfDialogTitle>Delete all ride history?</ElfDialogTitle>
                   <ElfDialogDescription>This action cannot be undone.</ElfDialogDescription>
                 </ElfDialogHeader>
                 <ElfDialogFooter show-close-button>

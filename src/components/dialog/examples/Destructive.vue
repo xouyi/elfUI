@@ -6,12 +6,12 @@ import { ElfButton, ElfDialog, ElfDialogContent, ElfDialogDescription, ElfDialog
   <ElfDialog>
     <ElfDialogTrigger as-child>
       <ElfButton variant="destructive">
-        Delete match log
+        Delete booking
       </ElfButton>
     </ElfDialogTrigger>
     <ElfDialogContent>
       <ElfDialogHeader>
-        <ElfDialogTitle>Delete match log?</ElfDialogTitle>
+        <ElfDialogTitle>Delete booking?</ElfDialogTitle>
         <ElfDialogDescription>This action cannot be undone.</ElfDialogDescription>
       </ElfDialogHeader>
       <ElfDialogFooter show-close-button>

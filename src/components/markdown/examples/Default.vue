@@ -1,25 +1,25 @@
 <script setup lang="ts">
 import { ElfMarkdown } from '@xouyi/elfui'
 
-const source = `# Lesson 2: Driving a swerve module
+const source = `# Lesson 2: Adjusting a rear derailleur
 
-A swerve module has **two motors**: one steers the wheel and one drives it. Read the [WPILib docs](https://docs.wpilib.org) for the full API.
+A rear derailleur has **two screws**: one sets the low limit and one sets the high limit. Read the [Park Tool guide](https://www.parktool.com) for the full steps.
 
 ## Before you start
 
-- Charge the battery
-- Check the \`CAN\` wiring
-- Tell the pit crew
+- Clean the chain
+- Check the \`B-tension\` screw
+- Tell the workshop lead
 
-1. Enable the robot
-2. Rotate the module to \`0\` degrees
-3. Drive forward slowly
+1. Put the bike on the stand
+2. Shift to the smallest cog
+3. Turn the pedals slowly
 
-> Never test a swerve drive on the floor without the robot on blocks.
+> Never adjust a derailleur with the bike held only by the saddle.
 
 ---
 
-Next: field-oriented control.`
+Next: indexing the shifter.`
 </script>
 
 <template>

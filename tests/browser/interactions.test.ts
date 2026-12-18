@@ -958,7 +958,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('exposes a hidden caption as the table name', async () => {
       setTheme(theme)
       await show(VisuallyHiddenTable)
-      await expect.element(page.getByRole('table', { name: 'Team roster with role and status' })).toBeInTheDocument()
+      await expect.element(page.getByRole('table', { name: 'Club members with role and status' })).toBeInTheDocument()
     })
   })
 
@@ -1293,7 +1293,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('has one tab stop (the checked radio) and arrow keys move focus and selection, wrapping at the ends', async () => {
       setTheme(theme)
       const { el } = await show(RadioGroupDefault)
-      expect(el.querySelector('[role="radiogroup"]')?.getAttribute('aria-label')).toBe('Subteam')
+      expect(el.querySelector('[role="radiogroup"]')?.getAttribute('aria-label')).toBe('Studio')
       expect(checked(el)).toBe(2)
       await userEvent.tab()
       expect(document.activeElement).toBe(radios(el)[2])
@@ -1314,10 +1314,10 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('selects with a click on the label and exposes the accessible name', async () => {
       setTheme(theme)
       const { el } = await show(RadioGroupDefault)
-      await userEvent.click(el.querySelector('label[for="radio-mechanical"]')!)
+      await userEvent.click(el.querySelector('label[for="radio-pottery"]')!)
       expect(checked(el)).toBe(0)
-      await expect.element(page.getByRole('radio', { name: 'Mechanical' })).toBeChecked()
-      await expect.element(page.getByRole('radiogroup', { name: 'Subteam' })).toBeInTheDocument()
+      await expect.element(page.getByRole('radio', { name: 'Pottery' })).toBeChecked()
+      await expect.element(page.getByRole('radiogroup', { name: 'Studio' })).toBeInTheDocument()
     })
 
     it('draws the checked dot only for the selected item and a focus ring on keyboard focus', async () => {
@@ -1390,7 +1390,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       const { el } = await show(SwitchDefault)
       await userEvent.click(el.querySelector('label')!)
       expect(el.querySelector('[role="switch"]')!.getAttribute('aria-checked')).toBe('false')
-      await expect.element(page.getByRole('switch', { name: 'Match reminders' })).toBeInTheDocument()
+      await expect.element(page.getByRole('switch', { name: 'Appointment reminders' })).toBeInTheDocument()
     })
 
     it('slides the thumb across the track when it turns on', async () => {
@@ -1445,7 +1445,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       const { el } = await show(SelectDefault)
       const t = trigger(el)
       expect(t.getAttribute('aria-expanded')).toBe('false')
-      expect(t.textContent).toContain('Choose a subteam')
+      expect(t.textContent).toContain('Choose a studio')
       await userEvent.tab()
       expect(document.activeElement).toBe(t)
 
@@ -1454,13 +1454,13 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
         await settle(150)
         expect(t.getAttribute('aria-expanded'), `${key} opens the list`).toBe('true')
         expect(listbox(), `${key} renders a listbox`).not.toBeNull()
-        expect(options().map(o => o.textContent?.trim())).toEqual(['Mechanical', 'Electrical', 'Software', 'Business and outreach'])
+        expect(options().map(o => o.textContent?.trim())).toEqual(['Pottery', 'Printmaking', 'Weaving', 'Shop and events'])
         await userEvent.keyboard('{Escape}')
         await settle(200)
         expect(listbox()).toBeNull()
         expect(t.getAttribute('aria-expanded')).toBe('false')
         expect(document.activeElement, 'focus returns to the trigger').toBe(t)
-        expect(t.textContent, 'Escape keeps the value').toContain('Choose a subteam')
+        expect(t.textContent, 'Escape keeps the value').toContain('Choose a studio')
       }
     })
 
@@ -1484,14 +1484,14 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await userEvent.keyboard('{ArrowDown}{Enter}')
       await settle(200)
       expect(listbox()).toBeNull()
-      expect(t.textContent).toContain('Electrical')
+      expect(t.textContent).toContain('Printmaking')
       expect(t.hasAttribute('data-placeholder')).toBe(false)
       expect(document.activeElement).toBe(t)
 
       await userEvent.keyboard('{Enter}')
       await settle(150)
       const selected = options().find(o => o.getAttribute('aria-selected') === 'true')
-      expect(selected?.textContent?.trim(), 'the selected option is marked').toBe('Electrical')
+      expect(selected?.textContent?.trim(), 'the selected option is marked').toBe('Printmaking')
       expect(selected?.hasAttribute('data-highlighted'), 'and highlighted when reopened').toBe(true)
     })
 
@@ -1503,16 +1503,16 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await settle(150)
       await userEvent.keyboard('s')
       await settle()
-      expect(options()[highlighted()]?.textContent?.trim()).toBe('Software')
+      expect(options()[highlighted()]?.textContent?.trim()).toBe('Shop and events')
       await settle(1100) // typeahead forgets the typed characters after one second
-      await userEvent.keyboard('b')
+      await userEvent.keyboard('w')
       await settle()
-      expect(options()[highlighted()]?.textContent?.trim()).toBe('Business and outreach')
+      expect(options()[highlighted()]?.textContent?.trim()).toBe('Weaving')
       await userEvent.click(options()[0]!)
       await settle(200)
       expect(listbox()).toBeNull()
-      expect(trigger(el).textContent).toContain('Mechanical')
-      await expect.element(page.getByRole('combobox', { name: 'Subteam' })).toBeInTheDocument()
+      expect(trigger(el).textContent).toContain('Pottery')
+      await expect.element(page.getByRole('combobox', { name: 'Studio' })).toBeInTheDocument()
     })
 
     it('opens with the pointer, closes on an outside click and keeps the list inside the viewport', async () => {
@@ -1540,14 +1540,14 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await settle(150)
       const groups = [...document.querySelectorAll('[role="group"]')]
       expect(groups).toHaveLength(2)
-      expect(document.querySelector('[data-slot="select-label"]')?.textContent).toBe('Turkey')
+      expect(document.querySelector('[data-slot="select-label"]')?.textContent).toBe('Portugal')
       expect(document.querySelector('[data-slot="select-separator"]')).not.toBeNull()
       const lyon = options().find(o => o.textContent?.includes('Lyon'))!
       expect(lyon.getAttribute('aria-disabled')).toBe('true')
       await userEvent.keyboard('{End}')
       await settle()
-      expect(options()[highlighted()]?.textContent?.trim(), 'End skips the disabled option').toBe('Rotterdam District')
-      expect(trigger(el).textContent).toContain('Istanbul Regional')
+      expect(options()[highlighted()]?.textContent?.trim(), 'End skips the disabled option').toBe('Rotterdam Documentary Week')
+      expect(trigger(el).textContent).toContain('Lisbon Film Days')
     })
 
     it('shows scroll buttons for a long list and scrolls to a far option with the keyboard', async () => {
@@ -1584,13 +1584,13 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
 
       await userEvent.click(t)
       await settle(150)
-      await userEvent.click(options().find(o => o.textContent?.includes('Scout'))!)
+      await userEvent.click(options().find(o => o.textContent?.includes('Ticketing'))!)
       await settle(200)
       expect(t.getAttribute('aria-invalid')).toBeNull()
       expect(el.querySelector('[role="alert"]')).toBeNull()
       await userEvent.click(el.querySelector('button[type="submit"]')!)
       await settle()
-      expect(el.textContent).toContain('Role saved: scout.')
+      expect(el.textContent).toContain('Role saved: ticketing.')
     })
 
     it('sm trigger is shorter, and a disabled trigger cannot be focused or opened', async () => {
@@ -1653,7 +1653,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await userEvent.click(save!)
       await settle()
       expect(el.querySelector('[role="alert"]')).toBeNull()
-      expect(el.querySelector('[role="status"]')?.textContent).toContain('Roster saved')
+      expect(el.querySelector('[role="status"]')?.textContent).toContain('Schedule saved')
     })
   })
 
@@ -1667,7 +1667,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(progress.getAttribute('aria-valuenow')).toBe('64')
       expect(progress.getAttribute('aria-valuemin')).toBe('0')
       expect(progress.getAttribute('aria-valuemax')).toBe('100')
-      await expect.element(page.getByRole('progressbar', { name: 'Robot build progress' })).toBeInTheDocument()
+      await expect.element(page.getByRole('progressbar', { name: 'Kitchen renovation progress' })).toBeInTheDocument()
       const indicator = progress.querySelector<HTMLElement>('[data-slot="progress-indicator"]')!
       expect(indicator.getBoundingClientRect().width / progress.getBoundingClientRect().width).toBeCloseTo(0.64, 1)
       expect(getComputedStyle(indicator).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
@@ -1703,7 +1703,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(progress.hasAttribute('aria-valuenow')).toBe(false)
       expect(progress.getAttribute('aria-labelledby')).toBe('progress-sync-label')
       expect(progress.hasAttribute('aria-label')).toBe(false)
-      await expect.element(page.getByRole('progressbar', { name: 'Syncing the match schedule' })).toBeInTheDocument()
+      await expect.element(page.getByRole('progressbar', { name: 'Syncing the class timetable' })).toBeInTheDocument()
       expect(getComputedStyle(progress.querySelector('[data-slot="progress-indicator"]')!).animationName).toBe('elf-progress-indeterminate')
     })
 
@@ -1827,7 +1827,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await userEvent.keyboard('{ArrowDown}{ArrowRight}')
       await expect.poll(() => vp.scrollTop).toBeGreaterThan(0)
       await expect.poll(() => vp.scrollLeft).toBeGreaterThan(0)
-      expect(el.querySelector('table caption')?.textContent).toContain('Match scores')
+      expect(el.querySelector('table caption')?.textContent).toContain('Bakery orders')
     })
   })
 
@@ -2886,7 +2886,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       setTheme(theme)
       const { el } = await show(TableDefault)
       const table = el.querySelector('table')!
-      expect(table.caption?.textContent).toBe('Qualification matches')
+      expect(table.caption?.textContent).toBe('Wholesale orders')
       expect(el.querySelectorAll('th[scope="col"]').length).toBe(4)
       expect(el.querySelector('tfoot')).not.toBeNull()
     })
@@ -2907,7 +2907,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(container.scrollWidth).toBeGreaterThan(container.clientWidth)
       expect(container.getAttribute('tabindex')).toBe('0')
       expect(container.getAttribute('role')).toBe('region')
-      expect(container.getAttribute('aria-label')).toBe('Qualification matches')
+      expect(container.getAttribute('aria-label')).toBe('Wholesale orders')
       await userEvent.tab()
       expect(document.activeElement).toBe(container)
       wrapper.style.width = '1000px'
@@ -2934,19 +2934,19 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       const cells = () => [...el.querySelectorAll('tbody tr td:first-child')].map(c => c.textContent?.trim())
       expect(heads[0]!.getAttribute('aria-sort')).toBe('ascending')
       expect(heads[1]!.getAttribute('aria-sort')).toBe('none')
-      expect(cells()).toEqual(['Climber', 'Intake', 'Swerve drive'])
+      expect(cells()).toEqual(['Croissant', 'Focaccia', 'Sourdough loaf'])
       await userEvent.tab()
       expect(document.activeElement).toBe(heads[0]!.querySelector('button'))
       await userEvent.keyboard('{Enter}')
       await settle()
       expect(heads[0]!.getAttribute('aria-sort')).toBe('descending')
-      expect(cells()).toEqual(['Swerve drive', 'Intake', 'Climber'])
+      expect(cells()).toEqual(['Sourdough loaf', 'Focaccia', 'Croissant'])
       await userEvent.tab()
       await userEvent.keyboard(' ')
       await settle()
       expect(heads[0]!.getAttribute('aria-sort')).toBe('none')
       expect(heads[1]!.getAttribute('aria-sort')).toBe('ascending')
-      expect(cells()).toEqual(['Intake', 'Climber', 'Swerve drive'])
+      expect(cells()).toEqual(['Focaccia', 'Croissant', 'Sourdough loaf'])
     })
 
     it('stacks rows as cards below the sm breakpoint only', async () => {
@@ -3150,12 +3150,12 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await userEvent.keyboard('{Enter}')
       expect(th.getAttribute('aria-sort')).toBe('ascending')
       expect(el.querySelector('thead th:nth-child(3)')!.getAttribute('aria-sort')).toBe('none')
-      expect(firstColumn(el)[0]).toBe('Battery mount')
+      expect(firstColumn(el)[0]).toBe('Alloy frame')
       expect(document.activeElement, 'focus stays on the sort button').toBe(button)
 
       await userEvent.keyboard(' ')
       expect(th.getAttribute('aria-sort')).toBe('descending')
-      expect(firstColumn(el)[0]).toBe('Wrist gearbox')
+      expect(firstColumn(el)[0]).toBe('Wheelset')
     })
 
     it('selects all rows of the page with the header checkbox and single rows with Space', async () => {
@@ -3211,20 +3211,20 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       setTheme(theme)
       const { el } = await show(DataTableFiltering)
       const headers = () => [...el.querySelectorAll('thead th')].map(th => th.textContent?.trim())
-      expect(headers()).toEqual(['Match', 'Opponent', 'Result', 'Score'])
+      expect(headers()).toEqual(['Parcel', 'Recipient', 'Status', 'Weight'])
 
       const search = el.querySelector<HTMLInputElement>('input[type="search"]')!
-      await userEvent.fill(search, 'team 1')
-      await expect.poll(() => firstColumn(el)).toEqual(['Q24', 'P2', 'P5'])
+      await userEvent.fill(search, 'ar')
+      await expect.poll(() => firstColumn(el)).toEqual(['P101', 'P124', 'R2'])
 
       await userEvent.click([...el.querySelectorAll<HTMLElement>('button')].find(b => b.textContent?.includes('Columns'))!)
       await expect.poll(() => document.querySelector('[role="menu"]')).not.toBeNull()
       const items = [...document.querySelectorAll<HTMLElement>('[role="menuitemcheckbox"]')]
-      expect(items.map(i => i.textContent?.trim())).toEqual(['Match', 'Event', 'Opponent', 'Result', 'Score'])
+      expect(items.map(i => i.textContent?.trim())).toEqual(['Parcel', 'Depot', 'Recipient', 'Status', 'Weight'])
       expect(items.map(i => i.getAttribute('aria-checked'))).toEqual(['true', 'false', 'true', 'true', 'true'])
 
       await userEvent.click(items[1]!)
-      expect(headers()).toContain('Event')
+      expect(headers()).toContain('Depot')
       expect(document.querySelector('[role="menu"]'), 'the menu stays open after a choice').not.toBeNull()
       await userEvent.keyboard('{Escape}')
       await expect.poll(() => document.querySelector('[role="menu"]')).toBeNull()
@@ -3241,7 +3241,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(firstColumn(el)).toHaveLength(8)
 
       // Sorting asks the "server" again; page two and the search do too.
-      await userEvent.click(headerButton(el, 'Amount (TRY)'))
+      await userEvent.click(headerButton(el, 'Amount (EUR)'))
       await expect.poll(() => el.querySelector('thead th:nth-child(2)')!.getAttribute('aria-sort')).toBe('descending')
       await expect.poll(() => el.querySelector('[aria-busy="true"]')).toBeNull()
       const sorted = [...el.querySelectorAll('tbody tr')].map(tr => Number(tr.querySelectorAll('td')[1]?.textContent))
@@ -3252,8 +3252,8 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await expect.poll(() => el.querySelector('[aria-busy="true"]')).toBeNull()
       expect(visibleNav(el).textContent).toMatch(/2/)
 
-      await userEvent.fill(el.querySelector<HTMLInputElement>('input[type="search"]')!, 'sponsor a1')
-      await expect.poll(() => firstColumn(el)).toEqual(['Sponsor A1'])
+      await userEvent.fill(el.querySelector<HTMLInputElement>('input[type="search"]')!, 'supplier a1')
+      await expect.poll(() => firstColumn(el)).toEqual(['Supplier A1'])
     })
   })
 
@@ -3458,7 +3458,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('clears the value with the clear button', async () => {
       setTheme(theme)
       const { el } = await show(ComboboxWithClear)
-      expect(input(el).value).toBe('Marmara Event')
+      expect(input(el).value).toBe('Midnight Cinema')
       await userEvent.click(el.querySelector<HTMLElement>('[data-slot="combobox-cancel"]')!)
       await expect.poll(() => input(el).value).toBe('')
       await expect.poll(() => el.querySelector('[data-slot="combobox-cancel"]')).toBeNull()
@@ -3499,15 +3499,15 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(items().length).toBe(5)
       await userEvent.click(input())
       await userEvent.keyboard('s')
-      await expect.poll(() => items().map(i => i.textContent?.trim())).toEqual(['Schedule', 'Roster', 'Pit checklist', 'Scouting reports'])
+      await expect.poll(() => items().map(i => i.textContent?.trim())).toEqual(['Schedule', 'Roster', 'Gear checklist', 'Scenic routes'])
       await userEvent.keyboard('c')
-      await expect.poll(() => items().map(i => i.textContent?.trim())).toEqual(['Schedule', 'Scouting reports'])
+      await expect.poll(() => items().map(i => i.textContent?.trim())).toEqual(['Schedule', 'Scenic routes'])
       await expect.poll(() => items()[0]!.hasAttribute('data-highlighted')).toBe(true)
       expect(input().getAttribute('aria-activedescendant')).toBe(items()[0]!.id)
       await userEvent.keyboard('{ArrowDown}')
       await expect.poll(() => items()[1]!.hasAttribute('data-highlighted')).toBe(true)
       await userEvent.keyboard('{Enter}')
-      await expect.poll(() => el.textContent).toContain('Opened Scouting reports.')
+      await expect.poll(() => el.textContent).toContain('Opened Scenic routes.')
       await userEvent.keyboard('zzz')
       await expect.poll(() => document.querySelector('[data-slot="command-empty"]')?.textContent?.trim()).toBe('No results found.')
     })
@@ -3685,14 +3685,14 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       expect(el.querySelector('label')!.getAttribute('for')).toBe(input.id)
       expect(input.getAttribute('aria-describedby')).toBeTruthy()
       await userEvent.click(page.getByRole('button', { name: 'Save' }))
-      await expect.poll(() => el.textContent).toContain('Submitted: frc,robotics')
+      await expect.poll(() => el.textContent).toContain('Submitted: hiking,photography')
     })
 
     it('uses Turkish texts inside the Turkish provider', async () => {
       setTheme(theme)
       const { el } = await show(TagsInputTurkish)
       expect(textInput(el).placeholder).toBe('Etiket ekle')
-      expect(el.querySelector('[data-slot="tags-input-item-delete"]')!.getAttribute('aria-label')).toBe('Robotik öğesini kaldır')
+      expect(el.querySelector('[data-slot="tags-input-item-delete"]')!.getAttribute('aria-label')).toBe('Bisiklet öğesini kaldır')
       expect(el.querySelector('[data-slot="tags-input-clear"]')!.getAttribute('aria-label')).toBe('Temizle')
     })
   })
@@ -4038,7 +4038,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       setTheme(theme)
       const { el } = await show(MarkdownCodeFences)
       await expect.poll(() => el.querySelectorAll('[data-slot="code-block"]').length).toBe(2)
-      expect(el.querySelector('[data-slot="code-block-filename"]')!.textContent).toBe('robot.ts')
+      expect(el.querySelector('[data-slot="code-block-filename"]')!.textContent).toBe('queue.ts')
     })
 
     it('shows hostile input inertly', async () => {
@@ -4059,22 +4059,22 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('navigates with the arrow keys, Home and End, expands and collapses, and selects with Enter', async () => {
       setTheme(theme)
       const { el } = await show(TreeDefault)
-      expect(el.querySelector('[role="tree"]')!.getAttribute('aria-label')).toBe('Robot project files')
-      expect(rows(el).map(label)).toEqual(['src', 'subsystems', 'Robot.java', 'Constants.java', 'vendordeps', 'build.gradle'])
+      expect(el.querySelector('[role="tree"]')!.getAttribute('aria-label')).toBe('Project files')
+      expect(rows(el).map(label)).toEqual(['src', 'services', 'App.ts', 'Config.ts', 'vendor', 'package.json'])
       rows(el)[0]!.focus()
       await userEvent.keyboard('{ArrowDown}')
       expect(document.activeElement).toBe(rows(el)[1])
       await userEvent.keyboard('{ArrowRight}')
       await expect.poll(() => rows(el)[1]!.getAttribute('aria-expanded')).toBe('true')
-      expect(rows(el).map(label)).toContain('Drive.java')
+      expect(rows(el).map(label)).toContain('Orders.ts')
       await userEvent.keyboard('{ArrowRight}')
-      expect(label(document.activeElement as HTMLElement)).toBe('Drive.java')
+      expect(label(document.activeElement as HTMLElement)).toBe('Orders.ts')
       await userEvent.keyboard('{ArrowLeft}')
-      expect(label(document.activeElement as HTMLElement)).toBe('subsystems')
+      expect(label(document.activeElement as HTMLElement)).toBe('services')
       await userEvent.keyboard('{ArrowLeft}')
       await expect.poll(() => rows(el)[1]!.getAttribute('aria-expanded')).toBe('false')
       await userEvent.keyboard('{End}')
-      expect(label(document.activeElement as HTMLElement)).toBe('build.gradle')
+      expect(label(document.activeElement as HTMLElement)).toBe('package.json')
       await userEvent.keyboard('{Home}')
       expect(label(document.activeElement as HTMLElement)).toBe('src')
       await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}')
@@ -4087,13 +4087,13 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       const { el } = await show(TreeDefault)
       rows(el)[0]!.focus()
       await userEvent.keyboard('v')
-      await expect.poll(() => label(document.activeElement as HTMLElement)).toBe('vendordeps')
+      await expect.poll(() => label(document.activeElement as HTMLElement)).toBe('vendor')
     })
 
     it('toggles on a click and only toggles when the chevron is clicked', async () => {
       setTheme(theme)
       const { el } = await show(TreeDefault)
-      const vendor = () => rows(el).find(r => label(r) === 'vendordeps')!
+      const vendor = () => rows(el).find(r => label(r) === 'vendor')!
       expect(vendor().getAttribute('aria-expanded')).toBe('false')
       await userEvent.click(vendor().querySelector('[data-slot="tree-chevron"]')!)
       await expect.poll(() => vendor().getAttribute('aria-expanded')).toBe('true')
@@ -4106,19 +4106,19 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('reflects the selection in v-model', async () => {
       setTheme(theme)
       const { el } = await show(TreeSelection)
-      expect(el.textContent).toContain('Selected: Istanbul Regional')
-      await userEvent.click(rows(el).find(r => label(r) === 'Izmir Regional')!)
-      await expect.poll(() => el.textContent).toContain('Selected: Izmir Regional')
+      expect(el.textContent).toContain('Selected: Lisbon Film Days')
+      await userEvent.click(rows(el).find(r => label(r) === 'Porto Short Films')!)
+      await expect.poll(() => el.textContent).toContain('Selected: Porto Short Films')
     })
 
     it('selects several nodes with multiple', async () => {
       setTheme(theme)
       const { el } = await show(TreeMultiple)
       expect(el.querySelector('[role="tree"]')!.getAttribute('aria-multiselectable')).toBe('true')
-      await userEvent.click(rows(el).find(r => label(r) === 'Vision')!)
-      await userEvent.click(rows(el).find(r => label(r) === 'Intake')!)
+      await userEvent.click(rows(el).find(r => label(r) === 'Road')!)
+      await userEvent.click(rows(el).find(r => label(r) === 'Carbon')!)
       await expect.poll(() => el.textContent).toContain('2 selected')
-      await userEvent.click(rows(el).find(r => label(r) === 'Intake')!)
+      await userEvent.click(rows(el).find(r => label(r) === 'Carbon')!)
       await expect.poll(() => el.textContent).toContain('1 selected')
     })
   })
@@ -4205,7 +4205,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('moves and selects with the arrow keys and enters the group with Tab on the current value', async () => {
       setTheme(theme)
       const { el } = await show(RatingDefault)
-      expect(el.querySelector('[role="radiogroup"]')!.getAttribute('aria-label')).toBe('Match experience')
+      expect(el.querySelector('[role="radiogroup"]')!.getAttribute('aria-label')).toBe('Festival experience')
       expect(checked(el)).toBe('3 of 5')
       await userEvent.tab()
       expect(document.activeElement).toBe(radios(el)[2])
@@ -4272,7 +4272,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
     it('renders an ordered list of events with machine-readable times and no connector after the last event', async () => {
       setTheme(theme)
       const { el } = await show(TimelineDefault)
-      expect(el.querySelector('ol')!.getAttribute('aria-label')).toBe('Season events')
+      expect(el.querySelector('ol')!.getAttribute('aria-label')).toBe('Festival schedule')
       expect(items(el)).toHaveLength(3)
       expect([...el.querySelectorAll('time')].map(t => t.getAttribute('datetime'))).toEqual(['2026-01-10', '2026-02-01', '2026-03-20'])
       const connectors = [...el.querySelectorAll<HTMLElement>('[data-slot="timeline-connector"]')]
@@ -4312,7 +4312,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       await drawn(el)
       const graphic = el.querySelector<HTMLElement>('[data-slot="chart-graphic"]')!
       expect(graphic.getAttribute('role')).toBe('img')
-      expect(graphic.getAttribute('aria-label')).toContain('Match points and rank by event')
+      expect(graphic.getAttribute('aria-label')).toContain('Article views and search rank by week')
       const table = el.querySelector<HTMLElement>('[data-slot="chart-data-table"]')!
       expect(table.getAttribute('data-visible')).toBe('false')
       expect(table.getBoundingClientRect().width).toBeLessThanOrEqual(1)
@@ -4345,7 +4345,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       const box = svg.getBoundingClientRect()
       await userEvent.hover(svg, { position: { x: box.width * 0.5, y: box.height * 0.5 } })
       await expect.poll(() => document.querySelector('[data-slot="chart-tooltip"]')?.textContent).toContain('Week 3')
-      expect(document.querySelector('[data-slot="chart-tooltip"]')!.textContent).toContain('Match points')
+      expect(document.querySelector('[data-slot="chart-tooltip"]')!.textContent).toContain('Article views')
     })
 
     it('shows a tooltip when hovering a bar', async () => {
@@ -4390,7 +4390,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       const { el } = await show(CarouselDefault)
       const region = el.querySelector('[role="region"]')!
       expect(region.getAttribute('aria-roledescription')).toBe('carousel')
-      expect(region.getAttribute('aria-label')).toBe('Robot subsystems')
+      expect(region.getAttribute('aria-label')).toBe('Bike parts')
       expect(el.querySelectorAll('[aria-roledescription="slide"]')).toHaveLength(5)
       expect(el.querySelector('[aria-roledescription="slide"]')!.getAttribute('aria-label')).toBe('Slide 1 of 5')
       const prev = el.querySelector<HTMLButtonElement>('[data-slot="carousel-previous"]')!
@@ -4533,7 +4533,7 @@ describe.each(behaviorThemes)('behavior in the %s theme', (theme) => {
       setTheme(theme)
       const { el } = await show(FileUploadImages)
       const png = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0))
-      pick(el, [new File([png], 'robot.png', { type: 'image/png' })])
+      pick(el, [new File([png], 'photo.png', { type: 'image/png' })])
       await expect.poll(() => el.querySelector<HTMLImageElement>('li img')?.src ?? '').toMatch(/^blob:/)
       expect(el.querySelector('li img')!.getAttribute('alt')).toBe('')
     })

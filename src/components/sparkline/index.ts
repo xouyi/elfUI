@@ -10,7 +10,7 @@ export type SparklineMark = 'last' | 'min' | 'max'
 export interface SparklineProps {
   /** The series, oldest first. Without at least two real values there is no trend: one value is described as a single value. */
   data: number[]
-  /** One label per point (dates, match names). Used in the generated sentence and the optional table. */
+  /** One label per point (dates, shift names). Used in the generated sentence and the optional table. */
   labels?: string[]
   /** Points to mark: the `last` value, the lowest (`min`) and the highest (`max`). Bars are dimmed except for the marked ones. */
   show?: SparklineMark[]

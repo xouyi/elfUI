@@ -2,7 +2,7 @@
 import { ElfSelect, ElfSelectContent, ElfSelectItem, ElfSelectTrigger, ElfSelectValue } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const subteam = ref('')
+const studio = ref('')
 </script>
 
 <template>
@@ -11,19 +11,19 @@ const subteam = ref('')
     <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <div class="grid w-64 gap-2 rounded-md bg-card p-3">
-      <ElfSelect v-model="subteam">
-        <ElfSelectTrigger aria-label="Subteam" glass>
-          <ElfSelectValue placeholder="Choose a subteam" />
+      <ElfSelect v-model="studio">
+        <ElfSelectTrigger aria-label="Studio" glass>
+          <ElfSelectValue placeholder="Choose a studio" />
         </ElfSelectTrigger>
         <ElfSelectContent glass>
-          <ElfSelectItem value="mechanical">
-            Mechanical
+          <ElfSelectItem value="pottery">
+            Pottery
           </ElfSelectItem>
-          <ElfSelectItem value="electrical">
-            Electrical
+          <ElfSelectItem value="printmaking">
+            Printmaking
           </ElfSelectItem>
-          <ElfSelectItem value="software">
-            Software
+          <ElfSelectItem value="weaving">
+            Weaving
           </ElfSelectItem>
         </ElfSelectContent>
       </ElfSelect>

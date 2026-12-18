@@ -13,11 +13,11 @@ import { ElfPrintPage } from '@xouyi/elfui'
           Sample Member
         </p>
         <p class="mx-auto max-w-prose text-muted-foreground">
-          completed the course Safety in the pit. This certificate is a sample for the documentation.
+          completed the course Safe workshop practice. This certificate is a sample for the documentation.
         </p>
       </div>
       <template #footer>
-        Novatron Robotics
+        Riverside Pottery Studio
       </template>
     </ElfPrintPage>
   </div>

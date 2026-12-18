@@ -12,12 +12,12 @@ interface Node {
 const items: Node[] = [
   {
     id: 'tasks',
-    label: 'Build tasks',
+    label: 'Kitchen tasks',
     count: 3,
     children: [
-      { id: 'chassis', label: 'Chassis' },
+      { id: 'cabinets', label: 'Cabinets' },
       { id: 'wiring', label: 'Wiring' },
-      { id: 'pneumatics', label: 'Pneumatics' },
+      { id: 'plumbing', label: 'Plumbing' },
     ],
   },
   { id: 'inspection', label: 'Inspection', count: 1 },
@@ -25,7 +25,7 @@ const items: Node[] = [
 </script>
 
 <template>
-  <ElfTree :items="items" :default-expanded="['tasks']" aria-label="Build tasks" class="w-full max-w-xs">
+  <ElfTree :items="items" :default-expanded="['tasks']" aria-label="Kitchen tasks" class="w-full max-w-xs">
     <template #icon="{ hasChildren }">
       <Wrench v-if="hasChildren" class="size-4" />
       <Cpu v-else class="size-4" />

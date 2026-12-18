@@ -8,7 +8,7 @@ const platform = [
   { title: 'Dashboard', icon: LayoutDashboard },
   { title: 'Inbox', icon: Inbox, badge: '12' },
   { title: 'Team', icon: Users },
-  { title: 'Scouting bot', icon: Bot },
+  { title: 'Assistant', icon: Bot },
 ]
 </script>
 
@@ -18,10 +18,10 @@ const platform = [
       <ElfSidebarHeader>
         <ElfSidebarMenu>
           <ElfSidebarMenuItem>
-            <ElfSidebarMenuButton size="lg" tooltip="Novatron" as-child>
+            <ElfSidebarMenuButton size="lg" tooltip="Harbor" as-child>
               <a href="#" @click.prevent>
-                <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">N</span>
-                <span class="font-semibold">Novatron</span>
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">H</span>
+                <span class="font-semibold">Harbor</span>
               </a>
             </ElfSidebarMenuButton>
           </ElfSidebarMenuItem>

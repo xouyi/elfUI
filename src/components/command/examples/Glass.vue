@@ -21,9 +21,9 @@ import { Calendar, ClipboardList, Users } from '@lucide/vue'
             <Users />
             Roster
           </ElfCommandItem>
-          <ElfCommandItem value="Pit checklist">
+          <ElfCommandItem value="Gear checklist">
             <ClipboardList />
-            Pit checklist
+            Gear checklist
           </ElfCommandItem>
         </ElfCommandGroup>
       </ElfCommandList>

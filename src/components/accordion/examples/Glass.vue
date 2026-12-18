@@ -9,12 +9,12 @@ import { ElfAccordion, ElfAccordionContent, ElfAccordionItem, ElfAccordionTrigge
     <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
     <ElfAccordion glass type="single" collapsible default-value="rules" class="w-full max-w-md text-foreground">
       <ElfAccordionItem value="rules">
-        <ElfAccordionTrigger>Match rules</ElfAccordionTrigger>
-        <ElfAccordionContent>Two alliances of three robots compete for 2 minutes and 30 seconds.</ElfAccordionContent>
+        <ElfAccordionTrigger>Trip rules</ElfAccordionTrigger>
+        <ElfAccordionContent>Groups of up to ten walk together for about four hours.</ElfAccordionContent>
       </ElfAccordionItem>
-      <ElfAccordionItem value="pit">
-        <ElfAccordionTrigger>Pit checklist</ElfAccordionTrigger>
-        <ElfAccordionContent>Battery, bumpers, radio and a clean bill of health.</ElfAccordionContent>
+      <ElfAccordionItem value="gear">
+        <ElfAccordionTrigger>Gear checklist</ElfAccordionTrigger>
+        <ElfAccordionContent>Boots, water, a rain jacket and a charged phone.</ElfAccordionContent>
       </ElfAccordionItem>
     </ElfAccordion>
   </div>

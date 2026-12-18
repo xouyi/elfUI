@@ -15,8 +15,8 @@ import { ElfButton, ElfDialog, ElfDialogClose, ElfDialogContent, ElfDialogDescri
       </ElfDialogTrigger>
       <ElfDialogContent glass>
         <ElfDialogHeader>
-          <ElfDialogTitle>Match schedule</ElfDialogTitle>
-          <ElfDialogDescription>Your next match starts in 20 minutes.</ElfDialogDescription>
+          <ElfDialogTitle>Class schedule</ElfDialogTitle>
+          <ElfDialogDescription>Your next class starts in 20 minutes.</ElfDialogDescription>
         </ElfDialogHeader>
         <ElfDialogFooter>
           <ElfDialogClose as-child>

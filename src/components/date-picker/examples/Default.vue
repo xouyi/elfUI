@@ -7,5 +7,5 @@ const date = shallowRef<DateValue>()
 </script>
 
 <template>
-  <ElfDatePicker v-model="date" clearable aria-label="Match date" />
+  <ElfDatePicker v-model="date" clearable aria-label="Booking date" />
 </template>

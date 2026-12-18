@@ -53,6 +53,7 @@ export function bandIndex(ranges: BulletChartRange[], value: number): number {
   return i === -1 ? ranges.length - 1 : i
 }
 
+// Same helper as in sparkline.ts on purpose: each registry item installs on its own, so they do not import each other.
 export function createNumberFormatter(locale: string, format: Intl.NumberFormatOptions | ((value: number) => string) | undefined): (value: number) => string {
   if (typeof format === 'function') return format
   let numbers: Intl.NumberFormat

@@ -15,7 +15,7 @@ const results = [1, 1, -1, 1, 0, -1, 1, 1]
     <dt>Win and loss</dt>
     <dd><ElfSparkline :data="results" variant="win-loss" /></dd>
     <dd class="col-span-2 text-muted-foreground">
-      Sample data: stock counts over 7 weeks, and the last 8 match results.
+      Sample data: stock counts over 7 weeks, and the last 8 delivery checks.
     </dd>
   </dl>
 </template>

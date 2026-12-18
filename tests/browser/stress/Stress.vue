@@ -257,7 +257,7 @@ const events = [
     <template v-else-if="name === 'datum'">
       <p class="flex flex-wrap items-center gap-2 text-sm">
         <span class="text-muted-foreground">{{ SENTENCE }}</span>
-        <ElfDatum :value="1234567890123" unit="kWh" :label="SENTENCE" :source="`${SENTENCE} ${WORD}`" as-of="2026-03-14T14:05:00+03:00" :method="URL_TEXT" now="2026-03-14T14:20:00+03:00" time-zone="Europe/Istanbul" />
+        <ElfDatum :value="1234567890123" unit="kWh" :label="SENTENCE" :source="`${SENTENCE} ${WORD}`" as-of="2026-03-14T14:05:00+03:00" :method="URL_TEXT" now="2026-03-14T14:20:00+03:00" time-zone="Africa/Nairobi" />
       </p>
     </template>
 

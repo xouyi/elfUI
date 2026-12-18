@@ -11,8 +11,8 @@ import { ElfButton, ElfEmpty, ElfEmptyContent, ElfEmptyDescription, ElfEmptyHead
         <ElfEmptyMedia variant="icon">
           <SearchX />
         </ElfEmptyMedia>
-        <ElfEmptyTitle>No parts found</ElfEmptyTitle>
-        <ElfEmptyDescription>Nothing matches your filters. Clear them to see every part.</ElfEmptyDescription>
+        <ElfEmptyTitle>No products found</ElfEmptyTitle>
+        <ElfEmptyDescription>Nothing matches your filters. Clear them to see every product.</ElfEmptyDescription>
       </ElfEmptyHeader>
       <ElfEmptyContent>
         <ElfButton variant="outline">

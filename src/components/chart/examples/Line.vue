@@ -2,17 +2,17 @@
 import { ElfLineChart } from '@xouyi/elfui'
 
 const data = [
-  { event: 'Q1', auto: 18, teleop: 32, endgame: 12 },
-  { event: 'Q2', auto: 22, teleop: 35, endgame: 15 },
-  { event: 'Q3', auto: 20, teleop: 41, endgame: 18 },
-  { event: 'Q4', auto: 26, teleop: 44, endgame: 21 },
-  { event: 'Q5', auto: 30, teleop: 47, endgame: 24 },
-  { event: 'Final', auto: 33, teleop: 52, endgame: 27 },
+  { month: 'Jul', lighting: 18, heating: 32, appliances: 12 },
+  { month: 'Aug', lighting: 22, heating: 35, appliances: 15 },
+  { month: 'Sep', lighting: 20, heating: 41, appliances: 18 },
+  { month: 'Oct', lighting: 26, heating: 44, appliances: 21 },
+  { month: 'Nov', lighting: 30, heating: 47, appliances: 24 },
+  { month: 'Dec', lighting: 33, heating: 52, appliances: 27 },
 ]
 const config = {
-  auto: { label: 'Autonomous' },
-  teleop: { label: 'Teleop' },
-  endgame: { label: 'Endgame' },
+  lighting: { label: 'Lighting' },
+  heating: { label: 'Heating' },
+  appliances: { label: 'Appliances' },
 }
 </script>
 
@@ -20,12 +20,12 @@ const config = {
   <ElfLineChart
     class="w-full max-w-2xl"
     :data="data"
-    index="event"
-    :categories="['auto', 'teleop', 'endgame']"
+    index="month"
+    :categories="['lighting', 'heating', 'appliances']"
     :config="config"
     show-markers
     curve="linear"
-    title="Average points per match phase"
-    description="Teleop scores the most points at every event."
+    title="Home energy use by circuit, in kWh"
+    description="Heating uses the most energy in every month."
   />
 </template>

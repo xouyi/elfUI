@@ -23,7 +23,7 @@ const data = [
       :config="{ scans: { label: 'Scans' } }"
       :height="200"
       :show-legend="false"
-      title="Scouting scans per day"
+      title="Parcel scans per day"
       description="Scans peak on Thursday with 41."
     />
   </div>

@@ -9,7 +9,7 @@ const cols = Array.from({ length: 12 }, (_, c) => c + 1)
   <ElfScrollArea orientation="both" label="Score grid" class="h-56 w-full max-w-md rounded-md border">
     <table class="text-sm">
       <caption class="sr-only">
-        Match scores by round and station
+        Bakery orders by week and shop
       </caption>
       <thead>
         <tr>

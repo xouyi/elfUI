@@ -5,7 +5,7 @@ import { ElfCard, ElfCardContent, ElfCardHeader, ElfSkeleton, ElfVisuallyHidden 
 <template>
   <ElfCard class="w-full max-w-sm" aria-busy="true">
     <ElfVisuallyHidden role="status">
-      Loading robot status
+      Loading parcel status
     </ElfVisuallyHidden>
     <ElfCardHeader>
       <ElfSkeleton class="h-5 w-32" />

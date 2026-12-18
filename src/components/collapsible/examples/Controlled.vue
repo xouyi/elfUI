@@ -16,7 +16,7 @@ const open = ref(false)
       <span class="text-sm text-muted-foreground">open = {{ open }}</span>
     </div>
     <ElfCollapsibleContent class="rounded-md border px-4 py-3 text-sm">
-      Season, event and alliance filters live here.
+      Category, price and availability filters live here.
     </ElfCollapsibleContent>
   </ElfCollapsible>
 </template>

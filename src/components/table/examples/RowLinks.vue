@@ -3,10 +3,10 @@ import { Flag } from '@lucide/vue'
 import { ElfButton, ElfLink, ElfTable, ElfTableBody, ElfTableCell, ElfTableHead, ElfTableHeader, ElfTableRow, ElfTooltip, ElfTooltipContent, ElfTooltipTrigger } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const matches = [
-  { id: 'Q12', opponent: 'Team 6328', score: 142 },
-  { id: 'Q18', opponent: 'Team 254', score: 118 },
-  { id: 'Q24', opponent: 'Team 1678', score: 131 },
+const orders = [
+  { id: 'B12', customer: 'Maple Street Cafe', score: 142 },
+  { id: 'B18', customer: 'Harbour Deli', score: 118 },
+  { id: 'B24', customer: 'Oak Lane School', score: 131 },
 ]
 const flagged = ref<string[]>([])
 
@@ -28,13 +28,13 @@ function openFromRow(event: MouseEvent) {
 </script>
 
 <template>
-  <ElfTable caption="Qualification matches" class="min-w-[24rem]">
+  <ElfTable caption="Wholesale orders" class="min-w-[24rem]">
     <ElfTableHeader>
       <ElfTableRow>
-        <ElfTableHead>Match</ElfTableHead>
-        <ElfTableHead>Opponent</ElfTableHead>
+        <ElfTableHead>Order</ElfTableHead>
+        <ElfTableHead>Customer</ElfTableHead>
         <ElfTableHead class="text-right">
-          Score
+          Loaves
         </ElfTableHead>
         <ElfTableHead class="w-12">
           <span class="sr-only">Actions</span>
@@ -42,11 +42,11 @@ function openFromRow(event: MouseEvent) {
       </ElfTableRow>
     </ElfTableHeader>
     <ElfTableBody>
-      <ElfTableRow v-for="m in matches" :key="m.id" class="cursor-pointer" @click="openFromRow">
+      <ElfTableRow v-for="m in orders" :key="m.id" class="cursor-pointer" @click="openFromRow">
         <ElfTableCell class="font-medium">
-          <ElfLink :href="`#match-${m.id.toLowerCase()}`">Match {{ m.id }}</ElfLink>
+          <ElfLink :href="`#order-${m.id.toLowerCase()}`">Order {{ m.id }}</ElfLink>
         </ElfTableCell>
-        <ElfTableCell>{{ m.opponent }}</ElfTableCell>
+        <ElfTableCell>{{ m.customer }}</ElfTableCell>
         <ElfTableCell class="text-right tabular-nums">
           {{ m.score }}
         </ElfTableCell>
@@ -56,7 +56,7 @@ function openFromRow(event: MouseEvent) {
               <ElfButton
                 variant="ghost"
                 size="icon"
-                :aria-label="`Flag match ${m.id} for the drive team`"
+                :aria-label="`Flag order ${m.id} for the packing team`"
                 :aria-pressed="flagged.includes(m.id)"
                 @click="toggleFlag(m.id)"
               >
@@ -64,7 +64,7 @@ function openFromRow(event: MouseEvent) {
               </ElfButton>
             </ElfTooltipTrigger>
             <ElfTooltipContent>
-              Flag for the drive team
+              Flag for the packing team
             </ElfTooltipContent>
           </ElfTooltip>
         </ElfTableCell>

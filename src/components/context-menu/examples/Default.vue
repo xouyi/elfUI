@@ -28,7 +28,7 @@ const last = ref('none')
         </div>
       </ElfContextMenuTrigger>
       <ElfContextMenuContent class="w-56">
-        <ElfContextMenuLabel>Battery 12V</ElfContextMenuLabel>
+        <ElfContextMenuLabel>Quarterly report</ElfContextMenuLabel>
         <ElfContextMenuItem @select="last = 'open'">
           Open
           <ElfContextMenuShortcut>

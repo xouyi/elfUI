@@ -20,7 +20,7 @@ import {
             <li>
               <ElfNavigationMenuLink href="#">
                 <span class="font-medium">Courses</span>
-                <span class="text-muted-foreground">Training for every subteam.</span>
+                <span class="text-muted-foreground">Classes for every level.</span>
               </ElfNavigationMenuLink>
             </li>
             <li>
@@ -33,17 +33,17 @@ import {
         </ElfNavigationMenuContent>
       </ElfNavigationMenuItem>
       <ElfNavigationMenuItem>
-        <ElfNavigationMenuTrigger>Build</ElfNavigationMenuTrigger>
+        <ElfNavigationMenuTrigger>Shop</ElfNavigationMenuTrigger>
         <ElfNavigationMenuContent>
           <ul class="grid w-48 gap-1">
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Robot</span>
+                <span class="font-medium">Bikes</span>
               </ElfNavigationMenuLink>
             </li>
             <li>
               <ElfNavigationMenuLink href="#">
-                <span class="font-medium">Scouting app</span>
+                <span class="font-medium">Repair kits</span>
               </ElfNavigationMenuLink>
             </li>
           </ul>

@@ -2,15 +2,15 @@
 import { ElfAreaChart } from '@xouyi/elfui'
 
 const data = [
-  { month: 'Sep', cubes: 120, cones: 80 },
-  { month: 'Oct', cubes: 150, cones: 95 },
-  { month: 'Nov', cubes: 135, cones: 110 },
-  { month: 'Dec', cubes: 180, cones: 120 },
-  { month: 'Jan', cubes: 210, cones: 160 },
+  { month: 'Sep', sourdough: 120, rye: 80 },
+  { month: 'Oct', sourdough: 150, rye: 95 },
+  { month: 'Nov', sourdough: 135, rye: 110 },
+  { month: 'Dec', sourdough: 180, rye: 120 },
+  { month: 'Jan', sourdough: 210, rye: 160 },
 ]
 const config = {
-  cubes: { label: 'Cubes' },
-  cones: { label: 'Cones' },
+  sourdough: { label: 'Sourdough' },
+  rye: { label: 'Rye' },
 }
 </script>
 
@@ -19,10 +19,10 @@ const config = {
     class="w-full max-w-2xl"
     :data="data"
     index="month"
-    :categories="['cubes', 'cones']"
+    :categories="['sourdough', 'rye']"
     :config="config"
     stacked
-    title="Game piece stock by month"
-    description="Cube and cone stock grows every month, stacked."
+    title="Loaves baked by month"
+    description="Sourdough and rye output rises from 200 in September to 370 in January, stacked."
   />
 </template>

@@ -31,9 +31,9 @@ describe('GradientText', () => {
   })
 
   it('renders a span with the brand gradient and real text', () => {
-    const w = mount(GradientText, { slots: { default: 'Robot' } })
+    const w = mount(GradientText, { slots: { default: 'Idea' } })
     expect(w.element.tagName).toBe('SPAN')
-    expect(w.text()).toBe('Robot')
+    expect(w.text()).toBe('Idea')
     expect(w.attributes('data-slot')).toBe('gradient-text')
     expect(w.attributes('data-variant')).toBe('brand')
     expect(w.classes()).toEqual(expect.arrayContaining(['bg-clip-text', 'text-transparent']))

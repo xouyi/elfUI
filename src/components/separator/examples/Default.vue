@@ -6,15 +6,15 @@ import { ElfSeparator } from '@xouyi/elfui'
   <div class="w-72">
     <div class="space-y-1">
       <h4 class="text-sm leading-none font-medium">
-        Novatron Robotics
+        Hillside Hiking Club
       </h4>
       <p class="text-sm text-muted-foreground">
-        FIRST Robotics Competition team 10202.
+        Weekend walks for every pace since 2009.
       </p>
     </div>
     <ElfSeparator class="my-4" />
     <p class="text-sm">
-      Istanbul, Turkey
+      Meets at the old station, Saturdays
     </p>
   </div>
 </template>

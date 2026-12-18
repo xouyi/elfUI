@@ -12,7 +12,7 @@ const publicProfile = ref(false)
         Public profile
       </ElfLabel>
       <p id="switch-profile-help" class="text-sm text-muted-foreground">
-        Other teams can see your name and subteam.
+        Other members can see your name and studio.
       </p>
     </div>
     <ElfSwitch

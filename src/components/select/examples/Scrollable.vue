@@ -10,7 +10,7 @@ const timezones = [
   'UTC+00:00 London',
   'UTC+01:00 Berlin',
   'UTC+02:00 Athens',
-  'UTC+03:00 Istanbul',
+  'UTC+03:00 Cairo',
   'UTC+04:00 Dubai',
   'UTC+05:30 Mumbai',
   'UTC+08:00 Singapore',
@@ -21,7 +21,7 @@ const timezones = [
 </script>
 
 <template>
-  <ElfSelect default-value="UTC+03:00 Istanbul">
+  <ElfSelect default-value="UTC+03:00 Cairo">
     <ElfSelectTrigger class="w-64" aria-label="Time zone">
       <ElfSelectValue />
     </ElfSelectTrigger>

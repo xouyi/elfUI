@@ -2,12 +2,12 @@
 import { ElfBadge, ElfCard, ElfCardContent, ElfCardDescription, ElfCardHeader, ElfCardTitle } from '@xouyi/elfui'
 
 const sections = [
-  { title: 'Drive', description: 'Swerve modules and gearboxes.', status: 'Ready' },
-  { title: 'Intake', description: 'Rollers and the wrist.', status: 'In progress' },
-  { title: 'Shooter', description: 'Flywheel and hood.', status: 'Ready' },
-  { title: 'Climber', description: 'Hooks and winch.', status: 'Blocked' },
-  { title: 'Vision', description: 'Cameras and the mast.', status: 'Ready' },
-  { title: 'Electrical', description: 'Battery, PDH and wiring.', status: 'In progress' },
+  { title: 'Dough', description: 'Mixers and proofing.', status: 'Ready' },
+  { title: 'Ovens', description: 'Deck and rack ovens.', status: 'In progress' },
+  { title: 'Pastry', description: 'Lamination and fillings.', status: 'Ready' },
+  { title: 'Packaging', description: 'Boxes and labels.', status: 'Blocked' },
+  { title: 'Delivery', description: 'Vans and routes.', status: 'Ready' },
+  { title: 'Cleaning', description: 'Rotas and supplies.', status: 'In progress' },
 ]
 </script>
 

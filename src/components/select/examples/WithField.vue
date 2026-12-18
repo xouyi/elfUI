@@ -16,7 +16,7 @@ function submit() {
   <form class="grid w-80 gap-5" novalidate @submit.prevent="submit">
     <ElfField
       label="Role"
-      description="Pick the role you will fill at events."
+      description="Pick the role you will fill at the festival."
       required
       :error="submitted && !role ? 'Choose a role.' : ''"
     >
@@ -27,17 +27,17 @@ function submit() {
           </ElfSelectTrigger>
         </ElfFieldControl>
         <ElfSelectContent>
-          <ElfSelectItem value="driver">
-            Driver
+          <ElfSelectItem value="usher">
+            Usher
           </ElfSelectItem>
-          <ElfSelectItem value="operator">
-            Operator
+          <ElfSelectItem value="projectionist">
+            Projectionist
           </ElfSelectItem>
-          <ElfSelectItem value="coach">
-            Human player
+          <ElfSelectItem value="host">
+            Host
           </ElfSelectItem>
-          <ElfSelectItem value="scout">
-            Scout
+          <ElfSelectItem value="ticketing">
+            Ticketing
           </ElfSelectItem>
         </ElfSelectContent>
       </ElfSelect>

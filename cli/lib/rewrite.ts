@@ -1,4 +1,4 @@
-import { dirname, join, posix, relative, sep } from 'node:path'
+import { join, posix, relative, sep } from 'node:path'
 
 export interface RewriteTarget {
   /** Absolute directory of the file being written. */
@@ -35,8 +35,4 @@ export function destinationFor(file: { path: string, target?: string }, t: Pick<
   const at = file.path.indexOf(marker)
   const rest = at === -1 ? posix.basename(file.path) : file.path.slice(at + marker.length)
   return join(t.uiDir, rest)
-}
-
-export function dirOf(file: string): string {
-  return dirname(file)
 }

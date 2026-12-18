@@ -20,7 +20,7 @@ function remove() {
       <ElfAlertDialogContent>
         <ElfAlertDialogHeader>
           <ElfAlertDialogTitle>Remove this member?</ElfAlertDialogTitle>
-          <ElfAlertDialogDescription>They lose access to every team app immediately.</ElfAlertDialogDescription>
+          <ElfAlertDialogDescription>They lose access to every shared folder immediately.</ElfAlertDialogDescription>
         </ElfAlertDialogHeader>
         <ElfAlertDialogFooter>
           <ElfAlertDialogCancel>Cancel</ElfAlertDialogCancel>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ElfMarkdown } from '@xouyi/elfui'
 
-const source = `Create the drive subsystem and run it in the \`robotInit\` method:
+const source = `Create the order queue and start it in the \`setup\` method:
 
-\`\`\`ts title="robot.ts"
-const drive = new SwerveDrive({ modules: 4 })
-drive.enable()
+\`\`\`ts title="queue.ts"
+const queue = new OrderQueue({ workers: 4 })
+queue.start()
 \`\`\`
 
 Then start the dev server:

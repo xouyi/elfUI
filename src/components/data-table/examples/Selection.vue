@@ -6,22 +6,22 @@ import { ref } from 'vue'
 interface Member {
   id: string
   name: string
-  team: string
+  department: string
   status: 'Active' | 'Away'
 }
 
 const members: Member[] = [
-  { id: 'm1', name: 'Ayşe Demir', team: 'Software', status: 'Active' },
-  { id: 'm2', name: 'Mert Kaya', team: 'Mechanical', status: 'Active' },
-  { id: 'm3', name: 'Elif Yıldız', team: 'Design', status: 'Away' },
-  { id: 'm4', name: 'Can Öztürk', team: 'Electrical', status: 'Active' },
-  { id: 'm5', name: 'Deniz Arslan', team: 'Software', status: 'Away' },
+  { id: 'm1', name: 'Ayşe Demir', department: 'Support', status: 'Active' },
+  { id: 'm2', name: 'Mert Kaya', department: 'Sales', status: 'Active' },
+  { id: 'm3', name: 'Elif Yıldız', department: 'Design', status: 'Away' },
+  { id: 'm4', name: 'Can Öztürk', department: 'Finance', status: 'Active' },
+  { id: 'm5', name: 'Deniz Arslan', department: 'Support', status: 'Away' },
 ]
 
 const col = createDataTableColumnHelper<Member>()
 const columns = [
   col.accessor('name', { header: 'Name' }),
-  col.accessor('team', { header: 'Team' }),
+  col.accessor('department', { header: 'Department' }),
   col.accessor('status', { header: 'Status', enableSorting: false }),
 ]
 
@@ -32,7 +32,7 @@ const selection = ref<DataTableSelection>({ m2: true })
   <div class="grid w-full gap-3">
     <ElfDataTable
       v-model:selection="selection"
-      caption="Team members"
+      caption="Staff"
       :columns="columns"
       :data="members"
       row-key="id"

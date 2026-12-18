@@ -2,50 +2,50 @@
 import { createDataTableColumnHelper, ElfButton, ElfDataTable } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-interface Match {
+interface Parcel {
   id: string
-  event: string
-  opponent: string
-  score: number
-  result: string
+  depot: string
+  recipient: string
+  weight: number
+  status: string
 }
 
-const matches: Match[] = [
-  { id: 'Q12', event: 'Istanbul Regional', opponent: 'Team 6328', score: 142, result: 'Won' },
-  { id: 'Q18', event: 'Istanbul Regional', opponent: 'Team 254', score: 118, result: 'Lost' },
-  { id: 'Q24', event: 'Istanbul Regional', opponent: 'Team 1678', score: 131, result: 'Won' },
-  { id: 'Q31', event: 'Istanbul Regional', opponent: 'Team 2910', score: 125, result: 'Won' },
-  { id: 'P2', event: 'Playoffs', opponent: 'Team 118', score: 99, result: 'Lost' },
-  { id: 'P5', event: 'Playoffs', opponent: 'Team 1114', score: 150, result: 'Won' },
+const parcels: Parcel[] = [
+  { id: 'P101', depot: 'North hub', recipient: 'Amara Okafor', weight: 2.4, status: 'Delivered' },
+  { id: 'P118', depot: 'North hub', recipient: 'Jonas Weber', weight: 1.1, status: 'Delayed' },
+  { id: 'P124', depot: 'North hub', recipient: 'Carlos Mendes', weight: 3.8, status: 'Delivered' },
+  { id: 'P131', depot: 'North hub', recipient: 'Mei Lin', weight: 0.6, status: 'Delivered' },
+  { id: 'R2', depot: 'Returns', recipient: 'Marta Silva', weight: 5.2, status: 'Delayed' },
+  { id: 'R5', depot: 'Returns', recipient: 'Ivan Petrov', weight: 1.9, status: 'Delivered' },
 ]
 
-const col = createDataTableColumnHelper<Match>()
+const col = createDataTableColumnHelper<Parcel>()
 const columns = [
-  col.accessor('id', { header: 'Match' }),
-  col.accessor('event', { header: 'Event' }),
-  col.accessor('opponent', { header: 'Opponent' }),
-  col.accessor('result', { header: 'Result' }),
-  col.accessor('score', { header: 'Score' }),
+  col.accessor('id', { header: 'Parcel' }),
+  col.accessor('depot', { header: 'Depot' }),
+  col.accessor('recipient', { header: 'Recipient' }),
+  col.accessor('status', { header: 'Status' }),
+  col.accessor('weight', { header: 'Weight' }),
 ]
 
 const search = ref('')
-const visibility = ref<Record<string, boolean>>({ event: false })
+const visibility = ref<Record<string, boolean>>({ depot: false })
 </script>
 
 <template>
   <ElfDataTable
     v-model:global-filter="search"
     v-model:column-visibility="visibility"
-    caption="Match results"
+    caption="Parcel tracking"
     :columns="columns"
-    :data="matches"
+    :data="parcels"
     row-key="id"
     searchable
     column-toggle
   >
     <template #actions>
-      <ElfButton variant="outline" @click="search = 'Won'">
-        Wins only
+      <ElfButton variant="outline" @click="search = 'Delivered'">
+        Delivered only
       </ElfButton>
     </template>
   </ElfDataTable>

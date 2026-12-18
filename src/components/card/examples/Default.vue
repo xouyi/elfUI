@@ -5,8 +5,8 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
 <template>
   <ElfCard class="w-full max-w-sm">
     <ElfCardHeader>
-      <ElfCardTitle>Robot status</ElfCardTitle>
-      <ElfCardDescription>Drivetrain diagnostics for the last match.</ElfCardDescription>
+      <ElfCardTitle>Parcel status</ElfCardTitle>
+      <ElfCardDescription>Tracking summary for the last delivery.</ElfCardDescription>
       <ElfCardAction>
         <ElfBadge variant="success">
           Ready
@@ -15,7 +15,7 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
     </ElfCardHeader>
     <ElfCardContent>
       <p class="text-sm">
-        All swerve modules calibrated. Battery at 12.4 V.
+        All checkpoints scanned. Expected arrival 14:20.
       </p>
     </ElfCardContent>
     <ElfCardFooter class="gap-2">

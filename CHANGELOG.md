@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+A clean-up pass: ElfUI is a general-purpose library, and its examples, docs and roadmap now read that way. No API changes.
+
+### Changed
+
+- Examples, docs snippets, the Theme Studio preview scenes and the demo app use everyday sample content (a bakery, a bike shop, a library, a hiking club) instead of one robotics team's data.
+- `llms-full.txt` no longer carries team-specific rules for the `nova` theme; the theme itself is unchanged.
+- `elfui design` help text uses a general example product.
+- `examples/nuxt-demo` installs `@xouyi/elfui` `^1.4.1` instead of `^0.6.0`.
+
+### Removed
+
+- Docs page "Migrating from Novatron components".
+- Unused `package.json` scripts `test:visual:update` and `example:build`, an unused CLI helper and a CI artifact nothing downloaded.
+
+### Docs
+
+- Roadmap cut from about 1200 lines to 170: shipped milestones are a table that points to this changelog, and the plan is v1.6.
+- Contributing and README: release steps match the release workflow.
+
 ## 1.5.0
 
 Field tools: seven components for work done standing up, on a phone or with one hand. No breaking changes.

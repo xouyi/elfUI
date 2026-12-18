@@ -12,28 +12,28 @@ import {
 </script>
 
 <template>
-  <ElfSelect default-value="istanbul">
-    <ElfSelectTrigger class="w-64" aria-label="Event location">
-      <ElfSelectValue placeholder="Choose an event" />
+  <ElfSelect default-value="lisbon">
+    <ElfSelectTrigger class="w-64" aria-label="Festival location">
+      <ElfSelectValue placeholder="Choose a festival" />
     </ElfSelectTrigger>
     <ElfSelectContent>
       <ElfSelectGroup>
-        <ElfSelectLabel>Turkey</ElfSelectLabel>
-        <ElfSelectItem value="istanbul">
-          Istanbul Regional
+        <ElfSelectLabel>Portugal</ElfSelectLabel>
+        <ElfSelectItem value="lisbon">
+          Lisbon Film Days
         </ElfSelectItem>
-        <ElfSelectItem value="ankara">
-          Ankara Regional
+        <ElfSelectItem value="porto">
+          Porto Short Films
         </ElfSelectItem>
       </ElfSelectGroup>
       <ElfSelectSeparator />
       <ElfSelectGroup>
         <ElfSelectLabel>Europe</ElfSelectLabel>
         <ElfSelectItem value="rotterdam">
-          Rotterdam District
+          Rotterdam Documentary Week
         </ElfSelectItem>
         <ElfSelectItem value="lyon" disabled>
-          Lyon District (full)
+          Lyon Night Screenings (full)
         </ElfSelectItem>
       </ElfSelectGroup>
     </ElfSelectContent>

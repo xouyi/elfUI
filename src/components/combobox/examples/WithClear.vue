@@ -2,15 +2,15 @@
 import { ElfCombobox, ElfComboboxAnchor, ElfComboboxCancel, ElfComboboxEmpty, ElfComboboxInput, ElfComboboxItem, ElfComboboxItemIndicator, ElfComboboxList, ElfComboboxTrigger } from '@xouyi/elfui'
 import { ref } from 'vue'
 
-const events = ['Istanbul Regional', 'Bosphorus District', 'Marmara Event', 'Aegean Cup']
-const event = ref('Marmara Event')
+const events = ['Spring Shorts', 'Harbour Documentary Week', 'Midnight Cinema', 'Autumn Animation']
+const event = ref('Midnight Cinema')
 </script>
 
 <template>
   <div class="w-full max-w-xs">
     <ElfCombobox v-model="event">
       <ElfComboboxAnchor>
-        <ElfComboboxInput aria-label="Event" placeholder="Pick an event" />
+        <ElfComboboxInput aria-label="Festival" placeholder="Pick a festival" />
         <ElfComboboxCancel v-if="event" />
         <ElfComboboxTrigger />
       </ElfComboboxAnchor>

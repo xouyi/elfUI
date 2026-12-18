@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { ElfMarkdown } from '@xouyi/elfui'
 
-const source = `| Module | Motor | Status |
+const source = `| Wheel | Hub | Status |
 | :-- | :-- | :-- |
-| Front left | NEO | Ready |
-| Front right | NEO | Ready |
-| Back left | Kraken | Calibrating |
+| Front | Dynamo | Ready |
+| Rear | Standard | Ready |
+| Spare | Fixed gear | Truing |
 
-- [x] Mount the modules
-- [x] Wire the CAN bus
-- [ ] Tune the PID gains
+- [x] Mount the tyres
+- [x] Fit the brake pads
+- [ ] Tension the spokes
 
-![A robot icon](data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==)`
+![A bicycle icon](data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==)`
 </script>
 
 <template>

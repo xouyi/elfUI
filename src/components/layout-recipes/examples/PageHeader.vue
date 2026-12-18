@@ -31,7 +31,7 @@ import { ElfBreadcrumb, ElfBreadcrumbItem, ElfBreadcrumbLink, ElfBreadcrumbList,
           Parts
         </h2>
         <p class="text-sm text-muted-foreground">
-          Every part the team owns, by shelf and subsystem.
+          Every part the shop carries, by shelf and group.
         </p>
       </div>
       <div class="flex flex-wrap gap-2">

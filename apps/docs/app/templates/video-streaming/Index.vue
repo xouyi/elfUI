@@ -12,7 +12,7 @@ const query = ref('')
 const watching = ref<string | null>(null)
 const autoplay = ref(true)
 const autoStart = ref(false)
-const subscribed = ref<string[]>(['Gearhead Lab'])
+const subscribed = ref<string[]>(['Bench & Bevel'])
 const menuOpen = ref(false)
 
 const current = computed(() => videos.find(v => v.id === watching.value))

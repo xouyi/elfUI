@@ -11,13 +11,13 @@ interface Node {
 const items: Node[] = [
   {
     id: 'season',
-    label: 'Season 2026',
+    label: 'Summer 2026',
     children: [
-      { id: 'istanbul', label: 'Istanbul Regional' },
-      { id: 'izmir', label: 'Izmir Regional' },
+      { id: 'lisbon', label: 'Lisbon Film Days' },
+      { id: 'porto', label: 'Porto Short Films' },
     ],
   },
-  { id: 'offseason', label: 'Off-season events' },
+  { id: 'offseason', label: 'Winter events' },
 ]
 
 const selected = ref<Node | undefined>(items[0]!.children![0])
@@ -25,7 +25,7 @@ const selected = ref<Node | undefined>(items[0]!.children![0])
 
 <template>
   <div class="grid w-full max-w-xs gap-2">
-    <ElfTree v-model="selected" :items="items" :default-expanded="['season']" aria-label="Events" :icons="false" />
+    <ElfTree v-model="selected" :items="items" :default-expanded="['season']" aria-label="Festivals" :icons="false" />
     <p class="text-sm text-muted-foreground">
       Selected: {{ selected?.label ?? 'nothing' }}
     </p>

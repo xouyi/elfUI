@@ -25,8 +25,8 @@ describe('Rating', () => {
   })
 
   it('lets an explicit aria-label replace the default name', () => {
-    wrapper = mount(Rating, { attrs: { 'aria-label': 'Match experience' } })
-    expect(wrapper.attributes('aria-label')).toBe('Match experience')
+    wrapper = mount(Rating, { attrs: { 'aria-label': 'Festival experience' } })
+    expect(wrapper.attributes('aria-label')).toBe('Festival experience')
   })
 
   it('honours max and allowHalf', async () => {
