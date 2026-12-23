@@ -163,7 +163,8 @@ Expressive features in ElfUI are opt-in props. Use them only with a one-line rea
 
 ## Before you deliver
 
-Check every item and report any you could not meet, each with evidence (a file, a selector or a measured value):
+Run `bunx @xouyi/elfui audit --strict` and fix what it reports. Then check every item and report any you could not meet,
+each with evidence (a file, a selector or a measured value):
 
 - [ ] Direction stated (theme, dials) and taken from `DESIGN.md` or the user.
 - [ ] One focal point per screen; primary colour only at the key moment.

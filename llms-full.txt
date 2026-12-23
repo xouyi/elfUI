@@ -100,6 +100,7 @@ bunx @xouyi/elfui add button dialog          # copies sources, rewrites imports 
 bunx @xouyi/elfui list                       # all components
 bunx @xouyi/elfui diff button                # compare your copy with the registry
 bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (never done without the flag)
+bunx @xouyi/elfui audit app --strict         # scan .vue files for AI-slop tells; exit 1 on any finding (--json for CI)
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 

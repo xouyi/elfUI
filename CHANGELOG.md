@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New `elfui audit` command: scans `.vue` files for AI-slop tells (glass on glass, hard-coded colours, `dark:`, endless Gradient Text and more) and exits 1 in CI, with `--strict` and `--json`.
+
 A clean-up pass: ElfUI is a general-purpose library, and its examples, docs and roadmap now read that way. No API changes.
 
 ### Changed
