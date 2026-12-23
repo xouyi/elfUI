@@ -550,3 +550,6 @@ export type { UnitInputProps, UnitInputUnit, UnitInputVariants } from './compone
 
 export { RankList as ElfRankList, rankListItemVariants } from './components/rank-list'
 export type { RankListItemVariants, RankListProps } from './components/rank-list'
+
+export { themeMeta } from './lib/theme-meta'
+export type { ElfThemeMeta } from './lib/theme-meta'

@@ -85,7 +85,7 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 | v1.3 | Motion, type and resilience (shipped in 1.3.0) | none new | Motion tokens and rules, theme font tokens and a Typography page, tabular figures, a stress-test suite, `elfui design --add-correction` |
 | v1.4 | Theme generator and Studio (shipped in 1.4.0) | none new | `generateElfTheme` with eight design directions and anti-slop rules; palette import (Coolors, Color Hunt, Lospec, Sanzo Wada); the Theme Studio page with an in-page editor |
 | v1.5 | Field tools (shipped in 1.5.0) | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Large touch targets on coarse pointers |
-| v1.6 | Shape language and tooling | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata; second neutral surface token (`sidebar`/panel) |
+| v1.6 | Shape language and tooling (in progress) | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata; second neutral surface token (`sidebar`/panel) |
 
 ### v1.1 to v1.5 (shipped)
 
@@ -101,14 +101,14 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 
 ### v1.6: Shape language and tooling
 
-- **Theme signature tokens.** `--elf-corner` (`round`, `cut`, `square`) adds a cut corner taken from the notch in the logo as
+- **Theme signature tokens** (shipped, unreleased, v1.6). `--elf-corner` (`round`, `cut`, `square`) adds a cut corner taken from the notch in the logo as
   an opt-in shape for Card, Button and Badge; `--elf-rule` sets the hairline style of separators; `--elf-focus-style` lets
   a theme choose an offset ring or an inset bar. Each theme declares its motif so themes differ in shape, not only in hue.
 - **`elfui audit`.** A CLI that scans `.vue` files for slop tells and prints a PASS/FAIL report: glass on glass and glow counts per
   file, looping Gradient Text, hard-coded colours and `dark:` variants, emoji in templates, stock AI icons, fake-person
   placeholders, stat cards with a `trend` but no `hint`. Runs in CI with `--strict`.
-- **Theme metadata.** `themeMeta` exports each theme's character, intended use and default dials for tools and agents.
-- **Second neutral surface.** A `sidebar`/panel surface token per theme (slightly cooler or warmer than the content background) so app shells get a tinted rail or toolbar without hard-coded colours. A new token, so it ships with the other signature tokens.
+- **Theme metadata** (shipped, unreleased, v1.6). `themeMeta` exports each theme's character, intended use and default dials for tools and agents.
+- **Second neutral surface** (shipped, unreleased, v1.6). A `panel` surface token per theme (slightly cooler or warmer than the content background) so app shells get a tinted rail or toolbar without hard-coded colours. A new token, so it ships with the other signature tokens.
 
 ### Deliberately not building
 

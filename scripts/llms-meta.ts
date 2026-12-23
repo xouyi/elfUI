@@ -1487,6 +1487,7 @@ export const rules = [
   'Themes decide light or dark (woodelf, seaelf, sunelf and snowelf are light, the rest are dark): never add dark: variants or hard-coded colors.',
   'To let users switch themes, configure it once (Nuxt module options `themes` and `persist`, or `app.use(createElfTheme({ themes }))` in Vue) and call `useElfTheme()` with no arguments; never write data-theme or cookies by hand.',
   'Do not override border radius with arbitrary values; radii derive from the theme (nova is sharp, 0px).',
+  'Shape tokens are set by the theme (or a wrapper): --elf-corner round|cut|square (Card, Button, Badge), --elf-rule solid|dashed|dotted, --elf-focus-style ring|bar. Use bg-panel for app rails and toolbars. themeMeta describes each shipped theme (scheme, character, intended use, dials).',
   'Components are auto-imported in Nuxt with the Elf prefix; outside Nuxt import them from "@xouyi/elfui".',
   'Always label inputs (label for= or aria-label) and give icon-only buttons an aria-label.',
   'Dialogs need a title and description; tabs lists need an aria-label.',

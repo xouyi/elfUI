@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Shape language (v1.6).
+
+- Theme tokens `--elf-corner` (`round`, `cut`, `square`; Card, Button, Badge), `--elf-rule` (`solid`, `dashed`, `dotted`) and `--elf-focus-style` (`ring`, `bar`). `vampirelf` cuts its corners; `darkelf`, `seaelf`, `moonelf` and `vampirelf` use the focus bar; several themes use dashed or dotted rules. `elf` keeps round, solid and ring. `nova` declares `square`, so its cards lose their last 4px of radius.
+- App-shell surface tokens `--elf-panel` and `--elf-panel-foreground` (`bg-panel`); `ElfSidebar` uses them.
+- `--elf-leading-body`: prose on the dark themes, `elf` included, is set at 1.75 instead of 1.7.
+- `themeMeta` export: scheme, character, intended use and shape dials of each theme.
+
 A clean-up pass: ElfUI is a general-purpose library, and its examples, docs and roadmap now read that way. No API changes.
 
 ### Changed

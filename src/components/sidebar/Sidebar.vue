@@ -47,7 +47,7 @@ const floating = computed(() => props.variant !== 'sidebar')
       data-slot="sidebar-sheet"
       :data-glass="props.glass ? '' : undefined"
       v-bind="$attrs"
-      :class="cn('group w-[min(18rem,calc(100%-2.5rem))] gap-0 overflow-hidden bg-card p-0 text-card-foreground sm:max-w-none sm:p-0', props.glass && glassClasses, props.class)"
+      :class="cn('group w-[min(18rem,calc(100%-2.5rem))] gap-0 overflow-hidden bg-panel p-0 text-panel-foreground sm:max-w-none sm:p-0', props.glass && glassClasses, props.class)"
     >
       <SheetTitle class="sr-only">
         {{ props.label ?? t('sidebar') }}
@@ -74,7 +74,7 @@ const floating = computed(() => props.variant !== 'sidebar')
     :data-variant="props.variant"
     :data-side="props.side"
     :class="cn(
-      'group peer sticky top-0 h-svh shrink-0 text-card-foreground transition-[width] duration-(--elf-duration-base) ease-(--elf-ease-in-out) max-md:hidden motion-reduce:transition-none',
+      'group peer sticky top-0 h-svh shrink-0 text-panel-foreground transition-[width] duration-(--elf-duration-base) ease-(--elf-ease-in-out) max-md:hidden motion-reduce:transition-none',
       props.collapsible === 'none' ? 'w-(--sidebar-width) max-md:flex' : 'w-(--sidebar-width) data-[collapsible=icon]:w-(--sidebar-width-icon) data-[collapsible=offcanvas]:w-0',
       floating && 'p-2 data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+1rem)]',
       props.variant === 'inset' && (props.side === 'left' ? 'pr-0' : 'pl-0'),
@@ -90,9 +90,9 @@ const floating = computed(() => props.variant !== 'sidebar')
       :class="cn(
         'flex h-full min-w-0 flex-col transition-[transform,visibility] duration-(--elf-duration-base) ease-(--elf-ease-in-out) motion-reduce:transition-none',
         props.collapsible === 'offcanvas' ? 'w-(--sidebar-width)' : 'w-full',
-        props.variant === 'sidebar' && 'bg-card',
+        props.variant === 'sidebar' && 'bg-panel',
         props.variant === 'sidebar' && (props.side === 'left' ? 'border-r' : 'border-l'),
-        props.variant === 'floating' && 'rounded-lg border bg-card shadow-sm',
+        props.variant === 'floating' && 'rounded-lg border bg-panel shadow-sm',
         props.variant === 'inset' && 'bg-transparent',
         props.glass && glassClasses,
         // The flush sidebar keeps a single edge on the content side.

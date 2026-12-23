@@ -17,6 +17,9 @@
   --color-foreground: var(--elf-foreground);
   --color-card: var(--elf-card);
   --color-card-foreground: var(--elf-card-foreground);
+  /* App-shell surface (sidebar, toolbar). A theme without it gets the card colour. */
+  --color-panel: var(--elf-panel, var(--elf-card));
+  --color-panel-foreground: var(--elf-panel-foreground, var(--elf-card-foreground));
   --color-popover: var(--elf-popover);
   --color-popover-foreground: var(--elf-popover-foreground);
   --color-primary: var(--elf-primary);
@@ -82,9 +85,53 @@
   --elf-duration-slow: 250ms;
 }
 
+/*
+ * Shape language. Zero specificity, so any theme block wins whatever the import order.
+ * --elf-corner: round | cut | square. --elf-rule: solid | dashed | dotted. --elf-focus-style: ring | bar.
+ * --elf-leading-body: line height of prose; dark themes raise it a little. --elf-panel falls back in @theme above.
+ */
+:where(:root) {
+  --elf-corner: round;
+  --elf-rule: solid;
+  --elf-focus-style: ring;
+  --elf-leading-body: 1.7;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
+  }
+
+  /* Hairlines drawn with borders: the token is a border style, handed to Tailwind's border utilities. */
+  :where(
+    [data-slot='accordion-item'],
+    [data-slot='table-row'],
+    [data-slot='table-footer'],
+    [data-slot='card-header'],
+    [data-slot='card-footer'],
+    [data-slot='command-input-wrapper'],
+    [data-slot='datum-detail'],
+    [data-slot='references']
+  ) {
+    --tw-border-style: var(--elf-rule, solid);
+  }
+
+  /* Hairlines drawn as 1px boxes: a mask cuts the dashes, so the colour (and any consumer colour) is kept. */
+  @container style(--elf-rule: dashed) {
+    :where([data-slot$='separator']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator'])) {
+      mask-image: repeating-linear-gradient(to right, #000 0 6px, #0000 6px 10px);
+    }
+    :where([data-slot$='separator'][data-orientation='vertical']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator'])) {
+      mask-image: repeating-linear-gradient(to bottom, #000 0 6px, #0000 6px 10px);
+    }
+  }
+  @container style(--elf-rule: dotted) {
+    :where([data-slot$='separator']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator'])) {
+      mask-image: repeating-linear-gradient(to right, #000 0 2px, #0000 2px 5px);
+    }
+    :where([data-slot$='separator'][data-orientation='vertical']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator'])) {
+      mask-image: repeating-linear-gradient(to bottom, #000 0 2px, #0000 2px 5px);
+    }
   }
 
   *,
@@ -112,6 +159,64 @@
 [data-slot='button'][data-glow] {
   --elf-glow-rest: 0 0 0.875rem -0.125rem color-mix(in oklab, var(--elf-glow-color, var(--elf-primary)) var(--elf-glow, 40%), transparent);
   --elf-glow-lift: 0 0 1.5rem 0 color-mix(in oklab, var(--elf-glow-color, var(--elf-primary)) calc(var(--elf-glow, 40%) * 1.6), transparent);
+}
+
+/*
+ * Corner shape for the surfaces that carry data-elf-corner (Card, Button, Badge). Unlayered on purpose: it has to beat the
+ * rounded-* utilities of the component. Style queries read the value inherited from the parent; a browser without them
+ * keeps the round corners.
+ */
+@container style(--elf-corner: square) {
+  [data-elf-corner] {
+    border-radius: 0;
+  }
+}
+/* One chamfered corner, top right, after the logo's upward slant. */
+@container style(--elf-corner: cut) {
+  [data-elf-corner]:not([data-variant='link'], [data-variant='underline']) {
+    --elf-cut: 0.625rem;
+    border-radius: 0 var(--elf-cut) 0 0;
+    corner-shape: bevel;
+  }
+  [data-elf-corner='sm']:not([data-variant='link'], [data-variant='underline']) {
+    --elf-cut: 0.375rem;
+  }
+  [data-elf-corner='lg']:not([data-variant='link'], [data-variant='underline']) {
+    --elf-cut: 1.25rem;
+  }
+  /* Without corner-shape the corner is clipped, which would clip the outer focus ring too: draw it inside. */
+  @supports not (corner-shape: bevel) {
+    [data-elf-corner]:not([data-variant='link'], [data-variant='underline']) {
+      border-radius: 0;
+      clip-path: polygon(0 0, calc(100% - var(--elf-cut)) 0, 100% var(--elf-cut), 100% 100%, 0 100%);
+    }
+    [data-elf-corner]:focus-visible {
+      --tw-ring-shadow: inset 0 0 0 2px var(--elf-ring), inset 0 0 0 4px var(--elf-background) !important;
+    }
+  }
+}
+
+/*
+ * `bar` focus: a 2px inner edge, a 2px gap in the page colour (so it shows on a ring-coloured fill) and a thicker bottom
+ * bar. It only replaces the ring shadow of the listed controls; everything else (small toggles, inline links, scroll
+ * containers) keeps the offset ring, where an inset indicator would be hidden or cover the content.
+ */
+@container style(--elf-focus-style: bar) {
+  :is(
+    [data-slot='button'],
+    [data-elf-corner=''],
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger'],
+    [data-slot='tabs-trigger'],
+    [data-slot='toggle'],
+    [data-slot='toggle-group-item'],
+    [data-slot='accordion-trigger'],
+    [data-slot='sidebar-menu-button'],
+    [data-slot='sidebar-menu-sub-button']
+  ):focus-visible:not([data-variant='link'], [data-variant='underline']) {
+    --tw-ring-shadow: inset 0 0 0 2px var(--elf-ring), inset 0 0 0 4px var(--elf-background), inset 0 -7px 0 0 var(--elf-ring) !important;
+  }
 }
 
 /*
@@ -285,7 +390,7 @@
   .elf-prose {
     color: var(--elf-foreground);
     font-size: 0.9375rem;
-    line-height: 1.7;
+    line-height: var(--elf-leading-body, 1.7);
     overflow-wrap: anywhere;
     display: flow-root;
   }
@@ -301,7 +406,7 @@
     margin-block: 1.75em 0.6em;
   }
   .elf-prose :where(h1) { font-size: 1.875rem; margin-top: 0; }
-  .elf-prose :where(h2) { font-size: 1.5rem; padding-bottom: 0.3em; border-bottom: 1px solid var(--elf-border); }
+  .elf-prose :where(h2) { font-size: 1.5rem; padding-bottom: 0.3em; border-bottom: 1px var(--elf-rule, solid) var(--elf-border); }
   .elf-prose :where(h3) { font-size: 1.25rem; }
   .elf-prose :where(h4) { font-size: 1.0625rem; }
   .elf-prose :where(h5, h6) { font-size: 0.9375rem; }
@@ -328,7 +433,7 @@
     padding-inline-start: 1em;
     color: var(--elf-muted-foreground);
   }
-  .elf-prose :where(hr) { border: 0; border-top: 1px solid var(--elf-border); }
+  .elf-prose :where(hr) { border: 0; border-top: 1px var(--elf-rule, solid) var(--elf-border); }
   .elf-prose :where(img) {
     max-width: 100%;
     height: auto;
@@ -362,7 +467,7 @@
   .elf-prose .elf-md-table:focus-visible { outline: none; border-color: var(--elf-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--elf-ring) 50%, transparent); }
   .elf-prose :where(table) { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.875rem; }
   .elf-prose :where(th) { background: var(--elf-muted); font-weight: 500; text-align: start; }
-  .elf-prose :where(th, td) { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--elf-border); }
+  .elf-prose :where(th, td) { padding: 0.5rem 0.75rem; border-bottom: 1px var(--elf-rule, solid) var(--elf-border); }
   .elf-prose :where(tbody tr:last-child td) { border-bottom: 0; }
   .elf-prose :where([data-slot='markdown-html'] > :first-child) { margin-top: 0; }
   .elf-prose :where([data-slot='markdown-html'] > :last-child) { margin-bottom: 0; }
