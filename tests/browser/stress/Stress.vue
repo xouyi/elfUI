@@ -12,6 +12,8 @@ import {
   ElfSidebarMenuItem, ElfSidebarProvider, ElfStatCard, ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger, ElfTagsInput, ElfTimeline,
   ElfTimelineConnector, ElfTimelineContent, ElfTimelineItem, ElfTimelineMarker, ElfTimelineTime, ElfTimelineTitle, ElfToaster, ElfTooltip,
   ElfTooltipContent, ElfTooltipTrigger, useToast, ElfBracket,
+  ElfButtonGroup, ElfButtonGroupText, ElfInput, ElfItem, ElfItemActions, ElfItemContent, ElfItemDescription, ElfItemGroup, ElfItemTitle, ElfNativeSelect,
+  ElfNativeSelectOption,
 } from '@xouyi/elfui'
 import { onMounted, ref } from 'vue'
 
@@ -306,6 +308,48 @@ const events = [
           { matches: [] },
         ]"
       />
+    </template>
+
+    <template v-else-if="name === 'button-group'">
+      <ElfButtonGroup aria-label="Long labels" class="mb-4">
+        <ElfButton variant="outline">
+          {{ SENTENCE }}
+        </ElfButton>
+        <ElfButton variant="outline">
+          {{ WORD }}
+        </ElfButton>
+      </ElfButtonGroup>
+      <ElfButtonGroup aria-label="With input" class="w-full">
+        <ElfButtonGroupText>{{ BIG }}</ElfButtonGroupText>
+        <ElfInput aria-label="Value" />
+        <ElfButton variant="outline">
+          Go
+        </ElfButton>
+      </ElfButtonGroup>
+    </template>
+
+    <template v-else-if="name === 'item'">
+      <ElfItemGroup aria-label="Long rows">
+        <ElfItem variant="outline">
+          <ElfItemContent>
+            <ElfItemTitle>{{ WORD }}</ElfItemTitle>
+            <ElfItemDescription>{{ URL_TEXT }}</ElfItemDescription>
+          </ElfItemContent>
+          <ElfItemActions>
+            <ElfButton size="sm">
+              {{ NAME40 }}
+            </ElfButton>
+          </ElfItemActions>
+        </ElfItem>
+      </ElfItemGroup>
+    </template>
+
+    <template v-else-if="name === 'native-select'">
+      <ElfNativeSelect aria-label="Long options">
+        <ElfNativeSelectOption value="a">
+          {{ SENTENCE }} {{ WORD }}
+        </ElfNativeSelectOption>
+      </ElfNativeSelect>
     </template>
 
     <template v-else-if="name === 'tooltip'">

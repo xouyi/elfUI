@@ -1,6 +1,6 @@
 {
   "name": "@xouyi/elfui",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "ElfUI: a Vue 3 / Nuxt 4 design system built on Reka UI and Tailwind CSS v4.",
   "keywords": [
     "vue",
@@ -65,6 +65,7 @@
     "test:browser": "vitest run --project browser",
     "test:visual": "playwright test",
     "contrast": "bun scripts/contrast.ts",
+    "audit:self": "bun cli/index.ts audit src/components/*/examples apps/docs/app --strict",
     "registry:sync": "bun scripts/sync-registry.ts",
     "registry:build": "bun run registry:sync && bunx --bun shadcn-vue build registry.json --output registry/r",
     "llms": "bun scripts/generate-llms.ts",
@@ -77,7 +78,7 @@
     "baselines": "bun scripts/baselines.ts",
     "prepare": "simple-git-hooks || true",
     "check": "bun run check:fast && bun run test:browser",
-    "check:fast": "bun run typecheck && bun run lint && vitest run --project unit --project cli --project docs && bun run contrast && bun run registry:check && bun run llms:check && bun run docs:typecheck && bun run docs:build && bun run docs:verify && bun run playground:build",
+    "check:fast": "bun run typecheck && bun run lint && vitest run --project unit --project cli --project docs && bun run contrast && bun run audit:self && bun run registry:check && bun run llms:check && bun run docs:typecheck && bun run docs:build && bun run docs:verify && bun run playground:build",
     "docs:prepare": "bun apps/docs/scripts/prepare.ts",
     "docs:dev": "bun run --cwd apps/docs dev",
     "docs:build": "bun run --cwd apps/docs generate",

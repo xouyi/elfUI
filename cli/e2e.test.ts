@@ -45,6 +45,14 @@ afterAll(() => {
 })
 
 describe('elfui CLI (built binary)', () => {
+  it('audits .vue files and fails on errors', () => {
+    const dir = project({ 'src/App.vue': '<template><div class="dark:p-2" /></template>\n' })
+    const bad = elfui(dir, 'audit')
+    expect(bad.code).toBe(1)
+    expect(bad.out).toContain('dark-variant')
+    expect(elfui(dir, 'audit', '--json').out).toContain('"line": 1')
+  })
+
   it('prints help and version', () => {
     expect(elfui(root, '--version').out.trim()).toBe(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version)
     const help = elfui(root, '--help').out

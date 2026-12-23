@@ -1,5 +1,8 @@
 import { ElfButton, ElfInput, ElfTabs, ElfTabsContent, ElfTabsList, ElfTabsTrigger, ElfToaster, toast, ElfConfigProvider } from '@xouyi/elfui'
 import { page, userEvent } from 'vitest/browser'
+import ButtonGroupWithInput from '../../src/components/button-group/examples/WithInput.vue'
+import ItemLink from '../../src/components/item/examples/Link.vue'
+import NativeSelectWithField from '../../src/components/native-select/examples/WithField.vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
 import VisuallyHiddenDefault from '../../src/components/visually-hidden/examples/Default.vue'
@@ -4623,5 +4626,41 @@ describe.each(behaviorThemes)('ConfigProvider portalTo in the %s theme', (theme)
     await settle(150)
     expect(document.querySelector('[role="dialog"]')).toBeNull()
     expect(document.activeElement, 'focus returned to the trigger').toBe(trigger)
+  })
+})
+
+describe.each(behaviorThemes)('Button Group, Item and Native Select in the %s theme', (theme) => {
+  it('ButtonGroup keeps one tab stop per control and joins the inner corners', async () => {
+    setTheme(theme)
+    const { el } = await show(ButtonGroupWithInput)
+    const group = el.querySelector<HTMLElement>('[data-slot="button-group"]')!
+    const [input, button] = [group.querySelector('input')!, group.querySelector('button')!]
+    input.focus()
+    await userEvent.tab()
+    expect(document.activeElement).toBe(button)
+    expect(getComputedStyle(input).borderStartEndRadius).toBe('0px')
+    expect(getComputedStyle(button).borderStartStartRadius).toBe('0px')
+  })
+
+  it('Item as a link is reached with Tab and looks clickable', async () => {
+    setTheme(theme)
+    const { el } = await show(ItemLink)
+    const link = el.querySelector<HTMLElement>('a[data-slot="item"]')!
+    await userEvent.tab()
+    expect(document.activeElement).toBe(link)
+    expect(getComputedStyle(link.querySelector('[data-slot="item-title"]')!).textDecorationLine).toBe('underline')
+    await expect.poll(() => getComputedStyle(link).boxShadow).not.toBe('none')
+  })
+
+  it('NativeSelect takes a choice, and Field wires label and error', async () => {
+    setTheme(theme)
+    const { el } = await show(NativeSelectWithField)
+    const select = el.querySelector('select')!
+    expect(el.querySelector('label')!.htmlFor).toBe(select.id)
+    await userEvent.click(el.querySelector<HTMLElement>('button[type="submit"]')!)
+    await expect.poll(() => select.getAttribute('aria-invalid')).toBe('true')
+    await userEvent.selectOptions(select, 'harbour')
+    await expect.poll(() => select.getAttribute('aria-invalid')).toBeNull()
+    expect(select.value).toBe('harbour')
   })
 })

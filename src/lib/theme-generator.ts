@@ -41,6 +41,9 @@ export interface ElfThemeDirection {
   summary: string
 }
 
+/** The job of the page the theme is for (see the anti-slop guide). */
+export type ElfPageMode = 'operate' | 'read' | 'persuade'
+
 export interface GenerateElfThemeOptions {
   /** Any string. The same seed (with the same options) always gives the same theme. Random when left out. */
   seed?: string
@@ -56,6 +59,11 @@ export interface GenerateElfThemeOptions {
    * palette's mood unless forced. Violet colours are kept (you chose them) and only noted. Always passes `checkElfTheme()`.
    */
   palette?: string[]
+  /**
+   * Bias the theme toward one page mode (see `elfPageModes`): the fonts, corners, glow, glass and surface colour of the
+   * chosen direction are narrowed or widened. Left out, the direction's own rules apply unchanged.
+   */
+  mode?: ElfPageMode
 }
 
 export interface ElfGeneratedTheme {
@@ -314,6 +322,73 @@ const defaultTint = { chance: 0.3, chroma: [0.02, 0.04] as Range }
 /** The directions `generateElfTheme()` chooses from. */
 export const elfThemeDirections: readonly ElfThemeDirection[] = directions.map(({ id, label, summary }) => ({ id, label, summary }))
 
+// ---- page modes: each one narrows or widens the dials of whichever direction was chosen
+
+/** The page modes `generateElfTheme({ mode })` accepts, matching the table in the anti-slop guide. */
+export const elfPageModes: ReadonlyArray<{ id: ElfPageMode, label: string, summary: string }> = [
+  { id: 'operate', label: 'Operate', summary: 'Apps and tools: sans or condensed type, tight corners, no glow, near-neutral surfaces.' },
+  { id: 'read', label: 'Read', summary: 'Long-form: serif or humanist text type, the calmest surfaces, no glow, moderate corners.' },
+  { id: 'persuade', label: 'Persuade', summary: 'Landing and pricing: expressive display type, a stronger primary, room for rounder corners and glow.' },
+]
+
+type Pair = [ElfFontChoice, ElfFontChoice]
+
+/** A direction keeps its font pairs that suit the mode; when none does, the mode's own pairs replace them. */
+const modeFonts: Record<ElfPageMode, { display: ElfFontChoice[], text: ElfFontChoice[], fallback: Pair[] }> = {
+  operate: {
+    display: [F.sourceSans, F.publicSans, F.plexSans, F.hanken, F.archivo, F.schibsted, F.barlowCondensed, F.archivoNarrow, F.sairaCondensed],
+    text: [F.sourceSans, F.publicSans, F.plexSans, F.hanken, F.archivo, F.schibsted, F.barlow],
+    fallback: [[F.plexSans, F.plexSans], [F.publicSans, F.publicSans], [F.sourceSans, F.sourceSans], [F.hanken, F.hanken]],
+  },
+  read: {
+    display: [F.newsreader, F.literata, F.sourceSerif, F.spectral, F.gelasio, F.caslon],
+    text: [F.sourceSerif, F.literata, F.spectral, F.gelasio, F.atkinson, F.sourceSans],
+    fallback: [[F.newsreader, F.sourceSerif], [F.literata, F.literata], [F.sourceSerif, F.sourceSerif], [F.gelasio, F.atkinson]],
+  },
+  persuade: {
+    display: [F.bodoni, F.instrumentSerif, F.youngSerif, F.bricolage, F.archivoBlack, F.bigShoulders],
+    text: elfThemeFonts.filter(f => f.category !== 'mono'),
+    fallback: [[F.instrumentSerif, F.publicSans], [F.bricolage, F.albert], [F.archivoBlack, F.schibsted], [F.bodoni, F.workSans], [F.youngSerif, F.dmSans]],
+  },
+}
+
+const radiusPx = (value: string) => Number.parseFloat(value) * (value.endsWith('rem') ? 16 : 1)
+const capped = ([min, max]: Range, cap: number): Range => [Math.min(min, cap), Math.min(max, cap)]
+const clampRadius = (list: string[], min: number, max: number) => list.map((r) => {
+  const px = radiusPx(r)
+  return px < min ? `${min}px` : px > max ? `${max}px` : r
+})
+
+function forMode(rules: DirectionRules, mode: ElfPageMode): DirectionRules {
+  const { display, text, fallback } = modeFonts[mode]
+  const own = rules.pairs.filter(([d, t]) => display.includes(d) && text.includes(t))
+  const pairs = own.length ? own : fallback
+  if (mode === 'persuade') {
+    const square = rules.radius.every(r => radiusPx(r) === 0)
+    return {
+      ...rules,
+      pairs,
+      radius: square ? rules.radius : [...rules.radius, '0.75rem', '1rem'],
+      chroma: [Math.max(rules.chroma[0] + 0.03, 0.14), Math.min(Math.max(rules.chroma[1] + 0.03, 0.18), 0.23)],
+      glow: [Math.max(rules.glow[0], 15), Math.max(rules.glow[1], 30)],
+    }
+  }
+  const operate = mode === 'operate'
+  return {
+    ...rules,
+    pairs,
+    radius: operate ? clampRadius(rules.radius, 0, 4) : clampRadius(rules.radius, 2, 8),
+    roundPills: !operate && rules.roundPills,
+    chroma: capped(rules.chroma, operate ? 0.16 : 0.12),
+    neutralChroma: capped(rules.neutralChroma, operate ? 0.008 : 0.012),
+    tint: { chance: 0, chroma: [0, 0] },
+    hardBorders: false,
+    glow: [0, 0],
+    glass: operate ? [84, 90] : [88, 94],
+    blur: [8, 12],
+  }
+}
+
 // ---- seeded randomness: cyrb53-style string hash into a mulberry32 generator
 
 function hash(text: string): number {
@@ -405,7 +480,10 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
   const meanL = pal.length ? pal.reduce((sum, p) => sum + p.lch[0], 0) / pal.length : 0.5
   const meanC = pal.length ? pal.reduce((sum, p) => sum + p.lch[1], 0) / pal.length : 0
   const moodIds = meanC > 0.14 ? ['field', 'swiss', 'technical'] : meanC < 0.07 ? ['editorial', 'archive'] : ['humanist', 'editorial', 'swiss']
-  const rules = forced ?? (pal.length ? rnd.pick(directions.filter(d => moodIds.includes(d.id))) : rnd.pick(directions))
+  const mode = options.mode ? elfPageModes.find(m => m.id === options.mode) : undefined
+  if (options.mode && !mode) throw new Error(`Unknown mode "${options.mode}". Use one of: ${elfPageModes.map(m => m.id).join(', ')}.`)
+  const base = forced ?? (pal.length ? rnd.pick(directions.filter(d => moodIds.includes(d.id))) : rnd.pick(directions))
+  const rules = mode ? forMode(base, mode.id) : base
   const schemeRoll = rnd.next()
   // With a palette, pick the scheme its accent survives unchanged in: a light accent reads on dark, a deep one on light.
   const accentL = pal.filter(p => p.lch[1] >= 0.05).sort((a, b) => b.lch[1] - a.lch[1])[0]?.lch[0]
@@ -424,7 +502,9 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
 
   // Shape
   const radius = rnd.pick(rules.radius)
-  const pill = rules.roundPills ? '9999px' : radius
+  // Persuade also allows round pills once the corners are already soft.
+  const roundPills = rules.roundPills || (mode?.id === 'persuade' && radiusPx(radius) >= 8)
+  const pill = roundPills ? '9999px' : radius
   const glow = Math.round(rnd.between(rules.glow))
   let glass = Math.round(rnd.between(rules.glass))
   const blur = Math.round(rnd.between(rules.blur))
@@ -453,7 +533,7 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
     const minC = Math.min(...pal.map(p => p.lch[1]))
     const quiet = pal.filter(p => p.lch[1] <= minC + 0.02).sort((a, b) => (dark ? a.lch[0] - b.lch[0] : b.lch[0] - a.lch[0]))[0]!
     nHue = quiet.lch[2]
-    nC = clamp(quiet.lch[1], 0, 0.03)
+    nC = clamp(quiet.lch[1], 0, mode && mode.id !== 'persuade' ? rules.neutralChroma[1] : 0.03)
     const extreme = dark ? pal.reduce((a, b) => (b.lch[0] < a.lch[0] ? b : a)) : pal.reduce((a, b) => (b.lch[0] > a.lch[0] ? b : a))
     if (dark && extreme.lch[0] < 0.25) bgL = clamp(extreme.lch[0], 0.1, 0.24)
     else if (!dark && extreme.lch[0] > 0.93) bgL = clamp(extreme.lch[0], 0.93, 1)
@@ -582,10 +662,11 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
     `Direction: ${rules.label}. ${rules.summary}`,
     `Scheme: ${scheme}.`,
     `Type: ${display.family} for headings, ${sans.family} for text, ${mono.family} for code.`,
-    `Shape: radius ${radius}, ${rules.roundPills ? 'round pills' : 'pills follow the radius'}, glow ${glow}%, glass ${glass}% with ${blur}px blur.`,
+    `Shape: radius ${radius}, ${roundPills ? 'round pills' : 'pills follow the radius'}, glow ${glow}%, glass ${glass}% with ${blur}px blur.`,
     `Primary: ${hueName(hue)}, hue ${Math.round(hue)}°, chroma ${chroma.toFixed(2)}; the only saturated colour, hover ${hoverDarker ? 'darker' : 'lighter'}.`,
     `Neutrals: ${nC < 0.004 ? 'untinted' : `${nC < 0.012 ? 'faintly tinted' : 'tinted'} ${hueName(nHue)} (chroma ${nC.toFixed(3)})`}.`,
   ]
+  if (mode) notes.push(`Mode: ${mode.label}. ${mode.summary}`)
   if (pal.length) {
     notes.push(`Palette: ${pal.length} colour${pal.length === 1 ? '' : 's'}, primary from ${primarySource?.hex ?? 'a direction hue (no chromatic colour)'}.`)
     if (primarySource && inSlopBand(hue)) notes.push('Primary is in the violet band most generated UIs use; consider another palette colour.')

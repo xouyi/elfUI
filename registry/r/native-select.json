@@ -1,0 +1,38 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "native-select",
+  "title": "Native Select",
+  "description": "A styled native select with v-model, options and option groups, wired into Field.",
+  "dependencies": [
+    "class-variance-authority",
+    "@vueuse/core",
+    "@lucide/vue"
+  ],
+  "registryDependencies": [
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/field.json"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/ui/native-select/NativeSelect.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { NativeSelectProps } from './index'\nimport { ChevronDown } from '@lucide/vue'\nimport { useVModel } from '@vueuse/core'\nimport { computed, onMounted, onUpdated, useTemplateRef, watch } from 'vue'\nimport { cn } from '@/lib/utils'\nimport { useFieldContext } from '@/components/ui/field'\nimport { nativeSelectVariants } from './index'\n\ndefineOptions({ inheritAttrs: false })\n\nconst props = withDefaults(defineProps<NativeSelectProps>(), {\n  size: 'default',\n  variant: 'default',\n  invalid: false,\n})\n\nconst emits = defineEmits<{\n  /** Emitted with the chosen option's value. */\n  (e: 'update:modelValue', payload: string | number): void\n}>()\n\nconst field = useFieldContext()\nconst invalid = computed(() => props.invalid || Boolean(field?.invalid.value))\nconst model = useVModel(props, 'modelValue', emits, { passive: true, defaultValue: props.defaultValue })\nconst select = useTemplateRef<HTMLSelectElement>('select')\n\n// Not `v-model`: with no value it would blank the select instead of leaving the browser's `selected`/first option.\ntype Option = HTMLOptionElement & { _value?: string | number }\nconst valueOf = (option: Option) => option._value ?? option.value\n\nfunction sync() {\n  if (!select.value || model.value === undefined)\n    return\n  select.value.selectedIndex = Array.from(select.value.options).findIndex(option => valueOf(option) === model.value)\n}\n\nfunction onChange() {\n  const option = select.value?.selectedOptions[0]\n  if (option)\n    model.value = valueOf(option)\n}\n\nonMounted(sync)\nonUpdated(sync)\nwatch(model, sync, { flush: 'post' })\n</script>\n\n<template>\n  <div data-slot=\"native-select-wrapper\" :class=\"cn('relative w-full min-w-0', props.class)\">\n    <select\n      v-bind=\"$attrs\"\n      ref=\"select\"\n      data-slot=\"native-select\"\n      :data-size=\"props.size !== 'default' ? props.size : undefined\"\n      :data-variant=\"props.variant !== 'default' ? props.variant : undefined\"\n      :aria-invalid=\"invalid ? 'true' : undefined\"\n      :class=\"cn('peer', nativeSelectVariants({ size: props.size, variant: props.variant }))\"\n      @change=\"onChange\"\n    >\n      <slot />\n    </select>\n    <ChevronDown\n      data-slot=\"native-select-icon\"\n      aria-hidden=\"true\"\n      :class=\"cn('pointer-events-none absolute top-1/2 end-3 size-4 -translate-y-1/2 text-muted-foreground peer-disabled:opacity-50', props.variant === 'underline' && 'end-0')\"\n    />\n  </div>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/native-select/NativeSelectOptGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { NativeSelectOptGroupProps } from './index'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<NativeSelectOptGroupProps>()\n</script>\n\n<template>\n  <optgroup data-slot=\"native-select-optgroup\" :class=\"cn('bg-popover text-popover-foreground', props.class)\">\n    <slot />\n  </optgroup>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/native-select/NativeSelectOption.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { NativeSelectOptionProps } from './index'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<NativeSelectOptionProps>()\n</script>\n\n<template>\n  <option data-slot=\"native-select-option\" :class=\"cn('bg-popover text-popover-foreground', props.class)\">\n    <slot />\n  </option>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/native-select/index.ts",
+      "content": "import type { VariantProps } from 'class-variance-authority'\nimport type { HTMLAttributes } from 'vue'\nimport { cva } from 'class-variance-authority'\n\nexport { default as NativeSelect } from './NativeSelect.vue'\nexport { default as NativeSelectOptGroup } from './NativeSelectOptGroup.vue'\nexport { default as NativeSelectOption } from './NativeSelectOption.vue'\n\n/** The same surface, sizes and quiet variants as `ElfSelectTrigger`, with room for the chevron. */\nexport const nativeSelectVariants = cva(\n  'w-full min-w-0 appearance-none rounded-md border border-field bg-field-bg ps-3 pe-9 text-base text-foreground transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/30 md:text-sm',\n  {\n    variants: {\n      size: {\n        default: 'h-9',\n        sm: 'h-8',\n        lg: 'h-10 ps-4',\n      },\n      // After size, so that the underline's padding wins. `default` adds nothing.\n      variant: {\n        default: '',\n        underline: 'rounded-none border-x-0 border-t-0 bg-transparent ps-0 pe-6 focus-visible:ring-0 focus-visible:shadow-[inset_0_-1px_0_var(--color-ring)] aria-invalid:focus-visible:shadow-[inset_0_-1px_0_var(--color-destructive)] forced-colors:focus-visible:border-b-2',\n        soft: 'border-transparent bg-muted',\n      },\n    },\n    defaultVariants: {\n      size: 'default',\n      variant: 'default',\n    },\n  },\n)\n\nexport type NativeSelectVariants = VariantProps<typeof nativeSelectVariants>\n\nexport interface NativeSelectProps {\n  /** Initial value when the select is uncontrolled. Without it the browser picks the `selected` or first option. */\n  defaultValue?: string | number\n  /** Current value, bound with `v-model`. */\n  modelValue?: string | number\n  /** Height: `sm` (32px), `default` (36px) or `lg` (40px). A non-default size renders `data-size`. */\n  size?: NativeSelectVariants['size']\n  /**\n   * Surface style. `default` is the bordered field, `underline` only a bottom rule, `soft` a borderless muted fill. A\n   * non-default variant renders `data-variant`.\n   */\n  variant?: NativeSelectVariants['variant']\n  /** Marks the control as invalid: sets `aria-invalid=\"true\"`. Inside an `ElfField` the field's own invalid state applies too. */\n  invalid?: boolean\n  /** Extra classes for the wrapper (width, margin), merged through `cn()`. Other attributes go to the `<select>`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface NativeSelectOptionProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface NativeSelectOptGroupProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

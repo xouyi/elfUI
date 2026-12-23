@@ -141,10 +141,10 @@ const rows = [
               <ElfCardDescription>Readable over any backdrop, in any theme.</ElfCardDescription>
             </ElfCardHeader>
             <ElfCardContent class="flex flex-wrap gap-2">
-              <ElfBadge variant="info" glass>
+              <ElfBadge variant="info">
                 B15 baking
               </ElfBadge>
-              <ElfBadge variant="success" glass>
+              <ElfBadge variant="success">
                 Health check passed
               </ElfBadge>
             </ElfCardContent>

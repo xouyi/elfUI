@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import { add } from './commands/add'
+import { audit } from './commands/audit'
 import { design } from './commands/design'
 import { diff } from './commands/diff'
 import { init } from './commands/init'
@@ -22,6 +23,7 @@ ${c.bold('Commands')}
   design                Write a DESIGN.md (product, audience, theme and three dials) that people and AI agents read before building
   list                  Show every component in the registry
   diff <component...>   Compare your local copy of a component with the registry version
+  audit [paths...]      Scan .vue files for AI-slop tells (default path: the current directory); exits 1 on errors
 
 ${c.bold('Options')}
   --theme <name>  init, design: theme to configure (default: elf; see elfui docs for the list)
@@ -37,7 +39,8 @@ ${c.bold('Options')}
   --no-install             Do not run the package manager
   --dry-run                Print what would change without writing files
   --cwd <dir>              Run as if started in <dir>
-  --json                   list: machine-readable output
+  --json                   list, audit: machine-readable output
+  --strict                 audit: fail on warnings too
   -y, --yes                Accept defaults, never prompt
   -v, --version            Print the version
   -h, --help               Print this help
@@ -49,6 +52,7 @@ ${c.bold('Examples')}
   bunx @xouyi/elfui add field --path components/ui --overwrite
   bunx @xouyi/elfui diff button
   elfui list --registry ./registry/r
+  bunx @xouyi/elfui audit app --strict
 
 ${c.bold('Docs')}  https://xouyi.github.io/elfUI/docs/getting-started/cli`
 
@@ -59,6 +63,7 @@ export const COMMAND_FLAGS: Record<string, readonly string[]> = {
   design: ['product', 'audience', 'theme', 'energy', 'rhythm', 'motion', 'yes', 'force', 'add-correction', 'reason', 'dry-run', 'cwd'],
   list: ['registry', 'json', 'cwd'],
   diff: ['path', 'registry', 'dry-run', 'cwd'],
+  audit: ['strict', 'json', 'cwd'],
 }
 
 function assertKnownFlags(command: string, flags: Record<string, unknown>): void {
@@ -88,6 +93,7 @@ export async function run(argv: string[]): Promise<number> {
     case 'design': return design(args, ctx)
     case 'list': return list(args)
     case 'diff': return diff(args, ctx)
+    case 'audit': return audit(args, ctx)
     default:
       throw new CliError(`Unknown command "${args.command}". Run \`elfui --help\` for usage.`)
   }

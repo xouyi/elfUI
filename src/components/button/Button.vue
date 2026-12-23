@@ -19,6 +19,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 <template>
   <Primitive
     data-slot="button"
+    data-elf-corner=""
     :data-variant="props.variant"
     :data-size="props.size"
     :data-glow="props.glow ? '' : undefined"

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ElfAlert, ElfAlertDescription, ElfAlertTitle } from '@xouyi/elfui'
-import { Rocket } from '@lucide/vue'
+import { Utensils } from '@lucide/vue'
 </script>
 
 <template>
   <div class="grid max-w-lg gap-4">
     <ElfAlert>
       <template #icon>
-        <Rocket />
+        <Utensils />
       </template>
       <ElfAlertTitle>New autumn menu</ElfAlertTitle>
       <ElfAlertDescription>The recipe cards are out. Read them before Thursday's meeting.</ElfAlertDescription>
