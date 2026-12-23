@@ -572,3 +572,6 @@ export type { ItemActionsProps, ItemContentProps, ItemDescriptionProps, ItemFoot
 
 export { NativeSelect as ElfNativeSelect, NativeSelectOptGroup as ElfNativeSelectOptGroup, NativeSelectOption as ElfNativeSelectOption, nativeSelectVariants } from './components/native-select'
 export type { NativeSelectOptGroupProps, NativeSelectOptionProps, NativeSelectProps, NativeSelectVariants } from './components/native-select'
+
+export { themeMeta } from './lib/theme-meta'
+export type { ElfThemeMeta } from './lib/theme-meta'

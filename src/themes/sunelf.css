@@ -5,6 +5,8 @@
   --elf-foreground: #261405;
   --elf-card: #ffffff;
   --elf-card-foreground: #261405;
+  --elf-panel: #fdf8ea;
+  --elf-panel-foreground: #261405;
   --elf-popover: #ffffff;
   --elf-popover-foreground: #261405;
   --elf-primary: #c2410c;
@@ -42,6 +44,10 @@
   --elf-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --elf-radius: 0.5rem;
   --elf-radius-pill: 9999px;
+  --elf-corner: round;
+  --elf-rule: dashed;
+  --elf-focus-style: ring;
+  --elf-leading-body: 1.7;
   --elf-glow: 25%;
   --elf-glass: 64%;
   --elf-glass-bg: color-mix(in oklab, var(--elf-card) var(--elf-glass), transparent);

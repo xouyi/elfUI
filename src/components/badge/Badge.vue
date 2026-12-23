@@ -16,6 +16,7 @@ const delegatedProps = reactiveOmit(props, 'class', 'variant', 'glass')
 <template>
   <Primitive
     data-slot="badge"
+    data-elf-corner="sm"
     :data-variant="props.variant"
     :data-glass="props.glass ? '' : undefined"
     :class="cn(badgeVariants({ variant: props.variant, glass: props.glass }), props.class)"
