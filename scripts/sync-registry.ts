@@ -122,6 +122,9 @@ const meta: Record<string, { title: string, description: string, dependencies: s
   logbook: { title: 'Logbook', description: 'A feed of timestamped entries with author, tags, optional day or custom grouping and a composer (Ctrl/Cmd+Enter submits); follows the ARIA feed pattern.', dependencies: ['class-variance-authority'], registryDependencies: [dep('badge'), dep('button'), dep('empty'), dep('textarea'), dep('use-elf-locale')] },
   'unit-input': { title: 'Unit Input', description: 'A number in a base unit shown in a chosen unit, converted for display only, formatted for the locale, with the unit in the accessible name.', dependencies: ['class-variance-authority'], registryDependencies: [dep('number-field'), dep('select'), dep('use-elf-locale')] },
   'rank-list': { title: 'Rank List', description: 'An ordered list ranked by pointer drag, Alt+Arrow keys or move buttons, with every move announced in a live region. No drag-and-drop dependency.', dependencies: ['class-variance-authority', '@lucide/vue'], registryDependencies: [dep('button'), dep('use-elf-locale')] },
+  'button-group': { title: 'Button Group', description: 'Joins buttons, inputs and selects into one control, horizontal or vertical, with a separator and a text part.', dependencies: ['reka-ui', 'class-variance-authority', '@vueuse/core'], registryDependencies: [dep('separator')] },
+  item: { title: 'Item', description: 'A flexible row for lists: media, title, description, actions, header and footer, with list semantics.', dependencies: ['reka-ui', 'class-variance-authority', '@vueuse/core'], registryDependencies: [dep('separator')] },
+  'native-select': { title: 'Native Select', description: 'A styled native select with v-model, options and option groups, wired into Field.', dependencies: ['class-variance-authority', '@vueuse/core', '@lucide/vue'], registryDependencies: [dep('field')] },
 }
 
 const items: unknown[] = [

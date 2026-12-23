@@ -1476,6 +1476,51 @@ export const components: ComponentMeta[] = [
     slots: ['item: content of one row ({ item, index, position, selected, dragging })', 'empty: shown when there are no items'],
     a11y: ['The list is a listbox with roving focus: ArrowUp/ArrowDown/Home/End move focus, Alt plus the same keys moves the item.', 'The drag handle is decorative; keyboard and buttons cover every drag action.'],
   },
+  {
+    dir: 'button-group',
+    name: 'Button Group',
+    summary: 'Joins buttons, inputs and selects into one control. Inner corners and doubled borders are removed; outer corners keep the theme radius.',
+    parts: ['ElfButtonGroup', 'ElfButtonGroupSeparator', 'ElfButtonGroupText'],
+    variants: 'buttonGroupVariants',
+    props: [
+      { name: 'orientation', type: '\'horizontal\' | \'vertical\'', default: 'horizontal', description: 'Row or column.' },
+      { name: 'ElfButtonGroupSeparator orientation', type: '\'vertical\' | \'horizontal\'', default: 'vertical', description: 'Divider between buttons that have no border; horizontal in a vertical group.' },
+      { name: 'asChild / as / class', type: 'boolean / string / class', description: 'Render another element; merge classes.' },
+    ],
+    slots: ['default: the joined controls'],
+    a11y: ['Give the group an aria-label or aria-labelledby.', 'Every control keeps its own tab stop; it is not a toolbar or a toggle group.'],
+  },
+  {
+    dir: 'item',
+    name: 'Item',
+    summary: 'A flexible row for lists of things: media, title, description and actions. Use as-child to make the whole item a link.',
+    parts: ['ElfItem', 'ElfItemGroup', 'ElfItemMedia', 'ElfItemContent', 'ElfItemTitle', 'ElfItemDescription', 'ElfItemActions', 'ElfItemHeader', 'ElfItemFooter', 'ElfItemSeparator'],
+    variants: 'itemVariants',
+    props: [
+      { name: 'ElfItem variant', type: '\'default\' | \'outline\' | \'muted\'', default: 'default', description: 'Surface.' },
+      { name: 'ElfItem size', type: '\'default\' | \'sm\'', default: 'default', description: 'Padding and gap.' },
+      { name: 'ElfItemMedia variant', type: '\'default\' | \'icon\' | \'image\'', default: 'default', description: 'Plain, bordered icon square or cropped image.' },
+      { name: 'asChild / as / class', type: 'boolean / string / class', description: 'On every part except the separator.' },
+    ],
+    slots: ['default: content of each part'],
+    a11y: ['ElfItemGroup is a list and each item in it a list item; name it with aria-label.', 'A linked item must not contain other buttons or links.'],
+  },
+  {
+    dir: 'native-select',
+    name: 'Native Select',
+    summary: 'A styled native <select> that looks like ElfSelect. Choose it for phone pickers, long lists and forms that must work without JavaScript.',
+    parts: ['ElfNativeSelect', 'ElfNativeSelectOption', 'ElfNativeSelectOptGroup'],
+    variants: 'nativeSelectVariants',
+    props: [
+      { name: 'v-model / defaultValue', type: 'string | number', description: 'The chosen option value.' },
+      { name: 'size', type: '\'sm\' | \'default\' | \'lg\'', default: 'default', description: 'Height.' },
+      { name: 'variant', type: '\'default\' | \'underline\' | \'soft\'', default: 'default', description: 'Surface.' },
+      { name: 'invalid', type: 'boolean', default: 'false', description: 'Sets aria-invalid; inside ElfField the field state applies too.' },
+      { name: 'class', type: 'string | array | object', description: 'Goes to the wrapper; other attributes go to the select.' },
+    ],
+    slots: ['default: ElfNativeSelectOption and ElfNativeSelectOptGroup'],
+    a11y: ['Name it with ElfField (wrap it in ElfFieldControl), a label or aria-label.', 'Keyboard behaviour is the browser\'s own.'],
+  },
 ]
 
 export const rules = [

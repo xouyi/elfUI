@@ -4,6 +4,9 @@
 
 - New `elfui audit` command: scans `.vue` files for AI-slop tells (glass on glass, hard-coded colours, `dark:`, endless Gradient Text and more) and exits 1 in CI, with `--strict` and `--json`.
 - Theme generator: optional `mode` (`operate`, `read`, `persuade`) with `elfPageModes`, also in the Theme Studio. Output without it is unchanged.
+- Add `ElfButtonGroup`, `ElfButtonGroupSeparator` and `ElfButtonGroupText` (`buttonGroupVariants`): join buttons, inputs and selects, `orientation` horizontal or vertical.
+- Add `ElfItem`, `ElfItemGroup`, `ElfItemMedia`, `ElfItemContent`, `ElfItemTitle`, `ElfItemDescription`, `ElfItemActions`, `ElfItemHeader`, `ElfItemFooter` and `ElfItemSeparator` (`itemVariants`, `itemMediaVariants`): list rows with `variant`, `size` and `asChild`.
+- Add `ElfNativeSelect`, `ElfNativeSelectOption` and `ElfNativeSelectOptGroup` (`nativeSelectVariants`): a styled native select with `v-model`, `size`, `variant` and Field wiring.
 
 A clean-up pass: ElfUI is a general-purpose library, and its examples, docs and roadmap now read that way. No API changes.
 
