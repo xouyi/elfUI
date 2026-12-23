@@ -1,20 +1,24 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
+
+Shape language and tooling: themes now differ in shape as well as colour, `elfui audit` checks a project against the anti-slop guide, and three components complete the shadcn-vue catalogue. No breaking changes.
+
+### Added
 
 - New `elfui audit` command: scans `.vue` files for AI-slop tells (glass on glass, hard-coded colours, `dark:`, endless Gradient Text and more) and exits 1 in CI, with `--strict` and `--json`.
 - Theme generator: optional `mode` (`operate`, `read`, `persuade`) with `elfPageModes`, also in the Theme Studio. Output without it is unchanged.
 - Add `ElfButtonGroup`, `ElfButtonGroupSeparator` and `ElfButtonGroupText` (`buttonGroupVariants`): join buttons, inputs and selects, `orientation` horizontal or vertical.
 - Add `ElfItem`, `ElfItemGroup`, `ElfItemMedia`, `ElfItemContent`, `ElfItemTitle`, `ElfItemDescription`, `ElfItemActions`, `ElfItemHeader`, `ElfItemFooter` and `ElfItemSeparator` (`itemVariants`, `itemMediaVariants`): list rows with `variant`, `size` and `asChild`.
 - Add `ElfNativeSelect`, `ElfNativeSelectOption` and `ElfNativeSelectOptGroup` (`nativeSelectVariants`): a styled native select with `v-model`, `size`, `variant` and Field wiring.
-Shape language (v1.6).
-
 - Theme tokens `--elf-corner` (`round`, `cut`, `square`; Card, Button, Badge), `--elf-rule` (`solid`, `dashed`, `dotted`) and `--elf-focus-style` (`ring`, `bar`). `vampirelf` cuts its corners; `darkelf`, `seaelf`, `moonelf` and `vampirelf` use the focus bar; several themes use dashed or dotted rules. `elf` keeps round, solid and ring. `nova` declares `square`, so its cards lose their last 4px of radius.
 - App-shell surface tokens `--elf-panel` and `--elf-panel-foreground` (`bg-panel`); `ElfSidebar` uses them.
 - `--elf-leading-body`: prose on the dark themes, `elf` included, is set at 1.75 instead of 1.7.
 - `themeMeta` export: scheme, character, intended use and shape dials of each theme.
 
-A clean-up pass: ElfUI is a general-purpose library, and its examples, docs and roadmap now read that way. No API changes.
+### Clean-up
+
+ElfUI is a general-purpose library, and its examples, docs and roadmap now read that way. No API changes.
 
 ### Changed
 

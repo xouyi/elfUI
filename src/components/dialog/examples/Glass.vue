@@ -20,7 +20,7 @@ import { ElfButton, ElfDialog, ElfDialogClose, ElfDialogContent, ElfDialogDescri
         </ElfDialogHeader>
         <ElfDialogFooter>
           <ElfDialogClose as-child>
-            <ElfButton variant="outline" glass>
+            <ElfButton variant="outline">
               Close
             </ElfButton>
           </ElfDialogClose>

@@ -332,7 +332,7 @@ const alertText: Record<string, [string, string]> = {
               <ElfCardDescription>Text stays readable over any backdrop.</ElfCardDescription>
             </ElfCardHeader>
             <ElfCardContent>
-              <ElfBadge variant="info" glass>
+              <ElfBadge variant="info">
                 info
               </ElfBadge>
             </ElfCardContent>

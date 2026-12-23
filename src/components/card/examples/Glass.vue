@@ -12,7 +12,7 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
         <ElfCardTitle>Parcel status</ElfCardTitle>
         <ElfCardDescription>Last delivery summary.</ElfCardDescription>
         <ElfCardAction>
-          <ElfBadge variant="success" glass>
+          <ElfBadge variant="success">
             Ready
           </ElfBadge>
         </ElfCardAction>
@@ -23,10 +23,10 @@ import { ElfBadge, ElfButton, ElfCard, ElfCardAction, ElfCardContent, ElfCardDes
         </p>
       </ElfCardContent>
       <ElfCardFooter class="gap-2">
-        <ElfButton size="sm" glass>
+        <ElfButton size="sm">
           Open log
         </ElfButton>
-        <ElfButton size="sm" variant="outline" glass>
+        <ElfButton size="sm" variant="outline">
           Dismiss
         </ElfButton>
       </ElfCardFooter>

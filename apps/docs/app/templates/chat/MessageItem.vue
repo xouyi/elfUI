@@ -49,6 +49,7 @@ const author = computed(() => memberOf(props.message.author))
       </ul>
     </div>
     <div class="absolute -top-3 right-2 flex rounded-md border bg-popover p-0.5 text-popover-foreground opacity-0 shadow-sm group-hover:opacity-100 group-focus-within:opacity-100 focus-within:opacity-100">
+      <!-- elfui-audit-disable-next-line emoji-in-template -->
       <ElfButton variant="ghost" size="icon" class="size-7" aria-label="React with thumbs up" @click="$emit('react', '👍')">
         <SmilePlus aria-hidden="true" />
       </ElfButton>

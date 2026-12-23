@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bot, Inbox, LayoutDashboard, LifeBuoy, Settings, Users } from '@lucide/vue'
+import { MessageSquare, Inbox, LayoutDashboard, LifeBuoy, Settings, Users } from '@lucide/vue'
 import { ElfSidebar, ElfSidebarContent, ElfSidebarFooter, ElfSidebarGroup, ElfSidebarGroupContent, ElfSidebarGroupLabel, ElfSidebarHeader, ElfSidebarInset, ElfSidebarMenu, ElfSidebarMenuBadge, ElfSidebarMenuButton, ElfSidebarMenuItem, ElfSidebarProvider, ElfSidebarRail, ElfSidebarSeparator, ElfSidebarTrigger } from '@xouyi/elfui'
 import { ref } from 'vue'
 
@@ -8,7 +8,7 @@ const platform = [
   { title: 'Dashboard', icon: LayoutDashboard },
   { title: 'Inbox', icon: Inbox, badge: '12' },
   { title: 'Team', icon: Users },
-  { title: 'Assistant', icon: Bot },
+  { title: 'Assistant', icon: MessageSquare },
 ]
 </script>
 
