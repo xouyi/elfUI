@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseColor } from './color'
 import { colorToOklch, elfClassicPalettes } from './palette'
-import { elfGoogleFontsUrl, elfSlopFonts, elfSlopHues, elfThemeDirections, generateElfTheme } from './theme-generator'
+import { elfGoogleFontsUrl, elfPageModes, elfSlopFonts, elfSlopHues, elfThemeDirections, elfThemeFonts, generateElfTheme } from './theme-generator'
 import { checkElfTheme, elfOptionalTokens, elfRequiredTokens, elfThemeToCss, parseElfThemeCss } from './theme-kit'
 
 function hueOf(hex: string) {
@@ -131,5 +131,67 @@ describe('generateElfTheme with a palette', () => {
     const b = generateElfTheme({ seed: 'same', palette: elfClassicPalettes[3]!.colors })
     expect(elfThemeToCss(a.theme)).toBe(elfThemeToCss(b.theme))
     expect(a.notes).toEqual(b.notes)
+  })
+})
+
+describe('generateElfTheme with a page mode', () => {
+  const px = (v: string) => Number.parseFloat(v) * (v.endsWith('rem') ? 16 : 1)
+  const readText = ['Source Serif 4', 'Literata', 'Spectral', 'Gelasio', 'Atkinson Hyperlegible', 'Source Sans 3']
+  const readDisplay = ['Newsreader', 'Literata', 'Source Serif 4', 'Spectral', 'Gelasio', 'Libre Caslon Text']
+  const operateFonts = ['Source Sans 3', 'Public Sans', 'IBM Plex Sans', 'Hanken Grotesk', 'Archivo', 'Schibsted Grotesk', 'Barlow', 'Barlow Condensed', 'Archivo Narrow', 'Saira Condensed']
+  const persuadeDisplay = ['Bodoni Moda', 'Instrument Serif', 'Young Serif', 'Bricolage Grotesque', 'Archivo Black', 'Big Shoulders Display']
+
+  it.each(elfPageModes.map(m => m.id))('%s stays inside its limits in every direction and scheme', (mode) => {
+    for (const { id } of elfThemeDirections) {
+      for (const scheme of ['light', 'dark'] as const) {
+        for (let i = 0; i < 20; i++) {
+          const { theme, fonts, notes } = generateElfTheme({ seed: `${i}`, direction: id, scheme, mode })
+          expect(checkElfTheme(theme).ok).toBe(true)
+          expect(notes.some(n => n.startsWith('Mode: '))).toBe(true)
+          for (const f of Object.values(fonts)) {
+            expect(elfThemeFonts).toContain(f)
+            expect(elfSlopFonts).not.toContain(f.family)
+          }
+          const radius = px(theme.tokens.radius!)
+          const glow = Number.parseFloat(theme.tokens.glow!)
+          if (mode === 'persuade') {
+            expect(persuadeDisplay).toContain(fonts.display.family)
+            expect(radius).toBeLessThanOrEqual(16)
+            expect(glow).toBeGreaterThanOrEqual(15)
+            expect(glow).toBeLessThanOrEqual(35)
+          }
+          else {
+            expect(glow).toBe(0)
+            expect(radius).toBeLessThanOrEqual(mode === 'operate' ? 4 : 8)
+            if (mode === 'operate') expect(theme.tokens['radius-pill']).toBe(theme.tokens.radius)
+            expect(mode === 'operate' ? operateFonts : readDisplay).toContain(fonts.display.family)
+            expect(mode === 'operate' ? operateFonts : readText).toContain(fonts.sans.family)
+          }
+        }
+      }
+    }
+  })
+
+  it('passes checkElfTheme with a palette', () => {
+    for (const p of elfClassicPalettes.filter((_, i) => i % 10 === 0)) {
+      for (const { id } of elfPageModes) expect(checkElfTheme(generateElfTheme({ seed: p.name, palette: p.colors, mode: id }).theme).ok, `${p.name} ${id}`).toBe(true)
+    }
+  })
+
+  it('rejects an unknown mode', () => {
+    expect(() => generateElfTheme({ mode: 'nope' as never })).toThrow(/Unknown mode/)
+  })
+
+  // Hashes of the whole result, captured before the mode option existed: without `mode` nothing may change.
+  it('leaves the output without a mode unchanged', () => {
+    const hash = (value: unknown) => {
+      let x = 0x811C9DC5
+      for (const c of JSON.stringify(value)) x = Math.imul(x ^ c.charCodeAt(0), 16777619)
+      return (x >>> 0).toString(16)
+    }
+    const directions = { editorial: 'dcd3cc1d', field: '17ecd3c7', technical: '7d3906dc', humanist: '44e4e613', swiss: 'e9762e6b', archive: '7632d61d', nocturne: 'bcd18f4', brutalist: '626e5e56' }
+    for (const [direction, expected] of Object.entries(directions)) expect(hash(generateElfTheme({ seed: 'pin', direction })), direction).toBe(expected)
+    for (const [seed, expected] of Object.entries({ k3v9qa: 'c794fb19', studio: '4cdb34f9', a: '9156742a' })) expect(hash(generateElfTheme({ seed })), seed).toBe(expected)
+    expect(hash(generateElfTheme({ seed: 'pin', palette: ['#264653', '#2a9d8f', '#e9c46a'] }))).toBe('2236be42')
   })
 })

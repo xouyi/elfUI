@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Theme generator: optional `mode` (`operate`, `read`, `persuade`) with `elfPageModes`, also in the Theme Studio. Output without it is unchanged.
+
 A clean-up pass: ElfUI is a general-purpose library, and its examples, docs and roadmap now read that way. No API changes.
 
 ### Changed

@@ -485,8 +485,8 @@ export { checkElfTheme, colorToHex, defineElfTheme, elfContrastRatio, elfOptiona
 export type { DefineElfThemeOptions, ElfContrastResult, ElfOptionalTokenName, ElfRequiredTokenName, ElfThemeDefinition, ElfThemeReport, ElfThemeTokens, ElfTokenName } from './lib/theme-kit'
 export { elfClassicPalettes, fetchElfPalette, lospecPaletteJsonUrl, parseElfPalette } from './lib/palette'
 export type { ElfPalette } from './lib/palette'
-export { elfGoogleFontsUrl, elfSlopFonts, elfSlopHues, elfThemeDirections, elfThemeFonts, generateElfTheme, randomElfThemeSeed } from './lib/theme-generator'
-export type { ElfFontCategory, ElfFontChoice, ElfGeneratedTheme, ElfThemeDirection, GenerateElfThemeOptions } from './lib/theme-generator'
+export { elfGoogleFontsUrl, elfPageModes, elfSlopFonts, elfSlopHues, elfThemeDirections, elfThemeFonts, generateElfTheme, randomElfThemeSeed } from './lib/theme-generator'
+export type { ElfFontCategory, ElfFontChoice, ElfGeneratedTheme, ElfPageMode, ElfThemeDirection, GenerateElfThemeOptions } from './lib/theme-generator'
 
 export { Datum as ElfDatum, datumMoment, formatDatumAge, formatDatumMoment, isDatumStale } from './components/datum'
 export type { DatumMoment, DatumProps } from './components/datum'

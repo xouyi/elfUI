@@ -6,9 +6,9 @@
   - Glass appears only inside the preview (the glass card over a coloured backdrop), where it is the thing being judged.
 -->
 <script setup lang="ts">
-import type { ElfGeneratedTheme, ElfPalette, ElfThemeDirection, ElfThemeTokens } from '@xouyi/elfui'
+import type { ElfGeneratedTheme, ElfPageMode, ElfPalette, ElfThemeDirection, ElfThemeTokens } from '@xouyi/elfui'
 import { Check, Code2, Download, Link2, Palette, PenLine, Redo2, Shuffle, SlidersHorizontal, Undo2 } from '@lucide/vue'
-import { checkElfTheme, defineElfTheme, elfClassicPalettes, elfGoogleFontsUrl, elfThemeDirections, elfThemeToCss, fetchElfPalette, generateElfTheme, randomElfThemeSeed } from '@xouyi/elfui'
+import { checkElfTheme, defineElfTheme, elfClassicPalettes, elfGoogleFontsUrl, elfPageModes, elfThemeDirections, elfThemeToCss, fetchElfPalette, generateElfTheme, randomElfThemeSeed } from '@xouyi/elfui'
 
 type Scheme = 'light' | 'dark'
 type Fonts = ElfGeneratedTheme['fonts']
@@ -23,7 +23,7 @@ interface Entry {
   notes: string[]
   direction: ElfThemeDirection
   /** The options that reproduce this result from a link (locks are not part of it). */
-  opts: { dir?: string, scheme?: Scheme, palette?: string[] }
+  opts: { dir?: string, scheme?: Scheme, palette?: string[], mode?: ElfPageMode }
   paletteLabel?: string
   /** Changed by hand in the editor: the seed no longer reproduces it. */
   edited?: boolean
@@ -47,6 +47,8 @@ const defaultSeed = 'studio'
 // ---- controls
 const directionChoice = ref('any')
 const schemeChoice = ref<'any' | Scheme>('any')
+/** Empty: no page mode, the direction's own rules. */
+const pageMode = ref<ElfPageMode | ''>('')
 const keep = reactive({ colours: false, fonts: false, shape: false })
 const seedInput = ref(defaultSeed)
 const scene = ref('app')
@@ -55,6 +57,15 @@ const outputOpen = ref(false)
 const mode = ref<'shuffle' | 'edit'>('shuffle')
 
 const directionSummary = computed(() => elfThemeDirections.find(d => d.id === directionChoice.value)?.summary ?? `Any direction: the seed picks one of the ${elfThemeDirections.length}.`)
+
+const pageModeSummary = computed(() => elfPageModes.find(m => m.id === pageMode.value)?.summary ?? 'None selected: the direction alone decides. Pick one to suit the page; press it again to clear.')
+/** Selecting a mode also shows the preview scene for that job, where there is one. */
+const modeScenes: Partial<Record<ElfPageMode, string>> = { operate: 'app', read: 'article' }
+function setPageMode(value: unknown) {
+  const next = elfPageModes.find(m => m.id === value)?.id
+  pageMode.value = next ?? ''
+  scene.value = (next && modeScenes[next]) || scene.value
+}
 
 // ---- palette
 const palette = ref<ElfPalette>()
@@ -77,7 +88,8 @@ function build(seed: string, previous?: Entry): Entry {
   // Kept colours keep their scheme, so the new fonts and shape are chosen for it.
   const forcedScheme = keep.colours && previous ? previous.scheme : schemeChoice.value === 'any' ? undefined : schemeChoice.value
   const colours = palette.value?.colors
-  const result = generateElfTheme({ seed, direction: dir, scheme: forcedScheme, palette: colours })
+  const chosenMode = pageMode.value || undefined
+  const result = generateElfTheme({ seed, direction: dir, scheme: forcedScheme, palette: colours, mode: chosenMode })
   const tokens: Record<string, string> = { ...(previous?.tokens ?? {}) }
   for (const [token, value] of Object.entries(result.theme.tokens as unknown as Record<string, string>)) {
     const isFont = fontTokens.includes(token)
@@ -97,7 +109,7 @@ function build(seed: string, previous?: Entry): Entry {
     fonts: previous && keep.fonts ? previous.fonts : result.fonts,
     notes,
     direction: result.direction,
-    opts: { dir, scheme: forcedScheme, palette: colours },
+    opts: { dir, scheme: forcedScheme, palette: colours, mode: chosenMode },
     paletteLabel: colours ? palette.value?.name : undefined,
   }
   return { ...base, headline: headlineOf(base) }
@@ -232,7 +244,7 @@ function swatches(entry: Entry) {
   return [t.background, t.primary, t['chart-1'] ?? t.accent, t['chart-2'] ?? t.secondary].map(c => c ?? 'transparent')
 }
 
-// ---- URL: ?seed=&dir=&scheme=&palette=
+// ---- URL: ?seed=&dir=&scheme=&mode=&palette=
 function paletteParam(colors?: string[]) {
   return colors?.map(c => c.replace('#', '').toLowerCase()).join('-')
 }
@@ -240,6 +252,7 @@ function queryOf(entry: Entry) {
   const query: Record<string, string> = { seed: entry.seed }
   if (entry.opts.dir) query.dir = entry.opts.dir
   if (entry.opts.scheme) query.scheme = entry.opts.scheme
+  if (entry.opts.mode) query.mode = entry.opts.mode
   const p = paletteParam(entry.opts.palette)
   if (p) query.palette = p
   return query
@@ -306,6 +319,7 @@ onMounted(async () => {
   if (dir && elfThemeDirections.some(d => d.id === dir)) directionChoice.value = dir
   const scheme = one(q.scheme)
   if (scheme === 'light' || scheme === 'dark') schemeChoice.value = scheme
+  setPageMode(one(q.mode))
   const colours = one(q.palette)?.split('-').filter(h => /^[0-9a-f]{6}$/i.test(h)).map(h => `#${h.toLowerCase()}`)
   if (colours && colours.length >= 2) {
     const classic = elfClassicPalettes.find(p => p.colors.map(c => c.toLowerCase()).join('') === colours.join(''))
@@ -416,6 +430,20 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
               </ElfToggleGroup>
               <p class="text-xs text-muted-foreground" aria-live="polite">
                 {{ directionSummary }}
+              </p>
+            </fieldset>
+
+            <fieldset class="grid gap-2">
+              <legend class="mb-1 text-sm font-medium">
+                Page mode
+              </legend>
+              <ElfToggleGroup :model-value="pageMode" type="single" variant="outline" size="sm" class="flex flex-wrap justify-start gap-1.5" aria-label="Page mode" @update:model-value="setPageMode">
+                <ElfToggleGroupItem v-for="m in elfPageModes" :key="m.id" :value="m.id" class="data-[state=on]:border-primary">
+                  {{ m.label }}
+                </ElfToggleGroupItem>
+              </ElfToggleGroup>
+              <p class="text-xs text-muted-foreground" aria-live="polite">
+                {{ pageModeSummary }}
               </p>
             </fieldset>
 
@@ -601,7 +629,7 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
           <ElfSheetContent side="right" class="w-full gap-0 overflow-y-auto sm:max-w-xl">
             <ElfSheetHeader>
               <ElfSheetTitle>{{ current.name }}</ElfSheetTitle>
-              <ElfSheetDescription>{{ current.headline }}. {{ current.edited ? `Generated from seed ${current.seed}, then edited.` : `Seed ${current.seed}.` }}</ElfSheetDescription>
+              <ElfSheetDescription>{{ current.headline }}. {{ current.opts.mode ? `Page mode: ${current.opts.mode}.` : '' }} {{ current.edited ? `Generated from seed ${current.seed}, then edited.` : `Seed ${current.seed}.` }}</ElfSheetDescription>
             </ElfSheetHeader>
             <div class="grid gap-5 px-4 pb-6">
               <div class="flex flex-wrap gap-2">
