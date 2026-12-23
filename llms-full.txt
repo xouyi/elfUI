@@ -103,7 +103,7 @@ bunx @xouyi/elfui add button --overwrite     # replace a changed local copy (nev
 bunx shadcn-vue@latest add https://xouyi.github.io/elfUI/r/button.json
 ```
 
-The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, image-compare, tally, hold-button, footnote, sidenote, diff, annotated-image, print-page, link, bracket, event-timeline, logbook, unit-input, rank-list, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
+The same files work with shadcn-vue. Register `"@elf": "https://xouyi.github.io/elfUI/r/{name}.json"` under `registries` in components.json and run `bunx shadcn-vue@latest add @elf/button @elf/elf-theme`. Items: utils, button, input, badge, card, dialog, tabs, visually-hidden, label, separator, kbd, spinner, skeleton, textarea, field, checkbox, radio-group, switch, select, theme-switcher, alert, slider, progress, avatar, gradient-text, tooltip, popover, hover-card, dropdown-menu, context-menu, scroll-area, alert-dialog, sheet, toast, collapsible, accordion, breadcrumb, pagination, toggle, aspect-ratio, table, empty, stat-card, navigation-menu, menubar, sidebar, stepper, data-table, config-provider, combobox, command, number-field, tags-input, pin-input, input-group, calendar, date-picker, code-block, markdown, tree, splitter, rating, timeline, chart, carousel, file-upload, autocomplete, datum, meter, status-glyph, bullet-chart, sparkline, image-compare, tally, hold-button, footnote, sidenote, diff, annotated-image, print-page, link, bracket, event-timeline, logbook, unit-input, rank-list, button-group, item, native-select, elf-theme. Fallback host: https://raw.githubusercontent.com/xouyi/elfUI/main/registry/r/{name}.json
 
 ## Theming
 
@@ -15267,8 +15267,591 @@ const films = ref([
 </template>
 ```
 
+### Button Group
+
+Joins buttons, inputs and selects into one control. Inner corners and doubled borders are removed; outer corners keep the theme radius.
+
+Components: `ElfButtonGroup`, `ElfButtonGroupSeparator`, `ElfButtonGroupText`
+
+- orientation options: `horizontal`, `vertical` (default `horizontal`)
+
+Props:
+
+- `orientation` ('horizontal' | 'vertical', default horizontal): Row or column.
+- `ElfButtonGroupSeparator orientation` ('vertical' | 'horizontal', default vertical): Divider between buttons that have no border; horizontal in a vertical group.
+- `asChild / as / class` (boolean / string / class): Render another element; merge classes.
+
+Slots:
+
+- default: the joined controls
+
+Accessibility:
+
+- Give the group an aria-label or aria-labelledby.
+- Every control keeps its own tab stop; it is not a toolbar or a toggle group.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfButtonGroup } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfButtonGroup aria-label="Order actions">
+    <ElfButton variant="outline">
+      Edit
+    </ElfButton>
+    <ElfButton variant="outline">
+      Duplicate
+    </ElfButton>
+    <ElfButton variant="outline">
+      Print
+    </ElfButton>
+  </ElfButtonGroup>
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfButtonGroup } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfButtonGroup aria-label="History">
+    <ElfButton variant="outline" disabled>
+      Undo
+    </ElfButton>
+    <ElfButton variant="outline">
+      Redo
+    </ElfButton>
+  </ElfButtonGroup>
+</template>
+```
+
+#### Nested
+
+```vue
+<script setup lang="ts">
+import { ChevronLeft, ChevronRight } from '@lucide/vue'
+import { ElfButton, ElfButtonGroup } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfButtonGroup aria-label="Ride log pages">
+    <ElfButtonGroup aria-label="Page numbers">
+      <ElfButton variant="outline" size="sm">
+        1
+      </ElfButton>
+      <ElfButton variant="outline" size="sm">
+        2
+      </ElfButton>
+    </ElfButtonGroup>
+    <ElfButtonGroup aria-label="Step through pages">
+      <ElfButton variant="outline" size="icon" aria-label="Previous page">
+        <ChevronLeft />
+      </ElfButton>
+      <ElfButton variant="outline" size="icon" aria-label="Next page">
+        <ChevronRight />
+      </ElfButton>
+    </ElfButtonGroup>
+  </ElfButtonGroup>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfButtonGroup } from '@xouyi/elfui'
+
+const sizes = ['sm', 'default', 'lg'] as const
+</script>
+
+<template>
+  <div class="flex flex-col items-start gap-3">
+    <ElfButtonGroup v-for="size in sizes" :key="size" :aria-label="`Calendar view, ${size}`">
+      <ElfButton variant="outline" :size="size">
+        Day
+      </ElfButton>
+      <ElfButton variant="outline" :size="size">
+        Week
+      </ElfButton>
+      <ElfButton variant="outline" :size="size">
+        Month
+      </ElfButton>
+    </ElfButtonGroup>
+  </div>
+</template>
+```
+
+#### Split
+
+```vue
+<script setup lang="ts">
+import { Plus } from '@lucide/vue'
+import { ElfButton, ElfButtonGroup, ElfButtonGroupSeparator } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfButtonGroup aria-label="New loaf">
+    <ElfButton variant="secondary">
+      Add loaf
+    </ElfButton>
+    <ElfButtonGroupSeparator />
+    <ElfButton variant="secondary" size="icon" aria-label="Add from a recipe">
+      <Plus />
+    </ElfButton>
+  </ElfButtonGroup>
+</template>
+```
+
+#### Vertical
+
+```vue
+<script setup lang="ts">
+import { Minus, Plus } from '@lucide/vue'
+import { ElfButton, ElfButtonGroup } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfButtonGroup orientation="vertical" aria-label="Map zoom">
+    <ElfButton variant="outline" size="icon" aria-label="Zoom in">
+      <Plus />
+    </ElfButton>
+    <ElfButton variant="outline" size="icon" aria-label="Zoom out">
+      <Minus />
+    </ElfButton>
+  </ElfButtonGroup>
+</template>
+```
+
+#### With Input
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfButtonGroup, ElfButtonGroupText, ElfInput, ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="flex w-full max-w-sm flex-col gap-3">
+    <ElfButtonGroup aria-label="Search the catalogue" class="w-full">
+      <ElfInput aria-label="Title or author" placeholder="Title or author" />
+      <ElfButton variant="outline">
+        Search
+      </ElfButton>
+    </ElfButtonGroup>
+    <ElfButtonGroup aria-label="Flour weight" class="w-full">
+      <ElfButtonGroupText>Flour</ElfButtonGroupText>
+      <ElfInput aria-label="Flour weight" type="number" placeholder="500" />
+      <ElfNativeSelect aria-label="Unit">
+        <ElfNativeSelectOption value="g">
+          g
+        </ElfNativeSelectOption>
+        <ElfNativeSelectOption value="kg">
+          kg
+        </ElfNativeSelectOption>
+      </ElfNativeSelect>
+    </ElfButtonGroup>
+  </div>
+</template>
+```
+
+### Item
+
+A flexible row for lists of things: media, title, description and actions. Use as-child to make the whole item a link.
+
+Components: `ElfItem`, `ElfItemGroup`, `ElfItemMedia`, `ElfItemContent`, `ElfItemTitle`, `ElfItemDescription`, `ElfItemActions`, `ElfItemHeader`, `ElfItemFooter`, `ElfItemSeparator`
+
+- variant options: `default`, `outline`, `muted` (default `default`)
+- size options: `default`, `sm` (default `default`)
+
+Props:
+
+- `ElfItem variant` ('default' | 'outline' | 'muted', default default): Surface.
+- `ElfItem size` ('default' | 'sm', default default): Padding and gap.
+- `ElfItemMedia variant` ('default' | 'icon' | 'image', default default): Plain, bordered icon square or cropped image.
+- `asChild / as / class` (boolean / string / class): On every part except the separator.
+
+Slots:
+
+- default: content of each part
+
+Accessibility:
+
+- ElfItemGroup is a list and each item in it a list item; name it with aria-label.
+- A linked item must not contain other buttons or links.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfItem, ElfItemActions, ElfItemContent, ElfItemDescription, ElfItemTitle } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfItem variant="outline" class="max-w-md">
+    <ElfItemContent>
+      <ElfItemTitle>Sourdough, large</ElfItemTitle>
+      <ElfItemDescription>Ready for pickup on Friday morning.</ElfItemDescription>
+    </ElfItemContent>
+    <ElfItemActions>
+      <ElfButton variant="outline" size="sm">
+        Change
+      </ElfButton>
+    </ElfItemActions>
+  </ElfItem>
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfItem, ElfItemActions, ElfItemContent, ElfItemDescription, ElfItemTitle } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfItem variant="outline" class="max-w-md">
+    <ElfItemContent>
+      <ElfItemTitle>Evening pickup</ElfItemTitle>
+      <ElfItemDescription>Not offered on public holidays.</ElfItemDescription>
+    </ElfItemContent>
+    <ElfItemActions>
+      <ElfButton variant="outline" size="sm" disabled>
+        Choose
+      </ElfButton>
+    </ElfItemActions>
+  </ElfItem>
+</template>
+```
+
+#### Group
+
+```vue
+<script setup lang="ts">
+import { BookOpen } from '@lucide/vue'
+import { ElfItem, ElfItemContent, ElfItemDescription, ElfItemGroup, ElfItemMedia, ElfItemSeparator, ElfItemTitle } from '@xouyi/elfui'
+
+const books = [
+  { title: 'A Field Guide to Coastal Birds', due: 'Due 4 May' },
+  { title: 'The Bread Baker’s Almanac', due: 'Due 9 May' },
+  { title: 'Walking the Old Railway Lines', due: 'Due 12 May' },
+]
+</script>
+
+<template>
+  <ElfItemGroup aria-label="Borrowed books" class="max-w-md">
+    <template v-for="(book, index) in books" :key="book.title">
+      <ElfItemSeparator v-if="index" />
+      <ElfItem>
+        <ElfItemMedia variant="icon">
+          <BookOpen aria-hidden="true" />
+        </ElfItemMedia>
+        <ElfItemContent>
+          <ElfItemTitle>{{ book.title }}</ElfItemTitle>
+          <ElfItemDescription>{{ book.due }}</ElfItemDescription>
+        </ElfItemContent>
+      </ElfItem>
+    </template>
+  </ElfItemGroup>
+</template>
+```
+
+#### Header Footer
+
+```vue
+<script setup lang="ts">
+import { ElfBadge, ElfButton, ElfItem, ElfItemContent, ElfItemDescription, ElfItemFooter, ElfItemHeader, ElfItemMedia, ElfItemTitle } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfItem variant="muted" class="max-w-md">
+    <ElfItemHeader>
+      <ElfBadge variant="outline">
+        Order 214
+      </ElfBadge>
+      <span class="text-muted-foreground">Friday</span>
+    </ElfItemHeader>
+    <ElfItemMedia variant="image">
+      <svg viewBox="0 0 40 40" role="img" aria-label="Round loaf">
+        <rect width="40" height="40" class="fill-muted" />
+        <ellipse cx="20" cy="23" rx="15" ry="11" class="fill-muted-foreground" />
+      </svg>
+    </ElfItemMedia>
+    <ElfItemContent>
+      <ElfItemTitle>Walnut loaf</ElfItemTitle>
+      <ElfItemDescription>Two loaves, sliced.</ElfItemDescription>
+    </ElfItemContent>
+    <ElfItemFooter>
+      <span class="tabular-nums">12.40</span>
+      <ElfButton size="sm" variant="outline">
+        View receipt
+      </ElfButton>
+    </ElfItemFooter>
+  </ElfItem>
+</template>
+```
+
+#### Link
+
+```vue
+<script setup lang="ts">
+import { ChevronRight } from '@lucide/vue'
+import { ElfItem, ElfItemActions, ElfItemContent, ElfItemDescription, ElfItemTitle } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfItem as-child variant="outline" class="max-w-md">
+    <a href="#route">
+      <ElfItemContent>
+        <ElfItemTitle>Lighthouse loop</ElfItemTitle>
+        <ElfItemDescription>32 km, mostly flat, one café stop.</ElfItemDescription>
+      </ElfItemContent>
+      <ElfItemActions>
+        <ChevronRight class="size-4 rtl:rotate-180" aria-hidden="true" />
+      </ElfItemActions>
+    </a>
+  </ElfItem>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfItem, ElfItemContent, ElfItemTitle } from '@xouyi/elfui'
+
+const sizes = ['default', 'sm'] as const
+</script>
+
+<template>
+  <div class="flex w-full max-w-md flex-col gap-3">
+    <ElfItem v-for="size in sizes" :key="size" :size="size" variant="outline">
+      <ElfItemContent>
+        <ElfItemTitle>Size {{ size }}</ElfItemTitle>
+      </ElfItemContent>
+    </ElfItem>
+  </div>
+</template>
+```
+
+#### Variants
+
+```vue
+<script setup lang="ts">
+import { ElfItem, ElfItemContent, ElfItemDescription, ElfItemTitle } from '@xouyi/elfui'
+
+const variants = ['default', 'outline', 'muted'] as const
+</script>
+
+<template>
+  <div class="flex w-full max-w-md flex-col gap-3">
+    <ElfItem v-for="variant in variants" :key="variant" :variant="variant">
+      <ElfItemContent>
+        <ElfItemTitle>Variant {{ variant }}</ElfItemTitle>
+        <ElfItemDescription>Saturday club ride, 40 km along the coast.</ElfItemDescription>
+      </ElfItemContent>
+    </ElfItem>
+  </div>
+</template>
+```
+
+### Native Select
+
+A styled native <select> that looks like ElfSelect. Choose it for phone pickers, long lists and forms that must work without JavaScript.
+
+Components: `ElfNativeSelect`, `ElfNativeSelectOption`, `ElfNativeSelectOptGroup`
+
+- size options: `default`, `sm`, `lg` (default `default`)
+- variant options: `default`, `underline`, `soft` (default `default`)
+
+Props:
+
+- `v-model / defaultValue` (string | number): The chosen option value.
+- `size` ('sm' | 'default' | 'lg', default default): Height.
+- `variant` ('default' | 'underline' | 'soft', default default): Surface.
+- `invalid` (boolean, default false): Sets aria-invalid; inside ElfField the field state applies too.
+- `class` (string | array | object): Goes to the wrapper; other attributes go to the select.
+
+Slots:
+
+- default: ElfNativeSelectOption and ElfNativeSelectOptGroup
+
+Accessibility:
+
+- Name it with ElfField (wrap it in ElfFieldControl), a label or aria-label.
+- Keyboard behaviour is the browser's own.
+
+Examples:
+
+#### Default
+
+```vue
+<script setup lang="ts">
+import { ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const bread = ref('')
+</script>
+
+<template>
+  <ElfNativeSelect v-model="bread" aria-label="Bread" class="w-56">
+    <ElfNativeSelectOption value="">
+      Choose a bread
+    </ElfNativeSelectOption>
+    <ElfNativeSelectOption value="rye">
+      Rye
+    </ElfNativeSelectOption>
+    <ElfNativeSelectOption value="sourdough">
+      Sourdough
+    </ElfNativeSelectOption>
+    <ElfNativeSelectOption value="baguette">
+      Baguette
+    </ElfNativeSelectOption>
+  </ElfNativeSelect>
+</template>
+```
+
+#### Disabled
+
+```vue
+<script setup lang="ts">
+import { ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNativeSelect aria-label="Oven" class="w-56" disabled>
+    <ElfNativeSelectOption value="deck">
+      Deck oven
+    </ElfNativeSelectOption>
+  </ElfNativeSelect>
+</template>
+```
+
+#### Groups
+
+```vue
+<script setup lang="ts">
+import { ElfNativeSelect, ElfNativeSelectOptGroup, ElfNativeSelectOption } from '@xouyi/elfui'
+</script>
+
+<template>
+  <ElfNativeSelect aria-label="Shelf" class="w-56" default-value="poetry">
+    <ElfNativeSelectOptGroup label="Fiction">
+      <ElfNativeSelectOption value="novels">
+        Novels
+      </ElfNativeSelectOption>
+      <ElfNativeSelectOption value="poetry">
+        Poetry
+      </ElfNativeSelectOption>
+    </ElfNativeSelectOptGroup>
+    <ElfNativeSelectOptGroup label="Non-fiction">
+      <ElfNativeSelectOption value="history">
+        History
+      </ElfNativeSelectOption>
+      <ElfNativeSelectOption value="travel">
+        Travel
+      </ElfNativeSelectOption>
+    </ElfNativeSelectOptGroup>
+  </ElfNativeSelect>
+</template>
+```
+
+#### Quiet
+
+```vue
+<script setup lang="ts">
+import { ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
+
+const variants = ['underline', 'soft'] as const
+</script>
+
+<template>
+  <div class="flex w-56 flex-col gap-4">
+    <ElfNativeSelect v-for="variant in variants" :key="variant" :variant="variant" :aria-label="`Sort loans, ${variant}`">
+      <ElfNativeSelectOption value="due">
+        Due date
+      </ElfNativeSelectOption>
+      <ElfNativeSelectOption value="title">
+        Title
+      </ElfNativeSelectOption>
+    </ElfNativeSelect>
+  </div>
+</template>
+```
+
+#### Sizes
+
+```vue
+<script setup lang="ts">
+import { ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
+
+const sizes = ['sm', 'default', 'lg'] as const
+</script>
+
+<template>
+  <div class="flex w-56 flex-col gap-3">
+    <ElfNativeSelect v-for="size in sizes" :key="size" :size="size" :aria-label="`Ride length, ${size}`">
+      <ElfNativeSelectOption value="short">
+        Short ride
+      </ElfNativeSelectOption>
+      <ElfNativeSelectOption value="long">
+        Long ride
+      </ElfNativeSelectOption>
+    </ElfNativeSelect>
+  </div>
+</template>
+```
+
+#### With Field
+
+```vue
+<script setup lang="ts">
+import { ElfButton, ElfField, ElfFieldControl, ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const branch = ref('')
+const submitted = ref(false)
+</script>
+
+<template>
+  <form class="grid w-full max-w-xs gap-5" novalidate @submit.prevent="submitted = true">
+    <ElfField
+      label="Pickup branch"
+      description="Reserved books wait there for a week."
+      required
+      :error="submitted && !branch ? 'Choose a branch.' : ''"
+    >
+      <ElfFieldControl>
+        <ElfNativeSelect v-model="branch" name="branch">
+          <ElfNativeSelectOption value="">
+            Choose a branch
+          </ElfNativeSelectOption>
+          <ElfNativeSelectOption value="harbour">
+            Harbour
+          </ElfNativeSelectOption>
+          <ElfNativeSelectOption value="old-town">
+            Old Town
+          </ElfNativeSelectOption>
+        </ElfNativeSelect>
+      </ElfFieldControl>
+    </ElfField>
+    <ElfButton type="submit" class="w-fit">
+      Reserve
+    </ElfButton>
+  </form>
+</template>
+```
+
 ## Exports from "@xouyi/elfui"
 
-- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`, `ElfImageCompare`, `ElfTally`, `ElfHoldButton`, `ElfEventTimeline`, `ElfLogbook`, `ElfNotes`, `ElfFootnote`, `ElfReferences`, `ElfSidenote`, `ElfSidenoteRef`, `ElfDiff`, `ElfAnnotatedImage`, `ElfPrintPage`, `ElfLink`, `ElfBracket`, `ElfUnitInput`, `ElfRankList`
+- Components: `ElfButton`, `ElfInput`, `ElfBadge`, `ElfCard`, `ElfCardAction`, `ElfCardContent`, `ElfCardDescription`, `ElfCardFooter`, `ElfCardHeader`, `ElfCardTitle`, `ElfDialog`, `ElfDialogClose`, `ElfDialogContent`, `ElfDialogDescription`, `ElfDialogFooter`, `ElfDialogHeader`, `ElfDialogOverlay`, `ElfDialogTitle`, `ElfDialogTrigger`, `ElfTabs`, `ElfTabsContent`, `ElfTabsList`, `ElfTabsTrigger`, `ElfVisuallyHidden`, `ElfLabel`, `ElfSeparator`, `ElfKbd`, `ElfKbdGroup`, `ElfSpinner`, `ElfSkeleton`, `ElfGradientText`, `ElfTextarea`, `ElfField`, `ElfFieldControl`, `ElfFieldDescription`, `ElfFieldError`, `ElfFieldLabel`, `ElfCheckbox`, `ElfRadioGroup`, `ElfRadioGroupItem`, `ElfSwitch`, `ElfSelect`, `ElfSelectContent`, `ElfSelectGroup`, `ElfSelectItem`, `ElfSelectLabel`, `ElfSelectScrollDownButton`, `ElfSelectScrollUpButton`, `ElfSelectSeparator`, `ElfSelectTrigger`, `ElfSelectValue`, `ElfAlert`, `ElfAlertDescription`, `ElfAlertTitle`, `ElfProgress`, `ElfAvatar`, `ElfAvatarFallback`, `ElfAvatarGroup`, `ElfAvatarImage`, `ElfConfigProvider`, `ElfTooltip`, `ElfTooltipContent`, `ElfTooltipProvider`, `ElfTooltipTrigger`, `ElfPopover`, `ElfPopoverAnchor`, `ElfPopoverClose`, `ElfPopoverContent`, `ElfPopoverTrigger`, `ElfHoverCard`, `ElfHoverCardContent`, `ElfHoverCardTrigger`, `ElfDropdownMenu`, `ElfDropdownMenuCheckboxItem`, `ElfDropdownMenuContent`, `ElfDropdownMenuGroup`, `ElfDropdownMenuItem`, `ElfDropdownMenuLabel`, `ElfDropdownMenuRadioGroup`, `ElfDropdownMenuRadioItem`, `ElfDropdownMenuSeparator`, `ElfDropdownMenuShortcut`, `ElfDropdownMenuSub`, `ElfDropdownMenuSubContent`, `ElfDropdownMenuSubTrigger`, `ElfDropdownMenuTrigger`, `ElfContextMenu`, `ElfContextMenuCheckboxItem`, `ElfContextMenuContent`, `ElfContextMenuGroup`, `ElfContextMenuItem`, `ElfContextMenuLabel`, `ElfContextMenuRadioGroup`, `ElfContextMenuRadioItem`, `ElfContextMenuSeparator`, `ElfContextMenuShortcut`, `ElfContextMenuSub`, `ElfContextMenuSubContent`, `ElfContextMenuSubTrigger`, `ElfContextMenuTrigger`, `ElfScrollArea`, `ElfScrollBar`, `ElfAlertDialog`, `ElfAlertDialogAction`, `ElfAlertDialogCancel`, `ElfAlertDialogContent`, `ElfAlertDialogDescription`, `ElfAlertDialogFooter`, `ElfAlertDialogHeader`, `ElfAlertDialogTitle`, `ElfAlertDialogTrigger`, `ElfSheet`, `ElfSheetClose`, `ElfSheetContent`, `ElfSheetDescription`, `ElfSheetFooter`, `ElfSheetHeader`, `ElfSheetTitle`, `ElfSheetTrigger`, `ElfToaster`, `ElfCollapsible`, `ElfCollapsibleContent`, `ElfCollapsibleTrigger`, `ElfAccordion`, `ElfAccordionContent`, `ElfAccordionItem`, `ElfAccordionTrigger`, `ElfThemeSwitcher`, `ElfBreadcrumb`, `ElfBreadcrumbEllipsis`, `ElfBreadcrumbItem`, `ElfBreadcrumbLink`, `ElfBreadcrumbList`, `ElfBreadcrumbPage`, `ElfBreadcrumbSeparator`, `ElfPagination`, `ElfPaginationContent`, `ElfPaginationEllipsis`, `ElfPaginationFirst`, `ElfPaginationItem`, `ElfPaginationLast`, `ElfPaginationNext`, `ElfPaginationPrev`, `ElfSimplePagination`, `ElfToggle`, `ElfToggleGroup`, `ElfToggleGroupItem`, `ElfAspectRatio`, `ElfTable`, `ElfTableBody`, `ElfTableCaption`, `ElfTableCell`, `ElfTableFooter`, `ElfTableHead`, `ElfTableHeader`, `ElfTableRow`, `ElfEmpty`, `ElfEmptyContent`, `ElfEmptyDescription`, `ElfEmptyHeader`, `ElfEmptyMedia`, `ElfEmptyTitle`, `ElfStatCard`, `ElfStatCardLink`, `ElfNavigationMenu`, `ElfNavigationMenuContent`, `ElfNavigationMenuIndicator`, `ElfNavigationMenuItem`, `ElfNavigationMenuLink`, `ElfNavigationMenuList`, `ElfNavigationMenuTrigger`, `ElfNavigationMenuViewport`, `ElfMenubar`, `ElfMenubarCheckboxItem`, `ElfMenubarContent`, `ElfMenubarGroup`, `ElfMenubarItem`, `ElfMenubarLabel`, `ElfMenubarMenu`, `ElfMenubarRadioGroup`, `ElfMenubarRadioItem`, `ElfMenubarSeparator`, `ElfMenubarShortcut`, `ElfMenubarSub`, `ElfMenubarSubContent`, `ElfMenubarSubTrigger`, `ElfMenubarTrigger`, `ElfSidebar`, `ElfSidebarContent`, `ElfSidebarFooter`, `ElfSidebarGroup`, `ElfSidebarGroupContent`, `ElfSidebarGroupLabel`, `ElfSidebarHeader`, `ElfSidebarInset`, `ElfSidebarMenu`, `ElfSidebarMenuBadge`, `ElfSidebarMenuButton`, `ElfSidebarMenuItem`, `ElfSidebarMenuSub`, `ElfSidebarMenuSubButton`, `ElfSidebarMenuSubItem`, `ElfSidebarProvider`, `ElfSidebarRail`, `ElfSidebarSeparator`, `ElfSidebarTrigger`, `ElfStepper`, `ElfStepperDescription`, `ElfStepperIndicator`, `ElfStepperItem`, `ElfStepperSeparator`, `ElfStepperTitle`, `ElfStepperTrigger`, `ElfDataTable`, `ElfSlider`, `ElfSliderRange`, `ElfSliderThumb`, `ElfSliderTrack`, `ElfCombobox`, `ElfComboboxAnchor`, `ElfComboboxCancel`, `ElfComboboxEmpty`, `ElfComboboxGroup`, `ElfComboboxInput`, `ElfComboboxItem`, `ElfComboboxItemIndicator`, `ElfComboboxLabel`, `ElfComboboxList`, `ElfComboboxSeparator`, `ElfComboboxTrigger`, `ElfCommand`, `ElfCommandDialog`, `ElfCommandEmpty`, `ElfCommandGroup`, `ElfCommandInput`, `ElfCommandItem`, `ElfCommandList`, `ElfCommandSeparator`, `ElfCommandShortcut`, `ElfNumberField`, `ElfNumberFieldDecrement`, `ElfNumberFieldIncrement`, `ElfNumberFieldInput`, `ElfTagsInput`, `ElfTagsInputClear`, `ElfTagsInputInput`, `ElfTagsInputItem`, `ElfTagsInputItemDelete`, `ElfTagsInputItemText`, `ElfPinInput`, `ElfPinInputGroup`, `ElfPinInputSeparator`, `ElfPinInputSlot`, `ElfInputGroup`, `ElfInputGroupAddon`, `ElfInputGroupButton`, `ElfInputGroupText`, `ElfCalendar`, `ElfRangeCalendar`, `ElfDatePicker`, `ElfDateRangePicker`, `ElfCodeBlock`, `ElfCodeBlockTabs`, `ElfMarkdown`, `ElfTree`, `ElfTreeItem`, `ElfSplitterGroup`, `ElfSplitterHandle`, `ElfSplitterPanel`, `ElfRating`, `ElfTimeline`, `ElfTimelineConnector`, `ElfTimelineContent`, `ElfTimelineItem`, `ElfTimelineMarker`, `ElfTimelineTime`, `ElfTimelineTitle`, `ElfAreaChart`, `ElfBarChart`, `ElfChartContainer`, `ElfChartDataTable`, `ElfChartLegend`, `ElfChartTooltip`, `ElfDonutChart`, `ElfLineChart`, `ElfCarousel`, `ElfCarouselContent`, `ElfCarouselDots`, `ElfCarouselItem`, `ElfCarouselNext`, `ElfCarouselPrevious`, `ElfFileUpload`, `ElfAutocomplete`, `ElfDatum`, `ElfMeter`, `ElfStatusGlyph`, `ElfBulletChart`, `ElfSparkline`, `ElfImageCompare`, `ElfTally`, `ElfHoldButton`, `ElfEventTimeline`, `ElfLogbook`, `ElfNotes`, `ElfFootnote`, `ElfReferences`, `ElfSidenote`, `ElfSidenoteRef`, `ElfDiff`, `ElfAnnotatedImage`, `ElfPrintPage`, `ElfLink`, `ElfBracket`, `ElfUnitInput`, `ElfRankList`, `ElfButtonGroup`, `ElfButtonGroupSeparator`, `ElfButtonGroupText`, `ElfItem`, `ElfItemActions`, `ElfItemContent`, `ElfItemDescription`, `ElfItemFooter`, `ElfItemGroup`, `ElfItemHeader`, `ElfItemMedia`, `ElfItemSeparator`, `ElfItemTitle`, `ElfNativeSelect`, `ElfNativeSelectOptGroup`, `ElfNativeSelectOption`
 - Helpers: `cn`, `buttonVariants`, `badgeVariants`, `elfThemes`
 - Types: `ButtonProps`, `ButtonVariants`, `BadgeProps`, `BadgeVariants`, `ElfTheme`

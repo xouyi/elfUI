@@ -1,0 +1,73 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "item",
+  "title": "Item",
+  "description": "A flexible row for lists: media, title, description, actions, header and footer, with list semantics.",
+  "dependencies": [
+    "reka-ui",
+    "class-variance-authority",
+    "@vueuse/core"
+  ],
+  "registryDependencies": [
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/separator.json"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/ui/item/Item.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { inject, provide } from 'vue'\nimport { cn } from '@/lib/utils'\nimport { itemGroupKey, itemVariants } from './index'\n\ndefineOptions({ inheritAttrs: false })\n\nconst props = withDefaults(defineProps<ItemProps>(), {\n  as: 'div',\n  variant: 'default',\n  size: 'default',\n})\n\n// A link or button keeps its own role, so the list item is a wrapper around it.\nconst listed = inject(itemGroupKey, false)\nprovide(itemGroupKey, false)\n</script>\n\n<template>\n  <component :is=\"listed ? 'div' : Primitive\" v-bind=\"listed ? { 'role': 'listitem', 'data-slot': 'item-listitem', 'class': 'flex w-full min-w-0' } : { asChild: true }\">\n    <Primitive\n      v-bind=\"$attrs\"\n      data-slot=\"item\"\n      :data-variant=\"props.variant\"\n      :data-size=\"props.size\"\n      :as=\"props.as\"\n      :as-child=\"props.asChild\"\n      :class=\"cn(itemVariants({ variant: props.variant, size: props.size }), props.class)\"\n    >\n      <slot />\n    </Primitive>\n  </component>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemActions.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemActionsProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ItemActionsProps>(), {\n  as: 'div',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"item-actions\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex items-center gap-2', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemContent.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemContentProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ItemContentProps>(), {\n  as: 'div',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"item-content\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex min-w-32 flex-1 flex-col gap-1 [&+[data-slot=item-content]]:min-w-0 [&+[data-slot=item-content]]:flex-none', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemDescription.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemDescriptionProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ItemDescriptionProps>(), {\n  as: 'p',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"item-description\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('line-clamp-2 text-sm leading-normal font-normal text-muted-foreground wrap-anywhere [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-foreground', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemFooter.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemFooterProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ItemFooterProps>(), {\n  as: 'div',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"item-footer\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex basis-full items-center justify-between gap-2', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemGroupProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { provide } from 'vue'\nimport { cn } from '@/lib/utils'\nimport { itemGroupKey } from './index'\n\nconst props = withDefaults(defineProps<ItemGroupProps>(), {\n  as: 'div',\n})\nprovide(itemGroupKey, true)\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"item-group\"\n    role=\"list\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('group/item-group flex w-full min-w-0 flex-col', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemHeader.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemHeaderProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ItemHeaderProps>(), {\n  as: 'div',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"item-header\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex basis-full items-center justify-between gap-2', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemMedia.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemMediaProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\nimport { itemMediaVariants } from './index'\n\nconst props = withDefaults(defineProps<ItemMediaProps>(), {\n  as: 'div',\n  variant: 'default',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"item-media\"\n    :data-variant=\"props.variant\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn(itemMediaVariants({ variant: props.variant }), props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemSeparator.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemSeparatorProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { cn } from '@/lib/utils'\nimport { Separator } from '@/components/ui/separator'\n\nconst props = withDefaults(defineProps<ItemSeparatorProps>(), {\n  orientation: 'horizontal',\n  decorative: true,\n})\nconst delegatedProps = reactiveOmit(props, 'class')\n</script>\n\n<template>\n  <Separator v-bind=\"delegatedProps\" data-slot=\"item-separator\" :class=\"cn(props.class)\" />\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/ItemTitle.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ItemTitleProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ItemTitleProps>(), {\n  as: 'div',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"item-title\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex w-fit max-w-full items-center gap-2 text-sm leading-snug font-medium wrap-anywhere underline-offset-4 group-[:is(a,button)]/item:underline group-[:is(a,button)]/item:decoration-1 group-[:is(a,button)]/item:group-hover/item:decoration-2', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/item/index.ts",
+      "content": "import type { PrimitiveProps } from 'reka-ui'\nimport type { VariantProps } from 'class-variance-authority'\nimport type { HTMLAttributes, InjectionKey } from 'vue'\nimport type { SeparatorProps } from '@/components/ui/separator'\nimport { cva } from 'class-variance-authority'\n\nexport { default as Item } from './Item.vue'\nexport { default as ItemActions } from './ItemActions.vue'\nexport { default as ItemContent } from './ItemContent.vue'\nexport { default as ItemDescription } from './ItemDescription.vue'\nexport { default as ItemFooter } from './ItemFooter.vue'\nexport { default as ItemGroup } from './ItemGroup.vue'\nexport { default as ItemHeader } from './ItemHeader.vue'\nexport { default as ItemMedia } from './ItemMedia.vue'\nexport { default as ItemSeparator } from './ItemSeparator.vue'\nexport { default as ItemTitle } from './ItemTitle.vue'\n\n/** True for items that sit directly in an `ElfItemGroup`; they wrap themselves in a `listitem`. */\nexport const itemGroupKey: InjectionKey<boolean> = Symbol('elf-item-group')\n\nexport const itemVariants = cva(\n  'group/item flex w-full min-w-0 flex-wrap items-center rounded-md border border-transparent text-start text-sm text-foreground transition-[background-color,border-color,box-shadow] duration-(--elf-duration-fast) outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [a&]:cursor-pointer [a&]:hover:bg-muted [button&]:cursor-pointer [button&]:hover:bg-muted',\n  {\n    variants: {\n      variant: {\n        default: '',\n        outline: 'border-border',\n        muted: 'bg-muted/50',\n      },\n      size: {\n        default: 'gap-4 p-4',\n        sm: 'gap-2.5 px-4 py-3',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n      size: 'default',\n    },\n  },\n)\n\nexport const itemMediaVariants = cva(\n  'flex shrink-0 items-center justify-center gap-2 group-has-[[data-slot=item-description]]/item:self-start [&_svg]:pointer-events-none',\n  {\n    variants: {\n      variant: {\n        default: '',\n        icon: 'size-8 rounded-sm border border-border bg-muted [&_svg:not([class*=size-])]:size-4',\n        image: 'size-10 overflow-hidden rounded-sm [&_img]:size-full [&_img]:object-cover [&_svg]:size-full',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n    },\n  },\n)\n\nexport type ItemVariants = VariantProps<typeof itemVariants>\nexport type ItemMediaVariants = VariantProps<typeof itemMediaVariants>\n\nexport interface ItemProps extends PrimitiveProps {\n  /** Surface: `default` is borderless, `outline` has a border, `muted` a quiet fill. */\n  variant?: ItemVariants['variant']\n  /** Padding and gap. */\n  size?: ItemVariants['size']\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface ItemMediaProps extends PrimitiveProps {\n  /** `icon` draws a bordered square around an icon, `image` crops an image to a square. */\n  variant?: ItemMediaVariants['variant']\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface ItemPartProps extends PrimitiveProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface ItemActionsProps extends ItemPartProps {}\nexport interface ItemContentProps extends ItemPartProps {}\nexport interface ItemDescriptionProps extends ItemPartProps {}\nexport interface ItemFooterProps extends ItemPartProps {}\nexport interface ItemGroupProps extends ItemPartProps {}\nexport interface ItemHeaderProps extends ItemPartProps {}\nexport interface ItemTitleProps extends ItemPartProps {}\n\nexport interface ItemSeparatorProps extends SeparatorProps {}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

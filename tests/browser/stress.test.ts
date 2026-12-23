@@ -18,7 +18,7 @@ const height = 800
 const cases = [
   'button', 'badge', 'avatar', 'card', 'breadcrumb', 'tabs', 'select', 'combobox', 'toast', 'dialog', 'stat-card', 'data-table',
   'pagination', 'sidebar', 'tags-input', 'datum', 'meter', 'link', 'timeline', 'tooltip',
-  'bracket',
+  'bracket', 'button-group', 'item', 'native-select',
 ]
 
 const problems: string[] = []

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `ElfButtonGroup`, `ElfButtonGroupSeparator` and `ElfButtonGroupText` (`buttonGroupVariants`): join buttons, inputs and selects, `orientation` horizontal or vertical.
+- Add `ElfItem`, `ElfItemGroup`, `ElfItemMedia`, `ElfItemContent`, `ElfItemTitle`, `ElfItemDescription`, `ElfItemActions`, `ElfItemHeader`, `ElfItemFooter` and `ElfItemSeparator` (`itemVariants`, `itemMediaVariants`): list rows with `variant`, `size` and `asChild`.
+- Add `ElfNativeSelect`, `ElfNativeSelectOption` and `ElfNativeSelectOptGroup` (`nativeSelectVariants`): a styled native select with `v-model`, `size`, `variant` and Field wiring.
+
 A clean-up pass: ElfUI is a general-purpose library, and its examples, docs and roadmap now read that way. No API changes.
 
 ### Changed

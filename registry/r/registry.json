@@ -3272,6 +3272,133 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joins buttons, inputs and selects into one control, horizontal or vertical, with a separator and a text part.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority",
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/button-group/ButtonGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/button-group/ButtonGroupSeparator.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/button-group/ButtonGroupText.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/button-group/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A flexible row for lists: media, title, description, actions, header and footer, with list semantics.",
+      "dependencies": [
+        "reka-ui",
+        "class-variance-authority",
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/item/Item.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemActions.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemContent.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemDescription.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemFooter.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemHeader.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemMedia.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemSeparator.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/ItemTitle.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/item/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "A styled native select with v-model, options and option groups, wired into Field.",
+      "dependencies": [
+        "class-variance-authority",
+        "@vueuse/core",
+        "@lucide/vue"
+      ],
+      "registryDependencies": [
+        "https://xouyi.github.io/elfUI/r/utils.json",
+        "https://xouyi.github.io/elfUI/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/_generated/ui/native-select/NativeSelect.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/native-select/NativeSelectOptGroup.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/native-select/NativeSelectOption.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/_generated/ui/native-select/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "elf-theme",
       "type": "registry:file",
       "title": "Elf theme",

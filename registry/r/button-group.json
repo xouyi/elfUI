@@ -1,0 +1,38 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "button-group",
+  "title": "Button Group",
+  "description": "Joins buttons, inputs and selects into one control, horizontal or vertical, with a separator and a text part.",
+  "dependencies": [
+    "reka-ui",
+    "class-variance-authority",
+    "@vueuse/core"
+  ],
+  "registryDependencies": [
+    "https://xouyi.github.io/elfUI/r/utils.json",
+    "https://xouyi.github.io/elfUI/r/separator.json"
+  ],
+  "files": [
+    {
+      "path": "registry/_generated/ui/button-group/ButtonGroup.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ButtonGroupProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\nimport { buttonGroupVariants } from './index'\n\nconst props = withDefaults(defineProps<ButtonGroupProps>(), {\n  orientation: 'horizontal',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"button-group\"\n    role=\"group\"\n    :data-orientation=\"props.orientation\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn(buttonGroupVariants({ orientation: props.orientation }), props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/button-group/ButtonGroupSeparator.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ButtonGroupSeparatorProps } from './index'\nimport { reactiveOmit } from '@vueuse/core'\nimport { cn } from '@/lib/utils'\nimport { Separator } from '@/components/ui/separator'\n\nconst props = withDefaults(defineProps<ButtonGroupSeparatorProps>(), {\n  orientation: 'vertical',\n  decorative: true,\n})\nconst delegatedProps = reactiveOmit(props, 'class')\n</script>\n\n<template>\n  <Separator\n    v-bind=\"delegatedProps\"\n    data-slot=\"button-group-separator\"\n    :class=\"cn('relative self-stretch bg-input data-[orientation=vertical]:h-auto', props.class)\"\n  />\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/button-group/ButtonGroupText.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { ButtonGroupTextProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ButtonGroupTextProps>(), {\n  as: 'div',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"button-group-text\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex items-center gap-2 rounded-md border border-field bg-muted px-3 text-sm font-medium text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/_generated/ui/button-group/index.ts",
+      "content": "import type { PrimitiveProps } from 'reka-ui'\nimport type { VariantProps } from 'class-variance-authority'\nimport type { HTMLAttributes } from 'vue'\nimport type { SeparatorProps } from '@/components/ui/separator'\nimport { cva } from 'class-variance-authority'\n\nexport { default as ButtonGroup } from './ButtonGroup.vue'\nexport { default as ButtonGroupSeparator } from './ButtonGroupSeparator.vue'\nexport { default as ButtonGroupText } from './ButtonGroupText.vue'\n\n/**\n * The group only squares the inner corners and drops the doubled inner border, so the outer corners keep the theme radius.\n * `ElfSelectTrigger` is followed by a hidden native select inside a form, hence the `nth-last-child(2)` rules.\n */\nexport const buttonGroupVariants = cva(\n  'flex w-fit max-w-full items-stretch has-[>[data-slot=button-group]]:gap-2 [&>*]:min-w-0 [&>:not([data-slot=button-group-separator],[data-size=icon])]:shrink [&>*:focus-visible]:relative [&>*:focus-visible]:z-10 [&>[data-slot]:active]:scale-100 [&>input]:flex-1 [&>[data-slot=select-trigger]]:w-auto [&>[data-slot=native-select-wrapper]]:w-auto',\n  {\n    variants: {\n      orientation: {\n        horizontal: '[&>*:not(:first-child)]:rounded-s-none [&>*:not(:first-child)]:border-s-0 [&>*:not(:last-child)]:rounded-e-none [&>[data-slot=native-select-wrapper]:not(:first-child)>select]:rounded-s-none [&>[data-slot=native-select-wrapper]:not(:first-child)>select]:border-s-0 [&>[data-slot=native-select-wrapper]:not(:last-child)>select]:rounded-e-none [&>[data-slot=select-trigger]:nth-last-child(2):has(+select)]:rounded-e-md',\n        vertical: 'flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none [&>[data-slot=native-select-wrapper]:not(:first-child)>select]:rounded-t-none [&>[data-slot=native-select-wrapper]:not(:first-child)>select]:border-t-0 [&>[data-slot=native-select-wrapper]:not(:last-child)>select]:rounded-b-none [&>[data-slot=select-trigger]:nth-last-child(2):has(+select)]:rounded-b-md',\n      },\n    },\n    defaultVariants: {\n      orientation: 'horizontal',\n    },\n  },\n)\n\nexport type ButtonGroupVariants = VariantProps<typeof buttonGroupVariants>\n\nexport interface ButtonGroupProps extends PrimitiveProps {\n  /** Join the controls in a row (`horizontal`) or a column (`vertical`). */\n  orientation?: ButtonGroupVariants['orientation']\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n\nexport interface ButtonGroupSeparatorProps extends SeparatorProps {}\n\nexport interface ButtonGroupTextProps extends PrimitiveProps {\n  /** Extra classes, merged with the base classes through `cn()`. */\n  class?: HTMLAttributes['class']\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
