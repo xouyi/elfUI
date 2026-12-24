@@ -48,6 +48,28 @@ export default defineConfig({
           },
         },
       },
+      {
+        // A small smoke run on the other two engines (`bun run test:cross-browser`), outside `check`.
+        // Needs `bunx playwright install firefox webkit`.
+        extends: true,
+        plugins: [vue(), tailwindcss()],
+        resolve: { alias: [{ find: /^@xouyi\/elfui$/, replacement: entry }] },
+        test: {
+          name: 'cross-browser',
+          include: ['tests/cross-browser/**/*.test.ts'],
+          setupFiles: ['tests/browser/setup.ts'],
+          fileParallelism: false,
+          expect: { poll: { timeout: 8000 } },
+          browser: {
+            enabled: true,
+            connectTimeout: 180_000,
+            headless: true,
+            provider: playwright(),
+            instances: [{ browser: 'firefox' }, { browser: 'webkit' }],
+            viewport: { width: 1280, height: 800 },
+          },
+        },
+      },
     ],
   },
 })
