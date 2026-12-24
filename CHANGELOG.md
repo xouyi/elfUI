@@ -12,6 +12,7 @@
 
 - With the focus bar, an input inside `InputGroup` no longer draws a second bar inside the group.
 - Cut corners, the focus bar and dashed lines stay visible in forced-colours mode.
+- Without `corner-shape` (Firefox), a cut corner keeps its border along the diagonal and the focus indicator follows it instead of being clipped.
 
 ## 1.6.0
 

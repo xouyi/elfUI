@@ -166,20 +166,24 @@ describe('shape token coverage', () => {
   // This Chromium has corner-shape, so the fallback never applies by itself: replay the shipped @supports block as if it did not.
   it('clips the cut corner without corner-shape and keeps the focus indicator inside', async () => {
     setTheme('elf')
-    const fallback = styleRules().filter(({ parents }) => parents.some(p => p instanceof CSSSupportsRule && p.conditionText.includes('corner-shape')))
-    expect(fallback.length).toBeGreaterThan(0)
+    const fallback = styleRules().flatMap(({ parents }) => parents.filter(p => p instanceof CSSSupportsRule && p.conditionText.includes('corner-shape')))[0] as CSSSupportsRule | undefined
+    expect(fallback).toBeDefined()
     const forced = document.createElement('style')
-    forced.textContent = `@container style(--elf-corner: cut) { ${fallback.map(f => f.rule.cssText).join('\n')} }`
+    forced.textContent = `@container style(--elf-corner: cut) { ${[...fallback!.cssRules].map(rule => rule.cssText).join('\n')} }`
     document.head.append(forced)
     const { el, unmount } = await mountComponent(ShapeLanguage)
     try {
       expect(css(slot('card', el)).clipPath).toContain('polygon')
+      // The clipped border is redrawn along the diagonal.
+      expect(css(slot('card', el)).backgroundImage).toContain('linear-gradient')
       const button = slot('button', el)
       el.querySelector<HTMLElement>('[style]')!.style.setProperty('--elf-focus-style', 'ring')
       await userEvent.tab()
       expect(document.activeElement).toBe(button)
       expect(css(button).clipPath).toContain('polygon')
-      await expect.poll(() => css(button).boxShadow).toContain('0px 0px 0px 2px inset')
+      // The indicator is painted as background layers (four sides and the diagonal), not as a rectangular shadow.
+      await expect.poll(() => css(button).backgroundImage.match(/linear-gradient/g)?.length).toBeGreaterThanOrEqual(10)
+      expect(css(button).boxShadow).not.toContain('inset')
     }
     finally {
       unmount()
