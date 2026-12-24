@@ -89,6 +89,15 @@ const pill = computed(() => props.tokens['radius-pill'] === '9999px')
 const glow = computed(() => [Number.parseFloat(props.tokens.glow ?? '0') || 0])
 const blur = computed(() => [px(props.tokens['glass-blur'], 12)])
 
+const edges = [
+  { token: 'corner', label: 'Corners', options: ['round', 'cut', 'square'] },
+  { token: 'rule', label: 'Rules', options: ['solid', 'dashed', 'dotted'] },
+  { token: 'focus-style', label: 'Focus', options: ['ring', 'bar'] },
+]
+function setEdge(token: string, value: unknown) {
+  // Pressing the active item would clear the group; the token keeps its value instead.
+  if (typeof value === 'string' && value) setShape({ [token]: value })
+}
 function setShape(patch: Record<string, string>) {
   emit('change', { ...props.tokens, ...patch }, props.fonts)
 }
@@ -181,6 +190,14 @@ function setPill(on: unknown) {
       <h3 :id="`${uid}-shape`" class="text-sm font-medium">
         Shape and glow
       </h3>
+      <div v-for="edge in edges" :key="edge.token" class="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-2">
+        <span class="text-sm">{{ edge.label }}</span>
+        <ElfToggleGroup :model-value="tokens[edge.token]" type="single" variant="outline" size="sm" class="flex flex-wrap justify-start gap-1.5" :aria-label="edge.label" @update:model-value="setEdge(edge.token, $event)">
+          <ElfToggleGroupItem v-for="option in edge.options" :key="option" :value="option" class="capitalize data-[state=on]:border-primary">
+            {{ option }}
+          </ElfToggleGroupItem>
+        </ElfToggleGroup>
+      </div>
       <div class="grid gap-2">
         <span class="text-sm">Corner radius: {{ radius[0] }}px</span>
         <ElfSlider :model-value="radius" :min="0" :max="24" :step="1" aria-label="Corner radius in pixels" @update:model-value="setRadius" />

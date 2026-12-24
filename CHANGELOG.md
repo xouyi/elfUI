@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Theme generator: results now carry `--elf-corner`, `--elf-rule` and `--elf-focus-style`, a shape character per direction, and a `Shape language:` note. Every other value for a seed is unchanged.
+- Theme Studio: Corners, Rules and Focus controls in the Edit panel, and a landing page preview for the Persuade mode.
+
 ## 1.6.0
 
 Shape language and tooling: themes now differ in shape as well as colour, `elfui audit` checks a project against the anti-slop guide, and three components complete the shadcn-vue catalogue. No breaking changes.

@@ -182,16 +182,77 @@ describe('generateElfTheme with a page mode', () => {
     expect(() => generateElfTheme({ mode: 'nope' as never })).toThrow(/Unknown mode/)
   })
 
-  // Hashes of the whole result, captured before the mode option existed: without `mode` nothing may change.
-  it('leaves the output without a mode unchanged', () => {
-    const hash = (value: unknown) => {
-      let x = 0x811C9DC5
-      for (const c of JSON.stringify(value)) x = Math.imul(x ^ c.charCodeAt(0), 16777619)
-      return (x >>> 0).toString(16)
+  const hash = (value: unknown) => {
+    let x = 0x811C9DC5
+    for (const c of JSON.stringify(value)) x = Math.imul(x ^ c.charCodeAt(0), 16777619)
+    return (x >>> 0).toString(16)
+  }
+  const pinnedCalls = [
+    ...elfThemeDirections.map(({ id }) => ({ seed: 'pin', direction: id })),
+    ...['k3v9qa', 'studio', 'a'].map(seed => ({ seed })),
+    { seed: 'pin', palette: ['#264653', '#2a9d8f', '#e9c46a'] },
+  ]
+  /** The result as it was before the shape tokens: without the three keys and their note. */
+  const withoutShape = (result: ReturnType<typeof generateElfTheme>) => {
+    const { 'corner': _c, 'rule': _r, 'focus-style': _f, ...tokens } = result.theme.tokens
+    return { ...result, theme: { ...result.theme, tokens }, notes: result.notes.filter(n => !n.startsWith('Shape language: ')) }
+  }
+
+  // Captured before the mode option and the shape tokens existed: adding them must not move any other value.
+  it('keeps every earlier value: the old output is a subset of the new one', () => {
+    expect(pinnedCalls.map(call => hash(withoutShape(generateElfTheme(call))))).toEqual(
+      ['dcd3cc1d', '17ecd3c7', '7d3906dc', '44e4e613', 'e9762e6b', '7632d61d', 'bcd18f4', '626e5e56', 'c794fb19', '4cdb34f9', '9156742a', '2236be42'],
+    )
+  })
+
+  it('pins the whole output without a mode', () => {
+    expect(pinnedCalls.map(call => hash(generateElfTheme(call)))).toEqual(
+      ['592b83c4', 'c9a078fc', '4b106cdb', '59026f54', 'a5bde69a', '52c703a', '9835f611', '1c3ea52b', '4a850a1e', '28b4f06e', '22470139', '985b49a5'],
+    )
+  })
+})
+
+describe('generateElfTheme shape tokens', () => {
+  const calls = elfThemeDirections.flatMap(({ id }) => [undefined, ...elfPageModes.map(m => m.id)].flatMap(mode =>
+    Array.from({ length: 60 }, (_, i) => ({ id, mode, theme: generateElfTheme({ seed: `shape-${i}`, direction: id, mode }).theme })),
+  ))
+  const where = (c: typeof calls[number]) => `${c.id} ${c.mode} ${JSON.stringify(c.theme.tokens)}`
+
+  it('are valid and end up in the exported CSS', () => {
+    for (const { theme } of calls) {
+      expect(['round', 'cut', 'square']).toContain(theme.tokens.corner)
+      expect(['solid', 'dashed', 'dotted']).toContain(theme.tokens.rule)
+      expect(['ring', 'bar']).toContain(theme.tokens['focus-style'])
     }
-    const directions = { editorial: 'dcd3cc1d', field: '17ecd3c7', technical: '7d3906dc', humanist: '44e4e613', swiss: 'e9762e6b', archive: '7632d61d', nocturne: 'bcd18f4', brutalist: '626e5e56' }
-    for (const [direction, expected] of Object.entries(directions)) expect(hash(generateElfTheme({ seed: 'pin', direction })), direction).toBe(expected)
-    for (const [seed, expected] of Object.entries({ k3v9qa: 'c794fb19', studio: '4cdb34f9', a: '9156742a' })) expect(hash(generateElfTheme({ seed })), seed).toBe(expected)
-    expect(hash(generateElfTheme({ seed: 'pin', palette: ['#264653', '#2a9d8f', '#e9c46a'] }))).toBe('2236be42')
+    const { theme } = generateElfTheme({ seed: 'css' })
+    const css = elfThemeToCss(theme)
+    for (const token of ['corner', 'rule', 'focus-style'] as const) expect(css).toContain(`--elf-${token}: ${theme.tokens[token]};`)
+    expect(checkElfTheme(theme).ok).toBe(true)
+  })
+
+  it('follow the page mode', () => {
+    for (const c of calls) {
+      if (c.mode === 'read') {
+        expect(c.theme.tokens.corner, where(c)).not.toBe('cut')
+        expect(c.theme.tokens['focus-style'], where(c)).toBe('ring')
+      }
+      if (c.mode === 'operate') expect(c.theme.tokens.rule, where(c)).toBe('solid')
+    }
+  })
+
+  it('tie square corners to a radius of 0, and keep cut rare', () => {
+    for (const c of calls) {
+      const { corner, radius } = c.theme.tokens
+      if (corner === 'square') expect(radius, where(c)).toBe('0px')
+      // Field and brutalist only ever have radius 0 unless a mode softens them.
+      if ((c.id === 'field' || c.id === 'brutalist') && radius === '0px') expect(corner, where(c)).toBe('square')
+      if (corner === 'cut') expect(['technical', 'nocturne']).toContain(c.id)
+    }
+    for (const id of ['technical', 'nocturne']) {
+      const free = calls.filter(c => c.id === id && !c.mode)
+      const cuts = free.filter(c => c.theme.tokens.corner === 'cut').length
+      expect(cuts).toBeGreaterThan(0)
+      expect(cuts).toBeLessThan(free.length / 2)
+    }
   })
 })
