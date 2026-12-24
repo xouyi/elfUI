@@ -1,7 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import * as compiler from 'vue/compiler-sfc'
+import { nuxtName } from '../lib/components'
 import { run } from '../run'
 import { auditSource, RULES } from './audit'
 
@@ -76,6 +78,31 @@ describe('audit rules', () => {
     for (const source of good) expect(rules(source), source).not.toContain(rule)
   })
 
+  it.each(CASES)('%s: the Vue parser and the fallback scanner agree', (_, bad, good) => {
+    for (const source of [...bad, ...good]) {
+      const parsed = auditSource(source, 'x.vue', { compiler })
+      expect(parsed.every(f => f.parser === 'vue'), source).toBe(true)
+      expect(parsed.map(f => [f.rule, f.line]), source).toEqual(auditSource(source, 'x.vue').map(f => [f.rule, f.line]))
+    }
+  })
+
+  it.each([['fallback', null], ['vue', compiler]])('counts glow per v-if branch and reads v-bind objects (%s)', (_, used) => {
+    const found = (body: string) => auditSource(t(body), 'x.vue', { compiler: used }).map(f => f.rule)
+    expect(found('<ElfButton v-if="a" glow /><!-- or --><ElfButton v-else-if="b" glow /><div v-else><ElfButton glow /></div>')).toEqual([])
+    expect(found('<ElfButton v-if="a" glow /><div v-else><ElfButton glow /><ElfButton glow /></div>')).toEqual(['glow-count'])
+    expect(found('<ElfButton v-if="a" glow /><ElfButton v-if="b" glow />')).toEqual(['glow-count'])
+    expect(found('<ElfButton v-if="a" glow /><p /><ElfButton glow />')).toEqual(['glow-count'])
+    expect(found('<ElfButton v-for="x in xs" :key="x" glow />')).toEqual([])
+    expect(found('<ElfCard v-bind="{ glass: true }"><ElfBadge v-bind="{ glass }" /></ElfCard>')).toEqual(['glass-on-glass'])
+    expect(found('<ElfCard glass><ElfBadge v-bind="{ glass: false }" /></ElfCard>')).toEqual([])
+    expect(found('<div v-bind="{ class: \'dark:p-2\' }" />')).toEqual(['dark-variant'])
+    expect(found('<div :class="[\'dark:p-2\', x]" />')).toEqual(['dark-variant'])
+  })
+
+  it('names components the way Nuxt does', () => {
+    expect(['base/form/FormButton.vue', 'base/foo-bar.vue', 'card/index.vue', 'Map.client.vue'].map(nuxtName)).toEqual(['BaseFormButton', 'BaseFooBar', 'Card', 'Map'])
+  })
+
   it('reports the line of the match', () => {
     const source = `${s('const a = 1')}<template>\n  <div\n    class="dark:p-2"\n  />\n</template>\n`
     expect(auditSource(source, 'x.vue')).toEqual([expect.objectContaining({ file: 'x.vue', line: 6, severity: 'error' })])
@@ -105,13 +132,23 @@ describe('elfui audit', () => {
   afterEach(() => vi.restoreAllMocks())
   afterAll(() => dirs.forEach(dir => rmSync(dir, { recursive: true, force: true })))
 
+  /** A project that has `vue` installed. */
+  function vueProject(files: Record<string, string>): string {
+    const dir = project(files)
+    mkdirSync(join(dir, 'node_modules'))
+    symlinkSync(join(import.meta.dirname, '../../node_modules/vue'), join(dir, 'node_modules/vue'), 'dir')
+    return dir
+  }
+
   async function audit(dir: string, ...args: string[]) {
     const out: string[] = []
-    vi.spyOn(console, 'log').mockImplementation(m => void out.push(String(m)))
+    const spy = vi.spyOn(console, 'log').mockImplementation(m => void out.push(String(m)))
     const code = await run(['audit', ...args, '--cwd', dir])
-    vi.restoreAllMocks()
+    spy.mockRestore()
     return { code, out: out.join('\n') }
   }
+
+  beforeEach(() => vi.spyOn(console, 'warn').mockImplementation(() => {}))
 
   const error = t('<div class="dark:p-2" />')
   const warning = t('<p>🚀</p>')
@@ -134,13 +171,109 @@ describe('elfui audit', () => {
   it('prints JSON with --json', async () => {
     const r = await audit(project({ 'A.vue': error }), '--json')
     expect(r.code).toBe(1)
-    expect(JSON.parse(r.out)).toEqual([{ file: 'A.vue', line: 2, rule: 'dark-variant', severity: 'error', message: expect.any(String) }])
+    expect(JSON.parse(r.out)).toEqual([{ file: 'A.vue', line: 2, rule: 'dark-variant', severity: 'error', message: expect.any(String), fixable: false, parser: 'fallback' }])
   })
 
   it('rejects a missing path and an unknown flag', async () => {
     const dir = project({ 'a.txt': '' })
     await expect(audit(dir, 'nope')).rejects.toThrow('No such file')
     await expect(audit(dir, 'a.txt')).rejects.toThrow('Not a .vue file')
-    await expect(audit(dir, '--fix')).rejects.toThrow('Unknown flag')
+    await expect(audit(dir, '--fox')).rejects.toThrow('Unknown flag')
+  })
+
+  it('uses the project parser when vue is installed', async () => {
+    const r = await audit(vueProject({ 'A.vue': error }), '--json')
+    expect(JSON.parse(r.out)).toEqual([expect.objectContaining({ parser: 'vue', fixable: true })])
+    expect((await audit(vueProject({ 'A.vue': error }))).out).toContain('1 finding fixable with --fix.')
+  })
+
+  const imports = (...names: string[]) => s(names.map(n => `import ${n} from './${n}.vue'`).join('\n'))
+
+  it('sees glass through a relative import and through a slot', async () => {
+    const dir = vueProject({
+      'Page.vue': `${imports('Inner', 'Panel', 'Modal')}${t('<ElfCard glass>\n    <Inner />\n  </ElfCard>\n  <Panel>\n    <ElfBadge glass />\n    <Inner />\n    <template #title><ElfBadge glass /></template>\n  </Panel>\n  <ElfCard glass><Modal /></ElfCard>')}`,
+      'Inner.vue': t('<ElfCard glass />'),
+      'Panel.vue': t('<ElfCard glass><slot /></ElfCard><slot name="title" />'),
+      'Modal.vue': t('<ElfDialogContent glass />'),
+    })
+    const found = JSON.parse((await audit(dir, '--json', 'Page.vue')).out) as { line: number, message: string, fixable: boolean }[]
+    expect(found.map(f => [f.line, f.fixable])).toEqual([[8, false], [11, true], [12, false]])
+    expect(found[0]!.message).toContain('Inner.vue')
+    expect(found[1]!.message).toContain('Panel.vue')
+  })
+
+  it('resolves Nuxt auto-imported components', async () => {
+    const dir = vueProject({
+      'nuxt.config.ts': '',
+      'app/components/base/Panel.vue': t('<ElfCard glass />'),
+      'app/pages/index.vue': t('<ElfCard glass><LazyBasePanel /></ElfCard>'),
+    })
+    expect((await audit(dir)).out).toContain('Panel.vue has glass')
+  })
+
+  it('survives import cycles and self-imports', async () => {
+    const dir = vueProject({
+      'A.vue': `${imports('A', 'B')}${t('<ElfCard glass><B /><A /></ElfCard>')}`,
+      'B.vue': `${imports('A')}${t('<ElfCard glass><A /></ElfCard>')}`,
+    })
+    expect((await audit(dir)).out).toContain('2 errors')
+  })
+
+  const broken = [
+    '<template>',
+    '  <ElfCard glass>',
+    '    <ElfBadge',
+    '      glass',
+    '      variant="soft">a</ElfBadge>',
+    '    <ElfGradientText animate>b</ElfGradientText>',
+    '    <div class="dark:a p-2  dark:b md:dark:c   m-1 dark:d" :class="\'dark:e\'" />',
+    '    <p class="dark:x dark:y">c</p>',
+    '    <!-- elfui-audit-disable-next-line dark-variant -->',
+    '    <p class="dark:keep" />',
+    '  </ElfCard>',
+    '</template>',
+    '',
+  ].join('\r\n')
+  const repaired = broken
+    .replace('\r\n      glass', '')
+    .replace('animate>', 'animate="once">')
+    .replace('"dark:a p-2  dark:b md:dark:c   m-1 dark:d"', '"p-2   m-1"')
+    .replace('"dark:x dark:y"', '""')
+
+  it('--fix edits only what it reports as fixable, once', async () => {
+    const dir = vueProject({ 'A.vue': broken })
+    const read = () => readFileSync(join(dir, 'A.vue'), 'utf8')
+
+    const preview = await audit(dir, '--fix', '--dry-run')
+    expect(preview.out).toContain('would fix A.vue:3  glass-on-glass')
+    expect(preview.out).toContain('+     <ElfGradientText animate="once">')
+    expect(read()).toBe(broken)
+
+    const first = await audit(dir, '--fix')
+    expect(read()).toBe(repaired)
+    expect(first.out).toContain('fixed A.vue:6  gradient-text-loop')
+    expect(first.out).toContain('1 error, 0 warnings: FAIL')
+    expect(first.code).toBe(1)
+
+    expect((await audit(dir, '--fix')).out).not.toContain('fixed')
+    expect(read()).toBe(repaired)
+  })
+
+  it('--fix leaves bindings and unsure glass alone, and unparsable files untouched', async () => {
+    const files = {
+      'A.vue': t('<ElfCard :glass="on"><ElfBadge glass /></ElfCard><ElfCard glass><ElfBadge :glass="true" /></ElfCard>'),
+      'B.vue': '<template><div class="dark:p-2" class="x"></template>\n',
+    }
+    const dir = vueProject(files)
+    expect((await audit(dir, '--fix')).code).toBe(1)
+    for (const [name, content] of Object.entries(files)) expect(readFileSync(join(dir, name), 'utf8')).toBe(content)
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('1 file not parsed'))
+  })
+
+  it('--fix is refused without the Vue parser', async () => {
+    const dir = project({ 'A.vue': error })
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    await expect(audit(dir, '--fix')).rejects.toThrow('needs the Vue parser')
+    expect(readFileSync(join(dir, 'A.vue'), 'utf8')).toBe(error)
   })
 })

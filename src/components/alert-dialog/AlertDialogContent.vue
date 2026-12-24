@@ -29,6 +29,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     <!-- Reka focuses the Cancel button on open and never closes on outside pointer events. -->
     <AlertDialogContent
       data-slot="alert-dialog-content"
+      data-elf-corner="lg"
       :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(dialogContentClass, 'sm:max-w-md', props.glass && [glassClasses, 'text-foreground'], props.class)"

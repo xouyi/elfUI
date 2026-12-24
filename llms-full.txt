@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-Version 1.6.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
+Version 1.7.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
 ## Rules for AI assistants
 
@@ -14,7 +14,7 @@ Version 1.6.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com
 - Themes decide light or dark (woodelf, seaelf, sunelf and snowelf are light, the rest are dark): never add dark: variants or hard-coded colors.
 - To let users switch themes, configure it once (Nuxt module options `themes` and `persist`, or `app.use(createElfTheme({ themes }))` in Vue) and call `useElfTheme()` with no arguments; never write data-theme or cookies by hand.
 - Do not override border radius with arbitrary values; radii derive from the theme (nova is sharp, 0px).
-- Shape tokens are set by the theme (or a wrapper): --elf-corner round|cut|square (Card, Button, Badge), --elf-rule solid|dashed|dotted, --elf-focus-style ring|bar. Use bg-panel for app rails and toolbars. themeMeta describes each shipped theme (scheme, character, intended use, dials).
+- Shape tokens are set by the theme (or a wrapper): --elf-corner round|cut|square (surfaces, fields and buttons; small controls turn square under cut; avatars, checkboxes, switches and pills keep their shape), --elf-rule solid|dashed|dotted (dividing lines), --elf-focus-style ring|bar (buttons, fields, menu triggers). Use bg-panel for app rails and toolbars. themeMeta describes each shipped theme (scheme, character, intended use, dials).
 - Components are auto-imported in Nuxt with the Elf prefix; outside Nuxt import them from "@xouyi/elfui".
 - Always label inputs (label for= or aria-label) and give icon-only buttons an aria-label.
 - Dialogs need a title and description; tabs lists need an aria-label.
@@ -15711,7 +15711,10 @@ Components: `ElfNativeSelect`, `ElfNativeSelectOption`, `ElfNativeSelectOptGroup
 
 Props:
 
-- `v-model / defaultValue` (string | number): The chosen option value.
+- `v-model / defaultValue` (string | number | (string | number)[]): The chosen option value; an array with multiple.
+- `multiple` (boolean, default false): List box with several choices. Hard to use on desktop without modifier keys: prefer ElfCombobox multiple or checkboxes.
+- `rows` (number, default 4): Visible rows of a multiple list box.
+- `glass` (boolean, default false): Frosted-glass surface (data-glass), matching ElfInput. Not for underline.
 - `size` ('sm' | 'default' | 'lg', default default): Height.
 - `variant` ('default' | 'underline' | 'soft', default default): Surface.
 - `invalid` (boolean, default false): Sets aria-invalid; inside ElfField the field state applies too.
@@ -15772,6 +15775,32 @@ import { ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
 </template>
 ```
 
+#### Glass
+
+```vue
+<script setup lang="ts">
+import { ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
+</script>
+
+<template>
+  <div class="relative isolate w-full max-w-xl overflow-hidden rounded-xl p-6">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-br from-primary via-accent to-success" />
+    <div aria-hidden="true" class="absolute -top-8 -left-8 -z-10 size-40 rounded-full bg-warning opacity-80 blur-2xl" />
+    <div aria-hidden="true" class="absolute -right-6 -bottom-10 -z-10 size-44 rounded-full bg-destructive opacity-70 blur-2xl" />
+    <div class="flex max-w-sm flex-col gap-3">
+      <ElfNativeSelect glass aria-label="Route">
+        <ElfNativeSelectOption value="river">
+          River loop, 24 km
+        </ElfNativeSelectOption>
+        <ElfNativeSelectOption value="hills">
+          Hill climb, 41 km
+        </ElfNativeSelectOption>
+      </ElfNativeSelect>
+    </div>
+  </div>
+</template>
+```
+
 #### Groups
 
 ```vue
@@ -15798,6 +15827,34 @@ import { ElfNativeSelect, ElfNativeSelectOptGroup, ElfNativeSelectOption } from 
       </ElfNativeSelectOption>
     </ElfNativeSelectOptGroup>
   </ElfNativeSelect>
+</template>
+```
+
+#### Multiple
+
+```vue
+<script setup lang="ts">
+import { ElfField, ElfFieldControl, ElfNativeSelect, ElfNativeSelectOption } from '@xouyi/elfui'
+import { ref } from 'vue'
+
+const days = ref([2, 6])
+const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+</script>
+
+<template>
+  <ElfField
+    label="Delivery days"
+    :description="`${days.length} chosen. Hold Ctrl or Command to pick more than one.`"
+    class="max-w-xs"
+  >
+    <ElfFieldControl>
+      <ElfNativeSelect v-model="days" multiple :rows="6">
+        <ElfNativeSelectOption v-for="(name, index) in names" :key="name" :value="index + 1">
+          {{ name }}
+        </ElfNativeSelectOption>
+      </ElfNativeSelect>
+    </ElfFieldControl>
+  </ElfField>
 </template>
 ```
 

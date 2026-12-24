@@ -20,6 +20,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <MenubarRoot
     v-slot="slotProps"
     data-slot="menubar"
+    data-elf-corner="flat"
     :data-glass="props.glass ? '' : undefined"
     v-bind="forwarded"
     :class="cn('flex h-10 w-fit max-w-full items-center gap-1 rounded-md border bg-background p-1 shadow-xs md:h-9', props.glass && [glassClasses, 'text-foreground'], props.class)"

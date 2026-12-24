@@ -51,6 +51,7 @@ provide(sidenoteContextKey, {
       role="note"
       tabindex="-1"
       data-slot="sidenote-note"
+      data-elf-corner="flat"
       :data-open="open ? 'true' : 'false'"
       :class="cn(
         'hidden rounded-sm border-s border-border py-1 ps-3 text-sm leading-normal text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[open=true]:my-2 data-[open=true]:block',

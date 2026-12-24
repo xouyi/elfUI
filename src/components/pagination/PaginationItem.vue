@@ -16,6 +16,7 @@ const forwarded = useForwardProps(delegatedProps)
   <li data-slot="pagination-page-item">
     <PaginationListItem
       data-slot="pagination-page"
+      data-elf-corner=""
       v-bind="forwarded"
       :class="cn(buttonVariants({ variant: 'ghost', size: props.size }), 'tabular-nums data-[selected=true]:border data-[selected=true]:border-outline data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground', props.class)"
     >

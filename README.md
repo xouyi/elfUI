@@ -33,7 +33,7 @@ Requirements: Bun, Nuxt 4 (or Vue 3 + Vite), Tailwind CSS v4 with `@tailwindcss/
 ```bash
 bunx @xouyi/elfui@latest init            # Nuxt 4 or Vite + Vue: installs deps, patches config and CSS (safe to re-run)
 bunx @xouyi/elfui add button dialog      # optional: copy components into your project instead of importing them
-bunx @xouyi/elfui audit --strict         # scan .vue files for AI-slop tells (fails CI on any finding)
+bunx @xouyi/elfui audit --strict         # scan .vue files for AI-slop tells (fails CI on any finding; --fix repairs the safe ones)
 ```
 
 `init` detects your framework and package manager, installs `@xouyi/elfui`, `tailwindcss`, `@tailwindcss/vite` and `typescript@5` when missing, and refuses to touch a config it does not recognize (it prints the manual steps). See [the CLI docs](https://xouyi.github.io/elfUI/docs/getting-started/cli).

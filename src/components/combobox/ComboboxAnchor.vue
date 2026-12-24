@@ -13,6 +13,7 @@ const forwardedProps = useForwardProps(delegatedProps)
 <template>
   <ComboboxAnchor
     data-slot="combobox-anchor"
+    data-elf-corner="flat"
     :data-glass="props.glass ? '' : undefined"
     v-bind="forwardedProps"
     :aria-invalid="props.invalid ? 'true' : undefined"

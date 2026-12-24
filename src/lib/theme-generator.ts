@@ -4,6 +4,8 @@
  * Randomness only fills in values inside those rules, so two shuffles look different from each other but never like the
  * generic default (violet gradient, Inter, 12px corners on everything, glow on every surface).
  *
+ * Each direction also has a shape character, written to the `--elf-corner`, `--elf-rule` and `--elf-focus-style` tokens.
+ *
  * ```ts
  * const { theme, seed, direction, fonts } = generateElfTheme({ seed: 'k3v9qa' })
  * elfThemeToCss(theme) // same seed, same theme
@@ -168,6 +170,18 @@ interface DirectionRules extends ElfThemeDirection {
   hardBorders?: boolean
   /** Glass border tinted with the primary colour instead of white. */
   tintedGlass?: boolean
+  shape: ShapeRules
+}
+
+interface ShapeRules {
+  /** A radius of 0 gives `square` corners; otherwise the corners stay `round`. */
+  square?: boolean
+  /** Chance of `cut` corners. Rare on purpose. */
+  cut?: number
+  rule: 'solid' | 'dashed' | 'dotted'
+  /** Chance of `dashed` rules instead of `rule`. */
+  dashed?: number
+  focus: 'ring' | 'bar'
 }
 
 const directions: DirectionRules[] = [
@@ -187,6 +201,7 @@ const directions: DirectionRules[] = [
     glow: [0, 8],
     glass: [72, 80],
     blur: [16, 22],
+    shape: { rule: 'solid', focus: 'ring' },
   },
   {
     id: 'field',
@@ -205,6 +220,7 @@ const directions: DirectionRules[] = [
     glass: [72, 80],
     blur: [12, 18],
     tintedGlass: true,
+    shape: { square: true, rule: 'dashed', focus: 'bar' },
   },
   {
     id: 'technical',
@@ -223,6 +239,7 @@ const directions: DirectionRules[] = [
     glass: [74, 82],
     blur: [10, 16],
     tintedGlass: true,
+    shape: { square: true, cut: 0.3, rule: 'solid', dashed: 0.35, focus: 'bar' },
   },
   {
     id: 'humanist',
@@ -240,6 +257,7 @@ const directions: DirectionRules[] = [
     glow: [5, 15],
     glass: [68, 78],
     blur: [18, 26],
+    shape: { rule: 'solid', focus: 'ring' },
   },
   {
     id: 'swiss',
@@ -257,6 +275,7 @@ const directions: DirectionRules[] = [
     glow: [0, 5],
     glass: [74, 82],
     blur: [14, 20],
+    shape: { square: true, rule: 'solid', focus: 'ring' },
   },
   {
     id: 'archive',
@@ -274,6 +293,7 @@ const directions: DirectionRules[] = [
     glow: [0, 6],
     glass: [74, 82],
     blur: [16, 22],
+    shape: { rule: 'dotted', focus: 'ring' },
   },
   {
     id: 'nocturne',
@@ -292,6 +312,7 @@ const directions: DirectionRules[] = [
     glass: [72, 80],
     blur: [18, 26],
     tint: { chance: 1, chroma: [0.035, 0.06] },
+    shape: { cut: 0.25, rule: 'solid', focus: 'bar' },
   },
   {
     id: 'brutalist',
@@ -311,6 +332,7 @@ const directions: DirectionRules[] = [
     blur: [8, 12],
     tint: { chance: 0.85, chroma: [0.035, 0.07] },
     hardBorders: true,
+    shape: { square: true, rule: 'solid', focus: 'bar' },
   },
 ]
 
@@ -386,6 +408,21 @@ function forMode(rules: DirectionRules, mode: ElfPageMode): DirectionRules {
     glow: [0, 0],
     glass: operate ? [84, 90] : [88, 94],
     blur: [8, 12],
+  }
+}
+
+// ---- shape language
+
+/** Draws from its own stream, so adding it moved none of the colour, type, radius or glow picks. */
+function shapeOf({ shape }: DirectionRules, mode: ElfPageMode | undefined, radius: string, key: string) {
+  const stream = random(`${key}|shape`)
+  const cut = stream.next() < (shape.cut ?? 0)
+  const dashed = stream.next() < (shape.dashed ?? 0)
+  // Read stays calm (no cut, no bar); Operate keeps its rules solid; Persuade follows the direction.
+  return {
+    corner: cut && mode !== 'read' ? 'cut' : shape.square && radiusPx(radius) === 0 ? 'square' : 'round',
+    rule: mode === 'operate' ? 'solid' : dashed ? 'dashed' : shape.rule,
+    focus: mode === 'read' ? 'ring' : shape.focus,
   }
 }
 
@@ -473,7 +510,8 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
   const seed = options.seed?.trim() || randomElfThemeSeed()
   const palette = [...new Set((options.palette ?? []).map(c => normalizeColor(c)).filter((c): c is string => !!c))]
   const pal = palette.map(hex => ({ hex, lch: colorToOklch(hex)! }))
-  const rnd = random(`${seed}|${options.direction ?? ''}|${options.scheme ?? ''}${palette.length ? `|${palette.join('')}` : ''}`)
+  const key = `${seed}|${options.direction ?? ''}|${options.scheme ?? ''}${palette.length ? `|${palette.join('')}` : ''}`
+  const rnd = random(key)
 
   const forced = options.direction ? directions.find(d => d.id === options.direction) : undefined
   if (options.direction && !forced) throw new Error(`Unknown direction "${options.direction}". Use one of: ${directions.map(d => d.id).join(', ')}.`)
@@ -506,6 +544,7 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
   const roundPills = rules.roundPills || (mode?.id === 'persuade' && radiusPx(radius) >= 8)
   const pill = roundPills ? '9999px' : radius
   const glow = Math.round(rnd.between(rules.glow))
+  const shape = shapeOf(rules, mode?.id, radius, key)
   let glass = Math.round(rnd.between(rules.glass))
   const blur = Math.round(rnd.between(rules.blur))
 
@@ -613,6 +652,9 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
       'font-mono': mono.stack,
       'radius': radius,
       'radius-pill': pill,
+      'corner': shape.corner,
+      'rule': shape.rule,
+      'focus-style': shape.focus,
       'glow': `${glow}%`,
       'glass': `${glass}%`,
       'glass-bg': 'color-mix(in oklab, var(--elf-card) var(--elf-glass), transparent)',
@@ -663,6 +705,7 @@ export function generateElfTheme(options: GenerateElfThemeOptions = {}): ElfGene
     `Scheme: ${scheme}.`,
     `Type: ${display.family} for headings, ${sans.family} for text, ${mono.family} for code.`,
     `Shape: radius ${radius}, ${roundPills ? 'round pills' : 'pills follow the radius'}, glow ${glow}%, glass ${glass}% with ${blur}px blur.`,
+    `Shape language: ${shape.corner} corners, ${shape.rule} rules, ${shape.focus} focus.`,
     `Primary: ${hueName(hue)}, hue ${Math.round(hue)}°, chroma ${chroma.toFixed(2)}; the only saturated colour, hover ${hoverDarker ? 'darker' : 'lighter'}.`,
     `Neutrals: ${nC < 0.004 ? 'untinted' : `${nC < 0.012 ? 'faintly tinted' : 'tinted'} ${hueName(nHue)} (chroma ${nC.toFixed(3)})`}.`,
   ]

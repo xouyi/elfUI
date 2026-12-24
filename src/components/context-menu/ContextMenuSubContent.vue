@@ -28,6 +28,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     <ContextMenuSubContent
       :data-glass="props.glass ? '' : undefined"
       data-slot="context-menu-sub-content"
+      data-elf-corner="sm"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(
         menuContentClass,

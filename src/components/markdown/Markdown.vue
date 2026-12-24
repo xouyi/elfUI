@@ -61,6 +61,7 @@ useResizeObserver(root, measureTables)
   <div
     ref="root"
     data-slot="markdown"
+    :data-elf-corner="props.glass ? 'md' : undefined"
     :data-glass="props.glass ? '' : undefined"
     :class="cn('elf-prose', props.glass && [glassClasses, 'rounded-lg p-4'], props.class)"
   >

@@ -19,6 +19,7 @@ const size = computed(() => props.size ?? group.size ?? 'default')
   <ToggleGroupItem
     v-slot="slotProps"
     data-slot="toggle-group-item"
+    data-elf-corner="flat"
     :data-variant="variant"
     :data-size="size"
     v-bind="forwarded"

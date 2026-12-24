@@ -10,6 +10,7 @@ const props = withDefaults(defineProps<ChartDataTableProps>(), {
 <template>
   <div
     data-slot="chart-data-table"
+    data-elf-corner="flat"
     :data-visible="props.visible ? 'true' : 'false'"
     :tabindex="props.visible ? 0 : undefined"
     :role="props.visible ? 'region' : undefined"

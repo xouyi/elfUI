@@ -19,6 +19,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <SplitterGroup
     v-slot="slotProps"
     data-slot="splitter-group"
+    data-elf-corner="md"
     :data-glass="props.glass ? '' : undefined"
     v-bind="forwarded"
     :class="cn('rounded-md border border-border', props.glass && glassClasses, props.class)"

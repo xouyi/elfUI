@@ -24,6 +24,7 @@ const selected = computed({
   <Tabs
     v-model="selected"
     data-slot="code-block-tabs"
+    data-elf-corner="md"
     :data-glass="props.glass ? '' : undefined"
     :class="cn('group/code gap-0 overflow-hidden rounded-lg border bg-card', props.glass && glassClasses, props.class)"
   >

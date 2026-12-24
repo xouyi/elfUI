@@ -44,6 +44,50 @@ describe('NativeSelect', () => {
     expect(w.classes()).not.toContain('w-full')
   })
 
+  it('multiple: v-model is an array, follows changes (also in place) and keeps numbers', async () => {
+    const value = ref<(string | number)[]>([2])
+    const w = mount({ components, setup: () => ({ value }), template: `<NativeSelect v-model="value" multiple>${options}</NativeSelect>` }, { attachTo: document.body })
+    const select = w.get('select')
+    const chosen = () => Array.from(select.element.options, option => option.selected)
+    expect(select.element.multiple).toBe(true)
+    expect(select.attributes('size')).toBe('4')
+    expect(w.find('[data-slot="native-select-icon"]').exists()).toBe(false)
+    expect(chosen()).toEqual([false, true])
+    value.value.push('rye')
+    await nextTick()
+    await nextTick()
+    expect(chosen()).toEqual([true, true])
+    await select.trigger('change')
+    expect(value.value).toEqual(['rye', 2])
+    w.unmount()
+  })
+
+  it('multiple applies an array defaultValue, and rows sets the size', () => {
+    const w = mount({ components, template: `<NativeSelect multiple :rows="2" :default-value="[2]">${options}</NativeSelect>` }, { attachTo: document.body })
+    expect(w.get('select').attributes('size')).toBe('2')
+    expect(Array.from(w.get('select').element.selectedOptions, option => option.textContent)).toEqual(['Spelt'])
+    w.unmount()
+  })
+
+  it('a single number choice stays a number', async () => {
+    const w = mount({ components, template: `<NativeSelect>${options}</NativeSelect>` }, { attachTo: document.body })
+    const select = w.findComponent(NativeSelect)
+    w.get('select').element.selectedIndex = 1
+    await w.get('select').trigger('change')
+    expect(select.emitted('update:modelValue')).toEqual([[2]])
+    expect(w.get('select').element.multiple).toBe(false)
+    expect(w.get('select').attributes('size')).toBeUndefined()
+    w.unmount()
+  })
+
+  it('glass marks the select, except for underline', () => {
+    const glass = mount(NativeSelect, { props: { glass: true } }).get('select')
+    expect(glass.attributes('data-glass')).toBe('')
+    expect(glass.classes()).toContain('bg-(color:--elf-glass-bg)')
+    expect(glass.classes()).not.toContain('bg-field-bg')
+    expect(mount(NativeSelect, { props: { glass: true, variant: 'underline' } }).get('select').attributes('data-glass')).toBeUndefined()
+  })
+
   it('is wired by ElfField', () => {
     const w = mount({ components, template: `<Field id="flour" label="Flour" error="Pick one"><FieldControl><NativeSelect><NativeSelectOptGroup label="Grain">${options}</NativeSelectOptGroup></NativeSelect></FieldControl></Field>` })
     const select = w.get('select')

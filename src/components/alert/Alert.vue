@@ -25,6 +25,7 @@ const role = computed(() => {
   <Primitive
     :as="props.as"
     data-slot="alert"
+    data-elf-corner="md"
     :data-variant="props.variant"
     :role="role"
     :data-glass="props.glass ? '' : undefined"

@@ -147,6 +147,7 @@ async function onKeydown(event: KeyboardEvent) {
                   <div
                     role="group"
                     data-slot="bracket-match"
+                    data-elf-corner="flat"
                     :data-pos="`${s}.${r}.${m}`"
                     :data-state="resolveMatch(match).state"
                     :data-highlighted="has(match, highlight) || undefined"
@@ -197,6 +198,7 @@ async function onKeydown(event: KeyboardEvent) {
                 <path
                   v-for="(c, k) in connectors(round, section.rounds[r + 1])"
                   :key="k"
+                  data-slot="bracket-connector"
                   :d="c.d"
                   fill="none"
                   vector-effect="non-scaling-stroke"

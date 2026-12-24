@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "registry/_generated/ui/empty/Empty.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { EmptyProps } from './index'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<EmptyProps>()\n</script>\n\n<template>\n  <div\n    data-slot=\"empty\"\n    :class=\"cn('flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border border-dashed p-6 text-center text-balance md:p-12', props.class)\"\n  >\n    <slot />\n  </div>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { EmptyProps } from './index'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<EmptyProps>()\n</script>\n\n<template>\n  <div\n    data-slot=\"empty\"\n    data-elf-corner=\"md\"\n    :class=\"cn('flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border border-dashed p-6 text-center text-balance md:p-12', props.class)\"\n  >\n    <slot />\n  </div>\n</template>\n",
       "type": "registry:ui"
     },
     {

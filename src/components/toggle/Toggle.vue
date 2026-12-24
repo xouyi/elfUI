@@ -22,6 +22,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <Toggle
     v-slot="slotProps"
     data-slot="toggle"
+    data-elf-corner="flat"
     :data-variant="props.variant"
     :data-size="props.size"
     :data-glass="props.glass ? '' : undefined"

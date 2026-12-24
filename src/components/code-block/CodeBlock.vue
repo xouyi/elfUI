@@ -98,6 +98,7 @@ function fontStyleClass(style?: number) {
 <template>
   <div
     data-slot="code-block"
+    data-elf-corner="md"
     :data-glass="props.glass ? '' : undefined"
     :data-highlighted="tokens ? '' : undefined"
     :class="cn('group/code relative min-w-0 overflow-hidden rounded-lg border bg-card text-sm text-card-foreground', props.glass && glassClasses, props.class)"

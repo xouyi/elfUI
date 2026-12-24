@@ -16,6 +16,7 @@ const forwardedProps = useForwardProps(delegatedProps)
 <template>
   <AlertDialogAction
     data-slot="alert-dialog-action"
+    data-elf-corner=""
     :data-variant="props.variant"
     v-bind="forwardedProps"
     :class="cn(buttonVariants({ variant: props.variant, size: props.size }), 'max-sm:h-10', props.class)"

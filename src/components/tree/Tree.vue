@@ -39,6 +39,7 @@ const disabledOf = (item: TreeNode) => props.getDisabled?.(item) ?? !!item.disab
   <TreeRoot
     v-slot="{ flattenItems }"
     data-slot="tree"
+    :data-elf-corner="props.glass ? 'md' : undefined"
     :data-glass="props.glass ? '' : undefined"
     v-bind="forwarded"
     :selection-behavior="behavior"

@@ -25,6 +25,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <TooltipPortal :to="props.portalTo">
     <TooltipContent
       data-slot="tooltip-content"
+      data-elf-corner="flat"
       :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(

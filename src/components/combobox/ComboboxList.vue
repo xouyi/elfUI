@@ -25,6 +25,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <ComboboxPortal :to="props.portalTo">
     <ComboboxContent
       data-slot="combobox-list"
+      data-elf-corner="sm"
       :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(

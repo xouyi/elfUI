@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser'
 import ButtonGroupWithInput from '../../src/components/button-group/examples/WithInput.vue'
 import ItemLink from '../../src/components/item/examples/Link.vue'
 import NativeSelectWithField from '../../src/components/native-select/examples/WithField.vue'
+import NativeSelectMultiple from '../../src/components/native-select/examples/Multiple.vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, ref } from 'vue'
 import VisuallyHiddenDefault from '../../src/components/visually-hidden/examples/Default.vue'
@@ -4662,5 +4663,18 @@ describe.each(behaviorThemes)('Button Group, Item and Native Select in the %s th
     await userEvent.selectOptions(select, 'harbour')
     await expect.poll(() => select.getAttribute('aria-invalid')).toBeNull()
     expect(select.value).toBe('harbour')
+  })
+
+  it('NativeSelect multiple keeps an array of the chosen options', async () => {
+    setTheme(theme)
+    const { el } = await show(NativeSelectMultiple)
+    const select = el.querySelector('select')!
+    const chosen = () => Array.from(select.selectedOptions, option => option.textContent?.trim())
+    const description = () => el.querySelector('[data-slot="field-description"]')!.textContent
+    expect(el.querySelector('label')!.htmlFor).toBe(select.id)
+    expect(chosen()).toEqual(['Tuesday', 'Saturday'])
+    await userEvent.selectOptions(select, ['1', '3', '5'].map(i => select.options[Number(i) - 1]!))
+    await expect.poll(description).toContain('3 chosen')
+    expect(chosen()).toEqual(['Monday', 'Wednesday', 'Friday'])
   })
 })

@@ -17,6 +17,7 @@ const forwarded = useForwardProps(delegatedProps)
   <li data-slot="pagination-last-item">
     <RekaLast
       data-slot="pagination-last"
+      data-elf-corner=""
       v-bind="forwarded"
       :class="cn(buttonVariants({ variant: 'ghost', size: props.size }), props.class)"
     >

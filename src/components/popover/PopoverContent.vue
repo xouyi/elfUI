@@ -27,6 +27,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <PopoverPortal :to="props.portalTo">
     <PopoverContent
       data-slot="popover-content"
+      data-elf-corner="md"
       :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(

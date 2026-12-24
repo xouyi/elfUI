@@ -28,6 +28,7 @@ const icon = computed(() => (loading.value ? LoaderCircle : variant.value === 'd
 <template>
   <ToastRoot
     data-slot="toast"
+    data-elf-corner="md"
     :data-variant="variant"
     :data-glass="glass ? '' : undefined"
     :toast="props.toast"
@@ -46,6 +47,7 @@ const icon = computed(() => (loading.value ? LoaderCircle : variant.value === 'd
       <ToastDescription data-slot="toast-description" class="text-sm leading-snug text-muted-foreground" />
       <ToastAction
         data-slot="toast-action"
+        data-elf-corner=""
         :class="cn(buttonVariants({ variant: 'outline', size: 'sm', glass }), 'mt-2 justify-self-start max-sm:h-10')"
       />
     </div>

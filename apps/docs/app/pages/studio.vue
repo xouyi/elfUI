@@ -41,7 +41,7 @@ const { toast } = useToast()
 const uid = useId()
 
 const fontTokens = ['font-sans', 'font-display', 'font-mono']
-const shapeTokens = ['radius', 'radius-pill', 'glow', 'glass-blur']
+const shapeTokens = ['radius', 'radius-pill', 'corner', 'rule', 'focus-style', 'glow', 'glass-blur']
 const defaultSeed = 'studio'
 
 // ---- controls
@@ -59,12 +59,12 @@ const mode = ref<'shuffle' | 'edit'>('shuffle')
 const directionSummary = computed(() => elfThemeDirections.find(d => d.id === directionChoice.value)?.summary ?? `Any direction: the seed picks one of the ${elfThemeDirections.length}.`)
 
 const pageModeSummary = computed(() => elfPageModes.find(m => m.id === pageMode.value)?.summary ?? 'None selected: the direction alone decides. Pick one to suit the page; press it again to clear.')
-/** Selecting a mode also shows the preview scene for that job, where there is one. */
-const modeScenes: Partial<Record<ElfPageMode, string>> = { operate: 'app', read: 'article' }
+/** Selecting a mode also shows the preview scene for that job. */
+const modeScenes: Record<ElfPageMode, string> = { operate: 'app', read: 'article', persuade: 'landing' }
 function setPageMode(value: unknown) {
   const next = elfPageModes.find(m => m.id === value)?.id
   pageMode.value = next ?? ''
-  scene.value = (next && modeScenes[next]) || scene.value
+  scene.value = next ? modeScenes[next] : scene.value
 }
 
 // ---- palette
@@ -97,7 +97,7 @@ function build(seed: string, previous?: Entry): Entry {
     if (previous && ((isFont && keep.fonts) || (isShape && keep.shape) || (!isFont && !isShape && keep.colours))) continue
     tokens[token] = value
   }
-  const kept = [keep.colours && 'colours', keep.fonts && 'fonts', keep.shape && 'corners and glow'].filter(Boolean) as string[]
+  const kept = [keep.colours && 'colours', keep.fonts && 'fonts', keep.shape && 'shape and glow'].filter(Boolean) as string[]
   const notes = [...result.notes]
   if (previous && kept.length) notes.unshift(`Kept from the previous result: ${kept.join(', ')}.`)
   const base = {
@@ -344,8 +344,8 @@ function isKept(key: KeepKey) {
 function setKept(key: KeepKey, value: unknown) {
   keep[key] = value === true
 }
-const keepItems = [{ key: 'colours', label: 'Colours' }, { key: 'fonts', label: 'Fonts' }, { key: 'shape', label: 'Corners & glow' }] as const
-const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Controls']] as const
+const keepItems = [{ key: 'colours', label: 'Colours' }, { key: 'fonts', label: 'Fonts' }, { key: 'shape', label: 'Shape & glow' }] as const
+const sceneItems = [['app', 'App'], ['article', 'Article'], ['landing', 'Landing'], ['controls', 'Controls']] as const
 </script>
 
 <template>
@@ -587,6 +587,7 @@ const sceneItems = [['app', 'App'], ['article', 'Article'], ['controls', 'Contro
           >
             <StudioSceneApp v-if="scene === 'app'" />
             <StudioSceneArticle v-else-if="scene === 'article'" />
+            <StudioSceneLanding v-else-if="scene === 'landing'" />
             <StudioSceneControls v-else />
           </div>
 

@@ -571,7 +571,7 @@ export {
 export type { ItemActionsProps, ItemContentProps, ItemDescriptionProps, ItemFooterProps, ItemGroupProps, ItemHeaderProps, ItemTitleProps, ItemMediaProps, ItemMediaVariants, ItemPartProps, ItemProps, ItemSeparatorProps, ItemVariants } from './components/item'
 
 export { NativeSelect as ElfNativeSelect, NativeSelectOptGroup as ElfNativeSelectOptGroup, NativeSelectOption as ElfNativeSelectOption, nativeSelectVariants } from './components/native-select'
-export type { NativeSelectOptGroupProps, NativeSelectOptionProps, NativeSelectProps, NativeSelectVariants } from './components/native-select'
+export type { NativeSelectOptGroupProps, NativeSelectOptionProps, NativeSelectProps, NativeSelectValue, NativeSelectVariants } from './components/native-select'
 
 export { themeMeta } from './lib/theme-meta'
 export type { ElfThemeMeta } from './lib/theme-meta'
