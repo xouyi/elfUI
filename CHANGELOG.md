@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `glass`, `multiple` (array `v-model`) and `rows` to `ElfNativeSelect`, and the `NativeSelectValue` type.
+
 ## 1.6.0
 
 Shape language and tooling: themes now differ in shape as well as colour, `elfui audit` checks a project against the anti-slop guide, and three components complete the shadcn-vue catalogue. No breaking changes.

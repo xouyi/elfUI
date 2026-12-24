@@ -30,13 +30,39 @@ export const nativeSelectVariants = cva(
   },
 )
 
+/**
+ * A `multiple` select is a list box: as tall as its rows, with inset, rounded option rows. The chosen fill is a gradient
+ * and its text uses `-webkit-text-fill-color`: a focused list in Chromium overrides both `background-color` and `color`.
+ */
+export const nativeSelectListClass = 'h-auto py-1 ps-1 pe-1 [&_optgroup]:bg-transparent [&_option]:rounded-sm [&_option]:bg-transparent [&_option]:px-2 [&_option]:py-1 [&_option:checked]:bg-[linear-gradient(var(--color-accent),var(--color-accent))] [&_option:checked]:text-accent-foreground [&_option:checked]:[-webkit-text-fill-color:var(--color-accent-foreground)]'
+
 export type NativeSelectVariants = VariantProps<typeof nativeSelectVariants>
 
-export interface NativeSelectProps {
-  /** Initial value when the select is uncontrolled. Without it the browser picks the `selected` or first option. */
-  defaultValue?: string | number
-  /** Current value, bound with `v-model`. */
-  modelValue?: string | number
+/** One option value, or an array of them for a `multiple` select. */
+export type NativeSelectValue = string | number | (string | number)[]
+
+export interface NativeSelectProps<T extends NativeSelectValue = string | number> {
+  /**
+   * Initial value when the select is uncontrolled. A `string | number`, or an array of them with
+   * `multiple`. Without it the browser picks the `selected` options (or, without `multiple`, the first one).
+   */
+  defaultValue?: T
+  /** Current value, bound with `v-model`: a `string | number`, or an array of them with `multiple`. */
+  modelValue?: T
+  /**
+   * Choose several options from a list box. `v-model` is then an array of the chosen values, in option order, and the
+   * chevron is hidden.
+   */
+  multiple?: boolean
+  /** Visible rows of a `multiple` list box, rendered as the native `size` attribute. Ignored without `multiple`. */
+  rows?: number
+  /**
+   * Frosted-glass surface: a translucent background with a backdrop blur, a soft edge and an inner top highlight, drawn
+   * from the theme tokens `--elf-glass-*`. Use it over imagery or gradients. It falls back to the opaque surface when
+   * `backdrop-filter` is unsupported, under `prefers-reduced-transparency: reduce` and in forced-colors mode. The select
+   * renders `data-glass`. It does not apply to `underline`, which has no surface.
+   */
+  glass?: boolean
   /** Height: `sm` (32px), `default` (36px) or `lg` (40px). A non-default size renders `data-size`. */
   size?: NativeSelectVariants['size']
   /**

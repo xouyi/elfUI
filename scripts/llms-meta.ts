@@ -1512,7 +1512,10 @@ export const components: ComponentMeta[] = [
     parts: ['ElfNativeSelect', 'ElfNativeSelectOption', 'ElfNativeSelectOptGroup'],
     variants: 'nativeSelectVariants',
     props: [
-      { name: 'v-model / defaultValue', type: 'string | number', description: 'The chosen option value.' },
+      { name: 'v-model / defaultValue', type: 'string | number | (string | number)[]', description: 'The chosen option value; an array with multiple.' },
+      { name: 'multiple', type: 'boolean', default: 'false', description: 'List box with several choices. Hard to use on desktop without modifier keys: prefer ElfCombobox multiple or checkboxes.' },
+      { name: 'rows', type: 'number', default: '4', description: 'Visible rows of a multiple list box.' },
+      { name: 'glass', type: 'boolean', default: 'false', description: 'Frosted-glass surface (data-glass), matching ElfInput. Not for underline.' },
       { name: 'size', type: '\'sm\' | \'default\' | \'lg\'', default: 'default', description: 'Height.' },
       { name: 'variant', type: '\'default\' | \'underline\' | \'soft\'', default: 'default', description: 'Surface.' },
       { name: 'invalid', type: 'boolean', default: 'false', description: 'Sets aria-invalid; inside ElfField the field state applies too.' },
