@@ -108,11 +108,13 @@ describe.each(themes)('%s theme', (theme) => {
     const { get } = await show(theme)
     for (const slot of ['button', 'badge', 'input', 'tabs-trigger']) {
       const element = get(slot)
+      const restBackground = getComputedStyle(element).backgroundImage
       await userEvent.tab()
       expect(document.activeElement, `Tab did not reach ${slot}`).toBe(element)
       await expect.poll(() => {
         const style = getComputedStyle(element)
-        return (style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) > 0) || hasSpread(style.boxShadow)
+        // Without corner-shape a cut corner draws its focus indicator as background layers, so the clip cannot cut it.
+        return (style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) > 0) || hasSpread(style.boxShadow) || style.backgroundImage !== restBackground
       }, { message: `${slot}: no focus indicator` }).toBe(true)
     }
   })
