@@ -27,6 +27,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <SelectPortal :to="props.portalTo">
     <SelectContent
       data-slot="select-content"
+      data-elf-corner="sm"
       :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(

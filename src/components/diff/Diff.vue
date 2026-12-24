@@ -82,6 +82,7 @@ function rows(column: Column): Row[] {
         v-for="column in columns"
         :key="column.key"
         data-slot="diff-column"
+        data-elf-corner="flat"
         :data-column="column.key"
         :class="cn('min-w-0', props.mode === 'split' && 'rounded-md border border-border p-3')"
       >

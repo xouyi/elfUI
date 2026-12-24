@@ -14,6 +14,7 @@ const context = usePinInputContext()
 <template>
   <PinInputInput
     data-slot="pin-input-slot"
+    data-elf-corner="flat"
     :data-glass="context?.glass() ? '' : undefined"
     :aria-invalid="context?.invalid() ? 'true' : undefined"
     v-bind="forwarded"

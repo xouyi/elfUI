@@ -24,6 +24,7 @@ const icons = { up: TrendingUp, down: TrendingDown, flat: Minus }
 <template>
   <div
     data-slot="stat-card"
+    data-elf-corner="lg"
     :data-variant="props.variant"
     :data-loading="props.loading ? 'true' : undefined"
     :data-glass="props.glass ? '' : undefined"

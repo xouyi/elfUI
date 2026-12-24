@@ -63,6 +63,7 @@ useResizeObserver(el, ([entry]) => {
     ref="el"
     v-model="modelValue"
     data-slot="textarea"
+    data-elf-corner="flat"
     :data-variant="props.variant !== 'default' ? props.variant : undefined"
     :data-glass="glass ? '' : undefined"
     :rows="props.rows"

@@ -28,6 +28,7 @@ useResizeObserver(container, measure)
   <div
     ref="container"
     data-slot="table-container"
+    data-elf-corner="md"
     :role="scrollable ? 'region' : undefined"
     :aria-label="scrollable ? props.caption : undefined"
     :tabindex="scrollable ? 0 : undefined"

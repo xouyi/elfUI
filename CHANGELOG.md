@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- `--elf-corner` now also shapes dialogs, popovers, menus, alerts, toasts, stat cards, tables, code blocks and every field and toggle. `cut` chamfers surfaces and buttons and squares small controls; `nova` and `vampirelf` look different on those components.
+- `--elf-rule` now also dashes or dots the Splitter handle, Timeline connector, Tree guides, Bracket connectors, CodeBlock header, chart table rows, Logbook entries and Dialog and Sheet header and footer borders.
+- `--elf-focus-style: bar` now covers NumberField, TagsInput, InputGroup, Combobox, PinInput and menu triggers.
+
+### Fixed
+
+- With the focus bar, an input inside `InputGroup` no longer draws a second bar inside the group.
+- Cut corners, the focus bar and dashed lines stay visible in forced-colours mode.
+
 ## 1.6.0
 
 Shape language and tooling: themes now differ in shape as well as colour, `elfui audit` checks a project against the anti-slop guide, and three components complete the shadcn-vue catalogue. No breaking changes.

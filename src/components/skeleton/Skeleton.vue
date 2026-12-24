@@ -10,6 +10,7 @@ const props = withDefaults(defineProps<SkeletonProps>(), { as: 'div' })
   <Primitive
     :as="props.as"
     data-slot="skeleton"
+    data-elf-corner="flat"
     aria-hidden="true"
     :class="cn('animate-pulse rounded-md bg-accent motion-reduce:animate-none', props.class)"
   />

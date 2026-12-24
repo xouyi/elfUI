@@ -111,26 +111,49 @@
     [data-slot='card-footer'],
     [data-slot='command-input-wrapper'],
     [data-slot='datum-detail'],
-    [data-slot='references']
+    [data-slot='references'],
+    [data-slot='code-block-header'],
+    [data-slot='code-block-tabs'] > [data-slot='tabs-list'],
+    [data-slot='dialog-header'],
+    [data-slot='dialog-footer'],
+    [data-slot='alert-dialog-header'],
+    [data-slot='alert-dialog-footer'],
+    [data-slot='sheet-header'],
+    [data-slot='sheet-footer'],
+    [data-slot='logbook-entry'],
+    [data-slot='sidebar-menu-sub'],
+    [data-slot='chart-data-table'] tr
   ) {
     --tw-border-style: var(--elf-rule, solid);
   }
 
   /* Hairlines drawn as 1px boxes: a mask cuts the dashes, so the colour (and any consumer colour) is kept. */
   @container style(--elf-rule: dashed) {
-    :where([data-slot$='separator']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator'])) {
+    :where([data-slot$='separator']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator']),
+      [data-slot='timeline'][data-orientation='horizontal'] [data-slot='timeline-connector']) {
       mask-image: repeating-linear-gradient(to right, #000 0 6px, #0000 6px 10px);
     }
-    :where([data-slot$='separator'][data-orientation='vertical']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator'])) {
+    :where([data-slot$='separator'][data-orientation='vertical']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator']),
+      [data-slot='tree-guide'],
+      [data-slot='timeline'][data-orientation='vertical'] [data-slot='timeline-connector']) {
       mask-image: repeating-linear-gradient(to bottom, #000 0 6px, #0000 6px 10px);
+    }
+    :where([data-slot='bracket-connector']) {
+      stroke-dasharray: 6 4;
     }
   }
   @container style(--elf-rule: dotted) {
-    :where([data-slot$='separator']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator'])) {
+    :where([data-slot$='separator']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator']),
+      [data-slot='timeline'][data-orientation='horizontal'] [data-slot='timeline-connector']) {
       mask-image: repeating-linear-gradient(to right, #000 0 2px, #0000 2px 5px);
     }
-    :where([data-slot$='separator'][data-orientation='vertical']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator'])) {
+    :where([data-slot$='separator'][data-orientation='vertical']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator']),
+      [data-slot='tree-guide'],
+      [data-slot='timeline'][data-orientation='vertical'] [data-slot='timeline-connector']) {
       mask-image: repeating-linear-gradient(to bottom, #000 0 2px, #0000 2px 5px);
+    }
+    :where([data-slot='bracket-connector']) {
+      stroke-dasharray: 2 3;
     }
   }
 
@@ -155,6 +178,60 @@
   }
 }
 
+/*
+ * The rest of the rule style, unlayered because it has to beat utilities. A mask would also cut the Splitter grip, so the
+ * resting handle paints its dashes instead (hover, focus and drag are solid). Forced colours paint box backgrounds as
+ * the page colour, so dashed lines keep a system colour there.
+ */
+@container style(--elf-rule: dashed) {
+  [data-slot='splitter-handle']:not(:hover, :focus-visible, [data-state='drag']) {
+    background-color: transparent;
+  }
+  [data-slot='splitter-handle'][data-orientation='horizontal']:not(:hover, :focus-visible, [data-state='drag']) {
+    background-image: repeating-linear-gradient(to bottom, var(--elf-border) 0 6px, #0000 6px 10px);
+  }
+  [data-slot='splitter-handle'][data-orientation='vertical']:not(:hover, :focus-visible, [data-state='drag']) {
+    background-image: repeating-linear-gradient(to right, var(--elf-border) 0 6px, #0000 6px 10px);
+  }
+  @media (forced-colors: active) {
+    [data-slot$='separator']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator']),
+    [data-slot='tree-guide'],
+    [data-slot='timeline-connector'] {
+      background-color: CanvasText;
+    }
+    [data-slot='splitter-handle'][data-orientation='horizontal']:not(:hover, :focus-visible, [data-state='drag']) {
+      background-image: repeating-linear-gradient(to bottom, CanvasText 0 6px, #0000 6px 10px);
+    }
+    [data-slot='splitter-handle'][data-orientation='vertical']:not(:hover, :focus-visible, [data-state='drag']) {
+      background-image: repeating-linear-gradient(to right, CanvasText 0 6px, #0000 6px 10px);
+    }
+  }
+}
+@container style(--elf-rule: dotted) {
+  [data-slot='splitter-handle']:not(:hover, :focus-visible, [data-state='drag']) {
+    background-color: transparent;
+  }
+  [data-slot='splitter-handle'][data-orientation='horizontal']:not(:hover, :focus-visible, [data-state='drag']) {
+    background-image: repeating-linear-gradient(to bottom, var(--elf-border) 0 2px, #0000 2px 5px);
+  }
+  [data-slot='splitter-handle'][data-orientation='vertical']:not(:hover, :focus-visible, [data-state='drag']) {
+    background-image: repeating-linear-gradient(to right, var(--elf-border) 0 2px, #0000 2px 5px);
+  }
+  @media (forced-colors: active) {
+    [data-slot$='separator']:not([data-slot='breadcrumb-separator'], [data-slot='pin-input-separator']),
+    [data-slot='tree-guide'],
+    [data-slot='timeline-connector'] {
+      background-color: CanvasText;
+    }
+    [data-slot='splitter-handle'][data-orientation='horizontal']:not(:hover, :focus-visible, [data-state='drag']) {
+      background-image: repeating-linear-gradient(to bottom, CanvasText 0 2px, #0000 2px 5px);
+    }
+    [data-slot='splitter-handle'][data-orientation='vertical']:not(:hover, :focus-visible, [data-state='drag']) {
+      background-image: repeating-linear-gradient(to right, CanvasText 0 2px, #0000 2px 5px);
+    }
+  }
+}
+
 /* Button glow: rest and lifted (hover, focus) shadows derived from the variant colour and the theme's --elf-glow strength. */
 [data-slot='button'][data-glow] {
   --elf-glow-rest: 0 0 0.875rem -0.125rem color-mix(in oklab, var(--elf-glow-color, var(--elf-primary)) var(--elf-glow, 40%), transparent);
@@ -162,18 +239,23 @@
 }
 
 /*
- * Corner shape for the surfaces that carry data-elf-corner (Card, Button, Badge). Unlayered on purpose: it has to beat the
- * rounded-* utilities of the component. Style queries read the value inherited from the parent; a browser without them
- * keeps the round corners.
+ * Corner shape for the elements that carry data-elf-corner: "" (buttons, 0.625rem cut), "md" (surfaces, same cut), "lg"
+ * and "sm" (larger and smaller cut) and "flat" (controls too small for a chamfer: cut reads as square). Unlayered on
+ * purpose: it has to beat the rounded-* utilities of the component. Style queries read the value inherited from the
+ * parent; a browser without them keeps the round corners.
  */
 @container style(--elf-corner: square) {
-  [data-elf-corner] {
+  /* A skeleton shaped as a circle (an avatar placeholder) stays one. */
+  [data-elf-corner]:not([data-slot='skeleton'].rounded-full) {
     border-radius: 0;
   }
 }
 /* One chamfered corner, top right, after the logo's upward slant. */
 @container style(--elf-corner: cut) {
-  [data-elf-corner]:not([data-variant='link'], [data-variant='underline']) {
+  [data-elf-corner='flat']:not([data-slot='skeleton'].rounded-full) {
+    border-radius: 0;
+  }
+  [data-elf-corner]:not([data-elf-corner='flat'], [data-variant='link'], [data-variant='underline']) {
     --elf-cut: 0.625rem;
     border-radius: 0 var(--elf-cut) 0 0;
     corner-shape: bevel;
@@ -186,12 +268,28 @@
   }
   /* Without corner-shape the corner is clipped, which would clip the outer focus ring too: draw it inside. */
   @supports not (corner-shape: bevel) {
-    [data-elf-corner]:not([data-variant='link'], [data-variant='underline']) {
+    [data-elf-corner]:not([data-elf-corner='flat'], [data-variant='link'], [data-variant='underline']) {
       border-radius: 0;
       clip-path: polygon(0 0, calc(100% - var(--elf-cut)) 0, 100% var(--elf-cut), 100% 100%, 0 100%);
     }
-    [data-elf-corner]:focus-visible {
+    [data-elf-corner]:not([data-elf-corner='flat'], [data-slot$='-content'], [data-slot='command-dialog']):focus-visible,
+    [data-elf-corner]:has([data-slot='stat-card-link']:focus-visible) {
       --tw-ring-shadow: inset 0 0 0 2px var(--elf-ring), inset 0 0 0 4px var(--elf-background) !important;
+    }
+  }
+  /* A stacked table has no box of its own on a phone: nothing to cut. */
+  @media (width < 40rem) {
+    [data-slot='table-container']:has([data-stack='true']) {
+      border-radius: 0;
+      clip-path: none;
+    }
+  }
+  /* Forced colours drop box shadows: focus is a real outline, inside the box so the clipped corner keeps it. */
+  @media (forced-colors: active) {
+    [data-elf-corner]:not([data-slot$='-content'], [data-slot='command-dialog']):focus-visible,
+    [data-elf-corner]:has([data-slot='stat-card-link']:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
     }
   }
 }
@@ -199,7 +297,8 @@
 /*
  * `bar` focus: a 2px inner edge, a 2px gap in the page colour (so it shows on a ring-coloured fill) and a thicker bottom
  * bar. It only replaces the ring shadow of the listed controls; everything else (small toggles, inline links, scroll
- * containers) keeps the offset ring, where an inset indicator would be hidden or cover the content.
+ * containers) keeps the offset ring, where an inset indicator would be hidden or cover the content. A field that wraps
+ * its input (NumberField, TagsInput, InputGroup, Combobox) draws the bar on the wrapper.
  */
 @container style(--elf-focus-style: bar) {
   :is(
@@ -208,14 +307,54 @@
     [data-slot='input'],
     [data-slot='textarea'],
     [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='pin-input-slot'],
     [data-slot='tabs-trigger'],
     [data-slot='toggle'],
     [data-slot='toggle-group-item'],
     [data-slot='accordion-trigger'],
+    [data-slot='menubar-trigger'],
+    [data-slot='navigation-menu-trigger'],
+    [data-slot='navigation-menu-link'],
     [data-slot='sidebar-menu-button'],
     [data-slot='sidebar-menu-sub-button']
-  ):focus-visible:not([data-variant='link'], [data-variant='underline']) {
+  ):focus-visible:not([data-variant='link'], [data-variant='underline'], [data-slot='input-group'] > :is(input, textarea)),
+  :is(
+    [data-slot='number-field']:has(input:focus-visible),
+    [data-slot='tags-input']:has(input:focus-visible),
+    [data-slot='input-group']:has(input:focus-visible, textarea:focus-visible),
+    [data-slot='combobox-anchor']:focus-within
+  ):not([data-variant='underline']) {
     --tw-ring-shadow: inset 0 0 0 2px var(--elf-ring), inset 0 0 0 4px var(--elf-background), inset 0 -7px 0 0 var(--elf-ring) !important;
+  }
+  @media (forced-colors: active) {
+    :is(
+      [data-slot='button'],
+      [data-elf-corner=''],
+      [data-slot='input'],
+      [data-slot='textarea'],
+      [data-slot='select-trigger'],
+      [data-slot='native-select'],
+      [data-slot='pin-input-slot'],
+      [data-slot='tabs-trigger'],
+      [data-slot='toggle'],
+      [data-slot='toggle-group-item'],
+      [data-slot='accordion-trigger'],
+      [data-slot='menubar-trigger'],
+      [data-slot='navigation-menu-trigger'],
+      [data-slot='navigation-menu-link'],
+      [data-slot='sidebar-menu-button'],
+      [data-slot='sidebar-menu-sub-button']
+    ):focus-visible:not([data-variant='link'], [data-variant='underline'], [data-slot='input-group'] > :is(input, textarea)),
+    :is(
+      [data-slot='number-field']:has(input:focus-visible),
+      [data-slot='tags-input']:has(input:focus-visible),
+      [data-slot='input-group']:has(input:focus-visible, textarea:focus-visible),
+      [data-slot='combobox-anchor']:focus-within
+    ):not([data-variant='underline']) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
 }
 

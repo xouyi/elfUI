@@ -6,7 +6,7 @@ const props = defineProps<ChartTooltipProps>()
 </script>
 
 <template>
-  <div data-slot="chart-tooltip" :class="cn('grid min-w-32 gap-1.5 rounded-md border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md', props.class)">
+  <div data-slot="chart-tooltip" data-elf-corner="sm" :class="cn('grid min-w-32 gap-1.5 rounded-md border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md', props.class)">
     <div v-if="props.title" data-slot="chart-tooltip-title" class="font-medium">
       {{ props.title }}
     </div>

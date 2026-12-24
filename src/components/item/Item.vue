@@ -23,6 +23,7 @@ provide(itemGroupKey, false)
     <Primitive
       v-bind="$attrs"
       data-slot="item"
+      data-elf-corner="flat"
       :data-variant="props.variant"
       :data-size="props.size"
       :as="props.as"

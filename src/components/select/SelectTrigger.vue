@@ -22,6 +22,7 @@ const glass = computed(() => props.glass && props.variant !== 'underline')
 <template>
   <SelectTrigger
     data-slot="select-trigger"
+    data-elf-corner="flat"
     :data-size="props.size"
     :data-variant="props.variant !== 'default' ? props.variant : undefined"
     :data-glass="glass ? '' : undefined"

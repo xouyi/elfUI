@@ -55,6 +55,7 @@ const glass = computed(() => props.glass && props.variant !== 'underline')
   <NumberFieldRoot
     v-slot="slotProps"
     data-slot="number-field"
+    data-elf-corner="flat"
     :data-variant="props.variant !== 'default' ? props.variant : undefined"
     :data-glass="glass ? '' : undefined"
     v-bind="{ ...rootAttrs, ...forwarded }"

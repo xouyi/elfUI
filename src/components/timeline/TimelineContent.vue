@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<TimelineContentProps>(), { as: 'div', car
 <template>
   <Primitive
     data-slot="timeline-content"
+    :data-elf-corner="props.card || props.glass ? 'sm' : undefined"
     :as="props.as"
     :as-child="props.asChild"
     :data-glass="props.glass ? '' : undefined"

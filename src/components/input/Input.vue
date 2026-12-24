@@ -35,6 +35,7 @@ const modelValue = useVModel(props, 'modelValue', emits, {
   <input
     v-model="modelValue"
     data-slot="input"
+    data-elf-corner="flat"
     :data-variant="props.variant !== 'default' ? props.variant : undefined"
     :data-size="props.size !== 'default' ? props.size : undefined"
     :data-glass="glass ? '' : undefined"
