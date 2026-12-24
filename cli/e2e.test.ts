@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -51,6 +51,13 @@ describe('elfui CLI (built binary)', () => {
     expect(bad.code).toBe(1)
     expect(bad.out).toContain('dark-variant')
     expect(elfui(dir, 'audit', '--json').out).toContain('"line": 1')
+    expect(elfui(dir, 'audit', '--fix').out).toContain('needs the Vue parser')
+
+    mkdirSync(join(dir, 'node_modules'))
+    symlinkSync(join(root, 'node_modules/vue'), join(dir, 'node_modules/vue'), 'dir')
+    const fixed = elfui(dir, 'audit', '--fix')
+    expect(fixed.code, fixed.out).toBe(0)
+    expect(read(dir, 'src/App.vue')).toBe('<template><div class="" /></template>\n')
   })
 
   it('prints help and version', () => {

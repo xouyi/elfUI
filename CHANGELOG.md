@@ -4,6 +4,8 @@
 
 - Theme generator: results now carry `--elf-corner`, `--elf-rule` and `--elf-focus-style`, a shape character per direction, and a `Shape language:` note. Every other value for a seed is unchanged.
 - Theme Studio: Corners, Rules and Focus controls in the Edit panel, and a landing page preview for the Persuade mode.
+- `elfui audit` reads templates with the project's `vue/compiler-sfc` (the built-in scanner remains as a fallback), counts glow per `v-if` branch and finds glass nested through local components and their slots.
+- `elfui audit --fix` (with `--dry-run`) repairs `glass-on-glass`, `gradient-text-loop` and `dark-variant`; `--json` findings gain `fixable` and `parser`.
 
 ## 1.6.0
 

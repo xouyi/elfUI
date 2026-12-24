@@ -41,6 +41,7 @@ ${c.bold('Options')}
   --cwd <dir>              Run as if started in <dir>
   --json                   list, audit: machine-readable output
   --strict                 audit: fail on warnings too
+  --fix                    audit: repair what is safe to repair (needs the project's vue; preview with --dry-run)
   -y, --yes                Accept defaults, never prompt
   -v, --version            Print the version
   -h, --help               Print this help
@@ -53,6 +54,7 @@ ${c.bold('Examples')}
   bunx @xouyi/elfui diff button
   elfui list --registry ./registry/r
   bunx @xouyi/elfui audit app --strict
+  bunx @xouyi/elfui audit app --fix --dry-run
 
 ${c.bold('Docs')}  https://xouyi.github.io/elfUI/docs/getting-started/cli`
 
@@ -63,7 +65,7 @@ export const COMMAND_FLAGS: Record<string, readonly string[]> = {
   design: ['product', 'audience', 'theme', 'energy', 'rhythm', 'motion', 'yes', 'force', 'add-correction', 'reason', 'dry-run', 'cwd'],
   list: ['registry', 'json', 'cwd'],
   diff: ['path', 'registry', 'dry-run', 'cwd'],
-  audit: ['strict', 'json', 'cwd'],
+  audit: ['strict', 'json', 'fix', 'dry-run', 'cwd'],
 }
 
 function assertKnownFlags(command: string, flags: Record<string, unknown>): void {
