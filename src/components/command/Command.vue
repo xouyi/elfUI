@@ -48,6 +48,7 @@ provide(commandContextKey, {
   <ListboxRoot
     ref="listbox"
     data-slot="command"
+    data-elf-corner="sm"
     :data-glass="props.glass ? '' : undefined"
     :disabled="props.disabled"
     :loop="props.loop"

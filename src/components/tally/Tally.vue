@@ -77,16 +77,17 @@ function undo() {
       class="flex items-center gap-2"
       @update:model-value="set"
     >
-      <NumberFieldDecrement data-slot="tally-decrement" :class="buttonClass" />
+      <NumberFieldDecrement data-slot="tally-decrement" data-elf-corner="flat" :class="buttonClass" />
       <NumberFieldInput
         data-slot="tally-value"
         :aria-labelledby="props.label ? labelId : undefined"
         class="h-(--tally-size) w-auto min-w-(--tally-input) flex-none rounded-md px-2 text-(length:--tally-text) font-semibold field-sizing-content focus-visible:ring-3 focus-visible:ring-ring/50"
       />
-      <NumberFieldIncrement data-slot="tally-increment" :class="buttonClass" />
+      <NumberFieldIncrement data-slot="tally-increment" data-elf-corner="flat" :class="buttonClass" />
       <Button
         v-if="props.history > 0"
         data-slot="tally-undo"
+        data-elf-corner="flat"
         variant="ghost"
         size="icon"
         class="size-11"

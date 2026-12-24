@@ -2,7 +2,7 @@
 
 > ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).
 
-Version 1.6.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
+Version 1.7.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com/xouyi/elfUI .
 
 ## Rules for AI assistants
 
@@ -14,7 +14,7 @@ Version 1.6.0. Docs: https://xouyi.github.io/elfUI/ . Source: https://github.com
 - Themes decide light or dark (woodelf, seaelf, sunelf and snowelf are light, the rest are dark): never add dark: variants or hard-coded colors.
 - To let users switch themes, configure it once (Nuxt module options `themes` and `persist`, or `app.use(createElfTheme({ themes }))` in Vue) and call `useElfTheme()` with no arguments; never write data-theme or cookies by hand.
 - Do not override border radius with arbitrary values; radii derive from the theme (nova is sharp, 0px).
-- Shape tokens are set by the theme (or a wrapper): --elf-corner round|cut|square (Card, Button, Badge), --elf-rule solid|dashed|dotted, --elf-focus-style ring|bar. Use bg-panel for app rails and toolbars. themeMeta describes each shipped theme (scheme, character, intended use, dials).
+- Shape tokens are set by the theme (or a wrapper): --elf-corner round|cut|square (surfaces, fields and buttons; small controls turn square under cut; avatars, checkboxes, switches and pills keep their shape), --elf-rule solid|dashed|dotted (dividing lines), --elf-focus-style ring|bar (buttons, fields, menu triggers). Use bg-panel for app rails and toolbars. themeMeta describes each shipped theme (scheme, character, intended use, dials).
 - Components are auto-imported in Nuxt with the Elf prefix; outside Nuxt import them from "@xouyi/elfui".
 - Always label inputs (label for= or aria-label) and give icon-only buttons an aria-label.
 - Dialogs need a title and description; tabs lists need an aria-label.

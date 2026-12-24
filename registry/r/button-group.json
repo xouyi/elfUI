@@ -25,7 +25,7 @@
     },
     {
       "path": "registry/_generated/ui/button-group/ButtonGroupText.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { ButtonGroupTextProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ButtonGroupTextProps>(), {\n  as: 'div',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"button-group-text\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex items-center gap-2 rounded-md border border-field bg-muted px-3 text-sm font-medium text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { ButtonGroupTextProps } from './index'\nimport { Primitive } from 'reka-ui'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<ButtonGroupTextProps>(), {\n  as: 'div',\n})\n</script>\n\n<template>\n  <Primitive\n    data-slot=\"button-group-text\"\n    data-elf-corner=\"flat\"\n    :as=\"props.as\"\n    :as-child=\"props.asChild\"\n    :class=\"cn('flex items-center gap-2 rounded-md border border-field bg-muted px-3 text-sm font-medium text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4', props.class)\"\n  >\n    <slot />\n  </Primitive>\n</template>\n",
       "type": "registry:ui"
     },
     {

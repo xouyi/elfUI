@@ -17,6 +17,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <AccordionRoot
     v-slot="slotProps"
     data-slot="accordion"
+    :data-elf-corner="props.glass ? 'md' : undefined"
     :data-glass="props.glass ? '' : undefined"
     v-bind="forwarded"
     :class="cn(props.glass && [glassClasses, 'rounded-lg px-4'], props.class)"

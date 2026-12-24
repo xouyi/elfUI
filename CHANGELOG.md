@@ -1,12 +1,31 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
+
+Shape language, finished: the shape tokens reach every surface and field, generated themes pick a shape, `elfui audit` parses templates properly and can fix what it finds, and a Firefox and WebKit smoke test joins CI. No breaking changes.
+
+**Heads-up for `nova` and `vampirelf`:** `square` and `cut` now also apply to dialogs, popovers, menus, alerts and fields, and they override your own `rounded-*` classes on those components, as they already did on Card and Button.
+
+### Added
 
 - Theme generator: results now carry `--elf-corner`, `--elf-rule` and `--elf-focus-style`, a shape character per direction, and a `Shape language:` note. Every other value for a seed is unchanged.
 - Theme Studio: Corners, Rules and Focus controls in the Edit panel, and a landing page preview for the Persuade mode.
 - `elfui audit` reads templates with the project's `vue/compiler-sfc` (the built-in scanner remains as a fallback), counts glow per `v-if` branch and finds glass nested through local components and their slots.
 - `elfui audit --fix` (with `--dry-run`) repairs `glass-on-glass`, `gradient-text-loop` and `dark-variant`; `--json` findings gain `fixable` and `parser`.
 - Add `glass`, `multiple` (array `v-model`) and `rows` to `ElfNativeSelect`, and the `NativeSelectValue` type.
+- A `cross-browser` test project (Firefox and WebKit smoke tests, `bun run test:cross-browser`) and a non-blocking CI job for it.
+
+### Changed
+
+- `--elf-corner` now also shapes dialogs, popovers, menus, alerts, toasts, stat cards, tables, code blocks and every field and toggle. `cut` chamfers surfaces and buttons and squares small controls; `nova` and `vampirelf` look different on those components.
+- `--elf-rule` now also dashes or dots the Splitter handle, Timeline connector, Tree guides, Bracket connectors, CodeBlock header, chart table rows, Logbook entries and Dialog and Sheet header and footer borders.
+- `--elf-focus-style: bar` now covers NumberField, TagsInput, InputGroup, Combobox, PinInput and menu triggers.
+
+### Fixed
+
+- With the focus bar, an input inside `InputGroup` no longer draws a second bar inside the group.
+- Cut corners, the focus bar and dashed lines stay visible in forced-colours mode.
+- Without `corner-shape` (Firefox), a cut corner keeps its border along the diagonal and the focus indicator follows it instead of being clipped.
 
 ## 1.6.0
 

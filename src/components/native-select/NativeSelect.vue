@@ -70,6 +70,7 @@ watch(model, sync, { flush: 'post', deep: true })
       v-bind="$attrs"
       ref="select"
       data-slot="native-select"
+      data-elf-corner="flat"
       :data-size="props.size !== 'default' ? props.size : undefined"
       :data-variant="props.variant !== 'default' ? props.variant : undefined"
       :data-glass="glass ? '' : undefined"

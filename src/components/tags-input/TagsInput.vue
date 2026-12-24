@@ -66,6 +66,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits as never)
   <TagsInputRoot
     v-slot="slotProps"
     data-slot="tags-input"
+    data-elf-corner="flat"
     :data-glass="props.glass ? '' : undefined"
     v-bind="{ ...rootAttrs, ...forwarded }"
     :class="cn(tagsInputClass, props.glass && glassClasses, props.class)"

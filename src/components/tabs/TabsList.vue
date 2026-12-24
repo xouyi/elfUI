@@ -12,6 +12,7 @@ const delegatedProps = reactiveOmit(props, 'class', 'glass')
 <template>
   <TabsList
     data-slot="tabs-list"
+    data-elf-corner="flat"
     v-bind="delegatedProps"
     :data-glass="props.glass ? '' : undefined"
     :class="cn('group/tabs-list inline-flex h-9 w-fit max-w-full items-center justify-start overflow-x-auto overflow-y-hidden rounded-lg bg-muted p-0.75 text-muted-foreground', props.glass && glassClasses, props.class)"

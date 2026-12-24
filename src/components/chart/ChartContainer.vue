@@ -75,6 +75,7 @@ const style = computed(() => {
 <template>
   <div
     data-slot="chart-container"
+    :data-elf-corner="props.glass ? 'md' : undefined"
     :data-glass="props.glass ? '' : undefined"
     :class="cn('relative flex w-full min-w-0 flex-col gap-3 text-card-foreground', props.glass && ['rounded-xl p-4', glassClasses], props.class)"
     :style="style"

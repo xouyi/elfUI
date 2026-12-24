@@ -48,11 +48,11 @@ const navClass = cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-
     :class="cn('w-fit rounded-md p-3', props.glass && [glassClasses, 'text-foreground'], props.class)"
   >
     <RangeCalendarHeader data-slot="range-calendar-header" class="relative flex w-full items-center justify-between gap-2 pb-2">
-      <RangeCalendarPrev data-slot="range-calendar-prev" :aria-label="props.previousLabel ?? t('previousMonth')" :class="navClass">
+      <RangeCalendarPrev data-slot="range-calendar-prev" data-elf-corner="flat" :aria-label="props.previousLabel ?? t('previousMonth')" :class="navClass">
         <ChevronLeft class="size-4" aria-hidden="true" />
       </RangeCalendarPrev>
       <RangeCalendarHeading data-slot="range-calendar-heading" class="text-sm font-medium" />
-      <RangeCalendarNext data-slot="range-calendar-next" :aria-label="props.nextLabel ?? t('nextMonth')" :class="navClass">
+      <RangeCalendarNext data-slot="range-calendar-next" data-elf-corner="flat" :aria-label="props.nextLabel ?? t('nextMonth')" :class="navClass">
         <ChevronRight class="size-4" aria-hidden="true" />
       </RangeCalendarNext>
     </RangeCalendarHeader>

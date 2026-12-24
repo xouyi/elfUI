@@ -25,6 +25,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   >
     <PaginationPrev
       data-slot="simple-pagination-prev"
+      data-elf-corner=""
       :aria-label="props.previousLabel ?? t('previous')"
       :class="buttonVariants({ variant: 'outline', size: 'default' })"
     >
@@ -38,6 +39,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     </p>
     <PaginationNext
       data-slot="simple-pagination-next"
+      data-elf-corner=""
       :aria-label="props.nextLabel ?? t('next')"
       :class="buttonVariants({ variant: 'outline', size: 'default' })"
     >

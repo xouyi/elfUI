@@ -86,6 +86,7 @@ const floating = computed(() => props.variant !== 'sidebar')
       :aria-label="props.label ?? t('sidebar')"
       v-bind="$attrs"
       data-slot="sidebar-panel"
+      :data-elf-corner="props.variant === 'floating' ? 'md' : undefined"
       :data-glass="props.glass ? '' : undefined"
       :class="cn(
         'flex h-full min-w-0 flex-col transition-[transform,visibility] duration-(--elf-duration-base) ease-(--elf-ease-in-out) motion-reduce:transition-none',

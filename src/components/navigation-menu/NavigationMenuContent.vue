@@ -26,6 +26,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
 <template>
   <NavigationMenuContent
     data-slot="navigation-menu-content"
+    data-elf-corner="sm"
     :data-glass="glassSurface ? '' : undefined"
     v-bind="forwarded"
     :class="cn(

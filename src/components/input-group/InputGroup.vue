@@ -18,6 +18,7 @@ const glass = computed(() => props.glass && props.variant !== 'underline')
 <template>
   <Primitive
     data-slot="input-group"
+    data-elf-corner="flat"
     role="group"
     :as="props.as"
     :as-child="props.asChild"

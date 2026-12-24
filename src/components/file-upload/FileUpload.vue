@@ -178,6 +178,7 @@ defineExpose({ open })
     <div
       v-if="props.variant === 'dropzone'"
       data-slot="file-upload-dropzone"
+      data-elf-corner="md"
       :data-dragging="dragging ? '' : undefined"
       :data-glass="props.glass ? '' : undefined"
       :class="cn(
@@ -236,7 +237,7 @@ defineExpose({ open })
     <ul v-if="files.length" data-slot="file-upload-list" class="grid gap-2">
       <li v-for="(file, index) in files" :key="fileKey(file)" data-slot="file-upload-item" class="min-w-0">
         <slot name="item" :file="file" :index="index" :progress="progressOf(file)" :preview-url="previews.get(file)" :remove="() => remove(file)">
-          <div class="flex items-center gap-3 rounded-md border bg-card p-2 text-card-foreground">
+          <div data-elf-corner="flat" class="flex items-center gap-3 rounded-md border bg-card p-2 text-card-foreground">
             <img
               v-if="previews.get(file)"
               :src="previews.get(file)"

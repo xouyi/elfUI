@@ -34,6 +34,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     />
     <DialogContent
       data-slot="sheet-content"
+      data-elf-corner="flat"
       :data-side="props.side"
       :data-size="props.size"
       :data-glass="props.glass ? '' : undefined"

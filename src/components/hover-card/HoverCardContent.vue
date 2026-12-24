@@ -36,6 +36,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <HoverCardPortal :to="props.portalTo">
     <HoverCardContent
       data-slot="hover-card-content"
+      data-elf-corner="md"
       :data-glass="props.glass ? '' : undefined"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="cn(

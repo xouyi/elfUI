@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry/_generated/ui/skeleton/Skeleton.vue",
-      "content": "<script setup lang=\"ts\">\nimport type { SkeletonProps } from './index'\nimport { cn } from '@/lib/utils'\nimport { Primitive } from 'reka-ui'\n\nconst props = withDefaults(defineProps<SkeletonProps>(), { as: 'div' })\n</script>\n\n<template>\n  <Primitive\n    :as=\"props.as\"\n    data-slot=\"skeleton\"\n    aria-hidden=\"true\"\n    :class=\"cn('animate-pulse rounded-md bg-accent motion-reduce:animate-none', props.class)\"\n  />\n</template>\n",
+      "content": "<script setup lang=\"ts\">\nimport type { SkeletonProps } from './index'\nimport { cn } from '@/lib/utils'\nimport { Primitive } from 'reka-ui'\n\nconst props = withDefaults(defineProps<SkeletonProps>(), { as: 'div' })\n</script>\n\n<template>\n  <Primitive\n    :as=\"props.as\"\n    data-slot=\"skeleton\"\n    data-elf-corner=\"flat\"\n    aria-hidden=\"true\"\n    :class=\"cn('animate-pulse rounded-md bg-accent motion-reduce:animate-none', props.class)\"\n  />\n</template>\n",
       "type": "registry:ui"
     },
     {
