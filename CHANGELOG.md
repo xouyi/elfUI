@@ -6,6 +6,7 @@
 - Theme Studio: Corners, Rules and Focus controls in the Edit panel, and a landing page preview for the Persuade mode.
 - `elfui audit` reads templates with the project's `vue/compiler-sfc` (the built-in scanner remains as a fallback), counts glow per `v-if` branch and finds glass nested through local components and their slots.
 - `elfui audit --fix` (with `--dry-run`) repairs `glass-on-glass`, `gradient-text-loop` and `dark-variant`; `--json` findings gain `fixable` and `parser`.
+- Add `glass`, `multiple` (array `v-model`) and `rows` to `ElfNativeSelect`, and the `NativeSelectValue` type.
 
 ## 1.6.0
 

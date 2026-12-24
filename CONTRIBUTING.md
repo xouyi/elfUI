@@ -134,6 +134,11 @@ The browser project discovers every `src/components/*/examples/*.vue`, mounts it
 violations, so a new example is covered without writing a test. Behavior (focus trap, keyboard navigation, `v-model`)
 goes into `tests/browser/interactions.test.ts`. The full explanation is on the docs site under Resources, Testing.
 
+The browser project runs on Chromium only. A small smoke project, `tests/cross-browser/`, mounts a few core components on
+Firefox and WebKit and checks size, overflow, the focus indicator and the fallback of the shape tokens. Run it with
+`bunx playwright install firefox webkit` once, then `bun run test:cross-browser`. It is not part of `bun run check`; CI runs
+it as the non-required **Cross-browser smoke** job.
+
 ### Visual regression
 
 The docs site renders each example alone at `/__examples/<component>/<example>?theme=<theme>` (noindex, not in the
