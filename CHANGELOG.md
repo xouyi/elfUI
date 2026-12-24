@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `elfui audit` reads templates with the project's `vue/compiler-sfc` (the built-in scanner remains as a fallback), counts glow per `v-if` branch and finds glass nested through local components and their slots.
+- `elfui audit --fix` (with `--dry-run`) repairs `glass-on-glass`, `gradient-text-loop` and `dark-variant`; `--json` findings gain `fixable` and `parser`.
+
 ## 1.6.0
 
 Shape language and tooling: themes now differ in shape as well as colour, `elfui audit` checks a project against the anti-slop guide, and three components complete the shadcn-vue catalogue. No breaking changes.

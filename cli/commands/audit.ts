@@ -1,11 +1,13 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, resolve } from 'node:path'
 import type { ParsedArgs } from '../lib/args'
+import { componentResolver } from '../lib/components'
+import { diffLines, formatDiff } from '../lib/diff'
 import { rel } from '../lib/fsx'
 import type { Ctx } from '../lib/fsx'
 import { c, CliError, log } from '../lib/log'
-import { lineAt, parseSfc } from '../lib/sfc'
-import type { Attr, Sfc, Tag } from '../lib/sfc'
+import { lineAt, loadCompiler, parseSfc } from '../lib/sfc'
+import type { Attr, Compiler, Sfc, Tag } from '../lib/sfc'
 
 export type Severity = 'error' | 'warn'
 
@@ -15,19 +17,38 @@ export interface Finding {
   rule: string
   severity: Severity
   message: string
+  /** `--fix` can repair it. Only ever true with the Vue parser. */
+  fixable: boolean
+  parser: Sfc['parser']
 }
+
+/** Replace `[start, end)` of the source with `text`. */
+interface Edit { start: number, end: number, text: string }
+
+/** What a local component puts around or inside its users. */
+interface Inner {
+  file: string
+  /** Its own template has glass. */
+  glass: boolean
+  /** Slots that its template places inside glass. */
+  glassSlots: Set<string>
+}
+
+/** The local component a tag stands for, if it is one. */
+type Lookup = (tag: string) => Inner | undefined
 
 /** What a rule reports: where it is in the file. `tag` lets a disable comment above a multi-line tag cover its attributes. */
 interface Hit {
   offset: number
   tag?: number
   message: string
+  fix?: Edit
 }
 
 interface Rule {
   id: string
   severity: Severity
-  check: (sfc: Sfc) => Hit[]
+  check: (sfc: Sfc, local: Lookup) => Hit[]
 }
 
 /** The guide allows glow on one element per screen. */
@@ -51,17 +72,84 @@ const isGlass = (tag: Tag) => isOn(tag, 'glass') || hasAttr(tag, 'data-glass') |
 
 const isGlow = (tag: Tag) => isOn(tag, 'glow') || hasAttr(tag, 'data-glow') || /--elf-glow-(?:rest|lift)/.test(classText(tag))
 
-function glassOnGlass({ tags }: Sfc): Hit[] {
-  return tags.filter((tag) => {
-    if (!isGlass(tag)) return false
-    const chain = [...tag.ancestors, tag]
-    const layer = chain.findLastIndex(t => PORTALLED.test(t.name))
-    return chain.slice(Math.max(layer, 0), -1).some(isGlass)
-  }).map(tag => ({ offset: tag.offset, message: 'Glass inside glass: keep one translucent layer at a time.' }))
+/** Glass that is certainly on: not behind a binding whose value is unknown. */
+const isStaticGlass = (tag: Tag) =>
+  tag.attrs.some(a => (a.name === 'glass' && (a.value === '' || a.value === 'true')) || (a.name === ':glass' && a.value === 'true') || a.name === 'data-glass')
+  || /\bglassClasses\b|\belf-glass\b|--elf-glass-bg/.test(tag.attrs.filter(a => a.name === 'class').map(a => a.value).join(' '))
+
+/** The ancestors that share a layer with the tag: what is above the last portalled element does not count. */
+const layer = (tag: Tag) => tag.ancestors.slice(Math.max([...tag.ancestors, tag].findLastIndex(t => PORTALLED.test(t.name)), 0))
+
+const slotName = (tag: Tag) => tag.attrs.map(a => /^(?:#|v-slot:)(.+)$/.exec(a.name)?.[1]).find(Boolean) ?? 'default'
+
+function summarize(sfc: Sfc, file: string): Inner {
+  const inGlass = (tag: Tag) => layer(tag).some(isStaticGlass)
+  return {
+    file,
+    glass: sfc.tags.some(tag => isStaticGlass(tag) && !PORTALLED.test(tag.name) && !tag.ancestors.some(a => PORTALLED.test(a.name))),
+    glassSlots: new Set(sfc.tags.filter(tag => tag.name === 'Slot' && inGlass(tag)).map(tag => tag.attrs.find(a => a.name === 'name')?.value ?? 'default')),
+  }
+}
+
+/** The attribute together with the white space before it. */
+function removeAttr(tag: Tag, sfc: Sfc): Edit | undefined {
+  const attr = tag.attrs.find(a => !a.synthetic && a.name === 'glass' && (a.value === '' || a.value === 'true'))
+  if (!attr) return
+  let start = attr.offset
+  while (/\s/.test(sfc.template[start - 1] ?? '')) start--
+  return { start, end: attr.end, text: '' }
+}
+
+function glassOnGlass(sfc: Sfc, local: Lookup): Hit[] {
+  return sfc.tags.flatMap((tag): Hit[] => {
+    const own = isGlass(tag)
+    const inner = local(tag.name)
+    if (!own && !inner?.glass) return []
+    const chain = layer(tag)
+    const around = chain.flatMap((ancestor, i): { sure: boolean, via?: string }[] => {
+      if (isGlass(ancestor)) return [{ sure: isStaticGlass(ancestor) }]
+      const wrapper = local(ancestor.name)
+      return wrapper?.glassSlots.has(slotName(chain[i + 1] ?? tag)) ? [{ sure: true, via: wrapper.file }] : []
+    })
+    if (!around.length) return []
+    const via = around.find(a => a.via)?.via
+    let message = 'Glass inside glass: keep one translucent layer at a time.'
+    if (!own) message = `Glass inside glass: ${inner!.file} has glass of its own and is used inside glass here.`
+    else if (around.every(a => a.via)) message = `Glass inside glass: ${via} puts this slot inside glass.`
+    return [{ offset: tag.offset, message, fix: own && around.some(a => a.sure) ? removeAttr(tag, sfc) : undefined }]
+  })
+}
+
+const BRANCH = /^v-(if|else-if|else)$/
+const branch = (tag: Tag) => tag.attrs.map(a => BRANCH.exec(a.name)?.[1]).find(Boolean)
+
+/** The glowing tags that can be on screen together: of a `v-if` / `v-else` chain only the branch with the most. */
+function mostGlow(siblings: Tag[]): Tag[] {
+  const total: Tag[] = []
+  let chain: Tag[] = []
+  const close = () => {
+    total.push(...chain)
+    chain = []
+  }
+  for (const tag of siblings) {
+    const kind = branch(tag)
+    const found = [...(isGlow(tag) ? [tag] : []), ...mostGlow(tag.children)]
+    if (kind === 'else-if' || kind === 'else') {
+      if (found.length > chain.length) chain = found
+      if (kind === 'else') close()
+    }
+    else {
+      close()
+      if (kind === 'if') chain = found
+      else total.push(...found)
+    }
+  }
+  close()
+  return total
 }
 
 function glowCount({ tags }: Sfc): Hit[] {
-  const glowing = tags.filter(isGlow)
+  const glowing = mostGlow(tags.filter(tag => !tag.ancestors.length))
   return glowing.slice(GLOW_LIMIT).map(tag => ({
     offset: tag.offset,
     message: `${glowing.length} glowing elements in one file: glow belongs on the single action the screen exists for.`,
@@ -69,9 +157,17 @@ function glowCount({ tags }: Sfc): Hit[] {
 }
 
 function gradientTextLoop({ tags }: Sfc): Hit[] {
-  return tags.filter(tag => tag.name === 'ElfGradientText' && tag.attrs.some(a =>
-    (a.name === 'animate' && a.value !== 'once' && a.value !== 'false') || (a.name === ':animate' && a.value === 'true'),
-  )).map(tag => ({ offset: tag.offset, message: 'Gradient Text loops forever: remove `animate` or use animate="once".' }))
+  return tags.filter(tag => tag.name === 'ElfGradientText').flatMap((tag) => {
+    const attr = tag.attrs.find(a =>
+      (a.name === 'animate' && a.value !== 'once' && a.value !== 'false') || (a.name === ':animate' && a.value === 'true'))
+    if (!attr) return []
+    const bare = attr.name === 'animate' && attr.end === attr.offset + attr.name.length
+    return [{
+      offset: tag.offset,
+      message: 'Gradient Text loops forever: remove `animate` or use animate="once".',
+      fix: bare ? { start: attr.end, end: attr.end, text: '="once"' } : undefined,
+    }]
+  })
 }
 
 const PALETTE = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose'
@@ -87,7 +183,7 @@ const COLOR_IN_SCRIPT = new RegExp(`${PALETTE_UTILITY}|(?<![\\w-])(?:${UTILITY})
 interface Segment { text: string, offset: number, tag?: number }
 
 const attrSegments = (sfc: Sfc, pick: (a: Attr) => boolean): Segment[] =>
-  sfc.tags.flatMap(tag => tag.attrs.filter(pick).map(a => ({ text: a.value, offset: a.offset + a.name.length, tag: tag.offset })))
+  sfc.tags.flatMap(tag => tag.attrs.filter(pick).map(a => ({ text: a.value, offset: a.valueOffset, tag: tag.offset })))
 
 const STRING = /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g
 const JS_COMMENT = /\/\*[\s\S]*?\*\/|(?<![:'"`\\])\/\/.*/g
@@ -115,12 +211,32 @@ function hardCodedColor(sfc: Sfc): Hit[] {
   ]
 }
 
+const DARK = /(?<![\w-])dark:(?=[-a-z[!@*])/g
+
+/** Removes the class around `at`, with the white space that separated it. */
+function removeClass(attr: Attr, at: number): Edit {
+  const { value, valueOffset } = attr
+  let start = at
+  let end = at
+  while (start > 0 && !/\s/.test(value[start - 1]!)) start--
+  while (end < value.length && !/\s/.test(value[end]!)) end++
+  if (value.slice(0, start).trim()) start = value.slice(0, start).trimEnd().length
+  else end = value.length - value.slice(end).trimStart().length
+  return { start: valueOffset + start, end: valueOffset + end, text: '' }
+}
+
 function darkVariant(sfc: Sfc): Hit[] {
-  return matches(
-    [...attrSegments(sfc, isClassAttr), ...scriptStrings(sfc), ...styleValues(sfc)],
-    /(?<![\w-])dark:(?=[-a-z[!@*])/g,
-    () => '`dark:` variant: the theme decides light or dark.',
-  )
+  const message = '`dark:` variant: the theme decides light or dark.'
+  const inClasses = sfc.tags.flatMap(tag => tag.attrs.filter(isClassAttr).flatMap(attr =>
+    [...attr.value.matchAll(DARK)].map(m => ({
+      offset: attr.valueOffset + m.index,
+      tag: tag.offset,
+      message,
+      // Only a plain attribute: in a bound expression the class is part of code.
+      fix: /^(?::|v-bind)/.test(attr.name) || attr.synthetic ? undefined : removeClass(attr, m.index),
+    })),
+  ))
+  return [...inClasses, ...matches([...scriptStrings(sfc), ...styleValues(sfc)], DARK, () => message)]
 }
 
 function emojiInTemplate({ template }: Sfc): Hit[] {
@@ -170,15 +286,40 @@ export const RULES: Rule[] = [
 
 const DISABLE = /(?:<!--|\/\/|\/\*)\s*elfui-audit-disable-next-line\s+([\w-]+)/
 
-export function auditSource(source: string, file: string): Finding[] {
-  const sfc = parseSfc(source)
+export interface Options {
+  compiler?: Compiler | null
+  /** Looks up the local component behind a tag of this file. */
+  local?: (sfc: Sfc) => Lookup
+}
+
+/** Findings of one file, and the edits that repair the fixable ones. */
+function inspect(source: string, file: string, { compiler, local }: Options): { findings: Finding[], edits: Edit[], parser: Sfc['parser'] } {
+  const sfc = parseSfc(source, compiler)
+  const lookup = local?.(sfc) ?? (() => undefined)
   const lines = source.split('\n')
   const disabled = (rule: string, line: number) => DISABLE.exec(lines[line - 2] ?? '')?.[1] === rule
-  return RULES.flatMap(({ id, severity, check }) => check(sfc).flatMap((hit) => {
+  const edits: Edit[] = []
+  const findings = RULES.flatMap(({ id, severity, check }) => check(sfc, lookup).flatMap((hit) => {
     const line = lineAt(source, hit.offset)
     if (disabled(id, line) || (hit.tag !== undefined && disabled(id, lineAt(source, hit.tag)))) return []
-    return [{ file, line, rule: id, severity, message: hit.message }]
+    const fix = sfc.parser === 'vue' ? hit.fix : undefined
+    if (fix) edits.push(fix)
+    return [{ file, line, rule: id, severity, message: hit.message, fixable: fix !== undefined, parser: sfc.parser }]
   })).sort((a, b) => a.line - b.line)
+  return { findings, edits, parser: sfc.parser }
+}
+
+export const auditSource = (source: string, file: string, options: Options = {}): Finding[] => inspect(source, file, options).findings
+
+/** Applies the edits by offset; overlapping removals become one. */
+function applyEdits(source: string, edits: Edit[]): string {
+  const merged: Edit[] = []
+  for (const edit of edits.toSorted((a, b) => a.start - b.start)) {
+    const last = merged.at(-1)
+    if (last && edit.start < last.end) last.end = Math.max(last.end, edit.end)
+    else merged.push({ ...edit })
+  }
+  return merged.reduceRight((out, e) => out.slice(0, e.start) + e.text + out.slice(e.end), source)
 }
 
 const SKIPPED = new Set(['node_modules', 'dist'])
@@ -201,14 +342,56 @@ function collect(path: string): string[] {
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 export function audit(args: ParsedArgs, ctx: Ctx): number {
-  const paths = args.positionals.length ? args.positionals : ['.']
-  const files = [...new Set(paths.flatMap(p => collect(resolve(ctx.cwd, p))))].sort()
-  const findings = files.flatMap(file => auditSource(readFileSync(file, 'utf8'), rel(ctx, file)))
+  const paths = (args.positionals.length ? args.positionals : ['.']).map(p => resolve(ctx.cwd, p))
+  const files = [...new Set(paths.flatMap(collect))].sort()
+  const dirs = paths.map(p => (p.endsWith('.vue') ? dirname(p) : p))
+  const compiler = loadCompiler([...dirs, ctx.cwd])
+  const fix = args.flags.fix === true
+  const json = args.flags.json === true
+  if (!compiler) {
+    if (fix) throw new CliError('--fix needs the Vue parser: `vue/compiler-sfc` was not found from this project. Install its dependencies first.')
+    console.warn(c.dim('vue/compiler-sfc not found in this project: results are approximate.'))
+  }
+
+  const resolver = componentResolver([ctx.cwd, ...dirs])
+  const cache = new Map<string, Inner>()
+  /** One level deep: a looked-up component's own imports are not followed, so import cycles cannot recurse. */
+  const local = (path: string) => (sfc: Sfc): Lookup => {
+    const find = resolver(path, sfc)
+    return (tag) => {
+      const file = find(tag)
+      if (!file || file === realpathSync(path)) return undefined
+      let inner = cache.get(file)
+      if (!inner) cache.set(file, inner = summarize(parseSfc(readFileSync(file, 'utf8'), compiler), basename(file)))
+      return inner
+    }
+  }
+  const run = (path: string) => inspect(readFileSync(path, 'utf8'), rel(ctx, path), { compiler, local: local(path) })
+
+  if (fix) {
+    for (const path of files) {
+      const before = readFileSync(path, 'utf8')
+      const { findings, edits } = run(path)
+      if (!edits.length) continue
+      const after = applyEdits(before, edits)
+      if (!json) {
+        for (const f of findings.filter(f => f.fixable)) log.info(`${ctx.dryRun ? 'would fix' : 'fixed'} ${f.file}:${f.line}  ${f.rule}`)
+        if (ctx.dryRun) log.info(`${formatDiff(diffLines(before, after))}\n`)
+      }
+      if (!ctx.dryRun) writeFileSync(path, after)
+    }
+    cache.clear()
+  }
+
+  const results = files.map(run)
+  const unparsed = compiler ? results.filter(r => r.parser === 'fallback').length : 0
+  if (unparsed) console.warn(c.dim(`${plural(unparsed, 'file')} not parsed by vue/compiler-sfc: results for them are approximate and --fix skips them.`))
+  const findings = results.flatMap(r => r.findings)
   const errors = findings.filter(f => f.severity === 'error').length
   const warnings = findings.length - errors
   const failed = errors > 0 || (args.flags.strict === true && warnings > 0)
 
-  if (args.flags.json) {
+  if (json) {
     log.info(JSON.stringify(findings, null, 2))
     return failed ? 1 : 0
   }
@@ -220,6 +403,8 @@ export function audit(args: ParsedArgs, ctx: Ctx): number {
     log.info(`  ${c.dim(String(f.line).padStart(4))}  ${severity}  ${f.rule}  ${f.message}`)
   }
   if (findings.length) log.info('')
+  const fixable = findings.filter(f => f.fixable).length
+  if (fixable) log.info(`${plural(fixable, 'finding')} fixable with --fix.`)
   log.info(`${plural(files.length, 'file')}, ${plural(errors, 'error')}, ${plural(warnings, 'warning')}: ${failed ? c.red('FAIL') : c.green('PASS')}`)
   return failed ? 1 : 0
 }
