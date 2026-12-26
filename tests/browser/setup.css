@@ -10,6 +10,9 @@
 @import '../../src/themes/snowelf.css';
 @import '../../src/themes/vampirelf.css';
 @import '../../src/themes/highelf.css';
+@import '../../src/themes/forestelf.css';
+@import '../../src/themes/bloomelf.css';
+@import '../../src/themes/scrollelf.css';
 
 body {
   margin: 0;

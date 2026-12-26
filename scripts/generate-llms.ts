@@ -135,7 +135,7 @@ const installPlain = [
   'Set `<html data-theme="elf">` (or any other shipped theme name).',
 ]
 
-const intro = 'ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with ten themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black) and highelf (a playful mix of teal, purple, magenta and pink).'
+const intro = 'ElfUI is a themeable design system for Vue 3 and Nuxt 4, built on Reka UI and Tailwind CSS v4, with thirteen themes: elf (pure black with violet accents, rounded), nova (gold on obsidian, sharp corners), woodelf (light, green on white), darkelf (monochrome, shadcn-style: white on pure black), seaelf (light, sea blue on white), moonelf (moonlit blue on black), sunelf (light, sun orange and gold), snowelf (light, icy blue on snow white), vampirelf (blood red on black), highelf (a playful mix of teal, purple, magenta and pink), forestelf (emerald on green-black), bloomelf (light, rose on blush white) and scrollelf (light, ink brown on warm paper, serif headings).'
 
 const links = [
   `- [Documentation site](${SITE}/): guides and a page per component with live previews, API tables and accessibility notes`,

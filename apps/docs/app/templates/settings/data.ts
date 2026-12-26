@@ -55,4 +55,7 @@ export const themeLabels: Record<string, string> = {
   seaelf: 'Sea elf',
   sunelf: 'Sun elf',
   snowelf: 'Snow elf',
+  forestelf: 'Forest elf',
+  bloomelf: 'Bloom elf',
+  scrollelf: 'Scroll elf',
 }

@@ -142,6 +142,24 @@ describe('shape token coverage', () => {
     }
   })
 
+  it('keeps one focus indicator on a field when the app outlines everything that takes focus', async () => {
+    setTheme('elf')
+    const appRule = document.createElement('style')
+    appRule.textContent = ':focus-visible { outline: 2px solid red; outline-offset: 2px; }'
+    document.head.append(appRule)
+    const { el, unmount } = await mountComponent(Surfaces)
+    try {
+      const input = el.querySelector<HTMLInputElement>('[aria-label="Name"]')!
+      await userEvent.click(input)
+      await expect.poll(() => css(input).boxShadow).not.toBe('none')
+      expect(css(input).outlineStyle).toBe('none')
+    }
+    finally {
+      unmount()
+      appRule.remove()
+    }
+  })
+
   it('puts the focus bar on the wrapper of a field, not on the input inside', async () => {
     setTheme('elf')
     setTokens({ 'focus-style': 'bar' })
@@ -150,13 +168,13 @@ describe('shape token coverage', () => {
       for (const [label, wrapper] of [['Grouped', 'input-group'], ['Count', 'number-field'], ['Tags', 'tags-input']]) {
         const input = el.querySelector<HTMLInputElement>(`[aria-label="${label}"]`)!
         await userEvent.click(input)
-        await expect.poll(() => css(input.closest(`[data-slot="${wrapper}"]`)!).boxShadow).toContain('-7px')
-        expect(css(input).boxShadow).not.toContain('-7px')
+        await expect.poll(() => css(input.closest(`[data-slot="${wrapper}"]`)!).boxShadow).toContain('0px 0px 0px 1px inset')
+        expect(css(input).boxShadow).not.toContain('1px inset')
       }
       const nested = el.querySelector<HTMLInputElement>('.nested-probe')!
       await userEvent.click(nested)
-      await expect.poll(() => css(nested.parentElement!).boxShadow).toContain('-7px')
-      expect(css(nested).boxShadow).not.toContain('-7px')
+      await expect.poll(() => css(nested.parentElement!).boxShadow).toContain('0px 0px 0px 1px inset')
+      expect(css(nested).boxShadow).not.toContain('1px inset')
     }
     finally {
       unmount()

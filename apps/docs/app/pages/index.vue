@@ -94,6 +94,9 @@ const themeNotes: Record<SiteTheme, { scheme: 'Dark' | 'Light', character: strin
   snowelf: { scheme: 'Light', character: 'Snow white with icy blue and a round 1rem radius.', fits: 'Light, friendly onboarding and consumer apps.' },
   vampirelf: { scheme: 'Dark', character: 'Pitch black with blood red and a sharper radius.', fits: 'Media, games, editorial with a strong voice.' },
   highelf: { scheme: 'Dark', character: 'Indigo night with teal and magenta.', fits: 'Playful products, communities, events.' },
+  forestelf: { scheme: 'Dark', character: 'Green-black with emerald.', fits: 'Terminals, finance and operations tools.' },
+  bloomelf: { scheme: 'Light', character: 'Blush white with rose and soft corners.', fits: 'Lifestyle, wellness and shops.' },
+  scrollelf: { scheme: 'Light', character: 'Warm paper with ink brown and serif headings.', fits: 'Documentation, journals and long reading.' },
 }
 const current = computed(() => siteThemes.find(t => t.value === theme.value) ?? siteThemes[0]!)
 const lightCount = Object.values(themeNotes).filter(n => n.scheme === 'Light').length

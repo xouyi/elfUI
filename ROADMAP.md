@@ -18,7 +18,7 @@ Status legend: **shipped (vX.Y.Z)** (released in that version), **shipped (unrel
 
 ## Where we are
 
-Current release: **1.7.0**. 88 components, ten themes (`elf`, `nova`, `woodelf`, `darkelf`, `highelf`, `moonelf`, `seaelf`, `snowelf`, `sunelf`, `vampirelf`), the Nuxt module, the shadcn-vue registry, the `elfui` CLI and `llms.txt`. Built on Reka UI 2.11, class-variance-authority, tailwind-merge and Tailwind CSS v4. `elf` is black with violet accents and `nova` is a sharp black-and-gold theme with 0px radius.
+Current release: **1.8.0**. 88 components, thirteen themes (`elf`, `nova`, `woodelf`, `darkelf`, `highelf`, `moonelf`, `seaelf`, `snowelf`, `sunelf`, `vampirelf`, `forestelf`, `bloomelf`, `scrollelf`), the Nuxt module, the shadcn-vue registry, the `elfui` CLI and `llms.txt`. Built on Reka UI 2.11, class-variance-authority, tailwind-merge and Tailwind CSS v4. `elf` is black with violet accents and `nova` is a sharp black-and-gold theme with 0px radius.
 
 Reka UI 2.11 (the version in this repo) already ships primitives for almost everything below: Accordion, AlertDialog, AspectRatio, Autocomplete, Avatar, Calendar, Checkbox, Collapsible, Combobox, ContextMenu, DatePicker, DateRangePicker, Dialog, Drawer, DropdownMenu, Editable, Field, Form, HoverCard, Label, Listbox, Menubar, NavigationMenu, NumberField, Pagination, PinInput, Popover, Progress, RadioGroup, RangeCalendar, Rating, ScrollArea, Select, Separator, Slider, Splitter, Stepper, Switch, Tabs, TagsInput, TimeField, Toast, Toggle, ToggleGroup, Toolbar, Tooltip, Tree and VisuallyHidden. What it does not provide, and ElfUI must compose itself, is Table, Data Table, Sidebar, Breadcrumb, Command (partly), Chart, Code Block, Skeleton, Spinner, Alert, Empty, Kbd, Input Group, File Upload and the toast queue.
 
@@ -87,6 +87,7 @@ The guide [Designing without AI slop](https://xouyi.github.io/elfUI/docs/resourc
 | v1.5 | Field tools (shipped in 1.5.0) | Tally, Hold Button, Bracket, Rank List, Event Timeline, Unit Input, Logbook | Large touch targets on coarse pointers |
 | v1.6 | Shape language and tooling (shipped in 1.6.0) | none new | Theme signature tokens (corner cut, rules, focus style); `elfui audit` slop linter; exported theme metadata; second neutral surface token (`sidebar`/panel) |
 | v1.7 | Shape language, finished (shipped in 1.7.0) | none new | Shape tokens on every surface and field; shape in the generator and Studio; `elfui audit` parser and `--fix`; Native Select `glass` and `multiple`; Firefox and WebKit smoke tests |
+| v1.8 | Three more themes (shipped in 1.8.0) | none new | `forestelf`, `bloomelf` and `scrollelf`; neutral black `vampirelf` surfaces; plain bar focus on text fields; no doubled focus indicator under an app-wide outline |
 
 ### v1.1 to v1.5 (shipped)
 

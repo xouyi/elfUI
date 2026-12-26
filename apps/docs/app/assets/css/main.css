@@ -97,7 +97,7 @@ body {
 .code-block pre:focus-visible, .doc-code pre:focus-visible { outline-offset: -2px; }
 
 /* Shiki emits the dark colors inline and the light ones as --shiki-woodelf; the light themes switch to them. */
-:is([data-theme='woodelf'], [data-theme='seaelf'], [data-theme='sunelf'], [data-theme='snowelf']) :is(.shiki, .shiki span) { color: var(--shiki-woodelf) !important; }
+:is([data-theme='woodelf'], [data-theme='seaelf'], [data-theme='sunelf'], [data-theme='snowelf'], [data-theme='bloomelf'], [data-theme='scrollelf']) :is(.shiki, .shiki span) { color: var(--shiki-woodelf) !important; }
 
 /* Anchors of headings inside API sections */
 .api-heading { scroll-margin-top: 5rem; }

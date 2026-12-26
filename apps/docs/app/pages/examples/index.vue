@@ -6,7 +6,7 @@ const { templates } = useTemplates()
 
 useSeoMeta({
   title: 'Examples',
-  description: 'Complete example screens built only with ElfUI: admin dashboard, sign in, video streaming, music, shop, chat, mail, project board and more. Every screen works in all ten themes.',
+  description: 'Complete example screens built only with ElfUI: admin dashboard, sign in, video streaming, music, shop, chat, mail, project board and more. Every screen works in every theme.',
 })
 
 const categories = computed(() => [...new Set(templates.map(t => t.category))])

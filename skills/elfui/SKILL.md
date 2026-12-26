@@ -72,10 +72,13 @@ also the most common AI default: for a user's own product prefer another theme o
 | `moonelf` | Night-time, monitoring, long reading sessions |
 | `vampirelf` | Media, games, editorial with a strong voice |
 | `highelf` | Playful products, communities, events |
+| `forestelf` | Terminals, finance and operations tools |
 | `woodelf` | Content-first, education, civic (light) |
 | `seaelf` | Calm business software, healthcare, forms (light) |
 | `sunelf` | Warm consumer products (light) |
 | `snowelf` | Friendly consumer and onboarding (light, round) |
+| `bloomelf` | Lifestyle, wellness and shops (light, rose) |
+| `scrollelf` | Documentation and long reading (light, paper, serif) |
 
 Dark needs a reason (used in the dark, next to video, long technical sessions). Without one, ship a light and a dark
 theme with `ElfThemeSwitcher`.

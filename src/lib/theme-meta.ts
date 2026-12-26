@@ -30,4 +30,7 @@ export const themeMeta: Readonly<Record<ElfTheme, ElfThemeMeta>> = {
   snowelf: { scheme: 'light', character: 'Snow white and icy blue, extra round, with dotted rules.', intendedUse: 'Friendly consumer and onboarding screens.', corner: 'round', rule: 'dotted', focusStyle: 'ring', radius: '1rem' },
   vampirelf: { scheme: 'dark', character: 'Pitch black and blood red with one cut corner and an inset focus bar.', intendedUse: 'Games, events and bold personal projects.', corner: 'cut', rule: 'solid', focusStyle: 'bar', radius: '0.375rem' },
   highelf: { scheme: 'dark', character: 'Playful indigo night with teal, magenta and dashed rules.', intendedUse: 'Creative and youth-facing products.', corner: 'round', rule: 'dashed', focusStyle: 'ring', radius: '1rem' },
+  forestelf: { scheme: 'dark', character: 'Green-black surfaces with an emerald accent and dashed rules.', intendedUse: 'Terminals, finance and operations tools used in the dark.', corner: 'round', rule: 'dashed', focusStyle: 'ring', radius: '0.5rem' },
+  bloomelf: { scheme: 'light', character: 'Blush white and rose with soft round corners.', intendedUse: 'Warm consumer products: lifestyle, wellness and shops.', corner: 'round', rule: 'solid', focusStyle: 'ring', radius: '0.875rem' },
+  scrollelf: { scheme: 'light', character: 'Warm paper and ink brown with serif headings and dotted rules.', intendedUse: 'Long reading: documentation, journals and archives.', corner: 'round', rule: 'dotted', focusStyle: 'ring', radius: '0.25rem' },
 }
