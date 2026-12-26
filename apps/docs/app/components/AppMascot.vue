@@ -84,7 +84,7 @@ const srcset = computed(() => props.height <= 200 ? `${base.value}@sm.webp 1x, $
 }
 
 /* The art is cut against black; on light themes its edges would show. */
-:global(html:is([data-theme='woodelf'], [data-theme='seaelf'], [data-theme='sunelf'], [data-theme='snowelf']) img.elf-mascot) {
+:global(html:is([data-theme='woodelf'], [data-theme='seaelf'], [data-theme='sunelf'], [data-theme='snowelf'], [data-theme='bloomelf'], [data-theme='scrollelf']) img.elf-mascot) {
   display: none;
 }
 </style>

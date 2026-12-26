@@ -33,6 +33,9 @@ export const THEME_DIRECTIONS: Record<Theme, ThemeDirection> = {
   snowelf: { style: 'light and friendly', reason: 'snow white with icy blue and a round 1rem radius keeps onboarding approachable', motif: 'the round corners and the icy-blue accent', dark: false },
   vampirelf: { style: 'bold, editorial', reason: 'pitch black with blood red gives media and games a strong voice', motif: 'the blood-red accent on pitch black', dark: true },
   highelf: { style: 'playful', reason: 'an indigo night with teal and magenta suits communities and events', motif: 'the teal and magenta accents on indigo', dark: true },
+  forestelf: { style: 'terminal, operations', reason: 'green-black with emerald reads like a terminal and suits finance and operations tools', motif: 'the emerald accent on green-black', dark: true },
+  bloomelf: { style: 'warm and soft', reason: 'blush white with rose feels welcoming for lifestyle, wellness and shops', motif: 'the rose accent and the soft round corners', dark: false },
+  scrollelf: { style: 'bookish, long-form', reason: 'warm paper with ink brown and serif headings is made for long reading', motif: 'the paper surface and the serif headings', dark: false },
 }
 
 const ACCENT: Record<Dial, string> = {

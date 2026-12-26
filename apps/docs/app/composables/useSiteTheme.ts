@@ -12,6 +12,9 @@ export const siteThemes: { value: SiteTheme, label: string, swatch: string }[] =
   { value: 'snowelf', label: 'Snowelf', swatch: '#7dd3fc' },
   { value: 'vampirelf', label: 'Vampire elf', swatch: '#e22c2c' },
   { value: 'highelf', label: 'Highelf', swatch: 'linear-gradient(135deg, #2dd4bf, #a855f7, #f472b6)' },
+  { value: 'forestelf', label: 'Forestelf', swatch: '#10b981' },
+  { value: 'bloomelf', label: 'Bloomelf', swatch: '#be185d' },
+  { value: 'scrollelf', label: 'Scrollelf', swatch: '#7c3f12' },
 ]
 
 /** Site-wide theme (data-theme on <html>). The `elfui` module options in nuxt.config.ts supply the themes, the default and the persistence. */

@@ -6,7 +6,7 @@ import MarkdownCodeFences from '../../src/components/markdown/examples/CodeFence
 import { axeViolations, mountComponent, setTheme, themes } from './support'
 
 // The generic example suite mounts before Shiki has loaded. This one waits for the highlighted state, so the token
-// colours (mapped to theme tokens in styles.css) are checked for contrast in all ten themes.
+// colours (mapped to theme tokens in styles.css) are checked for contrast in every theme.
 let unmount: (() => void) | undefined
 afterEach(() => {
   unmount?.()

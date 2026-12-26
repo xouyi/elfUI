@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.8.0
+
+### Added
+
+- Themes: `forestelf` (dark, emerald on green-black), `bloomelf` (light, rose on blush white) and `scrollelf` (light, ink brown on warm paper with serif headings).
+
+### Changed
+
+- `vampirelf`: the background, card, panel and popover are neutral black instead of red-tinted.
+- Bar focus (`--elf-focus-style: bar`) on text fields is one plain 2px edge, without the gap and the bottom bar. Buttons keep the bar.
+
+### Fixed
+
+- A control that draws its own focus ring no longer also shows an app-wide `:focus-visible` outline.
+
+### Removed
+
+- Docs: the Upgrading to 1.0 page. The breaking changes stay listed under 1.0.0 below.
+
 ## 1.7.0
 
 Shape language, finished: the shape tokens reach every surface and field, generated themes pick a shape, `elfui audit` parses templates properly and can fix what it finds, and a Firefox and WebKit smoke test joins CI. No breaking changes.
@@ -201,7 +220,7 @@ Honest by default: components that show where a value comes from and how it comp
 
 ## 1.0.0
 
-Stabilisation: the public API is frozen and follows semantic versioning from here on. Names were made consistent across components before the freeze; see the **Upgrading to 1.0** guide for the one-line fix for each change.
+Stabilisation: the public API is frozen and follows semantic versioning from here on. Names were made consistent across components before the freeze; each change below is a rename or a removal with a one-line fix.
 
 ### Breaking changes
 

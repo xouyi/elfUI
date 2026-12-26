@@ -422,6 +422,18 @@
 }
 
 /*
+ * A control that draws its own focus ring says so with an outline-none utility. An app-wide `:focus-visible { outline }`
+ * rule is usually unlayered and beats the utility, which doubles the indicator, so the opt-out is enforced here.
+ */
+@media not (forced-colors: active) {
+  /* Not a control that turns the outline back on for focus, like Link. */
+  :where(.outline-none, .outline-hidden):not([class*='focus-visible:outline-'], [class*='focus:outline-']):focus-visible,
+  .focus-visible\:outline-none:focus-visible {
+    outline-style: none !important;
+  }
+}
+
+/*
  * `bar` focus: a 2px inner edge, a 2px gap in the page colour (so it shows on a ring-coloured fill) and a thicker bottom
  * bar. It only replaces the ring shadow of the listed controls; everything else (small toggles, inline links, scroll
  * containers) keeps the offset ring, where an inset indicator would be hidden or cover the content. A field that wraps
@@ -453,6 +465,22 @@
     [data-slot='combobox-anchor']:focus-within
   ):not([data-variant='underline']) {
     --tw-ring-shadow: inset 0 0 0 2px var(--elf-ring), inset 0 0 0 4px var(--elf-background), inset 0 -7px 0 0 var(--elf-ring) !important;
+  }
+  /* A text field stays plain: one solid edge (with the border), no gap and no bottom bar. */
+  :is(
+    [data-slot='input'],
+    [data-slot='textarea'],
+    [data-slot='select-trigger'],
+    [data-slot='native-select'],
+    [data-slot='pin-input-slot']
+  ):focus-visible:not([data-variant='link'], [data-variant='underline'], [data-slot='input-group'] > :is(input, textarea)),
+  :is(
+    [data-slot='number-field']:has(input:focus-visible),
+    [data-slot='tags-input']:has(input:focus-visible),
+    [data-slot='input-group']:has(input:focus-visible, textarea:focus-visible),
+    [data-slot='combobox-anchor']:focus-within
+  ):not([data-variant='underline']) {
+    --tw-ring-shadow: inset 0 0 0 1px var(--elf-ring) !important;
   }
   @media (forced-colors: active) {
     :is(

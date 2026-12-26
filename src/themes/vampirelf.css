@@ -1,12 +1,12 @@
 /* Vampire elf theme (vampirelf): pitch-black surfaces with blood-red accents, sharper 0.375rem radius. */
 [data-theme='vampirelf'] {
-  --elf-background: #060102;
+  --elf-background: #000000;
   --elf-foreground: #f5eded;
-  --elf-card: #080203;
+  --elf-card: #030303;
   --elf-card-foreground: #f5eded;
-  --elf-panel: #0c0406;
+  --elf-panel: #0a0a0a;
   --elf-panel-foreground: #f5eded;
-  --elf-popover: #0a0304;
+  --elf-popover: #040404;
   --elf-popover-foreground: #f5eded;
   --elf-primary: #e22c2c;
   --elf-primary-foreground: #ffffff;
@@ -57,5 +57,5 @@
   --elf-glass-highlight: inset 0 1px 0 0 rgb(255 140 140 / 0.18), 0 10px 30px -12px rgb(0 0 0 / 0.7);
   --elf-glass-sheen: linear-gradient(135deg, rgb(255 120 120 / 0.05), rgb(255 120 120 / 0) 55%);
   --elf-glass-muted-foreground: color-mix(in srgb, var(--elf-foreground) 50%, var(--elf-muted-foreground));
-  --elf-overlay: rgb(6 1 2 / 0.82);
+  --elf-overlay: rgb(0 0 0 / 0.82);
 }

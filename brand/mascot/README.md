@@ -38,7 +38,7 @@ avoid layout shift, uses the `@sm` file at 200 px or less, and lazy-loads.
 ## Rules
 
 - **Dark backgrounds only.** The art is cut against black, so its edges show on light surfaces. `AppMascot` hides it in
-  the light themes (woodelf, seaelf, sunelf, snowelf).
+  the light themes (woodelf, seaelf, sunelf, snowelf, bloomelf, scrollelf).
 - **Decorative.** `alt=""` and `aria-hidden="true"`; never the only carrier of a message.
 - **Size.** At most about 450 px tall; the `@sm` file is enough at 200 px or less.
 - **Mobile.** Seated poses are hidden below 640 px so they never cover content.
